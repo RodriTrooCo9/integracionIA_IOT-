@@ -3,13 +3,14 @@ Servicios Auxiliares para el Dashboard Django
 Telemetría, MQTT, Autotune FOPDT, Gemelo Digital, Criterios de Hutton y Explicabilidad Agronómica
 """
 
-import time
-import math
 import json
 import logging
+import math
+import os
+import time
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Any, Tuple, List
+from typing import Any, Dict, List, Optional, Tuple
 
 logger = logging.getLogger("django_services")
 
@@ -380,49 +381,134 @@ def ejecutar_autotune_pid(metodo: str = "OPTUNA") -> Dict[str, Any]:
     }
 
 
-def obtener_explicacion_riesgo_shap(score_riesgo: float, hum_interior: float, vpd_kpa: float) -> Dict[str, Any]:
+_SHAP_CACHE: Dict[str, Any] = {"loaded": False, "bundle": None, "explainer": None}
+
+
+def _obtener_shap_explainer():
+    if _SHAP_CACHE["loaded"]:
+        return _SHAP_CACHE["bundle"], _SHAP_CACHE["explainer"]
+    _SHAP_CACHE["loaded"] = True
+    default_path = Path(__file__).resolve().parent.parent.parent / "data" / "models" / "riesgo_xgboost_calibrado.joblib"
+    if MQTT_DISPONIBLE:
+        default_path = Path(getattr(server_settings, "RIESGO_MODEL_PATH", default_path))
+    model_path = Path(os.getenv("RIESGO_MODEL_PATH") or default_path)
+    if not model_path.is_file():
+        return None, None
+    try:
+        import joblib
+        import shap
+        bundle = joblib.load(model_path)
+        modelo = bundle.get("xgb_base") or bundle.get("model") or bundle.get("classifier")
+        if modelo is None:
+            return None, None
+        explainer = shap.TreeExplainer(modelo)
+        _SHAP_CACHE["bundle"] = bundle
+        _SHAP_CACHE["explainer"] = explainer
+        return bundle, explainer
+    except Exception as exc:
+        logger.warning(f"No se pudo inicializar SHAP TreeExplainer opt-in: {exc}")
+        return None, None
+
+
+def _factores_shap_reales(
+    hum_interior: float,
+    vpd_kpa: float,
+    estado_actual: Optional[Dict[str, Any]] = None,
+) -> Optional[List[Dict[str, str]]]:
+    use_xgb = os.getenv("WORKER_USE_XGBOOST", "").strip().lower() in {"1", "true", "yes", "on"}
+    if not use_xgb and MQTT_DISPONIBLE:
+        use_xgb = bool(getattr(server_settings, "WORKER_USE_XGBOOST", False))
+    if not use_xgb:
+        return None
+    bundle, explainer = _obtener_shap_explainer()
+    if bundle is None or explainer is None:
+        return None
+    try:
+        import numpy as np
+        from server.app.worker import _XGB_FEATURE_COLS, construir_vector_features_xgb
+        st = estado_actual or ESTADO_GEMELO_DIGITAL
+        muestra = {
+            "temp_in": float(st.get("temp_interior", 18.0)),
+            "hum_in": float(hum_interior),
+            "vpd_kpa": float(vpd_kpa),
+            "lwh": float(st.get("lwh_horas", 1.2)),
+            "punto_rocio": float(st.get("punto_rocio", 12.0)),
+        }
+        X = construir_vector_features_xgb([muestra] * 6)
+        scaler = bundle.get("scaler")
+        if scaler is not None:
+            X = scaler.transform(X)
+        sv = explainer.shap_values(X)
+        vals = np.asarray(sv[1] if isinstance(sv, list) else sv).reshape(-1)
+        feat_names = bundle.get("feature_cols") or _XGB_FEATURE_COLS
+        top_idx = np.argsort(np.abs(vals))[::-1][:3]
+        factores = []
+        for idx in top_idx:
+            impacto = float(vals[int(idx)])
+            nombre = str(feat_names[int(idx)]) if int(idx) < len(feat_names) else f"feature_{idx}"
+            factores.append({
+                "variable": f"{nombre} (SHAP TreeExplainer)",
+                "impacto": f"{impacto:+.3f}",
+                "direccion": "AUMENTA RIESGO" if impacto >= 0 else "PROTECTOR",
+                "explicacion": f"Contribución marginal exacta sobre el modelo XGBoost calibrado ({impacto:+.3f} log-odds).",
+            })
+        return factores
+    except Exception as exc:
+        logger.warning(f"Fallo cálculo SHAP real ({exc}); usando explicación heurística.")
+        return None
+
+
+def obtener_explicacion_riesgo_shap(
+    score_riesgo: float,
+    hum_interior: float,
+    vpd_kpa: float,
+    estado_actual: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
     """
     Genera la interpretación agronómica explicable (SHAP) del semáforo fitosanitario.
+    Soporta TreeExplainer real opt-in cuando WORKER_USE_XGBOOST=true y existe el modelo.
     """
-    factores = []
+    factores = _factores_shap_reales(hum_interior, vpd_kpa, estado_actual=estado_actual)
+    motor = "shap_tree_explainer" if factores is not None else "heuristica_agronomica"
+    if factores is None:
+        factores = []
+        if hum_interior >= 90.0:
+            factores.append({
+                "variable": "Humedad Relativa Prolongada (>90% · Criterio de Hutton)",
+                "impacto": "+0.45",
+                "direccion": "AUMENTA RIESGO",
+                "explicacion": "Cumple umbral higrométrico de Hutton (HR >= 90%); favorece esporulación y zoosporogénesis de Phytophthora infestans."
+            })
+        elif hum_interior >= 80.0:
+            factores.append({
+                "variable": "Humedad Relativa Subcrítica (80-90%)",
+                "impacto": "+0.25",
+                "direccion": "ALERTA PREVENTIVA",
+                "explicacion": "Condiciones límite para desarrollo fúngico si desciende la temperatura nocturna hacia el punto de rocío."
+            })
 
-    if hum_interior >= 90.0:
-        factores.append({
-            "variable": "Humedad Relativa Prolongada (>90% · Criterio de Hutton)",
-            "impacto": "+0.45",
-            "direccion": "AUMENTA RIESGO",
-            "explicacion": "Cumple umbral higrométrico de Hutton (HR >= 90%); favorece esporulación y zoosporogénesis de Phytophthora infestans."
-        })
-    elif hum_interior >= 80.0:
-        factores.append({
-            "variable": "Humedad Relativa Subcrítica (80-90%)",
-            "impacto": "+0.25",
-            "direccion": "ALERTA PREVENTIVA",
-            "explicacion": "Condiciones límite para desarrollo fúngico si desciende la temperatura nocturna hacia el punto de rocío."
-        })
+        if vpd_kpa <= 0.35:
+            factores.append({
+                "variable": "Bajo Déficit de Presión de Vapor (VPD < 0.35 kPa)",
+                "impacto": "+0.30",
+                "direccion": "AUMENTA RIESGO",
+                "explicacion": "Cercanía inmediata a la condensación y película de agua libre (LWH) sobre la lámina foliar."
+            })
+        elif vpd_kpa >= 1.4:
+            factores.append({
+                "variable": "VPD Elevado (> 1.4 kPa)",
+                "impacto": "+0.20",
+                "direccion": "RIESGO DE PLAGA",
+                "explicacion": "Cierre estomático preventivo y ambiente seco favorable para reproducción de vectores (pulgones, mosca blanca y mosca minadora)."
+            })
 
-    if vpd_kpa <= 0.35:
-        factores.append({
-            "variable": "Bajo Déficit de Presión de Vapor (VPD < 0.35 kPa)",
-            "impacto": "+0.30",
-            "direccion": "AUMENTA RIESGO",
-            "explicacion": "Cercanía inmediata a la condensación y película de agua libre (LWH) sobre la lámina foliar."
-        })
-    elif vpd_kpa >= 1.4:
-        factores.append({
-            "variable": "VPD Elevado (> 1.4 kPa)",
-            "impacto": "+0.20",
-            "direccion": "RIESGO DE PLAGA",
-            "explicacion": "Cierre estomático preventivo y ambiente seco favorable para reproducción de vectores (pulgones, mosca blanca y mosca minadora)."
-        })
-
-    if not factores:
-        factores.append({
-            "variable": "Microclima en Banda Psicrométrica Segura",
-            "impacto": "-0.35",
-            "direccion": "PROTECTOR",
-            "explicacion": "VPD entre 0.5 y 1.2 kPa; transpiración estomática activa sin condensación foliar ni activación de Criterios de Hutton."
-        })
+        if not factores:
+            factores.append({
+                "variable": "Microclima en Banda Psicrométrica Segura",
+                "impacto": "-0.35",
+                "direccion": "PROTECTOR",
+                "explicacion": "VPD entre 0.5 y 1.2 kPa; transpiración estomática activa sin condensación foliar ni activación de Criterios de Hutton."
+            })
 
     recomendaciones = {
         "BAJO": "Mantener setpoints fenológicos (Temp: 18.0°C, Hum: 75%). Monitoreo rutinario cada 15 min.",
@@ -437,7 +523,8 @@ def obtener_explicacion_riesgo_shap(score_riesgo: float, hum_interior: float, vp
         "score_riesgo": score_riesgo,
         "nivel": nivel,
         "recomendacion_accion": recomendaciones[nivel],
-        "factores_shap": factores
+        "factores_shap": factores,
+        "motor_explicacion": motor,
     }
 
 
