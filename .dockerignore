@@ -1,0 +1,56 @@
+# ==============================================================================
+# .dockerignore - Contexto mínimo para builds reproducibles de Docker
+# ==============================================================================
+
+# Control de versiones y entornos locales
+.git/
+.github/
+.venv/
+venv/
+env/
+
+# Documentación y artefactos congelados de la tesis (no necesarios en runtime API)
+tesis/
+thesis/
+mejoras/
+docs/
+diagramas/
+notebooks/
+experiments/
+firmware/
+
+# Datos pesados, pesos locales, bases de datos y respaldos (se montan por volumen)
+data/
+backups/
+runs/
+wandb/
+mlruns/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Secretos y credenciales locales
+.env
+.env.*
+!.env.example
+secrets.env
+*.pem
+*.key
+config/mosquitto/passwd
+
+# Cachés y temporales de Python/IDE
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

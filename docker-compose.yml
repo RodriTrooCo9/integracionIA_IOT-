@@ -7,6 +7,7 @@
 services:
   # ----------------------------------------------------------------------------
   # 1. Eclipse Mosquitto: Broker MQTT con Autenticación Obligatoria
+  #    Requiere archivo local config/mosquitto/passwd (ver passwd.example)
   # ----------------------------------------------------------------------------
   mosquitto:
     image: eclipse-mosquitto:2.0.18
@@ -22,6 +23,11 @@ services:
       - mosquitto_log:/mosquitto/log
     networks:
       - red_invernadero
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
     healthcheck:
       test: ["CMD-SHELL", "nc -z 127.0.0.1 1883 || exit 1"]
       interval: 10s
@@ -48,6 +54,11 @@ services:
       - influxdb_data:/var/lib/influxdb2
     networks:
       - red_invernadero
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 512M
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8086/health"]
       interval: 10s
@@ -76,6 +87,16 @@ services:
       - ./config/telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
     networks:
       - red_invernadero
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -x telegraf > /dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
 
   # ----------------------------------------------------------------------------
   # 4. Grafana: Visualización Analítica y Paneles de Control
@@ -98,6 +119,16 @@ services:
       - ./config/grafana/provisioning:/etc/grafana/provisioning:ro
     networks:
       - red_invernadero
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 384M
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
 
   # ----------------------------------------------------------------------------
   # 5. FastAPI Backend: Inferencia de Visión, Control de Setpoints y API REST
@@ -118,9 +149,17 @@ services:
     environment:
       - MQTT_BROKER_HOST=mosquitto
       - MQTT_BROKER_PORT=1883
-      - MQTT_USERNAME=fastapi_server
-      - MQTT_PASSWORD=FastApiSecretPass2026!
-      - SQLITE_DB_PATH=/workspace/data/invernadero_relacional.db
+      - MQTT_USERNAME=${FASTAPI_MQTT_USER:-fastapi_server}
+      - MQTT_PASSWORD=${FASTAPI_MQTT_PASSWORD:-FastApiSecretPass2026!}
+      - MQTT_COMPAT_ESP32_LEGACY=${MQTT_COMPAT_ESP32_LEGACY:-false}
+      - SQLITE_DB_PATH=${SQLITE_DB_PATH:-/workspace/data/invernadero_relacional.db}
+      - BASE_DIR_DATA=/workspace/data
+      - API_AUTH_TOKEN=${API_AUTH_TOKEN:-}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000,http://localhost:8080}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-10}
+      - VISION_LAZY_LOAD=${VISION_LAZY_LOAD:-true}
+      - VISION_MAX_CACHED_MODELS=${VISION_MAX_CACHED_MODELS:-2}
+      - VISION_BACKEND=${VISION_BACKEND:-pytorch}
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
     volumes:
@@ -128,8 +167,13 @@ services:
       - ./server:/workspace/server
     networks:
       - red_invernadero
+    deploy:
+      resources:
+        limits:
+          cpus: "2.00"
+          memory: 1536M
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/api/v1/health"]
       interval: 15s
       timeout: 5s
       retries: 3
@@ -152,9 +196,14 @@ services:
     environment:
       - MQTT_BROKER_HOST=mosquitto
       - MQTT_BROKER_PORT=1883
-      - MQTT_USERNAME=fastapi_server
-      - MQTT_PASSWORD=FastApiSecretPass2026!
-      - SQLITE_DB_PATH=/workspace/data/invernadero_relacional.db
+      - MQTT_USERNAME=${FASTAPI_MQTT_USER:-fastapi_server}
+      - MQTT_PASSWORD=${FASTAPI_MQTT_PASSWORD:-FastApiSecretPass2026!}
+      - MQTT_COMPAT_ESP32_LEGACY=${MQTT_COMPAT_ESP32_LEGACY:-false}
+      - SQLITE_DB_PATH=${SQLITE_DB_PATH:-/workspace/data/invernadero_relacional.db}
+      - BASE_DIR_DATA=/workspace/data
+      - WORKER_INTERVAL_S=${WORKER_INTERVAL_S:-15}
+      - WORKER_USE_XGBOOST=${WORKER_USE_XGBOOST:-false}
+      - RIESGO_MODEL_PATH=${RIESGO_MODEL_PATH:-/workspace/data/models/riesgo_xgboost_calibrado.joblib}
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
     volumes:
@@ -162,6 +211,16 @@ services:
       - ./server:/workspace/server
     networks:
       - red_invernadero
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 512M
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f 'server.app.worker' > /dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
 
 networks:
   red_invernadero:

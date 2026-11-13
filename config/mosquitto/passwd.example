@@ -1,0 +1,17 @@
+# ==============================================================================
+# Plantilla de usuarios MQTT para Eclipse Mosquitto (NO versionar 'passwd' real)
+# Generar el archivo real localmente antes de levantar Docker Compose:
+#   cp config/mosquitto/passwd.example config/mosquitto/passwd
+#   docker run --rm -v "$(pwd)/config/mosquitto:/mosquitto/config" \
+#     eclipse-mosquitto:2.0.18 mosquitto_passwd -b /mosquitto/config/passwd <usuario> <password>
+#
+# Usuarios esperados por docker-compose.yml y config/telegraf/telegraf.conf:
+#   - admin_iot
+#   - esp32_nodo
+#   - fastapi_server
+#   - telegraf_worker
+# ==============================================================================
+admin_iot:<GENERAR_HASH_CON_mosquitto_passwd>
+esp32_nodo:<GENERAR_HASH_CON_mosquitto_passwd>
+fastapi_server:<GENERAR_HASH_CON_mosquitto_passwd>
+telegraf_worker:<GENERAR_HASH_CON_mosquitto_passwd>

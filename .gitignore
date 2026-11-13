@@ -48,11 +48,15 @@ Thumbs.db
 secrets.env
 *.pem
 *.key
+config/mosquitto/passwd
 
 # Bases de datos y archivos de persistencia local
 *.sqlite
 *.sqlite3
 *.db
+*.db-shm
+*.db-wal
+*.db-journal
 server/data/*.db
 
 # Volúmenes persistentes de Docker (para InfluxDB, Grafana, Mosquitto)
