@@ -1,0 +1,27 @@
+# ==============================================================================
+# Dependencias de Desarrollo, QA, Seguridad, Escala de Datos y Evaluación ML
+# ==============================================================================
+-r requirements.txt
+
+# Pruebas Unitarias, Integración y Cobertura
+pytest>=8.1.1
+pytest-asyncio>=0.23.6
+pytest-cov>=5.0.0
+
+# Linting, Complejidad y Seguridad Estática
+flake8>=7.0.0
+bandit>=1.7.8
+
+# Inferencia CPU y Pipeline Tabular Out-of-Core
+onnxruntime>=1.17.0
+pyarrow>=15.0.0
+
+# Entrenamiento, Calibración, Explicabilidad y Visualización (Fases 2-5)
+matplotlib>=3.8.0
+scikit-learn>=1.4.0
+xgboost>=2.0.0
+shap>=0.45.0
+optuna>=3.6.0
+torch>=2.2.0
+ultralytics>=8.3.0
+sahi>=0.11.0

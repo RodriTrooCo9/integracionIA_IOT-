@@ -7,14 +7,16 @@ on:
       - develop
       - 'feature/**'
       - 'fix/**'
+      - 'mejoras/**'
   pull_request:
     branches:
       - main
       - develop
+      - 'mejoras/**'
 
 jobs:
   lint-and-validate:
-    name: 🔍 Validación Estática, Linting y Configuración
+    name: 🔍 Validación Estática, Seguridad, Linting y Configuración
     runs-on: ubuntu-latest
     steps:
       - name: 📥 Clonar Repositorio
@@ -30,17 +32,38 @@ jobs:
         run: |
           cp .env.example .env
 
-      - name: 📦 Instalar Dependencias Base
+      - name: 📦 Instalar Dependencias Base y Herramientas Lint/Seguridad
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt flake8 bandit
 
-      - name: 🧹 Verificación de Sintaxis y Linting
+      - name: 🧹 Verificación de Sintaxis, Complejidad y Linting (Flake8)
         run: |
           # Errores críticos de sintaxis (E9, F63, F7, F82)
           flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics --exclude=.venv,backups,data,fases
-          # Advertencias de estilo (máximo 127 caracteres)
+          # Complejidad ciclomática <= 15 en módulos nuevos y refactorizados
+          flake8 --select=C901 --max-complexity=15 \
+            server/app/api/endpoints.py \
+            server/app/worker.py \
+            server/app/services/database.py \
+            server/app/services/telegram_bot.py \
+            server/app/services/vision_service.py \
+            web/dashboard/views.py \
+            scripts/pipeline_datos.py \
+            scripts/tracking_experimentos.py \
+            scripts/simulador_esp32_mqtt.py \
+            scripts/ejecutar_fase4_evaluacion_vision.py \
+            scripts/ejecutar_fase5_riesgo_fusion.py \
+            tests/
+          # Advertencias de estilo generales (máximo 127 caracteres)
           flake8 . --count --exit-zero --max-complexity=15 --max-line-length=127 --statistics --exclude=.venv,backups,data,fases
+
+      - name: 🛡️ Análisis Estático de Seguridad (Bandit)
+        run: |
+          # Fallar ante hallazgos de severidad HIGH (confianza MEDIUM/HIGH)
+          bandit -r server web scripts -lll -ii
+          # Auditar hallazgos MEDIUM+ sin bloquear por scripts legacy de descarga
+          bandit -r server web scripts -ll -ii --exit-zero
 
       - name: 🐳 Validar Sintaxis de Docker Compose
         run: |
@@ -52,8 +75,16 @@ jobs:
           python web/manage.py check
           echo "✅ Configuración de Django validada exitosamente."
 
+      - name: 🔒 Verificar Integridad de Tesis (Condicional si el snapshot local está disponible)
+        run: |
+          if [ -f mejoras/_baseline/verificar_integridad.py ] && [ -d /home/rodrigo/Desktop/IOTtesis/tesis ]; then
+            python mejoras/_baseline/verificar_integridad.py
+          else
+            echo "ℹ️ Baseline local /home/rodrigo/Desktop/IOTtesis/tesis no presente en runner; paso omitido."
+          fi
+
   test-suite:
-    name: 🧪 Suite de Pruebas Unitarias e Integración
+    name: 🧪 Suite de Pruebas Unitarias, Regresión, Seguridad y Cobertura
     needs: lint-and-validate
     runs-on: ubuntu-latest
     steps:
@@ -70,10 +101,10 @@ jobs:
         run: |
           cp .env.example .env
 
-      - name: 📦 Instalar Dependencias
+      - name: 📦 Instalar Dependencias Completas (Core + Dev/QA)
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
 
       - name: 🗄️ Inicializar Esquema SQLite y Datos Experimentales
         run: |
@@ -81,9 +112,9 @@ jobs:
           python scripts/init_db.py
           python scripts/seed_experiments.py
 
-      - name: 🚀 Ejecutar Pytest (23 Pruebas de API, Django, MQTT y Fusión)
+      - name: 🚀 Ejecutar Pytest con Cobertura (server + scripts)
         run: |
-          pytest tests/ -v --junitxml=junit/test-results.xml
+          pytest tests/ -v --cov=server --cov=scripts --cov-report=term-missing --junitxml=junit/test-results.xml
 
       - name: 📊 Publicar Reporte de Pruebas
         uses: actions/upload-artifact@v4
