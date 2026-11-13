@@ -4,8 +4,28 @@ Todas las versiones notables de este proyecto se documentan en este archivo sigu
 
 ---
 
-## [Unreleased] - Roadmap hacia v1.0.0
-### Planificado
+## [Unreleased] / [0.8.0-mejoras] - 2026-11-13 (Rama `mejoras/escalabilidad` — Fases 0–3)
+
+Mejoras de arquitectura, escalabilidad, reproducibilidad, seguridad y usabilidad manteniendo **100 % intacta** la línea base de la tesis ([`tesis-v1`](mejoras/00_contrato_tesis.md), `77/77` SHA-256 verificados) y el **Modo Tesis por defecto**.
+
+### Añadido
+- **Fase 0 — Protección e Invariantes de Tesis:**
+  - Tag Git inmutable `tesis-v1` (`b898902`), respaldo `mejoras/_baseline/tesis_snapshot/`, manifiesto `baseline_sha256.json` (`77` archivos) y verificador reproducible `mejoras/_baseline/verificar_integridad.py`.
+  - Contrato formal `mejoras/00_contrato_tesis.md`.
+- **Fase 1 — Auditoría Técnica y Medición Base:**
+  - Diagnóstico completo (`mejoras/01_diagnostico.md`) y profiling reproducible (`mejoras/benchmarks/diagnostico_baseline.json`).
+- **Fase 2 — Datos, Entrenamiento IA, Seguridad y Escalabilidad:**
+  - Pipeline modular de datos `scripts/pipeline_datos.py` con validación Pydantic + PyArrow, conversión streaming CSV/Parquet ZSTD (`6.77×` menos disco en `1.08 M` filas, memoria `O(1)` de `~1.7 MB` heap) y verificador anti-fuga temporal/imágenes (`mejoras/diccionario_datos.md`).
+  - Endurecimiento SQLite WAL + `busy_timeout=5000` (`0.00%` errores `database is locked` bajo 12 procesos concurrentes).
+  - Tracking de experimentos `scripts/tracking_experimentos.py` (SQLite WAL + JSON), validación cruzada temporal `TimeSeriesSplit`, Optuna TPE en Fase 5 (`Brier 0.1878 -> 0.1768`), Early Stopping + calibración isotónica en `BioclimaticLSTM` (`Brier 0.2649 -> 0.1661`, `-37.3%`) y exportación reproducible (`xgb_riesgo_mejorado.pkl`).
+  - Evaluación dinámica `--source colab` (`scripts/ejecutar_fase4_evaluacion_vision.py`) y pipeline de visión `scripts/mejora_entrenamiento_vision.py` con auditoría SHA-256/dHash y benchmark CPU ONNX Runtime (`3.12×` speedup en clasificación, `-65%` a `-73.8%` RAM).
+  - Seguridad y escalabilidad opt-in en FastAPI, Django, `SupervisorWorker` (`thread-safe`) y `simulador_esp32_mqtt.py` (`--scale-nodos 10 --compat-esp32`): `VISION_LAZY_LOAD` (`-89.2%` RAM de arranque), caché LRU acotada (`VISION_MAX_CACHED_MODELS`), `VISION_BACKEND=onnx` (`10.76×` speedup en `plantdoc`), `API_AUTH_TOKEN`, guardia anti-LFI, límites `MAX_UPLOAD_MB`, validación PID, `docker-compose.yml` con healthchecks/resource limits y desacoplamiento de credenciales Mosquitto (`passwd.example`).
+- **Fase 3 — Tooling, Usabilidad y Documentación (< 30 min):**
+  - CLI operativa unificada `scripts/cli.py` (`rich` + `argparse`): `status`, `verify-tesis`, `tesis-fase5`, `mejorado-fase5`, `bench-onnx`, `pipeline`, `gen-passwd`, `dashboard-mejoras`.
+  - Panel de monitoreo HTML autocontenido `scripts/dashboard_mejoras.py` con soporte `--serve` HTTP local y consolidación de JSONs y gráficas en `mejoras/`.
+  - `Makefile` ampliado (`setup`, `gen-passwd`, `test-cov`, `lint`, `security`, `verify-tesis`, `cli`, `dashboard-mejoras`, `docker-build`, `up`, `down`, `simulador`), `.env.example` documentado con Modo Tesis por defecto, y `README.md` reproducible en `< 30` minutos con guía de reversión a `tesis-v1`.
+
+### Planificado (Roadmap hacia v1.0.0)
 - Despliegue físico en invernadero altiplánico piloto con variedades Huaycha y Desirée (Fase 8).
 - Soporte para actualizaciones Over-The-Air (OTA) en firmware de nodos ESP32.
 - Aplicación móvil Progressive Web App (PWA) con notificaciones push fuera de línea.
