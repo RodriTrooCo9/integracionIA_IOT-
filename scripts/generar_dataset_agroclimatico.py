@@ -14,11 +14,13 @@ Este dataset es 100% sintético pero derivado de ecuaciones biofísicas consolid
 (Tetens, Wallin 1962, SimCast/Fry 1983) para desarrollo y validación algorítmica previa a campo.
 """
 
-import math
+import argparse
 import numpy as np
 import pandas as pd
 from datetime import datetime, timedelta
 from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 def calcular_vpd_y_rocio(temp_c: np.ndarray, rh_pct: np.ndarray):
     """
@@ -210,20 +212,116 @@ def generar_dataset_invernadero(dias: int = 90, seed: int = 42) -> pd.DataFrame:
     
     return df
 
-def main():
-    output_dir = Path("/home/rodrigo/Desktop/IOTtesis/data/synthetic")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = output_dir / "dataset_agroclimatico_invernadero.csv"
-    
+def generar_dataset_multinodo(
+    dias: int = 90,
+    scale_nodos: int = 1,
+    seed: int = 42,
+) -> pd.DataFrame:
+    """
+    Genera la serie agroclimática para 1 nodo (modo tesis exacto de 16 columnas)
+    o para N nodos independientes manteniendo determinismo por semilla.
+    """
+    if scale_nodos < 1:
+        raise ValueError("scale_nodos debe ser >= 1")
+    if scale_nodos == 1:
+        return generar_dataset_invernadero(dias=dias, seed=seed)
+
+    frames = []
+    for idx in range(scale_nodos):
+        df_nodo = generar_dataset_invernadero(dias=dias, seed=seed + idx)
+        df_nodo.insert(0, "nodo_id", f"esp32_invernadero_{idx + 1:03d}")
+        frames.append(df_nodo)
+    return pd.concat(frames, ignore_index=True)
+
+
+def _resolver_rutas_salida(output_arg: str | None, fmt: str) -> tuple[Path | None, Path | None]:
+    """Resuelve rutas de salida CSV y/o Parquet a partir de --output y --format."""
+    default_dir = BASE_DIR / "data" / "synthetic"
+    default_stem = "dataset_agroclimatico_invernadero"
+
+    if output_arg is None:
+        base_path = default_dir / default_stem
+    else:
+        raw = Path(output_arg)
+        if raw.suffix.lower() in {".csv", ".parquet"}:
+            base_path = raw.with_suffix("")
+        else:
+            base_path = raw / default_stem
+
+    csv_path = base_path.with_suffix(".csv") if fmt in {"csv", "both"} else None
+    parquet_path = base_path.with_suffix(".parquet") if fmt in {"parquet", "both"} else None
+    return csv_path, parquet_path
+
+
+def parse_args(argv=None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Generador agroclimático sintético (modo tesis por defecto: 90 días, seed=42, CSV)."
+    )
+    parser.add_argument(
+        "--output",
+        type=str,
+        default=None,
+        help="Ruta de archivo o directorio de salida (por defecto data/synthetic/dataset_agroclimatico_invernadero.csv).",
+    )
+    parser.add_argument(
+        "--scale-days",
+        type=int,
+        default=90,
+        help="Días a simular por nodo (por defecto 90 = 2160 horas).",
+    )
+    parser.add_argument(
+        "--scale-nodos",
+        type=int,
+        default=1,
+        help="Número de nodos/invernaderos a simular (por defecto 1).",
+    )
+    parser.add_argument(
+        "--format",
+        choices=["csv", "parquet", "both"],
+        default="csv",
+        help="Formato de salida: csv, parquet o both (por defecto csv).",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42,
+        help="Semilla aleatoria reproducible (por defecto 42).",
+    )
+    parser.add_argument(
+        "--compression",
+        choices=["zstd", "snappy", "gzip", "none"],
+        default="zstd",
+        help="Compresión Parquet cuando --format es parquet o both (por defecto zstd).",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    csv_path, parquet_path = _resolver_rutas_salida(args.output, args.format)
+
+    n_horas_esperado = args.scale_days * 24 * args.scale_nodos
     print("=" * 70)
-    print("Generando dataset agroclimático sintético (90 días, 2160 horas)...")
-    df = generar_dataset_invernadero(dias=90, seed=42)
-    df.to_csv(csv_path, index=False)
-    
-    print(f"✔ Dataset guardado con éxito en: {csv_path}")
+    print(
+        f"Generando dataset agroclimático sintético "
+        f"({args.scale_days} días x {args.scale_nodos} nodo(s) = {n_horas_esperado} horas, seed={args.seed})..."
+    )
+    df = generar_dataset_multinodo(dias=args.scale_days, scale_nodos=args.scale_nodos, seed=args.seed)
+
+    if csv_path is not None:
+        csv_path.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(csv_path, index=False)
+        print(f"✔ CSV guardado con éxito en: {csv_path}")
+
+    if parquet_path is not None:
+        parquet_path.parent.mkdir(parents=True, exist_ok=True)
+        comp = None if args.compression == "none" else args.compression
+        df.to_parquet(parquet_path, engine="pyarrow", compression=comp, index=False)
+        print(f"✔ Parquet ({args.compression}) guardado con éxito en: {parquet_path}")
+
     print(f"  Dimensiones: {df.shape[0]} filas x {df.shape[1]} columnas")
     print(f"  Rango de fechas: {df['timestamp'].min()} a {df['timestamp'].max()}")
-    print(f"  Distribución de clases (riesgo_infeccion_gt):")
+    print("  Distribución de clases (riesgo_infeccion_gt):")
     print(df['riesgo_infeccion_gt'].value_counts(normalize=True).round(3))
     print(f"  VPD medio: {df['vpd_kpa'].mean():.3f} kPa (min: {df['vpd_kpa'].min():.3f}, max: {df['vpd_kpa'].max():.3f})")
     print(f"  Máximo LWH continuo: {df['lwh_continuo_horas'].max()} horas")

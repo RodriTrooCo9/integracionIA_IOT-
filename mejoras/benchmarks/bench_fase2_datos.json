@@ -1,0 +1,292 @@
+{
+  "timestamp": "2026-11-13 13:40:42",
+  "python": "3.14.4",
+  "scale_benchmarks": [
+    {
+      "scale": "1x",
+      "n_nodos": 1,
+      "rows": 2160,
+      "gen_time_s": 0.0197,
+      "csv_write_s": 0.0134,
+      "parquet_zstd_write_s": 0.0228,
+      "parquet_snappy_write_s": 0.0106,
+      "csv_bytes": 198857,
+      "parquet_zstd_bytes": 78902,
+      "parquet_snappy_bytes": 94232,
+      "zstd_compression_ratio": 2.52,
+      "snappy_compression_ratio": 2.11,
+      "sha256_1x": "2688aaef075771a8b4a0fa1ce2e07a222a92c6573f07b5706b64883e542b2b45",
+      "leakage_check": {
+        "leakage_free": true,
+        "time_s": 0.0264
+      },
+      "read_agg": {
+        "csv_full": {
+          "mode": "csv_full",
+          "rows": 2160,
+          "time_s": 0.015,
+          "peak_tracemalloc_mb": 0.85,
+          "max_rss_mb": 141.8
+        },
+        "csv_chunked": {
+          "mode": "csv_chunked",
+          "rows": 2160,
+          "time_s": 0.0329,
+          "peak_tracemalloc_mb": 0.851,
+          "max_rss_mb": 141.8
+        },
+        "parquet_full": {
+          "mode": "parquet_full",
+          "rows": 2160,
+          "time_s": 0.0536,
+          "peak_tracemalloc_mb": 1.012,
+          "max_rss_mb": 141.8
+        },
+        "parquet_chunked": {
+          "mode": "parquet_chunked",
+          "rows": 2160,
+          "time_s": 0.0647,
+          "peak_tracemalloc_mb": 0.538,
+          "max_rss_mb": 141.8
+        },
+        "parquet_pruned": {
+          "mode": "parquet_pruned",
+          "rows": 2160,
+          "time_s": 0.0346,
+          "peak_tracemalloc_mb": 1.011,
+          "max_rss_mb": 141.8
+        }
+      }
+    },
+    {
+      "scale": "10x",
+      "n_nodos": 10,
+      "rows": 21600,
+      "gen_time_s": 0.1368,
+      "csv_write_s": 0.1076,
+      "parquet_zstd_write_s": 0.0365,
+      "parquet_snappy_write_s": 0.0353,
+      "csv_bytes": 2460744,
+      "parquet_zstd_bytes": 372679,
+      "parquet_snappy_bytes": 416291,
+      "zstd_compression_ratio": 6.603,
+      "snappy_compression_ratio": 5.911,
+      "sha256_1x": null,
+      "leakage_check": {
+        "leakage_free": true,
+        "time_s": 0.0278
+      },
+      "read_agg": {
+        "csv_full": {
+          "mode": "csv_full",
+          "rows": 21600,
+          "time_s": 0.0335,
+          "peak_tracemalloc_mb": 4.129,
+          "max_rss_mb": 175.11
+        },
+        "csv_chunked": {
+          "mode": "csv_chunked",
+          "rows": 21600,
+          "time_s": 0.073,
+          "peak_tracemalloc_mb": 4.412,
+          "max_rss_mb": 175.11
+        },
+        "parquet_full": {
+          "mode": "parquet_full",
+          "rows": 21600,
+          "time_s": 0.0406,
+          "peak_tracemalloc_mb": 1.289,
+          "max_rss_mb": 175.11
+        },
+        "parquet_chunked": {
+          "mode": "parquet_chunked",
+          "rows": 21600,
+          "time_s": 0.0539,
+          "peak_tracemalloc_mb": 1.706,
+          "max_rss_mb": 175.11
+        },
+        "parquet_pruned": {
+          "mode": "parquet_pruned",
+          "rows": 21600,
+          "time_s": 0.0393,
+          "peak_tracemalloc_mb": 1.284,
+          "max_rss_mb": 175.11
+        }
+      }
+    },
+    {
+      "scale": "100x",
+      "n_nodos": 100,
+      "rows": 216000,
+      "gen_time_s": 1.3649,
+      "csv_write_s": 1.0831,
+      "parquet_zstd_write_s": 0.3443,
+      "parquet_snappy_write_s": 0.3324,
+      "csv_bytes": 24602892,
+      "parquet_zstd_bytes": 3645759,
+      "parquet_snappy_bytes": 4062899,
+      "zstd_compression_ratio": 6.748,
+      "snappy_compression_ratio": 6.056,
+      "sha256_1x": null,
+      "leakage_check": {
+        "leakage_free": true,
+        "time_s": 0.2284
+      },
+      "read_agg": {
+        "csv_full": {
+          "mode": "csv_full",
+          "rows": 216000,
+          "time_s": 0.1895,
+          "peak_tracemalloc_mb": 37.876,
+          "max_rss_mb": 214.04
+        },
+        "csv_chunked": {
+          "mode": "csv_chunked",
+          "rows": 216000,
+          "time_s": 0.4809,
+          "peak_tracemalloc_mb": 8.383,
+          "max_rss_mb": 214.04
+        },
+        "parquet_full": {
+          "mode": "parquet_full",
+          "rows": 216000,
+          "time_s": 0.0862,
+          "peak_tracemalloc_mb": 4.341,
+          "max_rss_mb": 214.04
+        },
+        "parquet_chunked": {
+          "mode": "parquet_chunked",
+          "rows": 216000,
+          "time_s": 0.2696,
+          "peak_tracemalloc_mb": 1.723,
+          "max_rss_mb": 214.04
+        },
+        "parquet_pruned": {
+          "mode": "parquet_pruned",
+          "rows": 216000,
+          "time_s": 0.0566,
+          "peak_tracemalloc_mb": 4.271,
+          "max_rss_mb": 214.04
+        }
+      }
+    },
+    {
+      "scale": "500x",
+      "n_nodos": 500,
+      "rows": 1080000,
+      "gen_time_s": 6.8756,
+      "csv_write_s": 6.1097,
+      "parquet_zstd_write_s": 1.7158,
+      "parquet_snappy_write_s": 1.6949,
+      "csv_bytes": 123004997,
+      "parquet_zstd_bytes": 18164445,
+      "parquet_snappy_bytes": 20220523,
+      "zstd_compression_ratio": 6.772,
+      "snappy_compression_ratio": 6.083,
+      "sha256_1x": null,
+      "leakage_check": {
+        "leakage_free": true,
+        "time_s": 1.2287
+      },
+      "read_agg": {
+        "csv_full": {
+          "mode": "csv_full",
+          "rows": 1080000,
+          "time_s": 1.2087,
+          "peak_tracemalloc_mb": 187.788,
+          "max_rss_mb": 506.88
+        },
+        "csv_chunked": {
+          "mode": "csv_chunked",
+          "rows": 1080000,
+          "time_s": 2.3831,
+          "peak_tracemalloc_mb": 8.399,
+          "max_rss_mb": 485.42
+        },
+        "parquet_full": {
+          "mode": "parquet_full",
+          "rows": 1080000,
+          "time_s": 0.3183,
+          "peak_tracemalloc_mb": 18.283,
+          "max_rss_mb": 485.42
+        },
+        "parquet_chunked": {
+          "mode": "parquet_chunked",
+          "rows": 1080000,
+          "time_s": 1.4189,
+          "peak_tracemalloc_mb": 1.727,
+          "max_rss_mb": 485.42
+        },
+        "parquet_pruned": {
+          "mode": "parquet_pruned",
+          "rows": 1080000,
+          "time_s": 0.2811,
+          "peak_tracemalloc_mb": 18.279,
+          "max_rss_mb": 485.42
+        }
+      }
+    }
+  ],
+  "sqlite_concurrency_stress": [
+    {
+      "mode": "legacy_delete_no_busy_timeout",
+      "writers": 8,
+      "readers": 4,
+      "writes_attempted": 240,
+      "writes_ok": 18,
+      "writes_locked": 222,
+      "reads_attempted": 160,
+      "reads_ok": 114,
+      "reads_locked": 46,
+      "other_errors": 0,
+      "total_ops": 400,
+      "locked_error_rate_pct": 67.0,
+      "write_locked_rate_pct": 92.5,
+      "wall_s": 2.6628,
+      "throughput_ops_s": 49.57,
+      "p50_ms": 1.69,
+      "p95_ms": 3.61,
+      "p99_ms": 4.81
+    },
+    {
+      "mode": "wal_no_busy_timeout",
+      "writers": 8,
+      "readers": 4,
+      "writes_attempted": 240,
+      "writes_ok": 159,
+      "writes_locked": 81,
+      "reads_attempted": 160,
+      "reads_ok": 157,
+      "reads_locked": 3,
+      "other_errors": 0,
+      "total_ops": 400,
+      "locked_error_rate_pct": 21.0,
+      "write_locked_rate_pct": 33.75,
+      "wall_s": 3.2758,
+      "throughput_ops_s": 96.47,
+      "p50_ms": 1.95,
+      "p95_ms": 7.21,
+      "p99_ms": 12.05
+    },
+    {
+      "mode": "hardened_wal_busy5000",
+      "writers": 8,
+      "readers": 4,
+      "writes_attempted": 240,
+      "writes_ok": 240,
+      "writes_locked": 0,
+      "reads_attempted": 160,
+      "reads_ok": 160,
+      "reads_locked": 0,
+      "other_errors": 0,
+      "total_ops": 400,
+      "locked_error_rate_pct": 0.0,
+      "write_locked_rate_pct": 0.0,
+      "wall_s": 3.785,
+      "throughput_ops_s": 105.68,
+      "p50_ms": 4.59,
+      "p95_ms": 15.18,
+      "p99_ms": 26.08
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+# Pipeline declarativo reproducible y manifiesto de versiones de datos (SHA-256)
+# Proyecto: Sistema Integrado IoT-PID-IA para Invernadero de Papa (La Paz, Bolivia)
+# Nota: Diseñado para ejecución local 100% reproducible sin requerir nube paga (S3/GCS).
+
+vars:
+  - python_bin: .venv/bin/python
+  - seed: 42
+  - scale_days: 90
+  - scale_nodos: 1
+  - parquet_compression: zstd
+  - chunk_size: 50000
+
+stages:
+  generar_agroclima:
+    desc: "Genera la serie temporal agroclimática sintética (modo tesis: 90 días, 2160 h, seed=42)."
+    cmd: >-
+      ${python_bin} scripts/generar_dataset_agroclimatico.py
+      --scale-days ${scale_days}
+      --scale-nodos ${scale_nodos}
+      --seed ${seed}
+      --format csv
+      --output data/synthetic/dataset_agroclimatico_invernadero.csv
+    deps:
+      - scripts/generar_dataset_agroclimatico.py
+    outs:
+      - data/synthetic/dataset_agroclimatico_invernadero.csv:
+          persist: true
+          cache: false
+
+  validar_agroclima:
+    desc: "Valida esquema, tipos y rangos físicos out-of-core por chunks sobre el dataset CSV."
+    cmd: >-
+      ${python_bin} scripts/pipeline_datos.py validate
+      data/synthetic/dataset_agroclimatico_invernadero.csv
+      --chunk-size ${chunk_size}
+    deps:
+      - scripts/pipeline_datos.py
+      - data/synthetic/dataset_agroclimatico_invernadero.csv
+
+  convertir_parquet:
+    desc: "Convierte en streaming CSV -> Parquet (PyArrow ZSTD) preservando el esquema tipado."
+    cmd: >-
+      ${python_bin} scripts/pipeline_datos.py convert
+      data/synthetic/dataset_agroclimatico_invernadero.csv
+      data/synthetic/dataset_agroclimatico_invernadero.parquet
+      --compression ${parquet_compression}
+      --chunk-size ${chunk_size}
+    deps:
+      - scripts/pipeline_datos.py
+      - data/synthetic/dataset_agroclimatico_invernadero.csv
+    outs:
+      - data/synthetic/dataset_agroclimatico_invernadero.parquet:
+          cache: false
+
+  verificar_fuga_temporal:
+    desc: "Audita particiones cronológicas train/val/test (60/20/20) verificando cero solapamiento o fuga."
+    cmd: >-
+      ${python_bin} scripts/pipeline_datos.py check-leakage
+      data/synthetic/dataset_agroclimatico_invernadero.parquet
+      --mode temporal
+    deps:
+      - scripts/pipeline_datos.py
+      - data/synthetic/dataset_agroclimatico_invernadero.parquet
+
+  entrenar_riesgo_fase5:
+    desc: "Entrena y evalúa BlightManager, RF, XGBoost (Brier=0.1878, ROC-AUC=0.7123), SVM y LSTM."
+    cmd: ${python_bin} scripts/ejecutar_fase5_riesgo_fusion.py
+    deps:
+      - scripts/ejecutar_fase5_riesgo_fusion.py
+      - data/synthetic/dataset_agroclimatico_invernadero.csv
+    metrics:
+      - data/synthetic/metricas_experimentos_fase5_riesgo.csv:
+          cache: false
+
+  verificar_integridad_tesis:
+    desc: "Comprueba que los 77 artefactos congelados de la tesis (tag tesis-v1) mantienen su SHA-256."
+    cmd: ${python_bin} mejoras/_baseline/verificar_integridad.py
+    deps:
+      - mejoras/_baseline/verificar_integridad.py
+      - mejoras/_baseline/baseline_sha256.json
+
+meta:
+  schema_version: "1.0"
+  baseline_git_tag: "tesis-v1"
+  frozen_artifacts_sha256:
+    data/synthetic/dataset_agroclimatico_invernadero.csv:
+      bytes: 198857
+      rows: 2160
+      sha256: "2688aaef075771a8b4a0fa1ce2e07a222a92c6573f07b5706b64883e542b2b45"
+    data/synthetic/prueba_escalon_fopdt.csv:
+      bytes: 42983
+      sha256: "6e3c1800e3b28eb32492f3026b695a9a1baf36b763f1ae0a6b325258221cfc56"
+    data/synthetic/metricas_comparativa_pid_onoff.csv:
+      bytes: 881
+      sha256: "ea7a323a3245bb9f902f1270df0a372de989ea6171e73dff79575ad498ee4eb9"
+    data/synthetic/metricas_experimentos_e1_e2_e3.csv:
+      bytes: 711
+      sha256: "57cac744f7a708f3893752419b3eef790d453ca2392cfec390cfc38795877b91"
+    data/synthetic/metricas_experimentos_fase5_riesgo.csv:
+      bytes: 418
+      sha256: "59faa0d4a0eba718ec5438dd81d301d2257fd2e92aab6d8d55102b1640294ebc"
+    data/processed/papa_plantvillage_clasificacion/report.json:
+      bytes: 817
+      images: 2152
+      sha256: "c44701cd948d9a1ad441b69e6579b8aba10d4a2ed55cb3fb8d2f1ff924ffa08b"
+    data/processed/papa_plantdoc_yolo/report.json:
+      bytes: 1253
+      images: 219
+      boxes: 569
+      sha256: "1bbb9ca56228047ed41be7b09c48e9112688ffd4b7fb3492b8fac5446acd9559"
+    data/models/entrenados_colab/verificacion.json:
+      bytes: 5431
+      sha256: "571ec4db14081664e0a617769f39c8fb4ef400b0dc20081ae3de4291acb76f90"
+    data/models/entrenados_colab/yolo26n_plantdoc_detect/weights/best.pt:
+      bytes: 5430853
+      sha256: "24e18b2f9fd3e3aabf834b409b7bdf0eea763061633e41e2022f71ad8038b57b"
+    data/models/entrenados_colab/yolo26n_plantvillage_classify/weights/best.pt:
+      bytes: 3190018
+      sha256: "d148b59f0a691f144faf6469c082cee36615112908f5f29e1ed33cb908db90ab"
+    data/models/entrenados_colab/yolo11n_plantdoc_detect/weights/best.pt:
+      bytes: 5484122
+      sha256: "9dff00d5be2e226434ec9ae18683f38efff05ad7cbaeb89324f656d79f8d4508"
