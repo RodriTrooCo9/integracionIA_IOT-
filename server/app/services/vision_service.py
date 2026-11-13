@@ -2,15 +2,19 @@
 import hashlib
 import json
 import logging
+import os
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 import threading
 import time
+from typing import Any, Dict, Optional
+from uuid import uuid4
 
 import cv2
 import numpy as np
 
-from server.app.core.config import settings, BASE_DIR
+from server.app.core.config import settings, BASE_DIR, DATA_DIR
 
 logger = logging.getLogger('vision_service')
 CLASES_PAPA = {0: 'tizon_tardio', 1: 'tizon_temprano', 2: 'hoja_sana',
@@ -18,10 +22,61 @@ CLASES_PAPA = {0: 'tizon_tardio', 1: 'tizon_temprano', 2: 'hoja_sana',
 FOLIARES = {'tizon_tardio', 'tizon_temprano', 'hoja_sana'}
 LESIONES = {'tizon_tardio', 'tizon_temprano'}
 INSECTOS = {'mosca_minadora', 'pulgon', 'polilla_papa'}
+ALLOWED_IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp', '.bmp', '.ppm'}
 
 
 class VisionUnavailable(RuntimeError):
     """Configured trained weights or an explicitly requested inference engine are absent."""
+
+
+class UploadValidationError(ValueError):
+    """Error de validación de archivo de imagen subido (tipo, tamaño o firma)."""
+
+    def __init__(self, message: str, status_code: int = 400):
+        super().__init__(message)
+        self.status_code = status_code
+
+
+def _es_magic_bytes_imagen(data: bytes) -> bool:
+    """Verifica firmas binarias mínimas de formatos de imagen soportados."""
+    if data.startswith(b'\xff\xd8\xff') or data.startswith(b'\x89PNG\r\n\x1a\n'):
+        return True
+    if len(data) >= 12 and data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        return True
+    if data.startswith(b'BM') or data.startswith((b'P3', b'P6')):
+        return True
+    return False
+
+
+def validar_imagen_bytes(data: bytes, filename: str, max_mb: Optional[float] = None) -> str:
+    """Valida tamaño, extensión y firma binaria de una imagen subida."""
+    if not data:
+        raise UploadValidationError('El archivo de imagen está vacío', status_code=400)
+    limit_mb = float(settings.MAX_UPLOAD_MB if max_mb is None else max_mb)
+    max_bytes = int(limit_mb * 1024 * 1024)
+    if len(data) > max_bytes:
+        raise UploadValidationError(f'La imagen excede el máximo permitido de {limit_mb:g} MB', status_code=413)
+    suffix = Path(filename or 'image.jpg').suffix.lower()
+    if suffix and suffix not in ALLOWED_IMAGE_EXTENSIONS:
+        raise UploadValidationError(f'Extensión de imagen no permitida: {suffix}', status_code=400)
+    if not _es_magic_bytes_imagen(data):
+        raise UploadValidationError('El contenido no corresponde a una imagen válida (JPEG/PNG/WEBP/BMP/PPM)', status_code=400)
+    return suffix or '.jpg'
+
+
+def guardar_imagen_validada(
+    data: bytes,
+    filename: str,
+    upload_dir: Path,
+    max_mb: Optional[float] = None,
+) -> Path:
+    """Valida y persiste de forma segura una imagen subida dentro de upload_dir."""
+    suffix = validar_imagen_bytes(data, filename, max_mb=max_mb)
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime('%Y%m%d_%H%M%S')
+    ruta_destino = upload_dir / f'{ts}_{uuid4().hex}{suffix}'
+    ruta_destino.write_bytes(data)
+    return ruta_destino
 
 
 class VisionInferenceService:
@@ -201,13 +256,17 @@ class VisionInferenceService:
         }
 
 
+def _data_dir() -> Path:
+    return Path(os.getenv('BASE_DIR_DATA') or settings.BASE_DIR_DATA or DATA_DIR)
+
+
 CATALOGO_MODELOS_COLAB = {
     'yolo26n_plantdoc_detect': {
         'id': 'yolo26n_plantdoc_detect',
         'nombre': 'YOLO26n Detector Foliar (PlantDoc)',
         'familia': 'YOLO26',
         'tarea': 'detect',
-        'weights_path': BASE_DIR / 'data' / 'models' / 'entrenados_colab' / 'yolo26n_plantdoc_detect' / 'weights' / 'best.pt',
+        'weights_path': _data_dir() / 'models' / 'entrenados_colab' / 'yolo26n_plantdoc_detect' / 'weights' / 'best.pt',
         'descripcion': 'Detector seleccionado por validación (mAP50=63.4%, mAP50-95=47.0%). Localiza hojas con Tizón Tardío y Tizón Temprano.',
     },
     'yolo26n_plantvillage_classify': {
@@ -215,7 +274,7 @@ CATALOGO_MODELOS_COLAB = {
         'nombre': 'YOLO26n-cls Clasificador Foliar (PlantVillage)',
         'familia': 'YOLO26',
         'tarea': 'classify',
-        'weights_path': BASE_DIR / 'data' / 'models' / 'entrenados_colab' / 'yolo26n_plantvillage_classify' / 'weights' / 'best.pt',
+        'weights_path': _data_dir() / 'models' / 'entrenados_colab' / 'yolo26n_plantvillage_classify' / 'weights' / 'best.pt',
         'descripcion': 'Clasificador de hoja individual en 3 clases (hoja_sana, tizon_tardio, tizon_temprano). Exactitud Top-1 en test: 100.0%.',
     },
     'yolo11n_plantdoc_detect': {
@@ -223,7 +282,7 @@ CATALOGO_MODELOS_COLAB = {
         'nombre': 'YOLO11n Detector Comparativo (PlantDoc)',
         'familia': 'YOLO11',
         'tarea': 'detect',
-        'weights_path': BASE_DIR / 'data' / 'models' / 'entrenados_colab' / 'yolo11n_plantdoc_detect' / 'weights' / 'best.pt',
+        'weights_path': _data_dir() / 'models' / 'entrenados_colab' / 'yolo11n_plantdoc_detect' / 'weights' / 'best.pt',
         'descripcion': 'Detector comparativo entrenado en igualdad de condiciones (mAP50=59.2%, mAP50-95=39.8%).',
     },
 }
@@ -232,22 +291,50 @@ _SERVICIOS_CACHE = {}
 _CACHE_LOCK = threading.RLock()
 
 
+def _resolver_weights_modelo(modelo_id: str) -> Path:
+    info = CATALOGO_MODELOS_COLAB[modelo_id]
+    rel = Path('models') / 'entrenados_colab' / modelo_id / 'weights' / 'best.pt'
+    candidato = _data_dir() / rel
+    return candidato if candidato.is_file() else Path(info['weights_path'])
+
+
 def obtener_servicio_modelo(modelo_id: str = None) -> VisionInferenceService:
     """Devuelve la instancia de VisionInferenceService para el modelo solicitado."""
     if not modelo_id or modelo_id == 'default':
         return vision_service
-    info = CATALOGO_MODELOS_COLAB.get(modelo_id)
-    if not info:
+    if modelo_id not in CATALOGO_MODELOS_COLAB:
         return vision_service
     with _CACHE_LOCK:
         if modelo_id not in _SERVICIOS_CACHE:
-            _SERVICIOS_CACHE[modelo_id] = VisionInferenceService(info['weights_path'])
+            _SERVICIOS_CACHE[modelo_id] = VisionInferenceService(_resolver_weights_modelo(modelo_id))
         return _SERVICIOS_CACHE[modelo_id]
+
+
+def ejecutar_inferencia_ruta(
+    ruta_imagen: str,
+    tipo_origen: str = 'HOJA_FOLLAJE',
+    usar_sahi: bool = False,
+    modelo_id: Optional[str] = None,
+    auto_trampa_hsv: bool = False,
+    servicio_defecto: Optional[VisionInferenceService] = None,
+) -> Dict[str, Any]:
+    """Despacha inferencia de visión compartida entre FastAPI y Django."""
+    if modelo_id == 'heuristica_trampa' or (tipo_origen == 'TRAMPA_AMARILLA' and auto_trampa_hsv):
+        return procesar_trampa_amarilla_colorimetria(ruta_imagen=str(ruta_imagen), usar_sahi=usar_sahi)
+    if not modelo_id or modelo_id == 'default':
+        servicio = servicio_defecto or vision_service
+    else:
+        servicio = obtener_servicio_modelo(modelo_id)
+    return servicio.procesar_imagen(
+        ruta_imagen=str(ruta_imagen),
+        tipo_origen=tipo_origen,
+        usar_sahi=usar_sahi,
+    )
 
 
 def obtener_resumen_modelos_entrenados():
     """Lee verificacion.json y combina el estado real de los checkpoints entrenados."""
-    verif_path = BASE_DIR / 'data' / 'models' / 'entrenados_colab' / 'verificacion.json'
+    verif_path = _data_dir() / 'models' / 'entrenados_colab' / 'verificacion.json'
     verif_data = {}
     if verif_path.is_file():
         try:
@@ -258,7 +345,7 @@ def obtener_resumen_modelos_entrenados():
     salida = []
     for key, info in CATALOGO_MODELOS_COLAB.items():
         v = modelos_verif.get(key, {})
-        w_path = Path(info['weights_path'])
+        w_path = _resolver_weights_modelo(key)
         salida.append({
             'id': key,
             'nombre': info['nombre'],

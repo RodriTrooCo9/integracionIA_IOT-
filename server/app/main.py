@@ -7,7 +7,6 @@ import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 
 from server.app.core.config import settings
 from server.app.api.endpoints import router as api_router
@@ -18,6 +17,7 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
 )
 logger = logging.getLogger("fastapi_main")
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -35,6 +35,7 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.warning(f"Error deteniendo MQTT: {e}")
 
+
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
@@ -42,17 +43,20 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Habilitar CORS para integración con la aplicación web y dashboards
+# Habilitar CORS seguro (evita wildcard '*' combinado con allow_credentials=True)
+_cors_origins = settings.allowed_origins_list
+_allow_credentials = "*" not in _cors_origins
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=_cors_origins,
+    allow_credentials=_allow_credentials,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-API-Key"],
 )
 
 # Incluir rutas bajo prefijo /api/v1
 app.include_router(api_router, prefix=settings.API_V1_STR)
+
 
 @app.get("/", tags=["General"])
 async def root():
@@ -62,6 +66,7 @@ async def root():
         "docs": "/docs",
         "health": f"{settings.API_V1_STR}/health"
     }
+
 
 if __name__ == "__main__":
     import uvicorn

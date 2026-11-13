@@ -10,22 +10,38 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = Path(os.getenv("BASE_DIR_DATA") or (BASE_DIR.parent / "data"))
 
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
+DJANGO_ENV = os.getenv("DJANGO_ENV", "development").strip().lower()
+_DEV_FALLBACK_SECRET = "django-insecure-3ao*vr(&#iwr#)rt33y_0kn08i(&#y6e30sw(h#x6h+5x=qa)k"
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-3ao*vr(&#iwr#)rt33y_0kn08i(&#y6e30sw(h#x6h+5x=qa)k"
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or os.getenv("SECRET_KEY") or ""
+if not SECRET_KEY:
+    if DJANGO_ENV == "production":
+        raise ImproperlyConfigured("DJANGO_SECRET_KEY o SECRET_KEY es obligatorio en DJANGO_ENV=production.")
+    SECRET_KEY = _DEV_FALLBACK_SECRET
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+_debug_env = os.getenv("DJANGO_DEBUG") or os.getenv("DEBUG")
+if _debug_env is not None:
+    DEBUG = _debug_env.strip().lower() in {"1", "true", "yes", "on"}
+else:
+    DEBUG = DJANGO_ENV != "production"
 
-ALLOWED_HOSTS = ["*"]
+_hosts_env = os.getenv("DJANGO_ALLOWED_HOSTS") or os.getenv("ALLOWED_HOSTS")
+if _hosts_env:
+    ALLOWED_HOSTS = [h.strip() for h in _hosts_env.split(",") if h.strip()]
+elif DJANGO_ENV == "production":
+    ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+else:
+    ALLOWED_HOSTS = ["*"]
 
 # Application definition
 
@@ -69,11 +85,21 @@ TEMPLATES = [
 WSGI_APPLICATION = "invernadero_web.wsgi.application"
 
 
-# Database vinculada a data/invernadero_relacional.db de la Tesis
+# Database vinculada a data/invernadero_relacional.db de la Tesis (con timeout SQLite WAL)
+SQLITE_TIMEOUT = int(os.getenv("SQLITE_TIMEOUT", "20"))
+_DB_PATH = Path(
+    os.getenv("DATABASE_PATH")
+    or os.getenv("SQLITE_DB_PATH")
+    or (DATA_DIR / "invernadero_relacional.db")
+)
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR.parent / "data" / "invernadero_relacional.db",
+        "NAME": _DB_PATH,
+        "OPTIONS": {
+            "timeout": SQLITE_TIMEOUT,
+        },
     }
 }
 
@@ -97,13 +123,17 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR.parent / "data" / "raw" / "uploads"
+MEDIA_ROOT = Path(os.getenv("UPLOAD_DIR") or (DATA_DIR / "raw" / "uploads"))
 
 # Seguridad y CSRF para túneles remotos (Cloudflare / Ngrok)
-CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:8000",
-    "http://127.0.0.1:8000",
-    "http://localhost:8080",
-    "https://*.trycloudflare.com",
-    "https://*.ngrok-free.app",
-]
+_csrf_env = os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS")
+if _csrf_env:
+    CSRF_TRUSTED_ORIGINS = [o.strip() for o in _csrf_env.split(",") if o.strip()]
+else:
+    CSRF_TRUSTED_ORIGINS = [
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+        "http://localhost:8080",
+        "https://*.trycloudflare.com",
+        "https://*.ngrok-free.app",
+    ]
