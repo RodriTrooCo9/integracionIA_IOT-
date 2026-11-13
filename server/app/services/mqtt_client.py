@@ -44,7 +44,8 @@ class MQTTClientService:
             self.conectado = False
             logger.warning(f"[MQTT] Fallo de conexión al broker. Código retorno: {rc}")
 
-    def _on_disconnect(self, client, userdata, rc, properties=None):
+    def _on_disconnect(self, client, userdata, *args):
+        rc = args[1] if len(args) >= 2 else (args[0] if args else 0)
         self.conectado = False
         logger.warning(f"[MQTT] Desconectado del broker (código {rc}). Intentando reconexión automática...")
 
