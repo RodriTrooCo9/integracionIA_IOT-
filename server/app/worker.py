@@ -190,7 +190,12 @@ class SupervisorWorker:
             scaler = self._xgb_bundle.get("scaler")
             if scaler is not None:
                 X = scaler.transform(X)
-            modelo = self._xgb_bundle.get("xgb_base") or self._xgb_bundle.get("model") or self._xgb_bundle.get("classifier")
+            modelo = (
+                self._xgb_bundle.get("xgb_base")
+                or self._xgb_bundle.get("xgb_model")
+                or self._xgb_bundle.get("model")
+                or self._xgb_bundle.get("classifier")
+            )
             if modelo is None:
                 return None
             prob = float(modelo.predict_proba(X)[:, 1][0])
