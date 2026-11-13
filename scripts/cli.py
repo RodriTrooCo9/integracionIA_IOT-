@@ -17,6 +17,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import tempfile
 import webbrowser
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -26,7 +27,7 @@ from rich.panel import Panel
 from rich.table import Table
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-CANONICAL_ROOT = Path("/home/rodrigo/Desktop/IOTtesis")
+CANONICAL_ROOT = Path(os.getenv("IOT_PROJECT_ROOT", str(BASE_DIR)))
 console = Console()
 
 
@@ -462,7 +463,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_pass.set_defaults(func=cmd_gen_passwd)
 
     p_dash = sub.add_parser("dashboard-mejoras", help="Genera o sirve el panel HTML de mejoras.")
-    p_dash.add_argument("--out", type=Path, default=Path("/tmp/panel_mejoras.html"))
+    p_dash.add_argument("--out", type=Path, default=Path(tempfile.gettempdir()) / "panel_mejoras.html")
     p_dash.add_argument("--json-out", type=Path, default=None)
     p_dash.add_argument("--serve", action="store_true", help="Inicia servidor HTTP local en --port.")
     p_dash.add_argument("--port", type=int, default=8050)

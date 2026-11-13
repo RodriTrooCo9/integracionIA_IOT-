@@ -13,15 +13,17 @@ import argparse
 import base64
 import html
 import json
+import os
 import sys
+import tempfile
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-CANONICAL_ROOT = Path("/home/rodrigo/Desktop/IOTtesis")
-DEFAULT_OUT_HTML = Path("/tmp/panel_mejoras.html")
+CANONICAL_ROOT = Path(os.getenv("IOT_PROJECT_ROOT", str(BASE_DIR)))
+DEFAULT_OUT_HTML = Path(tempfile.gettempdir()) / "panel_mejoras.html"
 
 BENCHMARK_FILES = (
     "diagnostico_baseline.json",
