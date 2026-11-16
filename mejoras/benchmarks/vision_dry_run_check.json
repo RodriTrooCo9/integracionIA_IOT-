@@ -1,0 +1,161 @@
+{
+  "modo": "dry-run-check",
+  "seed": 42,
+  "plantvillage_leakage": {
+    "dataset": "papa_plantvillage_clasificacion",
+    "task": "classify",
+    "total_images": 2152,
+    "split_counts": {
+      "train": 1506,
+      "val": 323,
+      "test": 323
+    },
+    "exact_file_sha_cross_split": 0,
+    "exact_pixel_sha_cross_split": 0,
+    "dhash_strict_cross_split_count": 0,
+    "dhash_strict_threshold": 2,
+    "dhash_near_cross_split_count": 1,
+    "dhash_near_threshold": 4,
+    "sample_near_pairs": [
+      {
+        "splits": "train-val",
+        "distance": 4,
+        "img1": "5fec8e3d2747140307cbf80e.jpg",
+        "img2": "3789f9d3a74f4842619dcb25.jpg",
+        "label1": "tizon_temprano",
+        "label2": "tizon_temprano"
+      }
+    ],
+    "leakage_free_exact": true
+  },
+  "plantdoc_leakage": {
+    "dataset": "papa_plantdoc_yolo",
+    "task": "detect",
+    "total_images": 219,
+    "split_counts": {
+      "train": 153,
+      "val": 33,
+      "test": 33
+    },
+    "exact_file_sha_cross_split": 0,
+    "exact_pixel_sha_cross_split": 0,
+    "dhash_strict_cross_split_count": 2,
+    "dhash_strict_threshold": 2,
+    "dhash_near_cross_split_count": 2,
+    "dhash_near_threshold": 4,
+    "sample_near_pairs": [
+      {
+        "splits": "train-val",
+        "distance": 2,
+        "img1": "bcd0f07fc6d083d86c06b752.jpg",
+        "img2": "6136d251c476a29c8d412db8.jpg",
+        "label1": "labeled",
+        "label2": "labeled"
+      },
+      {
+        "splits": "train-val",
+        "distance": 0,
+        "img1": "fdc5cf114a76be7a3063efed.jpg",
+        "img2": "e3fbd933bc7fafca88cb72aa.jpg",
+        "label1": "labeled",
+        "label2": "labeled"
+      }
+    ],
+    "leakage_free_exact": true
+  },
+  "plantvillage_config": {
+    "source": "plantvillage",
+    "task": "classify",
+    "family": "yolo26",
+    "initial_weights": "yolo26n-cls.pt",
+    "dataset_dir": "/home/rodrigo/Desktop/IOTtesis/data/processed/papa_plantvillage_clasificacion",
+    "seed": 42,
+    "deterministic": true,
+    "epochs": 80,
+    "imgsz": 224,
+    "batch": 16,
+    "nbs": 64,
+    "effective_grad_accum_steps": 4,
+    "amp": true,
+    "cos_lr": true,
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "patience": 15,
+    "save_period": 10,
+    "resume": null,
+    "imbalance": {
+      "train_counts": {
+        "hoja_sana": 106,
+        "tizon_tardio": 700,
+        "tizon_temprano": 700
+      },
+      "imbalance_ratio": 6.604,
+      "inverse_class_weights": {
+        "hoja_sana": 4.7358,
+        "tizon_tardio": 0.7171,
+        "tizon_temprano": 0.7171
+      },
+      "oversample_multipliers": {
+        "hoja_sana": 6.6,
+        "tizon_tardio": 1.0,
+        "tizon_temprano": 1.0
+      }
+    },
+    "augmentation": {
+      "hsv_h": 0.015,
+      "hsv_s": 0.7,
+      "hsv_v": 0.4,
+      "fliplr": 0.5,
+      "mosaic": 0.0,
+      "mixup": 0.0,
+      "erasing": 0.4
+    }
+  },
+  "plantdoc_config": {
+    "source": "plantdoc",
+    "task": "detect",
+    "family": "yolo26",
+    "initial_weights": "yolo26n.pt",
+    "dataset_dir": "/home/rodrigo/Desktop/IOTtesis/data/processed/papa_plantdoc_yolo",
+    "seed": 42,
+    "deterministic": true,
+    "epochs": 80,
+    "imgsz": 640,
+    "batch": 8,
+    "nbs": 64,
+    "effective_grad_accum_steps": 8,
+    "amp": true,
+    "cos_lr": true,
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "patience": 15,
+    "save_period": 10,
+    "resume": null,
+    "imbalance": {
+      "train_counts": {
+        "tizon_temprano": 236,
+        "tizon_tardio": 167
+      },
+      "imbalance_ratio": 1.413,
+      "inverse_class_weights": {
+        "tizon_temprano": 0.8538,
+        "tizon_tardio": 1.2066
+      },
+      "oversample_multipliers": {
+        "tizon_temprano": 1.0,
+        "tizon_tardio": 1.41
+      }
+    },
+    "augmentation": {
+      "hsv_h": 0.015,
+      "hsv_s": 0.7,
+      "hsv_v": 0.4,
+      "fliplr": 0.5,
+      "mosaic": 1.0,
+      "mixup": 0.1,
+      "erasing": 0.0
+    }
+  }
+}

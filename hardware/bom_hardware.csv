@@ -1,0 +1,15 @@
+categoria,componente_segun_firmware,gpio,marca,modelo,potencia_W,tension_V,corriente_A,cantidad,precio_unit_Bs,precio_unit_USD,proveedor,foto,estado
+Controlador,-,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Sensor,"SHT31 (I2C, temp/HR aire)",21/22,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Sensor,"BH1750 (I2C, luz)",21/22,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Sensor,"DS18B20 (OneWire, temp suelo)",4,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Sensor,Capacitivo suelo v1.2 (ADC),34,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Sensor,Flotador nivel de agua,35,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Actuador,Calefactor + SSR,23,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Actuador,Extractor 12 V + MOSFET PWM 25 kHz,19,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Actuador,Humidificador + rele (active-LOW),18,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Actuador,Bomba de agua + rele (active-LOW),26,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Potencia,Fuente 12 V,-,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Potencia,Buck 12 V a 5 V,-,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Potencia,Fusibles / diodos flyback / borneras,-,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente
+Proteccion,Caja IP65 + diferencial (si hay 220 V),-,[DATO FALTANTE],[DATO FALTANTE],,,,,,,,,pendiente

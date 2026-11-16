@@ -1,0 +1,51 @@
+{
+  "test_1_auditoria_firmware": {
+    "total_pines": 10,
+    "sin_colisiones": true,
+    "input_only_sin_pullup_interno": {
+      "PIN_ADC_SUELO": 34,
+      "PIN_DIGITAL_FLOTADOR": 35
+    },
+    "activos_en_loop": [
+      "PIN_I2C_SDA (Wire/SHT31/BH1750)",
+      "PIN_I2C_SCL (Wire/SHT31/BH1750)",
+      "PIN_ONEWIRE_DS18B20 (sensorSuelo)",
+      "PIN_ADC_SUELO",
+      "PIN_SSR_CALEFACTOR",
+      "PIN_PWM_EXTRACTOR (PWM_LEDC_CHANNEL)",
+      "PIN_LED_ESTADO"
+    ],
+    "solo_inicializados_en_setup_sin_regla_en_loop": [
+      "PIN_DIGITAL_FLOTADOR",
+      "PIN_RELE_HUMIDIF",
+      "PIN_RELE_BOMBA"
+    ],
+    "pwm_hz": 25000,
+    "pid_periodo_ms": 100,
+    "ssr_ventana_ms": 2000,
+    "wdt_s": 10
+  },
+  "test_2_simulacion_pid_main_cpp_vs_fopdt": {
+    "hampel_pico_12C_rechazado": true,
+    "antiwindup_activado_en_saturacion": true,
+    "rama_calefactor_ssr_activada": true,
+    "rama_extractor_pwm_activada_con_carga_solar": true,
+    "error_medio_abs_600_700s_C": 0.5752,
+    "temp_final_tras_carga_solar_18C": 18.69
+  },
+  "test_3_puente_worker_dual_publish_y_fastapi": {
+    "score_fusion": 0.6484,
+    "nivel_riesgo": "ALTO",
+    "sp_comandado_C": 19.5,
+    "sp_comandado_HR": 65.0,
+    "dual_publish_topic_esp32_ok": true,
+    "api_health_status": 200,
+    "api_setpoints_status": 200
+  },
+  "test_4_simulador_esp32_dry_run": {
+    "exit_code": 0,
+    "nodos": 1,
+    "pasos": 3,
+    "compat_esp32": true
+  }
+}

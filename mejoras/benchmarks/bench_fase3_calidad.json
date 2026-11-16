@@ -1,0 +1,216 @@
+{
+  "timestamp_utc": "2026-11-13T18:03:48Z",
+  "fase": "Fase 3 - QA, Seguridad, Regresión y CI/CD",
+  "pytest": {
+    "before": {
+      "tests_total": 117,
+      "passed": 117,
+      "failed": 0,
+      "duration_s": 3.54,
+      "test_files": 13
+    },
+    "after": {
+      "tests_total": 141,
+      "passed": 141,
+      "failed": 0,
+      "duration_s": 14.17,
+      "test_files": 16,
+      "new_test_files": [
+        "tests/test_regresion_tesis_y_mejoras.py",
+        "tests/test_seguridad_y_concurrencia.py",
+        "tests/test_pipeline_datos.py"
+      ],
+      "new_tests_added": 24
+    }
+  },
+  "coverage": {
+    "before": {
+      "total_pct": 29.06,
+      "covered_lines": 1385,
+      "num_statements": 4766,
+      "server": {
+        "covered_lines": 619,
+        "num_statements": 1067,
+        "percent_covered": 58.01
+      },
+      "scripts": {
+        "covered_lines": 766,
+        "num_statements": 3699,
+        "percent_covered": 20.71
+      }
+    },
+    "after": {
+      "total_pct": 59.97,
+      "covered_lines": 2858,
+      "num_statements": 4766,
+      "server": {
+        "covered_lines": 726,
+        "num_statements": 1067,
+        "percent_covered": 68.04
+      },
+      "scripts": {
+        "covered_lines": 2132,
+        "num_statements": 3699,
+        "percent_covered": 57.64
+      }
+    },
+    "delta_total_pp": 30.91,
+    "by_module": {
+      "server/app/api/endpoints.py": {
+        "before_pct": 63.77,
+        "after_pct": 78.26,
+        "delta_pp": 14.49,
+        "num_statements": 138,
+        "covered_after": 108
+      },
+      "server/app/services/database.py": {
+        "before_pct": 74.19,
+        "after_pct": 80.65,
+        "delta_pp": 6.45,
+        "num_statements": 93,
+        "covered_after": 75
+      },
+      "server/app/services/telegram_bot.py": {
+        "before_pct": 49.23,
+        "after_pct": 53.85,
+        "delta_pp": 4.62,
+        "num_statements": 65,
+        "covered_after": 35
+      },
+      "server/app/services/vision_service.py": {
+        "before_pct": 59.4,
+        "after_pct": 60.9,
+        "delta_pp": 1.5,
+        "num_statements": 399,
+        "covered_after": 243
+      },
+      "server/app/worker.py": {
+        "before_pct": 38.33,
+        "after_pct": 70.04,
+        "delta_pp": 31.72,
+        "num_statements": 227,
+        "covered_after": 159
+      },
+      "scripts/pipeline_datos.py": {
+        "before_pct": 0.0,
+        "after_pct": 93.09,
+        "delta_pp": 93.09,
+        "num_statements": 376,
+        "covered_after": 350
+      },
+      "scripts/tracking_experimentos.py": {
+        "before_pct": 0.0,
+        "after_pct": 94.37,
+        "delta_pp": 94.37,
+        "num_statements": 142,
+        "covered_after": 134
+      },
+      "scripts/generar_dataset_agroclimatico.py": {
+        "before_pct": 0.0,
+        "after_pct": 70.81,
+        "delta_pp": 70.81,
+        "num_statements": 161,
+        "covered_after": 114
+      },
+      "scripts/ejecutar_fase4_evaluacion_vision.py": {
+        "before_pct": 0.0,
+        "after_pct": 97.93,
+        "delta_pp": 97.93,
+        "num_statements": 193,
+        "covered_after": 189
+      },
+      "scripts/ejecutar_fase5_riesgo_fusion.py": {
+        "before_pct": 0.0,
+        "after_pct": 95.2,
+        "delta_pp": 95.2,
+        "num_statements": 542,
+        "covered_after": 516
+      },
+      "scripts/simulador_esp32_mqtt.py": {
+        "before_pct": 0.0,
+        "after_pct": 37.5,
+        "delta_pp": 37.5,
+        "num_statements": 168,
+        "covered_after": 63
+      }
+    }
+  },
+  "bandit": {
+    "scope": "server web scripts",
+    "flags": "-ll -ii (medium+ severity, medium+ confidence)",
+    "loc_scanned": 9874,
+    "severity_high": 0,
+    "severity_medium": 4,
+    "severity_low": 25,
+    "findings_medium_plus": [
+      {
+        "test_id": "B310",
+        "severity": "MEDIUM",
+        "confidence": "HIGH",
+        "filename": "scripts/descargar_filtrar_datasets_abiertos.py",
+        "line_number": 60,
+        "issue_text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected."
+      },
+      {
+        "test_id": "B310",
+        "severity": "MEDIUM",
+        "confidence": "HIGH",
+        "filename": "scripts/preparar_datasets_reales.py",
+        "line_number": 38,
+        "issue_text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected."
+      },
+      {
+        "test_id": "B608",
+        "severity": "MEDIUM",
+        "confidence": "MEDIUM",
+        "filename": "scripts/seed_experiments.py",
+        "line_number": 56,
+        "issue_text": "Possible SQL injection vector through string-based query construction."
+      },
+      {
+        "test_id": "B104",
+        "severity": "MEDIUM",
+        "confidence": "MEDIUM",
+        "filename": "server/app/main.py",
+        "line_number": 73,
+        "issue_text": "Possible binding to all interfaces."
+      }
+    ]
+  },
+  "flake8": {
+    "critical_syntax_errors_E9_F63_F7_F82": 0,
+    "new_tests_lint_and_complexity_errors": 0,
+    "refactored_modules_c901_gt_15_errors": 0
+  },
+  "infrastructure_checks": {
+    "docker_compose_config_quiet": "ok",
+    "django_manage_check": "ok (0 errors, 1 staticfiles.W004 warning)",
+    "tesis_integridad_sha256": "77/77 intact (tesis-v1=b898902)"
+  },
+  "dependencies": {
+    "requirements_core_count": 22,
+    "requirements_dev_extra_count": 15,
+    "dev_tools_removed_from_core": [
+      "pytest",
+      "pytest-asyncio",
+      "flake8"
+    ],
+    "qa_and_scale_tools_in_dev": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-cov",
+      "flake8",
+      "bandit",
+      "onnxruntime",
+      "pyarrow"
+    ]
+  },
+  "qa_findings": [
+    {
+      "id": "QA-01",
+      "severity": "medium",
+      "summary": "Bundle key mismatch entre ejecutar_fase5_riesgo_fusion.py (exporta clave \"xgb_model\") y server/app/worker.py (busca \"xgb_base\", \"model\" o \"classifier\").",
+      "recommendation": "En fase posterior o fix puntual, incluir self._xgb_bundle.get(\"xgb_model\") en server/app/worker.py:_predecir_p_clima_xgboost."
+    }
+  ]
+}

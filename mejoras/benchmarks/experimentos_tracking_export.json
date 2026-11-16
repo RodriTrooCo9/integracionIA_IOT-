@@ -1,0 +1,1029 @@
+{
+  "exported_at": "2026-11-13T17:49:07Z",
+  "db_path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/experimentos_tracking.db",
+  "runs": [
+    {
+      "run_id": "20261113_174713_f7de6cf4",
+      "experiment_name": "vision_benchmark_onnx",
+      "run_name": "cpu_pt_vs_onnx",
+      "status": "FINISHED",
+      "seed": 42,
+      "git_commit": "cc9378d",
+      "started_at": "2026-11-13T17:47:13Z",
+      "finished_at": "2026-11-13T17:47:13Z",
+      "duration_s": 0.0211,
+      "tags": {},
+      "notes": null,
+      "params": {},
+      "latest_metrics": {
+        "cls_pt_mean_ms": 8.513,
+        "cls_ort_mean_ms": 2.724,
+        "cls_pt_top1": 1.0,
+        "cls_ort_top1": 1.0,
+        "cls_pt_rss_mb": 392.88,
+        "cls_ort_rss_mb": 102.78,
+        "det_pt_mean_ms": 42.671,
+        "det_uonnx_mean_ms": 74.931,
+        "det_ort_mean_ms": 44.047,
+        "det_pt_map50": 0.4926,
+        "det_uonnx_map50": 0.4821,
+        "det_mean_iou": 0.9017,
+        "det_pt_rss_mb": 425.36,
+        "det_ort_rss_mb": 148.7
+      },
+      "metrics_history": [
+        {
+          "key": "cls_pt_mean_ms",
+          "value": 8.513,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "cls_ort_mean_ms",
+          "value": 2.724,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "cls_pt_top1",
+          "value": 1.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "cls_ort_top1",
+          "value": 1.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "cls_pt_rss_mb",
+          "value": 392.88,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "cls_ort_rss_mb",
+          "value": 102.78,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "det_pt_mean_ms",
+          "value": 42.671,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "det_uonnx_mean_ms",
+          "value": 74.931,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "det_ort_mean_ms",
+          "value": 44.047,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "det_pt_map50",
+          "value": 0.4926,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "det_uonnx_map50",
+          "value": 0.4821,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "det_mean_iou",
+          "value": 0.9017,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "det_pt_rss_mb",
+          "value": 425.36,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        },
+        {
+          "key": "det_ort_rss_mb",
+          "value": 148.7,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:47:13Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "yolo26n_plantvillage_classify.onnx",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/modelos_onnx/yolo26n_plantvillage_classify.onnx",
+          "sha256": "8bc613b0265d9469695249e062deaeae4d8e330d6986ee64281faae9323209d4",
+          "size_bytes": 6166242
+        },
+        {
+          "name": "yolo26n_plantdoc_detect.onnx",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/modelos_onnx/yolo26n_plantdoc_detect.onnx",
+          "sha256": "b57a23b79a3fe75db5b89a45013d7454d8961e35174b6810328a2f683cf1845e",
+          "size_bytes": 9853391
+        },
+        {
+          "name": "vision_onnx_benchmark.json",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/vision_onnx_benchmark.json",
+          "sha256": "0ffa539b23f30102c5ecefe9862c45d7206d2816c8c313d15db05183f04287f5",
+          "size_bytes": 3536
+        }
+      ]
+    },
+    {
+      "run_id": "20261113_174639_0b04e295",
+      "experiment_name": "vision_dry_run_check",
+      "run_name": "leakage_and_config_audit",
+      "status": "FINISHED",
+      "seed": 42,
+      "git_commit": "cc9378d",
+      "started_at": "2026-11-13T17:46:39Z",
+      "finished_at": "2026-11-13T17:46:39Z",
+      "duration_s": 0.0092,
+      "tags": {},
+      "notes": null,
+      "params": {
+        "amp": "True",
+        "cos_lr": "True",
+        "patience": "15",
+        "pd_imbalance_ratio": "1.413",
+        "pv_imbalance_ratio": "6.604"
+      },
+      "latest_metrics": {
+        "pv_exact_cross_split": 0.0,
+        "pv_dhash_strict_cross": 0.0,
+        "pv_dhash_near_cross": 1.0,
+        "pd_exact_cross_split": 0.0,
+        "pd_dhash_strict_cross": 2.0,
+        "pd_dhash_near_cross": 2.0
+      },
+      "metrics_history": [
+        {
+          "key": "pv_exact_cross_split",
+          "value": 0.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:46:39Z"
+        },
+        {
+          "key": "pv_dhash_strict_cross",
+          "value": 0.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:46:39Z"
+        },
+        {
+          "key": "pv_dhash_near_cross",
+          "value": 1.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:46:39Z"
+        },
+        {
+          "key": "pd_exact_cross_split",
+          "value": 0.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:46:39Z"
+        },
+        {
+          "key": "pd_dhash_strict_cross",
+          "value": 2.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:46:39Z"
+        },
+        {
+          "key": "pd_dhash_near_cross",
+          "value": 2.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:46:39Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "vision_dry_run_check.json",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/vision_dry_run_check.json",
+          "sha256": "a4a40d8a0188966e3170427c7fe0fa2cc50328a4fd38ea6b66648b38f35613ca",
+          "size_bytes": 3940
+        }
+      ]
+    },
+    {
+      "run_id": "20261113_174533_f7fda475",
+      "experiment_name": "vision_benchmark_onnx",
+      "run_name": "cpu_pt_vs_onnx",
+      "status": "FINISHED",
+      "seed": 42,
+      "git_commit": "cc9378d",
+      "started_at": "2026-11-13T17:45:33Z",
+      "finished_at": "2026-11-13T17:45:33Z",
+      "duration_s": 0.0213,
+      "tags": {},
+      "notes": null,
+      "params": {},
+      "latest_metrics": {
+        "cls_pt_mean_ms": 7.613,
+        "cls_ort_mean_ms": 4.924,
+        "cls_pt_top1": 1.0,
+        "cls_ort_top1": 1.0,
+        "cls_pt_rss_mb": 389.37,
+        "cls_ort_rss_mb": 101.52,
+        "det_pt_mean_ms": 47.63,
+        "det_uonnx_mean_ms": 93.233,
+        "det_ort_mean_ms": 46.739,
+        "det_pt_map50": 0.4818,
+        "det_uonnx_map50": 0.4696,
+        "det_mean_iou": 0.9033,
+        "det_pt_rss_mb": 412.49,
+        "det_ort_rss_mb": 147.65
+      },
+      "metrics_history": [
+        {
+          "key": "cls_pt_mean_ms",
+          "value": 7.613,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "cls_ort_mean_ms",
+          "value": 4.924,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "cls_pt_top1",
+          "value": 1.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "cls_ort_top1",
+          "value": 1.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "cls_pt_rss_mb",
+          "value": 389.37,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "cls_ort_rss_mb",
+          "value": 101.52,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "det_pt_mean_ms",
+          "value": 47.63,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "det_uonnx_mean_ms",
+          "value": 93.233,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "det_ort_mean_ms",
+          "value": 46.739,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "det_pt_map50",
+          "value": 0.4818,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "det_uonnx_map50",
+          "value": 0.4696,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "det_mean_iou",
+          "value": 0.9033,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "det_pt_rss_mb",
+          "value": 412.49,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        },
+        {
+          "key": "det_ort_rss_mb",
+          "value": 147.65,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:45:33Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "yolo26n_plantvillage_classify.onnx",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/modelos_onnx/yolo26n_plantvillage_classify.onnx",
+          "sha256": "075505994a6af293fba6e376875737a805afaecdbb4016fd12a6b48a5d89d191",
+          "size_bytes": 6166242
+        },
+        {
+          "name": "yolo26n_plantdoc_detect.onnx",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/modelos_onnx/yolo26n_plantdoc_detect.onnx",
+          "sha256": "5ebeed902442ef8efbd41f2fc2cdd5a36bd6288ffb74c1d8a9009e6bdf4e6088",
+          "size_bytes": 9853391
+        },
+        {
+          "name": "vision_onnx_benchmark.json",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/vision_onnx_benchmark.json",
+          "sha256": "80bbfa1af5dbb3380f7077179c14b70b3262b7e7b063599e61c897369e239501",
+          "size_bytes": 3538
+        }
+      ]
+    },
+    {
+      "run_id": "20261113_174358_a2dfd4f0",
+      "experiment_name": "vision_benchmark_onnx",
+      "run_name": "cpu_pt_vs_onnx",
+      "status": "FINISHED",
+      "seed": 42,
+      "git_commit": "cc9378d",
+      "started_at": "2026-11-13T17:43:58Z",
+      "finished_at": "2026-11-13T17:43:58Z",
+      "duration_s": 0.0668,
+      "tags": {},
+      "notes": null,
+      "params": {},
+      "latest_metrics": {
+        "cls_pt_mean_ms": 7.679,
+        "cls_ort_mean_ms": 3.45,
+        "cls_pt_top1": 1.0,
+        "cls_ort_top1": 1.0,
+        "cls_pt_rss_mb": 397.41,
+        "cls_ort_rss_mb": 100.9,
+        "det_pt_mean_ms": 908.533,
+        "det_uonnx_mean_ms": 105.828,
+        "det_ort_mean_ms": 145.083,
+        "det_pt_map50": 0.4926,
+        "det_uonnx_map50": 0.4821,
+        "det_mean_iou": 0.9017,
+        "det_pt_rss_mb": 419.47,
+        "det_ort_rss_mb": 147.49
+      },
+      "metrics_history": [
+        {
+          "key": "cls_pt_mean_ms",
+          "value": 7.679,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "cls_ort_mean_ms",
+          "value": 3.45,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "cls_pt_top1",
+          "value": 1.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "cls_ort_top1",
+          "value": 1.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "cls_pt_rss_mb",
+          "value": 397.41,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "cls_ort_rss_mb",
+          "value": 100.9,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "det_pt_mean_ms",
+          "value": 908.533,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "det_uonnx_mean_ms",
+          "value": 105.828,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "det_ort_mean_ms",
+          "value": 145.083,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "det_pt_map50",
+          "value": 0.4926,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "det_uonnx_map50",
+          "value": 0.4821,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "det_mean_iou",
+          "value": 0.9017,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "det_pt_rss_mb",
+          "value": 419.47,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        },
+        {
+          "key": "det_ort_rss_mb",
+          "value": 147.49,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:43:58Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "yolo26n_plantvillage_classify.onnx",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/modelos_onnx/yolo26n_plantvillage_classify.onnx",
+          "sha256": "1b63d2a912ecc183b8673553a57d658066520337e79620a5d5247b5cef6a3179",
+          "size_bytes": 6166242
+        },
+        {
+          "name": "yolo26n_plantdoc_detect.onnx",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/modelos_onnx/yolo26n_plantdoc_detect.onnx",
+          "sha256": "545a9cc87e1e723e9793fa285538acd00b8ca3a27e75ef70c5db5de49455dded",
+          "size_bytes": 9853391
+        },
+        {
+          "name": "vision_onnx_benchmark.json",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/vision_onnx_benchmark.json",
+          "sha256": "65633ef17c2f1f5d2af00fce3df539446a641cf26cdaadecb152b418d4b323de",
+          "size_bytes": 3547
+        }
+      ]
+    },
+    {
+      "run_id": "20261113_174207_7a6dc27d",
+      "experiment_name": "vision_benchmark_onnx",
+      "run_name": "cpu_pt_vs_onnx",
+      "status": "FINISHED",
+      "seed": 42,
+      "git_commit": "cc9378d",
+      "started_at": "2026-11-13T17:42:07Z",
+      "finished_at": "2026-11-13T17:42:07Z",
+      "duration_s": 0.0237,
+      "tags": {},
+      "notes": null,
+      "params": {},
+      "latest_metrics": {
+        "cls_pt_mean_ms": 29.854,
+        "cls_ort_mean_ms": 5.058,
+        "cls_pt_top1": 1.0,
+        "cls_ort_top1": 1.0,
+        "cls_pt_rss_mb": 391.99,
+        "cls_ort_rss_mb": 102.37,
+        "det_pt_mean_ms": 561.781,
+        "det_uonnx_mean_ms": 61.994,
+        "det_ort_mean_ms": 50.621,
+        "det_pt_map50": 0.4926,
+        "det_uonnx_map50": 0.4821,
+        "det_mean_iou": 0.9017,
+        "det_pt_rss_mb": 429.6,
+        "det_ort_rss_mb": 148.57
+      },
+      "metrics_history": [
+        {
+          "key": "cls_pt_mean_ms",
+          "value": 29.854,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "cls_ort_mean_ms",
+          "value": 5.058,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "cls_pt_top1",
+          "value": 1.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "cls_ort_top1",
+          "value": 1.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "cls_pt_rss_mb",
+          "value": 391.99,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "cls_ort_rss_mb",
+          "value": 102.37,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "det_pt_mean_ms",
+          "value": 561.781,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "det_uonnx_mean_ms",
+          "value": 61.994,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "det_ort_mean_ms",
+          "value": 50.621,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "det_pt_map50",
+          "value": 0.4926,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "det_uonnx_map50",
+          "value": 0.4821,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "det_mean_iou",
+          "value": 0.9017,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "det_pt_rss_mb",
+          "value": 429.6,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        },
+        {
+          "key": "det_ort_rss_mb",
+          "value": 148.57,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:42:07Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "yolo26n_plantvillage_classify.onnx",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/modelos_onnx/yolo26n_plantvillage_classify.onnx",
+          "sha256": "8bcbfa9c1067f5071925812d51ae31c7d41d951e886a2c86af81cf7697f2d79a",
+          "size_bytes": 6166242
+        },
+        {
+          "name": "yolo26n_plantdoc_detect.onnx",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/modelos_onnx/yolo26n_plantdoc_detect.onnx",
+          "sha256": "da5c8786e995baabfbb84abdbaef24abe1e72c528f65ccc14b3b164e7e1b4a6b",
+          "size_bytes": 9853391
+        },
+        {
+          "name": "vision_onnx_benchmark.json",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/vision_onnx_benchmark.json",
+          "sha256": "e35455f18597e839394d9487e222896a0c06a8dbfe047fa561bf54e650cd27ff",
+          "size_bytes": 3546
+        }
+      ]
+    },
+    {
+      "run_id": "20261113_174020_6db52e24",
+      "experiment_name": "vision_dry_run_check",
+      "run_name": "leakage_and_config_audit",
+      "status": "FINISHED",
+      "seed": 42,
+      "git_commit": "cc9378d",
+      "started_at": "2026-11-13T17:40:20Z",
+      "finished_at": "2026-11-13T17:40:20Z",
+      "duration_s": 0.0143,
+      "tags": {},
+      "notes": null,
+      "params": {
+        "amp": "True",
+        "cos_lr": "True",
+        "patience": "15",
+        "pd_imbalance_ratio": "1.413",
+        "pv_imbalance_ratio": "6.604"
+      },
+      "latest_metrics": {
+        "pv_exact_cross_split": 0.0,
+        "pv_dhash_strict_cross": 0.0,
+        "pv_dhash_near_cross": 1.0,
+        "pd_exact_cross_split": 0.0,
+        "pd_dhash_strict_cross": 2.0,
+        "pd_dhash_near_cross": 2.0
+      },
+      "metrics_history": [
+        {
+          "key": "pv_exact_cross_split",
+          "value": 0.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:40:20Z"
+        },
+        {
+          "key": "pv_dhash_strict_cross",
+          "value": 0.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:40:20Z"
+        },
+        {
+          "key": "pv_dhash_near_cross",
+          "value": 1.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:40:20Z"
+        },
+        {
+          "key": "pd_exact_cross_split",
+          "value": 0.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:40:20Z"
+        },
+        {
+          "key": "pd_dhash_strict_cross",
+          "value": 2.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:40:20Z"
+        },
+        {
+          "key": "pd_dhash_near_cross",
+          "value": 2.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:40:20Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "vision_dry_run_check.json",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/vision_dry_run_check.json",
+          "sha256": "a4a40d8a0188966e3170427c7fe0fa2cc50328a4fd38ea6b66648b38f35613ca",
+          "size_bytes": 3940
+        }
+      ]
+    },
+    {
+      "run_id": "20261113_173844_2927db5e",
+      "experiment_name": "fase5_riesgo_mejorado",
+      "run_name": "cv5_optuna20",
+      "status": "FINISHED",
+      "seed": 42,
+      "git_commit": "cc9378d",
+      "started_at": "2026-11-13T17:38:44Z",
+      "finished_at": "2026-11-13T17:39:10Z",
+      "duration_s": 26.0561,
+      "tags": {
+        "cv_strategy": "TimeSeriesSplit",
+        "modo": "mejorado"
+      },
+      "notes": null,
+      "params": {
+        "cv_folds": "5",
+        "lstm_max_epochs": "60",
+        "lstm_patience": "8",
+        "tune_optuna_trials": "20",
+        "xgb_colsample_bytree": "0.8943757402276118",
+        "xgb_learning_rate": "0.016095583854316788",
+        "xgb_max_depth": "2",
+        "xgb_min_child_weight": "4",
+        "xgb_n_estimators": "60",
+        "xgb_reg_lambda": "2.503639077434456",
+        "xgb_subsample": "0.8473390060452088"
+      },
+      "latest_metrics": {
+        "lstm_train_loss": 0.2819164114072919,
+        "lstm_val_loss": 1.0156195163726807,
+        "xgb_test_roc_auc": 0.7220805110177484,
+        "xgb_test_pr_auc": 0.7423755270008512,
+        "xgb_test_brier": 0.1767611067674259,
+        "xgb_test_f1": 0.64576802507837,
+        "lstm_best_epoch": 4.0,
+        "lstm_test_raw_roc_auc": 0.6630937469891126,
+        "lstm_test_raw_brier": 0.1724486411058818,
+        "lstm_test_cal_brier": 0.1661244104135793,
+        "cv_roc_auc_mean": 0.7217,
+        "cv_roc_auc_std": 0.1392,
+        "cv_pr_auc_mean": 0.6102,
+        "cv_pr_auc_std": 0.3002,
+        "cv_brier_mean": 0.5049,
+        "cv_brier_std": 0.1823,
+        "cv_f1_mean": 0.357,
+        "cv_f1_std": 0.2653
+      },
+      "metrics_history": [
+        {
+          "key": "lstm_train_loss",
+          "value": 0.5418633960187436,
+          "step": 1,
+          "recorded_at": "2026-11-13T17:39:08Z"
+        },
+        {
+          "key": "lstm_val_loss",
+          "value": 0.5607175827026367,
+          "step": 1,
+          "recorded_at": "2026-11-13T17:39:08Z"
+        },
+        {
+          "key": "lstm_train_loss",
+          "value": 0.5073419205844403,
+          "step": 2,
+          "recorded_at": "2026-11-13T17:39:08Z"
+        },
+        {
+          "key": "lstm_val_loss",
+          "value": 0.6500802636146545,
+          "step": 2,
+          "recorded_at": "2026-11-13T17:39:08Z"
+        },
+        {
+          "key": "lstm_train_loss",
+          "value": 0.45585747361183165,
+          "step": 3,
+          "recorded_at": "2026-11-13T17:39:08Z"
+        },
+        {
+          "key": "lstm_val_loss",
+          "value": 0.526205837726593,
+          "step": 3,
+          "recorded_at": "2026-11-13T17:39:08Z"
+        },
+        {
+          "key": "lstm_train_loss",
+          "value": 0.42135896012187,
+          "step": 4,
+          "recorded_at": "2026-11-13T17:39:08Z"
+        },
+        {
+          "key": "lstm_val_loss",
+          "value": 0.48656508326530457,
+          "step": 4,
+          "recorded_at": "2026-11-13T17:39:08Z"
+        },
+        {
+          "key": "lstm_train_loss",
+          "value": 0.414219094440341,
+          "step": 5,
+          "recorded_at": "2026-11-13T17:39:09Z"
+        },
+        {
+          "key": "lstm_val_loss",
+          "value": 0.5288673639297485,
+          "step": 5,
+          "recorded_at": "2026-11-13T17:39:09Z"
+        },
+        {
+          "key": "lstm_train_loss",
+          "value": 0.4130437273532152,
+          "step": 6,
+          "recorded_at": "2026-11-13T17:39:09Z"
+        },
+        {
+          "key": "lstm_val_loss",
+          "value": 0.5269197225570679,
+          "step": 6,
+          "recorded_at": "2026-11-13T17:39:09Z"
+        },
+        {
+          "key": "lstm_train_loss",
+          "value": 0.39905651174485685,
+          "step": 7,
+          "recorded_at": "2026-11-13T17:39:09Z"
+        },
+        {
+          "key": "lstm_val_loss",
+          "value": 0.6796553134918213,
+          "step": 7,
+          "recorded_at": "2026-11-13T17:39:09Z"
+        },
+        {
+          "key": "lstm_train_loss",
+          "value": 0.38888103179633615,
+          "step": 8,
+          "recorded_at": "2026-11-13T17:39:09Z"
+        },
+        {
+          "key": "lstm_val_loss",
+          "value": 0.8337379693984985,
+          "step": 8,
+          "recorded_at": "2026-11-13T17:39:09Z"
+        },
+        {
+          "key": "lstm_train_loss",
+          "value": 0.36822777763009074,
+          "step": 9,
+          "recorded_at": "2026-11-13T17:39:09Z"
+        },
+        {
+          "key": "lstm_val_loss",
+          "value": 0.9331749677658081,
+          "step": 9,
+          "recorded_at": "2026-11-13T17:39:09Z"
+        },
+        {
+          "key": "lstm_train_loss",
+          "value": 0.3437461368739605,
+          "step": 10,
+          "recorded_at": "2026-11-13T17:39:09Z"
+        },
+        {
+          "key": "lstm_val_loss",
+          "value": 1.1545718908309937,
+          "step": 10,
+          "recorded_at": "2026-11-13T17:39:09Z"
+        },
+        {
+          "key": "lstm_train_loss",
+          "value": 0.31490092910826206,
+          "step": 11,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "lstm_val_loss",
+          "value": 1.2064993381500244,
+          "step": 11,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "lstm_train_loss",
+          "value": 0.2819164114072919,
+          "step": 12,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "lstm_val_loss",
+          "value": 1.0156195163726807,
+          "step": 12,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "xgb_test_roc_auc",
+          "value": 0.7220805110177484,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "xgb_test_pr_auc",
+          "value": 0.7423755270008512,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "xgb_test_brier",
+          "value": 0.1767611067674259,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "xgb_test_f1",
+          "value": 0.64576802507837,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "lstm_best_epoch",
+          "value": 4.0,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "lstm_test_raw_roc_auc",
+          "value": 0.6630937469891126,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "lstm_test_raw_brier",
+          "value": 0.1724486411058818,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "lstm_test_cal_brier",
+          "value": 0.1661244104135793,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "cv_roc_auc_mean",
+          "value": 0.7217,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "cv_roc_auc_std",
+          "value": 0.1392,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "cv_pr_auc_mean",
+          "value": 0.6102,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "cv_pr_auc_std",
+          "value": 0.3002,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "cv_brier_mean",
+          "value": 0.5049,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "cv_brier_std",
+          "value": 0.1823,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "cv_f1_mean",
+          "value": 0.357,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        },
+        {
+          "key": "cv_f1_std",
+          "value": 0.2653,
+          "step": 0,
+          "recorded_at": "2026-11-13T17:39:10Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "xgb_riesgo_mejorado_bundle",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/xgb_riesgo_mejorado.pkl",
+          "sha256": "123fed254bf82d3d670294de707500bc5c05555349758ce4ecb68da3597c1d55",
+          "size_bytes": 65267
+        },
+        {
+          "name": "metricas_fase5_mejorado.csv",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/fase5_mejorado/metricas_fase5_mejorado.csv",
+          "sha256": "9044312c1e53fb36e4af43e55f3bde5d6163ecf92cd629fd24ad8a54afac1da9",
+          "size_bytes": 273
+        },
+        {
+          "name": "resumen_fase5_mejorado.json",
+          "path": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/fase5_mejorado/resumen_fase5_mejorado.json",
+          "sha256": "18f74cfea822868f86c713cea184fe26b17da237bdd2d58cb3dea4e1fb7c721f",
+          "size_bytes": 4285
+        }
+      ]
+    },
+    {
+      "run_id": "20261113_173809_ad88a8f0",
+      "experiment_name": "fase5_riesgo_mejorado",
+      "run_name": "cv5_optuna20",
+      "status": "FAILED",
+      "seed": 42,
+      "git_commit": "cc9378d",
+      "started_at": "2026-11-13T17:38:09Z",
+      "finished_at": "2026-11-13T17:38:24Z",
+      "duration_s": 14.9326,
+      "tags": {
+        "cv_strategy": "TimeSeriesSplit",
+        "modo": "mejorado"
+      },
+      "notes": "ValueError: y_prob contains values greater than 1: 1.0000001192092896",
+      "params": {},
+      "latest_metrics": {},
+      "metrics_history": [],
+      "artifacts": []
+    }
+  ]
+}

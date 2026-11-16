@@ -1,0 +1,182 @@
+{
+  "run_id": "20261113_173844_2927db5e",
+  "modo": "mejorado",
+  "seed": 42,
+  "n_total": 2160,
+  "n_train": 1296,
+  "n_val": 432,
+  "n_test": 432,
+  "cv_base": {
+    "n_splits": 5,
+    "folds_evaluated": 4,
+    "summary": {
+      "cv_roc_auc_mean": 0.7217,
+      "cv_roc_auc_std": 0.1392,
+      "cv_pr_auc_mean": 0.6102,
+      "cv_pr_auc_std": 0.3002,
+      "cv_brier_mean": 0.5049,
+      "cv_brier_std": 0.1823,
+      "cv_f1_mean": 0.357,
+      "cv_f1_std": 0.2653
+    },
+    "folds": [
+      {
+        "roc_auc": 0.5,
+        "pr_auc": 0.3819444444444444,
+        "brier": 0.37806121026267264,
+        "f1": 0.0,
+        "fold": 2,
+        "n_train": 576,
+        "n_val": 288
+      },
+      {
+        "roc_auc": 0.8674370472576751,
+        "pr_auc": 0.9578156571327106,
+        "brier": 0.3842854598067833,
+        "f1": 0.6424242424242425,
+        "fold": 3,
+        "n_train": 864,
+        "n_val": 288
+      },
+      {
+        "roc_auc": 0.8058823529411765,
+        "pr_auc": 0.25,
+        "brier": 0.8179431749357059,
+        "f1": 0.205607476635514,
+        "fold": 4,
+        "n_train": 1152,
+        "n_val": 288
+      },
+      {
+        "roc_auc": 0.7136150234741784,
+        "pr_auc": 0.8508411580594679,
+        "brier": 0.4391661979071242,
+        "f1": 0.58,
+        "fold": 5,
+        "n_train": 1440,
+        "n_val": 288
+      }
+    ]
+  },
+  "cv_tuned": {
+    "n_splits": 5,
+    "folds_evaluated": 4,
+    "summary": {
+      "cv_roc_auc_mean": 0.6897,
+      "cv_roc_auc_std": 0.1677,
+      "cv_pr_auc_mean": 0.6764,
+      "cv_pr_auc_std": 0.2053,
+      "cv_brier_mean": 0.4401,
+      "cv_brier_std": 0.2192,
+      "cv_f1_mean": 0.3531,
+      "cv_f1_std": 0.2628
+    },
+    "folds": [
+      {
+        "roc_auc": 0.5,
+        "pr_auc": 0.3819444444444444,
+        "brier": 0.27090665061246,
+        "f1": 0.0,
+        "fold": 2,
+        "n_train": 576,
+        "n_val": 288
+      },
+      {
+        "roc_auc": 0.6114177302518109,
+        "pr_auc": 0.8944231392717599,
+        "brier": 0.24170190339465536,
+        "f1": 0.6507462686567164,
+        "fold": 3,
+        "n_train": 864,
+        "n_val": 288
+      },
+      {
+        "roc_auc": 0.9549019607843137,
+        "pr_auc": 0.5892857142857143,
+        "brier": 0.7921021225291006,
+        "f1": 0.205607476635514,
+        "fold": 4,
+        "n_train": 1152,
+        "n_val": 288
+      },
+      {
+        "roc_auc": 0.6924882629107981,
+        "pr_auc": 0.8398376369327074,
+        "brier": 0.45551017945778305,
+        "f1": 0.5559322033898305,
+        "fold": 5,
+        "n_train": 1440,
+        "n_val": 288
+      }
+    ]
+  },
+  "optuna_trials": 20,
+  "optuna_best_params": {
+    "n_estimators": 60,
+    "max_depth": 2,
+    "learning_rate": 0.016095583854316788,
+    "subsample": 0.8473390060452088,
+    "colsample_bytree": 0.8943757402276118,
+    "min_child_weight": 4,
+    "reg_lambda": 2.503639077434456
+  },
+  "xgboost_test": {
+    "roc_auc": 0.7221,
+    "pr_auc": 0.7424,
+    "brier": 0.1768,
+    "f1": 0.6458,
+    "latency_ms": 0.0011,
+    "brier_uncal": 0.1984
+  },
+  "lstm_early_stopping": {
+    "best_epoch": 4,
+    "stopped_epoch": 12,
+    "best_val_loss": 0.48657,
+    "test_raw": {
+      "roc_auc": 0.6631,
+      "pr_auc": 0.7931,
+      "brier": 0.1724,
+      "f1": 0.6871,
+      "latency_ms": 0.0131
+    },
+    "test_calibrated": {
+      "roc_auc": 0.7442,
+      "pr_auc": 0.7897,
+      "brier": 0.1661,
+      "f1": 0.6871,
+      "latency_ms": 0.0131
+    }
+  },
+  "top_shap": [
+    {
+      "Feature": "lwh_suma_48h",
+      "Mean_SHAP": 0.5575999617576599
+    },
+    {
+      "Feature": "hum_in_std_24h",
+      "Mean_SHAP": 0.19526337087154388
+    },
+    {
+      "Feature": "vpd_min_24h",
+      "Mean_SHAP": 0.053006384521722794
+    },
+    {
+      "Feature": "lwh_max_24h",
+      "Mean_SHAP": 0.030913377180695534
+    },
+    {
+      "Feature": "vpd_media_24h",
+      "Mean_SHAP": 0.016432594507932663
+    },
+    {
+      "Feature": "hum_in_max_24h",
+      "Mean_SHAP": 0.006821141112595797
+    },
+    {
+      "Feature": "oscilacion_termica_24h",
+      "Mean_SHAP": 0.0037088440731167793
+    }
+  ],
+  "export_model": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/xgb_riesgo_mejorado.pkl",
+  "csv_out": "/home/rodrigo/Desktop/IOTtesis/mejoras/benchmarks/fase5_mejorado/metricas_fase5_mejorado.csv"
+}

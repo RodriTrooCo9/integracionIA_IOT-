@@ -1,0 +1,4 @@
+Modelo,ROC-AUC,PR-AUC,Brier Score,F1-Score,Latencia CPU (ms)
+XGBoost (Calibrado Mejorado),0.7221,0.7424,0.1768,0.6458,0.001
+Bioclimatic LSTM (Early Stopping),0.6631,0.7931,0.1724,0.6871,0.013
+Bioclimatic LSTM (Early Stopping + Isotónica),0.7442,0.7897,0.1661,0.6871,0.013
