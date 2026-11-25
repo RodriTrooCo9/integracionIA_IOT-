@@ -109,6 +109,7 @@ html.ui-shell {
     background-color: var(--ui-text);
 }
 
+.ui-shell :is(input[type="text"], input[type="password"], input[type="number"], select, textarea):focus-visible,
 .ui-action:focus-visible {
     outline: 2px solid var(--ui-focus);
     outline-offset: 3px;
