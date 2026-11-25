@@ -211,6 +211,7 @@
         const estadoEscenario = document.getElementById('estado-escenario');
         const errorEscenario = document.getElementById('error-escenario');
         const errorTelemetria = document.getElementById('error-telemetria-gemelo');
+        const plazoPeticionMs = 8000;
         const numero = (valor, cifras, unidad) =>
             Number.isFinite(valor) ? `${valor.toFixed(cifras)} ${unidad}` : "Dato no disponible";
         let peticionTelemetria = null;
@@ -236,6 +237,9 @@
             if (actualizacionesSuspendidas() || peticionTelemetria || cambiandoModo) return;
             const peticion = new AbortController();
             peticionTelemetria = peticion;
+            const plazo = setTimeout(() => {
+                peticion.abort(new DOMException('Tiempo de espera agotado', 'TimeoutError'));
+            }, plazoPeticionMs);
             try {
                 const resp = await fetch("{% url 'dashboard:api_telemetria' %}", { signal: peticion.signal });
                 if (!resp.ok) throw new Error();
@@ -263,10 +267,12 @@
                 mostrarModo(estado.modo_perturbacion);
                 if (errorTelemetria.textContent) errorTelemetria.textContent = '';
             } catch {
-                if (!peticion.signal.aborted && !actualizacionesSuspendidas() && !errorTelemetria.textContent) {
+                const fallo = !peticion.signal.aborted || peticion.signal.reason?.name === 'TimeoutError';
+                if (fallo && !actualizacionesSuspendidas() && !errorTelemetria.textContent) {
                     errorTelemetria.textContent = 'No se pudieron actualizar los valores simulados. Se conserva la última lectura.';
                 }
             } finally {
+                clearTimeout(plazo);
                 peticionTelemetria = null;
             }
         }
@@ -278,11 +284,14 @@
             botones.forEach(boton => boton.setAttribute('aria-disabled', 'true'));
             errorEscenario.textContent = '';
             estadoEscenario.textContent = 'Cambiando el escenario…';
+            const peticion = new AbortController();
+            const plazo = setTimeout(() => peticion.abort(), plazoPeticionMs);
             try {
                 const resp = await fetch("{% url 'dashboard:api_modo_gemelo' %}", {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ modo }),
+                    signal: peticion.signal,
                 });
                 if (resp.status === 401) {
                     errorEscenario.textContent = 'Inicia sesión como operador para cambiar el escenario.';
@@ -299,6 +308,7 @@
             } catch {
                 errorEscenario.textContent = 'No se pudo confirmar el cambio de escenario. Revisa la conexión e inténtalo de nuevo.';
             } finally {
+                clearTimeout(plazo);
                 if (errorEscenario.textContent) estadoEscenario.textContent = '';
                 botones.forEach(boton => boton.setAttribute('aria-disabled', 'false'));
                 cambiandoModo = false;
