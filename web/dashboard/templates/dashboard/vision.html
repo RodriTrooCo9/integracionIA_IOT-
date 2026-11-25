@@ -72,9 +72,8 @@
         border-color: var(--ui-accent);
     }
 
-    .vision-fields input[aria-invalid="true"] {
-        outline: 2px solid var(--ui-danger);
-        outline-offset: 3px;
+    .vision-fields input[type="file"][aria-invalid="true"]::file-selector-button {
+        border-color: var(--ui-danger);
     }
 
     .vision-check {
