@@ -1,0 +1,136 @@
+:root {
+    --ui-bg: #0b1210;
+    --ui-surface: #111e18;
+    --ui-text: #edf5ef;
+    --ui-muted: #b3c7bb;
+    --ui-border: #3d5748;
+    --ui-field-border: #688b74;
+    --ui-accent: #91e7af;
+    --ui-action-text: #0b2416;
+    --ui-danger: #fda4af;
+    --ui-focus: #f2ce7e;
+    --ui-space-1: 0.5rem;
+    --ui-space-2: 1rem;
+    --ui-space-3: 1.5rem;
+    --ui-radius-control: 0.5rem;
+    --ui-radius-panel: 0.75rem;
+    --ui-motion-fast: 140ms;
+}
+
+html.ui-shell {
+    color-scheme: dark;
+    background-color: var(--ui-bg);
+    color: var(--ui-text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+    accent-color: var(--ui-accent);
+}
+
+.ui-shell ::selection {
+    background: var(--ui-accent);
+    color: var(--ui-action-text);
+}
+
+.ui-header {
+    background-color: var(--ui-bg);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.ui-footer {
+    color: var(--ui-muted);
+    border-top: 1px solid var(--ui-border);
+    padding-inline: var(--ui-space-2);
+}
+
+/* Las plantillas existentes conservan su espaciado y sus señales de riesgo. */
+.ui-shell :is(.ui-panel, .glass-panel) {
+    background-color: var(--ui-surface);
+    border-radius: var(--ui-radius-panel);
+    box-shadow: none;
+}
+
+.ui-shell :is(.ui-panel, .glass-panel).border {
+    border-width: 0;
+}
+
+:where(.ui-panel) {
+    padding: clamp(var(--ui-space-2), 2vw, var(--ui-space-3));
+}
+
+.ui-shell main :where(h1, h2, h3) {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+}
+
+.ui-shell main h1 {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 650;
+    line-height: 1.2;
+}
+
+.ui-shell :is(.text-slate-400, .text-slate-500) {
+    color: var(--ui-muted);
+}
+
+.ui-data {
+    font-variant-numeric: tabular-nums;
+}
+
+.ui-shell :is(input[type="text"], input[type="password"], input[type="number"], select, textarea) {
+    background-color: var(--ui-bg);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-field-border);
+    border-radius: var(--ui-radius-control);
+    padding: var(--ui-space-1);
+    max-width: 100%;
+    caret-color: var(--ui-accent);
+}
+
+.ui-shell ::placeholder {
+    color: var(--ui-muted);
+    opacity: 1;
+}
+
+.ui-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-1);
+    min-height: 2.75rem;
+    padding: var(--ui-space-1) var(--ui-space-2);
+    border-radius: var(--ui-radius-control);
+    background-color: var(--ui-accent);
+    color: var(--ui-action-text);
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.ui-action:enabled:hover, a.ui-action:hover {
+    background-color: var(--ui-text);
+}
+
+.ui-action:focus-visible {
+    outline: 2px solid var(--ui-focus);
+    outline-offset: 3px;
+}
+
+.ui-action:disabled {
+    background-color: var(--ui-border);
+    color: var(--ui-text);
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ui-action {
+        transition: background-color var(--ui-motion-fast) ease-out;
+    }
+}
+
+.ui-feedback {
+    color: var(--ui-muted);
+    overflow-wrap: anywhere;
+}
+
+.ui-feedback[role="alert"] {
+    color: var(--ui-danger);
+}
