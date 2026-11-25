@@ -1,267 +1,553 @@
 {% extends 'dashboard/base.html' %}
 
+{% block title %}Panel microclimático · AgriControl IoT–IA{% endblock %}
+
+{% block chart_library %}
+<script id="telemetry-chart-library" src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+{% endblock %}
+
+{% block page_head %}
+<style>
+    .telemetry {
+        --telemetry-warm: #f6ac97;
+        --telemetry-cool: #9bdcf0;
+        --telemetry-orange: #ffba83;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--ui-space-3);
+    }
+
+    .telemetry h2 { font-size: 1.125rem; font-weight: 650; }
+    .telemetry h3 { font-weight: 650; }
+    .telemetry-meta,
+    .telemetry-detail,
+    .telemetry-legend { color: var(--ui-muted); font-size: 0.875rem; }
+    .telemetry-meta { display: flex; flex-wrap: wrap; gap: 0.25rem var(--ui-space-2); margin-top: var(--ui-space-1); }
+    .telemetry-block-title { margin-bottom: var(--ui-space-1); }
+    .telemetry-measures,
+    .telemetry-chart-grid,
+    .telemetry-overview { display: grid; gap: var(--ui-space-2); }
+    .telemetry-measure + .telemetry-measure,
+    .telemetry-chart + .telemetry-chart {
+        padding-top: var(--ui-space-2);
+        border-top: 1px solid var(--ui-border);
+    }
+
+    .telemetry-reading {
+        font-size: 1.5rem;
+        font-weight: 650;
+        margin-block: 0.125rem 0.25rem;
+        overflow-wrap: anywhere;
+    }
+    .telemetry-unit { font-size: 0.875rem; color: var(--ui-muted); font-weight: 500; white-space: nowrap; }
+    .telemetry-detail > div { display: flex; flex-wrap: wrap; gap: 0.25rem var(--ui-space-1); }
+    .telemetry-detail strong { color: var(--ui-text); }
+    .telemetry-risk {
+        --risk-tone: var(--ui-muted);
+        border-inline-start: 1px solid var(--risk-tone);
+    }
+    .telemetry-risk[data-level="BAJO"] { --risk-tone: var(--ui-accent); }
+    .telemetry-risk[data-level="MEDIO"] { --risk-tone: var(--ui-focus); }
+    .telemetry-risk[data-level="ALTO"] { --risk-tone: var(--telemetry-orange); }
+    .telemetry-risk[data-level="CRÍTICO"] { --risk-tone: var(--ui-danger); }
+
+    .telemetry-risk-value {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.25rem var(--ui-space-1);
+    }
+    #val-nivel-riesgo { color: var(--risk-tone); }
+    #indicador-luz {
+        align-self: center;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--risk-tone);
+    }
+    #val-recomendacion { margin-top: var(--ui-space-1); max-width: 68ch; overflow-wrap: anywhere; }
+
+    .telemetry-factors,
+    .telemetry-history { margin-top: var(--ui-space-2); border-top: 1px solid var(--ui-border); }
+    .telemetry-factors { padding-top: var(--ui-space-2); }
+    .telemetry-factor {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.25rem var(--ui-space-1);
+        padding-block: var(--ui-space-1);
+    }
+    .telemetry-factor + .telemetry-factor { border-top: 1px solid var(--ui-border); }
+    .telemetry-factor span { overflow-wrap: anywhere; }
+    .telemetry-factor p { grid-column: 1 / -1; }
+    .telemetry-factor-heading { display: flex; gap: 0.125rem var(--ui-space-1); align-items: baseline; flex-wrap: wrap; }
+    .telemetry-factor[data-direction="AUMENTA RIESGO"] .telemetry-direction { color: var(--ui-danger); }
+    .telemetry-factor[data-direction="ALERTA PREVENTIVA"] .telemetry-direction { color: var(--ui-focus); }
+    .telemetry-factor[data-direction="RIESGO DE PLAGA"] .telemetry-direction { color: var(--telemetry-orange); }
+    .telemetry-factor[data-direction="PROTECTOR"] .telemetry-direction { color: var(--ui-accent); }
+
+    .telemetry-actuator + .telemetry-actuator { margin-top: var(--ui-space-2); }
+    .telemetry-actuator-reading { display: flex; gap: var(--ui-space-1); justify-content: space-between; }
+    .telemetry-actuator meter { width: 100%; height: 0.625rem; display: block; margin-top: 0.25rem; }
+    .telemetry-actuator meter[hidden] { display: none; }
+    .telemetry-actuator meter::-webkit-meter-bar { background: var(--ui-bg); border-color: var(--ui-border); }
+    .telemetry-actuator meter::-webkit-meter-optimum-value { background: var(--ui-accent); }
+    .telemetry-actuator meter::-moz-meter-bar { background: var(--ui-accent); }
+
+    .telemetry-chart-grid { margin-top: var(--ui-space-2); }
+    .telemetry-chart { min-width: 0; }
+    .telemetry-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem var(--ui-space-2); margin-block: var(--ui-space-1); }
+    .telemetry-legend li { display: inline-flex; align-items: center; gap: 0.375rem; }
+    .telemetry-key { width: 1.125rem; border-top: 2px solid var(--telemetry-key); }
+    .telemetry-key[data-series="interior"] { --telemetry-key: var(--telemetry-warm); }
+    .telemetry-key[data-series="exterior"] { --telemetry-key: var(--ui-muted); border-top-style: dashed; }
+    .telemetry-key[data-series="humedad"] { --telemetry-key: var(--telemetry-cool); }
+    .telemetry-key[data-series="rocio"] { --telemetry-key: var(--telemetry-warm); border-top-style: dashed; }
+    .telemetry-key[data-series="consigna"] { --telemetry-key: var(--ui-focus); border-top-style: dotted; }
+    .telemetry-plot { position: relative; height: 15rem; }
+    .telemetry-plot canvas { max-width: 100%; }
+    .telemetry-plot [hidden] { display: none !important; }
+    .telemetry-plot p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+
+    .telemetry-history summary {
+        display: list-item;
+        cursor: pointer;
+        min-height: 2.75rem;
+        padding-block: 0.625rem;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+    .telemetry-history summary:hover { color: var(--ui-accent); }
+    .telemetry-table-region { overflow-x: auto; max-width: 100%; }
+    .telemetry-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .telemetry-table caption { margin-bottom: var(--ui-space-1); text-align: left; }
+    .telemetry-table th, .telemetry-table td { padding: var(--ui-space-1); border-bottom: 1px solid var(--ui-border); text-align: left; }
+    .telemetry-table tbody :is(th, td) { white-space: nowrap; }
+    .telemetry-table :is(thead th:not(:first-child), td) { text-align: right; }
+    .telemetry-table td[colspan] { text-align: left; white-space: normal; }
+
+    @media (min-width: 42rem) {
+        .telemetry-measures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .telemetry-measure + .telemetry-measure {
+            padding-top: 0;
+            padding-inline-start: var(--ui-space-2);
+            border-top: 0;
+            border-inline-start: 1px solid var(--ui-border);
+        }
+        .telemetry-overview { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+    }
+
+    @media (min-width: 60rem) {
+        .telemetry-chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .telemetry-chart + .telemetry-chart {
+            padding-top: 0;
+            padding-inline-start: var(--ui-space-2);
+            border-top: 0;
+            border-inline-start: 1px solid var(--ui-border);
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="space-y-6">
-    <!-- Fila 1: KPIs Principales y Semáforo Fitosanitario -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Tarjeta 1: Temperatura -->
-        <div class="glass-panel p-5 rounded-2xl relative overflow-hidden">
-            <div class="flex items-center justify-between text-slate-400 mb-2">
-                <span class="text-xs font-semibold uppercase tracking-wider">Temp. Interior</span>
-                <i data-lucide="thermometer" class="w-5 h-5 text-rose-400"></i>
+<div class="telemetry">
+    <header>
+        <h1>Panel microclimático</h1>
+        <div class="telemetry-meta">
+            <p class="ui-feedback" id="estado-telemetria" role="status">Lecturas iniciales del gemelo simulado.</p>
+            <p id="ultima-muestra" hidden>Última muestra <time class="ui-data" id="hora-muestra"></time></p>
+        </div>
+    </header>
+
+    <section class="ui-panel" aria-labelledby="titulo-medidas">
+        <h2 class="telemetry-block-title" id="titulo-medidas">Medidas del gemelo simulado</h2>
+        <div class="telemetry-measures ui-data">
+            <div class="telemetry-measure">
+                <h3>Temp. Interior</h3>
+                <p class="telemetry-reading"><span id="val-temp-in">{{ estado.temp_interior|floatformat:"-2" }}</span> <span class="telemetry-unit">°C</span></p>
+                <dl class="telemetry-detail">
+                    <div><dt>Exterior</dt><dd><strong id="val-temp-ext">{{ estado.temp_exterior|floatformat:"-2" }} °C</strong></dd></div>
+                    <div><dt>Consigna</dt><dd><strong id="val-sp-temp">{{ estado.sp_temperatura|floatformat:"-2" }} °C</strong></dd></div>
+                </dl>
             </div>
-            <div class="flex items-baseline gap-2">
-                <span class="text-3xl font-extrabold text-white" id="val-temp-in">{{ estado.temp_interior }}</span>
-                <span class="text-slate-400 text-sm">°C</span>
+
+            <div class="telemetry-measure">
+                <h3>Humedad relativa interior</h3>
+                <p class="telemetry-reading"><span id="val-hum-in">{{ estado.hum_interior|floatformat:"-2" }}</span> <span class="telemetry-unit">%</span></p>
+                <dl class="telemetry-detail">
+                    <div><dt>Punto de rocío</dt><dd><strong id="val-rocio">{{ estado.punto_rocio|floatformat:"-2" }} °C</strong></dd></div>
+                    <div><dt>Consigna</dt><dd><strong id="val-sp-hum">{{ estado.sp_humedad|floatformat:"-2" }} %</strong></dd></div>
+                </dl>
             </div>
-            <div class="mt-3 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2">
-                <span>Exterior: <strong class="text-slate-300" id="val-temp-ext">{{ estado.temp_exterior }}°C</strong></span>
-                <span>SP: <strong class="text-rose-400" id="val-sp-temp">{{ estado.sp_temperatura }}°C</strong></span>
+
+            <div class="telemetry-measure">
+                <h3>Déficit Presión (VPD)</h3>
+                <p class="telemetry-reading"><span id="val-vpd">{{ estado.vpd_kpa|floatformat:"-3" }}</span> <span class="telemetry-unit">kPa</span></p>
+                <p class="telemetry-detail">Banda óptima de VPD <strong>0,5–1,2 kPa</strong></p>
             </div>
         </div>
+    </section>
 
-        <!-- Tarjeta 2: Humedad Relativa -->
-        <div class="glass-panel p-5 rounded-2xl relative overflow-hidden">
-            <div class="flex items-center justify-between text-slate-400 mb-2">
-                <span class="text-xs font-semibold uppercase tracking-wider">Humedad Interior</span>
-                <i data-lucide="droplets" class="w-5 h-5 text-sky-400"></i>
+    <div class="telemetry-overview">
+        <section class="ui-panel telemetry-risk" id="card-semaforo" data-level="{{ estado.nivel_riesgo }}" aria-labelledby="titulo-riesgo">
+            <h2 id="titulo-riesgo">Riesgo fitosanitario simulado</h2>
+            <div class="telemetry-risk-value ui-data">
+                <span id="indicador-luz" aria-hidden="true"></span>
+                <strong class="telemetry-reading" id="val-nivel-riesgo">{{ estado.nivel_riesgo }}</strong>
+                <span class="telemetry-detail">Puntuación <span id="val-score-riesgo">{{ estado.score_riesgo|floatformat:"-3" }}</span></span>
             </div>
-            <div class="flex items-baseline gap-2">
-                <span class="text-3xl font-extrabold text-white" id="val-hum-in">{{ estado.hum_interior }}</span>
-                <span class="text-slate-400 text-sm">%</span>
-            </div>
-            <div class="mt-3 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2">
-                <span>Pto. Rocío: <strong class="text-sky-300" id="val-rocio">{{ estado.punto_rocio }}°C</strong></span>
-                <span>SP: <strong class="text-sky-400" id="val-sp-hum">{{ estado.sp_humedad }}%</strong></span>
-            </div>
-        </div>
+            <p id="val-recomendacion">{{ explicacion.recomendacion_accion }}</p>
 
-        <!-- Tarjeta 3: VPD -->
-        <div class="glass-panel p-5 rounded-2xl relative overflow-hidden">
-            <div class="flex items-center justify-between text-slate-400 mb-2">
-                <span class="text-xs font-semibold uppercase tracking-wider">Déficit Presión (VPD)</span>
-                <i data-lucide="wind" class="w-5 h-5 text-emerald-400"></i>
-            </div>
-            <div class="flex items-baseline gap-2">
-                <span class="text-3xl font-extrabold text-white" id="val-vpd">{{ estado.vpd_kpa }}</span>
-                <span class="text-slate-400 text-sm">kPa</span>
-            </div>
-            <div class="mt-3 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2">
-                <span>Banda Óptima: <strong class="text-emerald-400">0.5 - 1.2 kPa</strong></span>
-            </div>
-        </div>
-
-        <!-- Tarjeta 4: Semáforo Fitosanitario -->
-        <div class="glass-panel p-5 rounded-2xl relative overflow-hidden border-l-4 {% if estado.nivel_riesgo == 'BAJO' %}border-l-emerald-500{% elif estado.nivel_riesgo == 'MEDIO' %}border-l-amber-500{% elif estado.nivel_riesgo == 'ALTO' %}border-l-orange-500{% else %}border-l-rose-500{% endif %}" id="card-semaforo">
-            <div class="flex items-center justify-between text-slate-400 mb-2">
-                <span class="text-xs font-semibold uppercase tracking-wider">Riesgo Fitosanitario</span>
-                <i data-lucide="shield-alert" class="w-5 h-5 text-amber-400"></i>
-            </div>
-            <div class="flex items-center justify-between">
-                <div class="flex items-baseline gap-2">
-                    <span class="text-3xl font-black" id="val-nivel-riesgo">{{ estado.nivel_riesgo }}</span>
-                    <span class="text-xs text-slate-400">(Score: <span id="val-score-riesgo">{{ estado.score_riesgo }}</span>)</span>
-                </div>
-                <span class="w-4 h-4 rounded-full {% if estado.nivel_riesgo == 'BAJO' %}bg-emerald-500 shadow-lg shadow-emerald-500/50{% elif estado.nivel_riesgo == 'MEDIO' %}bg-amber-500 shadow-lg shadow-amber-500/50{% elif estado.nivel_riesgo == 'ALTO' %}bg-orange-500 shadow-lg shadow-orange-500/50{% else %}bg-rose-500 shadow-lg shadow-rose-500/50 animate-ping{% endif %}" id="indicador-luz"></span>
-            </div>
-            <div class="mt-3 text-xs text-slate-300 border-t border-slate-800/80 pt-2 truncate" id="val-recomendacion" title="{{ explicacion.recomendacion_accion }}">
-                {{ explicacion.recomendacion_accion }}
-            </div>
-        </div>
-    </div>
-
-    <!-- Fila 2: Gráficos de Telemetría en Tiempo Real -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Gráfico 1: Control Térmico -->
-        <div class="glass-panel p-5 rounded-2xl">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                    <i data-lucide="activity" class="w-4 h-4 text-rose-400"></i> Regulación Térmica en Vivo
-                </h3>
-                <span class="text-xs text-slate-400">Muestreo: 3s</span>
-            </div>
-            <div class="h-64">
-                <canvas id="chart-termico"></canvas>
-            </div>
-        </div>
-
-        <!-- Gráfico 2: Control Higrométrico y Punto de Rocío -->
-        <div class="glass-panel p-5 rounded-2xl">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                    <i data-lucide="waves" class="w-4 h-4 text-sky-400"></i> Humedad y Punto de Rocío
-                </h3>
-                <span class="text-xs text-slate-400">Muestreo: 3s</span>
-            </div>
-            <div class="h-64">
-                <canvas id="chart-humedad"></canvas>
-            </div>
-        </div>
-    </div>
-
-    <!-- Fila 3: Estado de Actuadores y Explicabilidad Agronómica SHAP -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Panel de Actuadores -->
-        <div class="glass-panel p-5 rounded-2xl">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2 mb-4">
-                <i data-lucide="cpu" class="w-4 h-4 text-emerald-400"></i> Actuadores PID Split-Range
-            </h3>
-            <div class="space-y-4 text-sm">
-                <div>
-                    <div class="flex justify-between mb-1">
-                        <span class="text-slate-300">Calefactor SSR (220V)</span>
-                        <span class="font-bold text-rose-400" id="val-act-calefactor">{{ estado.calefactor_pct }}%</span>
-                    </div>
-                    <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
-                        <div class="bg-rose-500 h-2.5 rounded-full transition-all duration-500" id="bar-calefactor" style="width: {{ estado.calefactor_pct }}%"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="flex justify-between mb-1">
-                        <span class="text-slate-300">Extractor PWM (12V)</span>
-                        <span class="font-bold text-sky-400" id="val-act-extractor">{{ estado.extractor_pct }}%</span>
-                    </div>
-                    <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
-                        <div class="bg-sky-500 h-2.5 rounded-full transition-all duration-500" id="bar-extractor" style="width: {{ estado.extractor_pct }}%"></div>
-                    </div>
-                </div>
-                <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
-                    <span class="text-slate-300">Modo de Operación:</span>
-                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">AUTÓNOMO (PID Borde)</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Explicabilidad Agronómica SHAP -->
-        <div class="glass-panel p-5 rounded-2xl lg:col-span-2">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2 mb-3">
-                <i data-lucide="brain-circuit" class="w-4 h-4 text-amber-400"></i> Explicabilidad Agronómica del Riesgo (Factores SHAP)
-            </h3>
-            <p class="text-xs text-slate-400 mb-3">
-                Desglose causal del modelo de Fusión Multimodal ($45\%$ Clima + $35\%$ Visión + $20\%$ Inercia temporal):
-            </p>
-            <div class="space-y-2.5" id="lista-factores-shap">
-                {% for f in explicacion.factores_shap %}
-                <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start justify-between gap-3">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-medium text-xs text-white">{{ f.variable }}</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded {% if 'AUMENTA' in f.direccion %}bg-rose-500/20 text-rose-300 border border-rose-500/30{% else %}bg-emerald-500/20 text-emerald-300 border border-emerald-500/30{% endif %}">{{ f.direccion }}</span>
+            <div class="telemetry-factors">
+                <h3>Factores del riesgo</h3>
+                <p class="telemetry-detail" id="metodo-riesgo"{% if explicacion.metodo != 'reglas_demostrativas_no_shap' %} hidden{% endif %}>Explicación por reglas demostrativas. El índice simulado pondera 45 % de clima, 35 % de visión y 20 % de inercia temporal.</p>
+                <ul id="lista-factores-shap">
+                    {% for f in explicacion.factores_shap %}
+                    <li class="telemetry-factor" data-direction="{{ f.direccion }}">
+                        <div class="telemetry-factor-heading">
+                            <strong data-variable>{{ f.variable }}</strong>
+                            <span class="telemetry-detail telemetry-direction" data-direction-label>{{ f.direccion }}</span>
                         </div>
-                        <p class="text-xs text-slate-400 mt-1">{{ f.explicacion }}</p>
-                    </div>
-                    <span class="font-mono text-xs font-bold text-amber-300">{{ f.impacto }}</span>
-                </div>
-                {% endfor %}
+                        <span class="ui-data" data-impact>{{ f.impacto }}</span>
+                        <p class="telemetry-detail" data-explanation>{{ f.explicacion }}</p>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <template id="plantilla-factor-riesgo">
+                    <li class="telemetry-factor">
+                        <div class="telemetry-factor-heading">
+                            <strong data-variable></strong>
+                            <span class="telemetry-detail telemetry-direction" data-direction-label></span>
+                        </div>
+                        <span class="ui-data" data-impact></span>
+                        <p class="telemetry-detail" data-explanation></p>
+                    </li>
+                </template>
             </div>
-        </div>
+        </section>
+
+        <section class="ui-panel" aria-labelledby="titulo-actuadores">
+            <h2 id="titulo-actuadores">Actuadores simulados</h2>
+            <p class="telemetry-detail telemetry-block-title">Modo autónomo · PID de borde (split-range)</p>
+            <div class="telemetry-actuator ui-data">
+                <div class="telemetry-actuator-reading">
+                    <span>Calefactor SSR (220 V)</span>
+                    <strong id="val-act-calefactor">{{ estado.calefactor_pct|floatformat:"-1" }} %</strong>
+                </div>
+                <meter id="bar-calefactor" min="0" max="100" value="{{ estado.calefactor_pct|floatformat:'-1u' }}" aria-hidden="true"></meter>
+            </div>
+            <div class="telemetry-actuator ui-data">
+                <div class="telemetry-actuator-reading">
+                    <span>Extractor PWM (12 V)</span>
+                    <strong id="val-act-extractor">{{ estado.extractor_pct|floatformat:"-1" }} %</strong>
+                </div>
+                <meter id="bar-extractor" min="0" max="100" value="{{ estado.extractor_pct|floatformat:'-1u' }}" aria-hidden="true"></meter>
+            </div>
+        </section>
     </div>
+
+    <section class="ui-panel" aria-labelledby="titulo-series">
+        <h2 id="titulo-series">Series de la simulación</h2>
+        <p class="telemetry-detail" id="series-descripcion">Una muestra cada 3 s mientras el panel se actualiza. La tabla reúne las últimas 20 de esta visita.</p>
+
+        <div class="telemetry-chart-grid">
+            <figure class="telemetry-chart">
+                <figcaption><h3 id="titulo-termico">Temperatura y consigna</h3></figcaption>
+                <ul class="telemetry-legend" id="leyenda-termico">
+                    <li><span class="telemetry-key" data-series="interior" aria-hidden="true"></span>Interior (°C)</li>
+                    <li><span class="telemetry-key" data-series="exterior" aria-hidden="true"></span>Exterior (°C)</li>
+                    <li><span class="telemetry-key" data-series="consigna" aria-hidden="true"></span>Consigna (°C)</li>
+                </ul>
+                <div class="telemetry-plot">
+                    <canvas id="chart-termico" role="img" aria-labelledby="titulo-termico" aria-describedby="series-descripcion leyenda-termico" hidden></canvas>
+                    <p class="ui-feedback" data-chart-fallback>Consulta las lecturas en la tabla de muestras.</p>
+                </div>
+            </figure>
+            <figure class="telemetry-chart">
+                <figcaption><h3 id="titulo-humedad">Humedad y punto de rocío</h3></figcaption>
+                <ul class="telemetry-legend" id="leyenda-humedad">
+                    <li><span class="telemetry-key" data-series="humedad" aria-hidden="true"></span>Humedad interior (%)</li>
+                    <li><span class="telemetry-key" data-series="consigna" aria-hidden="true"></span>Consigna (%)</li>
+                    <li><span class="telemetry-key" data-series="rocio" aria-hidden="true"></span>Punto de rocío (°C)</li>
+                </ul>
+                <div class="telemetry-plot">
+                    <canvas id="chart-humedad" role="img" aria-labelledby="titulo-humedad" aria-describedby="series-descripcion leyenda-humedad" hidden></canvas>
+                    <p class="ui-feedback" data-chart-fallback>Consulta las lecturas en la tabla de muestras.</p>
+                </div>
+            </figure>
+        </div>
+
+        <details class="telemetry-history">
+            <summary>Consultar la tabla de muestras</summary>
+            <div class="telemetry-table-region" role="region" aria-label="Desplazamiento de la tabla de muestras" tabindex="0">
+                <table class="telemetry-table ui-data">
+                    <caption class="telemetry-detail">La muestra más reciente aparece primero. Las horas corresponden al servidor.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Hora</th>
+                            <th scope="col">Temperatura interior (°C)</th>
+                            <th scope="col">Temperatura exterior (°C)</th>
+                            <th scope="col">Consigna de temperatura (°C)</th>
+                            <th scope="col">Humedad interior (%)</th>
+                            <th scope="col">Consigna de humedad (%)</th>
+                            <th scope="col">Punto de rocío (°C)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-muestras">
+                        <tr id="muestras-vacias"><td colspan="7">Aún no hay muestras periódicas.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </details>
+    </section>
 </div>
 {% endblock %}
 
-{% block scripts %}
+{% block page_scripts %}
 <script>
-    // Inicialización de Gráficos Chart.js
-    const maxPuntos = 20;
-    const labels = [];
-    const dataTempIn = [], dataTempExt = [], dataSpTemp = [];
-    const dataHumIn = [], dataRocio = [], dataSpHum = [];
+(() => {
+    const byId = (id) => document.getElementById(id);
+    const number = (digits) => new Intl.NumberFormat('es-BO', { maximumFractionDigits: digits });
+    const measurement = number(2);
+    const precise = number(3);
+    const output = number(1);
+    const sampleLimit = 20;
+    const samples = [];
+    const table = byId('tabla-muestras');
+    const status = byId('estado-telemetria');
+    const chartLibrary = byId('telemetry-chart-library');
+    const styles = getComputedStyle(document.querySelector('.telemetry'));
+    const token = (name) => styles.getPropertyValue(name).trim();
 
-    const ctxTermico = document.getElementById('chart-termico').getContext('2d');
-    const chartTermico = new Chart(ctxTermico, {
-        type: 'line',
-        data: {
-            labels: labels,
-            datasets: [
-                { label: 'Temp Interior (°C)', data: dataTempIn, borderColor: '#f43f5e', backgroundColor: 'rgba(244,63,94,0.1)', tension: 0.3, fill: true, borderWidth: 2 },
-                { label: 'Temp Exterior (°C)', data: dataTempExt, borderColor: '#64748b', borderDash: [5, 5], tension: 0.3, borderWidth: 1.5 },
-                { label: 'Setpoint (°C)', data: dataSpTemp, borderColor: '#fb7185', borderDash: [2, 2], pointRadius: 0, borderWidth: 2 }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                x: { grid: { color: 'rgba(51, 65, 85, 0.3)' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
-                y: { grid: { color: 'rgba(51, 65, 85, 0.3)' }, ticks: { color: '#94a3b8', font: { size: 10 } } }
-            },
-            plugins: { legend: { labels: { color: '#e2e8f0', boxWidth: 12, font: { size: 11 } } } }
+    const thermalSeries = [
+        { field: 'temp_interior', label: 'Temperatura interior (°C)', color: '--telemetry-warm' },
+        { field: 'temp_exterior', label: 'Temperatura exterior (°C)', color: '--ui-muted', dash: [7, 4] },
+        { field: 'sp_temperatura', label: 'Consigna de temperatura (°C)', color: '--ui-focus', dash: [2, 4] }
+    ];
+    const moistureSeries = [
+        { field: 'hum_interior', label: 'Humedad interior (%)', color: '--telemetry-cool' },
+        { field: 'sp_humedad', label: 'Consigna de humedad (%)', color: '--ui-focus', dash: [2, 4] },
+        { field: 'punto_rocio', label: 'Punto de rocío (°C)', color: '--telemetry-warm', dash: [7, 4], axis: 'dewPoint' }
+    ];
+    const plots = [
+        { canvas: byId('chart-termico'), series: thermalSeries, unit: 'Temperatura (°C)' },
+        { canvas: byId('chart-humedad'), series: moistureSeries, unit: 'Humedad (%)', rightUnit: 'Rocío (°C)' }
+    ];
+
+    function format(value, formatter = measurement, unit = '') {
+        return Number.isFinite(value) ? formatter.format(value) + unit : '—';
+    }
+
+    function setText(id, value) {
+        byId(id).textContent = value;
+    }
+
+    function setStatus(message) {
+        // Only announce state changes, never individual readings or timestamps.
+        if (status.textContent !== message) status.textContent = message;
+    }
+
+    function updateActuator(name, value) {
+        setText('val-act-' + name, format(value, output, ' %'));
+        const meter = byId('bar-' + name);
+        meter.hidden = !Number.isFinite(value);
+        if (!meter.hidden) meter.value = value;
+    }
+
+    function updateFactors(explanation) {
+        const template = byId('plantilla-factor-riesgo');
+        const items = document.createDocumentFragment();
+        for (const factor of explanation.factores_shap) {
+            const item = template.content.firstElementChild.cloneNode(true);
+            item.dataset.direction = factor.direccion;
+            item.querySelector('[data-variable]').textContent = factor.variable;
+            item.querySelector('[data-direction-label]').textContent = factor.direccion;
+            item.querySelector('[data-impact]').textContent = factor.impacto;
+            item.querySelector('[data-explanation]').textContent = factor.explicacion;
+            items.append(item);
         }
-    });
+        byId('lista-factores-shap').replaceChildren(items);
+        byId('metodo-riesgo').hidden = explanation.metodo !== 'reglas_demostrativas_no_shap';
+    }
 
-    const ctxHumedad = document.getElementById('chart-humedad').getContext('2d');
-    const chartHumedad = new Chart(ctxHumedad, {
-        type: 'line',
-        data: {
-            labels: labels,
-            datasets: [
-                { label: 'Humedad (%)', data: dataHumIn, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.1)', tension: 0.3, fill: true, borderWidth: 2 },
-                { label: 'Pto. Rocío (°C)', data: dataRocio, borderColor: '#818cf8', borderDash: [4, 4], tension: 0.3, borderWidth: 1.5 },
-                { label: 'Setpoint (%)', data: dataSpHum, borderColor: '#0284c7', borderDash: [2, 2], pointRadius: 0, borderWidth: 2 }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                x: { grid: { color: 'rgba(51, 65, 85, 0.3)' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
-                y: { grid: { color: 'rgba(51, 65, 85, 0.3)' }, ticks: { color: '#94a3b8', font: { size: 10 } } }
-            },
-            plugins: { legend: { labels: { color: '#e2e8f0', boxWidth: 12, font: { size: 11 } } } }
+    function updateReadings(state, explanation) {
+        setText('val-temp-in', format(state.temp_interior));
+        setText('val-temp-ext', format(state.temp_exterior, measurement, ' °C'));
+        setText('val-sp-temp', format(state.sp_temperatura, measurement, ' °C'));
+        setText('val-hum-in', format(state.hum_interior));
+        setText('val-rocio', format(state.punto_rocio, measurement, ' °C'));
+        setText('val-sp-hum', format(state.sp_humedad, measurement, ' %'));
+        setText('val-vpd', format(state.vpd_kpa, precise));
+        setText('val-nivel-riesgo', state.nivel_riesgo);
+        setText('val-score-riesgo', format(state.score_riesgo, precise));
+        setText('val-recomendacion', explanation.recomendacion_accion);
+        byId('card-semaforo').dataset.level = state.nivel_riesgo;
+        updateFactors(explanation);
+        updateActuator('calefactor', state.calefactor_pct);
+        updateActuator('extractor', state.extractor_pct);
+    }
+
+    function storeSample(sample) {
+        samples.push(sample);
+        const row = document.createElement('tr');
+        const time = document.createElement('th');
+        const stamp = document.createElement('time');
+        time.scope = 'row';
+        stamp.dateTime = sample.timestamp;
+        stamp.textContent = sample.timestamp;
+        time.append(stamp);
+        row.append(time);
+        for (const { field } of [...thermalSeries, ...moistureSeries]) {
+            row.insertCell().textContent = format(sample.estado[field]);
         }
-    });
+        byId('muestras-vacias')?.remove();
+        table.prepend(row);
+        if (samples.length > sampleLimit) {
+            samples.shift();
+            table.lastElementChild.remove();
+        }
 
-    // Sondeo asíncrono en vivo (polling cada 3 segundos)
-    async function actualizarTelemetria() {
+        const lastSample = byId('hora-muestra');
+        lastSample.dateTime = sample.timestamp;
+        lastSample.textContent = sample.timestamp;
+        byId('ultima-muestra').hidden = false;
+    }
+
+    function markChartUnavailable(plot) {
+        plot.canvas.hidden = true;
+        plot.canvas.nextElementSibling.hidden = false;
+        plot.canvas.nextElementSibling.textContent = 'Gráfico no disponible. Consulta la tabla de muestras.';
+        const chart = plot.chart;
+        plot.chart = null;
         try {
-            const resp = await fetch("{% url 'dashboard:api_telemetria' %}");
-            const data = await resp.json();
-            const est = data.estado;
-            const exp = data.explicacion;
-
-            // Actualizar textos
-            document.getElementById('val-temp-in').innerText = est.temp_interior;
-            document.getElementById('val-temp-ext').innerText = est.temp_exterior + '°C';
-            document.getElementById('val-sp-temp').innerText = est.sp_temperatura + '°C';
-
-            document.getElementById('val-hum-in').innerText = est.hum_interior;
-            document.getElementById('val-rocio').innerText = est.punto_rocio + '°C';
-            document.getElementById('val-sp-hum').innerText = est.sp_humedad + '%';
-
-            document.getElementById('val-vpd').innerText = est.vpd_kpa;
-            document.getElementById('val-nivel-riesgo').innerText = est.nivel_riesgo;
-            document.getElementById('val-score-riesgo').innerText = est.score_riesgo;
-            document.getElementById('val-recomendacion').innerText = exp.recomendacion_accion;
-
-            document.getElementById('val-act-calefactor').innerText = est.calefactor_pct + '%';
-            document.getElementById('bar-calefactor').style.width = est.calefactor_pct + '%';
-            document.getElementById('val-act-extractor').innerText = est.extractor_pct + '%';
-            document.getElementById('bar-extractor').style.width = est.extractor_pct + '%';
-
-            // Actualizar Gráficos
-            if (labels.length >= maxPuntos) {
-                labels.shift();
-                dataTempIn.shift(); dataTempExt.shift(); dataSpTemp.shift();
-                dataHumIn.shift(); dataRocio.shift(); dataSpHum.shift();
-            }
-            labels.push(data.timestamp);
-            dataTempIn.push(est.temp_interior);
-            dataTempExt.push(est.temp_exterior);
-            dataSpTemp.push(est.sp_temperatura);
-
-            dataHumIn.push(est.hum_interior);
-            dataRocio.push(est.punto_rocio);
-            dataSpHum.push(est.sp_humedad);
-
-            chartTermico.update();
-            chartHumedad.update();
-
-        } catch (e) {
-            console.warn("Sondeo telemetría en espera...", e);
+            chart?.destroy();
+        } catch (error) {
+            console.warn('No se pudo cerrar el gráfico.', error);
         }
     }
 
+    function updateChart(plot) {
+        if (!plot.chart) return;
+        try {
+            plot.chart.data.labels = samples.map((sample) => sample.timestamp);
+            plot.series.forEach(({ field }, index) => {
+                plot.chart.data.datasets[index].data = samples.map(({ estado }) =>
+                    Number.isFinite(estado[field]) ? estado[field] : null
+                );
+            });
+            plot.chart.update();
+        } catch (error) {
+            markChartUnavailable(plot);
+        }
+    }
+
+    function initCharts() {
+        if (typeof window.Chart !== 'function') {
+            plots.forEach(markChartUnavailable);
+            return;
+        }
+
+        const muted = token('--ui-muted');
+        const border = token('--ui-border');
+        const axis = (label, position) => ({
+            type: 'linear',
+            position,
+            title: { display: true, text: label, color: muted, font: { size: 12 } },
+            ticks: { color: muted, maxTicksLimit: 6, callback: (value) => format(value) },
+            grid: { color: border, drawOnChartArea: position === 'left' }
+        });
+
+        for (const plot of plots) {
+            try {
+                plot.canvas.hidden = false;
+                plot.chart = new window.Chart(plot.canvas, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: plot.series.map(({ label, color, dash, axis }) => ({
+                            label,
+                            data: [],
+                            borderColor: token(color),
+                            backgroundColor: token(color),
+                            borderDash: dash,
+                            borderWidth: 2,
+                            pointRadius: 2,
+                            yAxisID: axis || 'y'
+                        }))
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: false,
+                        locale: 'es-BO',
+                        interaction: { mode: 'index', intersect: false },
+                        scales: {
+                            x: { ticks: { color: muted, maxTicksLimit: 4, maxRotation: 0, font: { size: 12 } }, grid: { display: false } },
+                            y: axis(plot.unit, 'left'),
+                            ...(plot.rightUnit ? { dewPoint: axis(plot.rightUnit, 'right') } : {})
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { callbacks: { label: ({ dataset, parsed }) => dataset.label + '  ' + format(parsed.y) } }
+                        }
+                    }
+                });
+                plot.canvas.nextElementSibling.hidden = true;
+                updateChart(plot);
+            } catch (error) {
+                markChartUnavailable(plot);
+            }
+        }
+    }
+
+    let inFlight = false;
+    const isPaused = () => document.documentElement.dataset.updatesPaused === 'true';
+    const idle = () => document.hidden || isPaused();
+
+    async function actualizarTelemetria() {
+        if (idle() || inFlight) return;
+        inFlight = true;
+        const request = new AbortController();
+        const timeout = setTimeout(() => request.abort(), 10000);
+        try {
+            const response = await fetch("{% url 'dashboard:api_telemetria' %}", { signal: request.signal });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const sample = await response.json();
+            if (idle()) return;
+            const { estado, explicacion, timestamp } = sample;
+            if (!estado || !Array.isArray(explicacion?.factores_shap) || typeof timestamp !== 'string') {
+                throw new Error('Respuesta de telemetría incompleta');
+            }
+            updateReadings(estado, explicacion);
+            storeSample(sample);
+            setStatus('Actualizando lecturas de la simulación.');
+            plots.forEach(updateChart);
+        } catch (error) {
+            if (!idle()) setStatus('Sin conexión con la simulación. Se reintentará automáticamente.');
+        } finally {
+            clearTimeout(timeout);
+            inFlight = false;
+        }
+    }
+
+    window.addEventListener('agricontrol:updates', ({ detail }) => {
+        if (detail.paused) {
+            setStatus('Actualizaciones en pausa.');
+        } else {
+            setStatus('Consultando la simulación…');
+            actualizarTelemetria();
+        }
+    });
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) actualizarTelemetria();
+    });
+
+    setStatus(isPaused() ? 'Actualizaciones en pausa.' : 'Consultando la simulación…');
     setInterval(actualizarTelemetria, 3000);
     actualizarTelemetria();
+
+    chartLibrary.addEventListener('load', initCharts, { once: true });
+    chartLibrary.addEventListener('error', () => plots.forEach(markChartUnavailable), { once: true });
+})();
 </script>
 {% endblock %}
