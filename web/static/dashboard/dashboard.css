@@ -36,6 +36,115 @@ html.ui-shell {
     border-bottom: 1px solid var(--ui-border);
 }
 
+.ui-shell-width {
+    box-sizing: border-box;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: var(--ui-space-2);
+}
+
+.ui-demo-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: var(--ui-space-2);
+}
+
+.ui-header-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--ui-space-1);
+    padding-block: var(--ui-space-1);
+}
+
+.ui-brand {
+    font-size: 1.125rem;
+    letter-spacing: -0.025em;
+}
+
+.ui-context {
+    color: var(--ui-muted);
+    font-size: 0.8125rem;
+}
+
+.ui-context span {
+    white-space: nowrap;
+}
+
+.ui-nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.25rem;
+    padding-bottom: 0.25rem;
+}
+
+.ui-nav a, .ui-admin, .ui-demo a, .ui-skip-link {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: var(--ui-space-1);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.ui-nav a, .ui-admin {
+    color: var(--ui-muted);
+    text-decoration: none;
+}
+
+.ui-nav a[aria-current="page"], .ui-admin:hover, .ui-nav a:hover {
+    color: var(--ui-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+}
+
+.ui-nav a[aria-current="page"] {
+    text-decoration-thickness: 2px;
+}
+
+.ui-demo {
+    background-color: var(--ui-surface);
+    color: var(--ui-muted);
+    font-size: 0.875rem;
+}
+
+.ui-demo p {
+    margin: 0;
+    padding-block: var(--ui-space-1);
+}
+
+.ui-demo a {
+    color: var(--ui-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.ui-skip-link {
+    position: fixed;
+    top: var(--ui-space-1);
+    left: var(--ui-space-1);
+    z-index: 100;
+    transform: translateY(calc(-100% - 1rem));
+    background: var(--ui-bg);
+    color: var(--ui-text);
+}
+
+.ui-skip-link:focus {
+    transform: none;
+}
+
+@media (min-width: 40rem) {
+    .ui-shell-width { padding-inline: var(--ui-space-3); }
+}
+
+@media (min-width: 64rem) {
+    .ui-shell-width { padding-inline: 2rem; }
+}
+
 .ui-footer {
     color: var(--ui-muted);
     border-top: 1px solid var(--ui-border);
@@ -109,10 +218,13 @@ html.ui-shell {
     background-color: var(--ui-text);
 }
 
-.ui-shell :is(input[type="text"], input[type="password"], input[type="number"], select, textarea):focus-visible,
-.ui-action:focus-visible {
+html.ui-shell :focus-visible {
     outline: 2px solid var(--ui-focus);
     outline-offset: 3px;
+}
+
+#contenido-principal:focus-visible {
+    outline-offset: -3px;
 }
 
 .ui-action:disabled {
