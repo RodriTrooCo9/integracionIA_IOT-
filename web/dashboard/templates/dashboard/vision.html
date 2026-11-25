@@ -330,19 +330,28 @@
         </header>
 
         {% if detecciones %}
+        {% if not request.user.is_authenticated %}
+        <p class="vision-help vision-history-empty">
+            Para ver las imágenes, <a class="vision-history-action" href="{% url 'login' %}?next={% url 'dashboard:vision' %}">inicia sesión como operador</a>.
+        </p>
+        {% elif not request.user.is_active or not request.user.is_staff %}
+        <p class="vision-help vision-history-empty">Se requiere acceso de operador para ver las imágenes.</p>
+        {% endif %}
         <ul class="vision-history-list" role="list">
             {% for d in detecciones %}
             <li class="vision-history-record"{% if not d.ruta_imagen_anotada and not d.ruta_imagen_original %} data-image-missing{% endif %}>
+                {% if request.user.is_authenticated and request.user.is_active and request.user.is_staff %}
                 <div class="vision-history-media">
                     {% if d.ruta_imagen_anotada or d.ruta_imagen_original %}
                     <img src="{{ d.imagen_url }}"
-                         alt="{% if d.ruta_imagen_anotada %}Imagen anotada{% else %}Imagen original{% endif %} de la detección: {{ d.clase_detectada|default:"sin plaga" }}"
+                         alt="{% if d.ruta_imagen_anotada %}Imagen anotada{% else %}Imagen original{% endif %} de la detección: {{ d.clase_detectada|default:"sin clase registrada" }}"
                          {% if forloop.counter > 4 %}loading="lazy" decoding="async"{% endif %}>
                     {% endif %}
-                    <p class="vision-help">Imagen no disponible</p>
+                    <p class="vision-help" tabindex="-1">Imagen no disponible</p>
                 </div>
+                {% endif %}
                 <div>
-                    <h3>{{ d.clase_detectada|default:"Sin plaga" }}</h3>
+                    <h3>{{ d.clase_detectada|default:"Sin clase registrada" }}</h3>
                     <p class="vision-help">
                         <time datetime="{{ d.timestamp|date:'c' }}">{{ d.timestamp|date:"d/m/Y H:i" }}</time>
                         {% if d.simulado %} · <span class="vision-history-demo">Demostración</span>{% endif %}
@@ -361,14 +370,16 @@
                         {% elif d.severidad_porcentaje > 0 %}
                         · {{ d.severidad_porcentaje|floatformat:1 }}% daño
                         {% else %}
-                        · Estado sano
+                        · Sin insectos ni daño registrados
                         {% endif %}
                     </p>
                 </div>
-                {% if d.ruta_imagen_anotada or d.ruta_imagen_original %}
-                <a class="vision-history-action" href="{{ d.imagen_url }}">
-                    {% if d.ruta_imagen_anotada %}Ampliar imagen anotada{% else %}Ampliar imagen original{% endif %}
-                </a>
+                {% if request.user.is_authenticated and request.user.is_active and request.user.is_staff %}
+                    {% if d.ruta_imagen_anotada or d.ruta_imagen_original %}
+                    <a class="vision-history-action" href="{{ d.imagen_url }}">
+                        {% if d.ruta_imagen_anotada %}Ampliar imagen anotada{% else %}Ampliar imagen original{% endif %}
+                    </a>
+                    {% endif %}
                 {% endif %}
             </li>
             {% endfor %}
@@ -498,18 +509,31 @@
         });
 
         const history = document.querySelector('.vision-history');
+        const historyImages = [...history.querySelectorAll('img')];
 
         function showHistoryImageFallback(image) {
-            image.closest('.vision-history-record').setAttribute('data-image-missing', '');
+            const record = image.closest('.vision-history-record');
+            const linkWasFocused = document.activeElement === record.querySelector('.vision-history-action');
+            record.setAttribute('data-image-missing', '');
+            if (linkWasFocused) record.querySelector('.vision-history-media p').focus();
         }
 
         history.addEventListener('error', event => {
             if (event.target instanceof HTMLImageElement) showHistoryImageFallback(event.target);
         }, true);
 
-        for (const image of history.querySelectorAll('img')) {
+        for (const image of historyImages) {
             if (image.complete && image.currentSrc && !image.naturalWidth) showHistoryImageFallback(image);
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const visibleLazyImages = historyImages.filter(image => {
+                if (image.loading !== 'lazy') return false;
+                const bounds = image.getBoundingClientRect();
+                return bounds.top < window.innerHeight && bounds.bottom > 0;
+            });
+            for (const image of visibleLazyImages) image.loading = 'eager';
+        }, { once: true });
     })();
 </script>
 {% endblock %}
