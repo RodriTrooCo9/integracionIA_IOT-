@@ -20,6 +20,7 @@ Cinco agentes independientes de solo lectura: design, a11y, responsive, perf y c
 |P2|P2|Historial eager; coste sin medir en BD vacía|visión|09,16|Bajo|
 |V1|P2|Exceso de blur/marcos, texto pequeño, TeX literal, controles pequeños|CSS y páginas|05–13|Medio|
 |T1|P2|Tabla con scroll difícil por teclado y JSON diminuto|ensayos,PID|10,12|Bajo|
+|F1|P1|Localización española vacía ganancias number y altera valores range|PID|12|Bajo|
 |E1|Pendiente de fuente|Cifras académicas fijas difieren de agregado QA|ensayos|10:solo distinguir bloque fijo|Sin alterar cifras|
 
 ## Normalización propuesta (tokens-normalize)
@@ -45,3 +46,5 @@ Pares candidatos calculados antes de render: texto#edf5ef/superficie#111e18=15.4
 - Mantener cifras académicas sin recalcular: identificar bloque estático y registrar fuente pendiente.
 - Aliasing temporal de glass-panel a ui-panel mantiene páginas funcionando durante migración gradual; no reescribir todas las utilidades Tailwind.
 - Un propietario por archivo; A integrado antes de B–E. Revisión tras cada tarea y revisión final de rama.
+
+Hallazgo adicional del coordinador, antes de tarea12: atributos de ganancias15,934/0,1359/1,571 generan value vacío y valueAsNumber=NaN en Chrome. La corrección se limita a serializar valores numéricos HTML sin localización, manteniendo idioma y API.

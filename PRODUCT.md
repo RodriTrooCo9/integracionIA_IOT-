@@ -46,7 +46,7 @@ La propuesta preserva el nombre y los acentos verdes existentes. No hay un manua
 - `web/dashboard/views.py`, `services.py` y `models.py`: capacidades, datos y estados existentes.
 - `tests/` y `.github/workflows/ci.yml`: verificaciones actuales.
 
-No se han medido aún LCP, CLS, contraste calculado ni comportamiento visual en navegador para esta intervención. Las cifras académicas presentes en las plantillas no constituyen nuevas mediciones de este trabajo; preservar su contenido y señalar dudas sobre su procedencia sin reemplazarlas por resultados inventados.
+Las mediciones de laboratorio LCP/CLS, contraste y comprobaciones de navegador de esta intervención están en docs/design/after.md, con sus límites. Las cifras académicas presentes en las plantillas no constituyen nuevas mediciones de este trabajo; preservar su contenido y señalar dudas sobre su procedencia sin reemplazarlas por resultados inventados.
 
 ## Product Principles
 
