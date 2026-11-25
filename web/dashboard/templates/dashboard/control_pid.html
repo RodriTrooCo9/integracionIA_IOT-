@@ -83,24 +83,24 @@
         <section class="ui-panel min-w-0" aria-labelledby="titulo-ganancias">
             <h2 class="text-lg font-semibold" id="titulo-ganancias">Ganancias del PID térmico</h2>
 
-            <form class="pid-form mt-4 space-y-4" id="form-ganancias">
+            <form class="pid-form mt-4 space-y-4" id="form-ganancias" novalidate>
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <div class="min-w-0">
                         <label class="block font-medium" for="input-kp">K<sub>p</sub> proporcional</label>
                         <p class="text-sm text-slate-400" id="unidad-kp">%/°C</p>
-                        <input type="number" id="input-kp" class="mt-1 w-full" min="0" max="100" step="any" required
+                        <input type="number" id="input-kp" class="mt-1 w-full" min="0" max="100" step="0.001" required
                                value="{{ estado.kp|unlocalize }}" aria-describedby="unidad-kp">
                     </div>
                     <div class="min-w-0">
                         <label class="block font-medium" for="input-ki">K<sub>i</sub> integral</label>
                         <p class="text-sm text-slate-400" id="unidad-ki">%/(°C · s)</p>
-                        <input type="number" id="input-ki" class="mt-1 w-full" min="0" max="10" step="any" required
+                        <input type="number" id="input-ki" class="mt-1 w-full" min="0" max="10" step="0.0001" required
                                value="{{ estado.ki|unlocalize }}" aria-describedby="unidad-ki">
                     </div>
                     <div class="min-w-0">
                         <label class="block font-medium" for="input-kd">K<sub>d</sub> derivativa</label>
                         <p class="text-sm text-slate-400" id="unidad-kd">% · s/°C</p>
-                        <input type="number" id="input-kd" class="mt-1 w-full" min="0" max="1000" step="any" required
+                        <input type="number" id="input-kd" class="mt-1 w-full" min="0" max="1000" step="0.001" required
                                value="{{ estado.kd|unlocalize }}" aria-describedby="unidad-kd">
                     </div>
                 </div>
@@ -346,6 +346,13 @@
         });
         ganancias.addEventListener('submit', (evento) => {
             evento.preventDefault();
+            // El paso fija el incremento de las flechas. La API admite más decimales.
+            const campoInvalido = [kp, ki, kd].find(campo => !Number.isFinite(campo.valueAsNumber)
+                || campo.validity.rangeUnderflow || campo.validity.rangeOverflow);
+            if (campoInvalido) {
+                campoInvalido.reportValidity();
+                return;
+            }
             publicar(urlGanancias, { kp: kp.valueAsNumber, ki: ki.valueAsNumber, kd: kd.valueAsNumber }, ganancias);
         });
         botonesCalcular.forEach(boton => boton.addEventListener('click', () => calcular(boton.dataset.metodo)));
