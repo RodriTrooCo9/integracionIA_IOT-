@@ -116,8 +116,8 @@
                         <td>{{ e.tratamiento }}</td>
                         <td>{% if e.duracion_horas is not None %}{{ e.duracion_horas|floatformat:1 }} h{% else %}Sin dato{% endif %}</td>
                         <td class="text-slate-400">
-                            <time datetime="{{ e.fecha_inicio|date:'Y-m-d' }}">{{ e.fecha_inicio|date:'Y-m-d' }}</time><br>
-                            {% if e.fecha_fin %}hasta <time datetime="{{ e.fecha_fin|date:'Y-m-d' }}">{{ e.fecha_fin|date:'Y-m-d' }}</time>{% else %}Sin fecha de fin{% endif %}
+                            <time datetime="{{ e.fecha_inicio|date:'c' }}">{{ e.fecha_inicio|date:'Y-m-d H:i' }}</time><br>
+                            {% if e.fecha_fin %}hasta <time datetime="{{ e.fecha_fin|date:'c' }}">{{ e.fecha_fin|date:'Y-m-d H:i' }}</time>{% else %}Sin fecha de fin{% endif %}
                         </td>
                         <td>{% if e.metricas_resumen_json %}<code class="font-mono">{{ e.metricas_resumen_json }}</code>{% else %}Sin métricas{% endif %}</td>
                     </tr>
