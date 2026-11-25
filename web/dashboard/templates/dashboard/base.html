@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ titulo }} | Tesis IoT-PID-IA Papa</title>
+    <title>{% block title %}{{ titulo }}{% endblock %} | Tesis IoT-PID-IA Papa</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -23,7 +23,7 @@
             }
         }
     </script>
-    {% block chart_library %}<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>{% endblock %}
+    {% block chart_library %}{% endblock %}
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">
