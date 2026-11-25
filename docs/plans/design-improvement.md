@@ -10,7 +10,7 @@
 
 **Especificación:** [propuesta de diseño](../superpowers/specs/2026-11-24-design-improvement-design.md). **Contexto:** [PRODUCT.md](../../PRODUCT.md).
 
-**Estado:** pendiente de aprobación. Fases 0–1 documentales preparadas; ninguna tarea de implementación está completada. Fecha local: 24 de noviembre de 2026.
+**Estado:** aprobado explícitamente por el usuario el 24 de noviembre de 2026. Auditorías y línea base en ejecución; la implementación se registra por tarea. Fecha local: 24 de noviembre de 2026.
 
 ## Restricciones globales
 
