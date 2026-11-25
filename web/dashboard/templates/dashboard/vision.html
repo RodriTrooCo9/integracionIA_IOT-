@@ -504,8 +504,8 @@
                     ? 'Resultado de demostración. No se envía al control automático.'
                     : 'Análisis completado. Consulta el resultado.');
                 if (fileInput.files[0] === file) fileInput.value = '';
-            } catch (error) {
-                announce('error', error.name === 'AbortError'
+            } catch {
+                announce('error', controller.signal.aborted
                     ? 'No se pudo confirmar el resultado a tiempo. Consulta el historial antes de volver a enviar la imagen.'
                     : 'Se interrumpió la conexión con el servicio. Vuelve a intentarlo.');
             } finally {
