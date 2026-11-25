@@ -123,6 +123,30 @@ html.ui-shell {
     text-underline-offset: 0.2em;
 }
 
+.ui-demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+#toggle-updates {
+    min-height: 44px;
+    padding-inline: var(--ui-space-1);
+    border: 1px solid var(--ui-field-border);
+    border-radius: var(--ui-radius-control);
+    color: var(--ui-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+#toggle-updates[aria-pressed="true"] {
+    background: var(--ui-accent);
+    color: var(--ui-action-text);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
 .ui-skip-link {
     position: fixed;
     top: var(--ui-space-1);
@@ -236,6 +260,17 @@ html.ui-shell :focus-visible {
 @media (prefers-reduced-motion: no-preference) {
     .ui-action {
         transition: background-color var(--ui-motion-fast) ease-out;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ui-shell :is(.animate-pulse, .animate-ping, .animate-spin) {
+        animation: none;
+    }
+
+    html.ui-shell *, html.ui-shell *::before, html.ui-shell *::after {
+        transition-duration: 0s;
+        transition-delay: 0s;
     }
 }
 
