@@ -1,232 +1,547 @@
 {% extends "dashboard/base.html" %}
 
+{% block page_head %}
+<style>
+    .vision-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: var(--ui-space-1) var(--ui-space-3);
+    }
+
+    .vision-muted {
+        color: var(--ui-muted);
+    }
+
+    .vision-reference {
+        font-size: 0.875rem;
+        line-height: 1.5;
+    }
+
+    .vision-workspace {
+        display: grid;
+        gap: var(--ui-space-3);
+    }
+
+    .vision-workspace h2 {
+        font-size: 1.125rem;
+        font-weight: 650;
+        margin-bottom: var(--ui-space-2);
+    }
+
+    .vision-fields {
+        display: grid;
+        gap: var(--ui-space-2);
+        min-width: 0;
+    }
+
+    .vision-fields label {
+        font-weight: 600;
+    }
+
+    .vision-fields select,
+    .vision-fields input[type="file"] {
+        width: 100%;
+        min-height: 2.75rem;
+    }
+
+    .vision-fields select {
+        margin-top: var(--ui-space-1);
+    }
+
+    .vision-fields input[type="file"] {
+        display: block;
+        max-width: 100%;
+        font-size: 0.875rem;
+        cursor: pointer;
+    }
+
+    .vision-fields input[type="file"]::file-selector-button {
+        min-height: 2.75rem;
+        margin-inline-end: var(--ui-space-1);
+        padding-inline: var(--ui-space-1);
+        color: var(--ui-text);
+        background: var(--ui-bg);
+        border: 1px solid var(--ui-field-border);
+        border-radius: var(--ui-radius-control);
+        cursor: pointer;
+    }
+
+    .vision-fields input[type="file"]:hover::file-selector-button {
+        border-color: var(--ui-accent);
+    }
+
+    .vision-fields input[type="file"][aria-invalid="true"]::file-selector-button {
+        border-color: var(--ui-danger);
+    }
+
+    .vision-check {
+        display: flex;
+        width: fit-content;
+        align-items: center;
+        gap: var(--ui-space-1);
+        min-height: 2.75rem;
+        cursor: pointer;
+    }
+
+    .vision-check input {
+        flex: 0 0 auto;
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+
+    .vision-help {
+        color: var(--ui-muted);
+        font-size: 0.875rem;
+        line-height: 1.5;
+    }
+
+    .vision-feedback {
+        min-height: 1.5em;
+        font-size: 0.9375rem;
+    }
+
+    .vision-feedback[data-state="error"] {
+        color: var(--ui-danger);
+    }
+
+    .vision-result {
+        min-width: 0;
+        padding-block-start: var(--ui-space-3);
+        border-block-start: 1px solid var(--ui-border);
+    }
+
+    .vision-result-values {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--ui-space-2) var(--ui-space-3);
+        overflow-wrap: anywhere;
+    }
+
+    .vision-result-values dd {
+        font-weight: 650;
+    }
+
+    .vision-result-media {
+        display: grid;
+        place-items: center;
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: var(--ui-bg);
+        border-radius: var(--ui-radius-control);
+    }
+
+    .vision-result-media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    @media (min-width: 54rem) {
+        .vision-workspace {
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        }
+
+        .vision-result {
+            padding-block-start: 0;
+            padding-inline-start: var(--ui-space-3);
+            border-block-start: 0;
+            border-inline-start: 1px solid var(--ui-border);
+        }
+    }
+
+    .vision-history h2 {
+        font-size: 1.125rem;
+        font-weight: 650;
+    }
+
+    .vision-history-list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--ui-space-3) var(--ui-space-2);
+        margin-top: var(--ui-space-2);
+        list-style: none;
+    }
+
+    .vision-history-record {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: var(--ui-space-1);
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .vision-history-media {
+        display: grid;
+        place-items: center;
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: var(--ui-bg);
+        border-radius: var(--ui-radius-control);
+    }
+
+    .vision-history-media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .vision-history-media p {
+        padding: var(--ui-space-1);
+        text-align: center;
+    }
+
+    .vision-history-record[data-image-missing] img,
+    .vision-history-record[data-image-missing] .vision-history-action {
+        visibility: hidden;
+    }
+
+    .vision-history-record:not([data-image-missing]) .vision-history-media p {
+        display: none;
+    }
+
+    .vision-history-record h3 {
+        font-weight: 650;
+    }
+
+    .vision-history-record time {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .vision-history-demo {
+        color: var(--ui-focus);
+        font-weight: 600;
+    }
+
+    .vision-history-action {
+        display: inline-flex;
+        align-items: center;
+        justify-self: start;
+        min-height: 2.75rem;
+        color: var(--ui-accent);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .vision-history-empty {
+        margin-top: var(--ui-space-1);
+    }
+
+    @media (min-width: 40rem) {
+        .vision-history-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 48rem) {
+        .vision-history-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 64rem) {
+        .vision-history-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="space-y-6">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <header class="vision-heading">
         <div>
-            <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-                <i data-lucide="camera" class="w-7 h-7 text-emerald-400"></i>
-                Visor de Patologías y Plagas (YOLO11n + SAHI)
-            </h1>
-            <p class="text-slate-400 text-sm mt-1">
-                Inspección fitosanitaria foliar y conteo en trampas cromáticas amarillas a 3600 msnm.
-            </p>
+            <h1>Visor de patologías y plagas (YOLO11n + SAHI)</h1>
+            <p class="vision-muted mt-1">Inspección fitosanitaria foliar y conteo en trampas cromáticas amarillas a 3600 msnm.</p>
         </div>
-        <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                mAP@50: 0.884 | Latencia: 78.4 ms
-            </span>
-        </div>
-    </div>
+        <p class="vision-reference vision-muted ui-data">Referencia del modelo · mAP@50 0.884 · Latencia 78.4 ms</p>
+    </header>
 
-    <!-- Panel de Subida e Inferencia en Tiempo Real -->
-    <div class="glass-panel p-6 rounded-2xl shadow-xl border border-slate-800">
-        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-            <h2 class="text-lg font-semibold text-white flex items-center gap-2">
-                <i data-lucide="upload-cloud" class="w-5 h-5 text-indigo-400"></i>
-                Inferencia Fitosanitaria en Vivo (Cargar Imagen)
-            </h2>
-            <span class="text-xs text-slate-400 bg-slate-800 px-2.5 py-1 rounded-full">Soporta JPG, PNG, WEBP</span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
-            <!-- Formulario de Entrada -->
-            <div class="lg:col-span-5 space-y-4">
+    <section class="ui-panel vision-workspace" aria-labelledby="vision-inference-heading">
+        <div>
+            <h2 id="vision-inference-heading">Analizar una imagen</h2>
+            <form id="vision-upload" class="vision-fields" action="{% url 'dashboard:api_subir_imagen' %}" method="post" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
                 <div>
-                    <label class="block text-xs font-medium text-slate-300 mb-1">Tipo de Órgano o Trampa</label>
-                    <select id="select-origen" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
-                        <option value="HOJA_FOLLAJE">Hoja / Follaje de Papa (Tizón Tardío / Temprano)</option>
-                        <option value="TRAMPA_AMARILLA">Trampa Cromática Amarilla (Pulgones / Mosca Minadora)</option>
+                    <label for="select-origen">Origen de la imagen</label>
+                    <select id="select-origen" name="tipo_origen">
+                        <option value="HOJA_FOLLAJE">Hoja o follaje de papa</option>
+                        <option value="TRAMPA_AMARILLA">Trampa cromática amarilla</option>
                     </select>
                 </div>
-
-                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                    <div>
-                        <span class="text-sm font-medium text-slate-200 block">Slicing SAHI (Micro-objetos)</span>
-                        <span class="text-[11px] text-slate-500">Ventana deslizante 320×320 (+39.7% recall en pulgón)</span>
-                    </div>
-                    <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="check-sahi" class="sr-only peer" checked>
-                        <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                <div>
+                    <label class="vision-check" for="check-sahi">
+                        <input type="checkbox" id="check-sahi" name="usar_sahi" value="true" aria-describedby="vision-sahi-help" checked>
+                        Usar SAHI para objetos pequeños
                     </label>
+                    <p id="vision-sahi-help" class="vision-help">Ventana deslizante de 320×320 · +39.7% de recall en pulgón.</p>
                 </div>
-
                 <div>
-                    <label class="block text-xs font-medium text-slate-300 mb-1">Seleccionar Archivo Fotográfico</label>
-                    <input type="file" id="input-archivo" accept="image/*" class="w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-emerald-400 hover:file:bg-slate-700 cursor-pointer">
+                    <label for="input-archivo">Archivo de imagen</label>
+                    <p id="vision-file-help" class="vision-help">Formatos admitidos: JPEG (.jpg, .jpeg) y PNG.</p>
+                    <input type="file" id="input-archivo" name="imagen" accept=".jpg,.jpeg,.png,image/jpeg,image/png" aria-describedby="vision-file-help" required>
                 </div>
-
-                <button onclick="subirYProcesar()" id="btn-procesar" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-semibold text-sm transition-all shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2">
-                    <i data-lucide="play" class="w-4 h-4"></i>
-                    <span>Ejecutar Inferencia YOLO11n</span>
-                </button>
-            </div>
-
-            <!-- Previsualización y Resultados -->
-            <div class="lg:col-span-7 bg-slate-900/80 rounded-xl border border-slate-800 p-4 flex flex-col justify-between">
-                <div>
-                    <span class="text-xs font-mono uppercase tracking-wider text-slate-500 block mb-2">Resultado de la Detección</span>
-                    
-                    <div id="resultado-vacio" class="h-44 flex flex-col items-center justify-center text-slate-600">
-                        <i data-lucide="image" class="w-10 h-10 mb-2 stroke-1"></i>
-                        <p class="text-xs">Cargue una fotografía para visualizar las bounding boxes y diagnóstico fitopatológico.</p>
-                    </div>
-
-                    <div id="resultado-datos" class="hidden space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-slate-400 block">Diagnóstico Predicho</span>
-                                <span id="res-clase" class="text-lg font-bold text-white capitalize">--</span>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-xs text-slate-400 block">Nivel de Confianza</span>
-                                <span id="res-confianza" class="text-lg font-mono font-bold text-emerald-400">--%</span>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-3 gap-3">
-                            <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
-                                <span class="text-[10px] text-slate-400 block">Conteo Plaga</span>
-                                <span id="res-conteo" class="text-sm font-bold text-amber-400">0 ind.</span>
-                            </div>
-                            <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
-                                <span class="text-[10px] text-slate-400 block">Severidad Foliar</span>
-                                <span id="res-severidad" class="text-sm font-bold text-rose-400">0.0%</span>
-                            </div>
-                            <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
-                                <span class="text-[10px] text-slate-400 block">Tiempo Inferencia</span>
-                                <span id="res-tiempo" class="text-sm font-bold text-indigo-400">0.0 ms</span>
-                            </div>
-                        </div>
-
-                        <div class="mt-3">
-                            <span class="text-[10px] text-slate-400 block mb-1">Imagen Anotada con Bounding Boxes:</span>
-                            <div class="relative rounded-lg overflow-hidden border border-slate-800 max-h-48 flex items-center justify-center bg-black/40">
-                                <img id="res-img-anotada" src="" alt="Detección Anotada" class="max-h-48 object-contain w-full">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Galería Histórica de Detecciones -->
-    <div class="glass-panel p-6 rounded-2xl shadow-xl">
-        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-            <h2 class="text-lg font-semibold text-white flex items-center gap-2">
-                <i data-lucide="gallery-vertical" class="w-5 h-5 text-teal-400"></i>
-                Registro Histórico de Detecciones en Base de Datos
-            </h2>
-            <span class="text-xs text-slate-400">{{ detecciones|length }} eventos registrados</span>
+                <button type="submit" id="btn-procesar" class="ui-action w-full">Analizar imagen</button>
+                <p id="vision-feedback" class="ui-feedback vision-feedback" role="status" aria-atomic="true"></p>
+            </form>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
-            {% for d in detecciones %}
-            <div class="bg-slate-900/90 rounded-xl border border-slate-800 overflow-hidden hover:border-slate-700 transition-all flex flex-col">
-                <div class="h-32 bg-slate-950 flex items-center justify-center relative overflow-hidden">
-                    {% if d.ruta_imagen_anotada %}
-                    <img src="{{ d.imagen_url }}" alt="{{ d.clase_detectada }}{% if d.simulado %} (demostración){% endif %}" class="object-cover w-full h-full">
-                    {% else %}
-                    <div class="text-slate-600 flex flex-col items-center">
-                        <i data-lucide="leaf" class="w-8 h-8 mb-1"></i>
-                        <span class="text-[10px]">Sin imagen directa</span>
-                    </div>
-                    {% endif %}
-                    <span class="absolute top-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-900/90 text-slate-300 border border-slate-700">
-                        {{ d.confianza|floatformat:2 }} conf
-                    </span>
-                </div>
-
-                <div class="p-3.5 flex-1 flex flex-col justify-between space-y-2">
+        <section id="vision-result" class="vision-result" aria-labelledby="vision-result-heading">
+            <h2 id="vision-result-heading">Resultado del análisis</h2>
+            <p id="resultado-vacio" class="vision-muted">Aquí verás el diagnóstico, la confianza y la imagen anotada.</p>
+            <div id="resultado-datos" class="space-y-4" hidden>
+                <dl class="vision-result-values ui-data">
                     <div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-white capitalize">{{ d.clase_detectada|default:"Sin plaga" }}</span>
-                            {% if d.procesado_con_sahi %}
-                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-mono">SAHI</span>
-                            {% endif %}
-                        </div>
-                        <span class="text-[10px] text-slate-500 block mt-0.5">{{ d.nodo_camara_id }} • {{ d.tipo_origen }}</span>
+                        <dt class="vision-help">Diagnóstico predicho</dt>
+                        <dd id="res-clase">—</dd>
                     </div>
+                    <div>
+                        <dt class="vision-help">Confianza</dt>
+                        <dd id="res-confianza">—</dd>
+                    </div>
+                    <div>
+                        <dt class="vision-help">Conteo de plagas</dt>
+                        <dd id="res-conteo">—</dd>
+                    </div>
+                    <div>
+                        <dt class="vision-help">Severidad foliar</dt>
+                        <dd id="res-severidad">—</dd>
+                    </div>
+                    <div>
+                        <dt class="vision-help">Tiempo de inferencia</dt>
+                        <dd id="res-tiempo">—</dd>
+                    </div>
+                </dl>
+                <figure>
+                    <div class="vision-result-media">
+                        <img id="res-img-anotada" alt="Imagen del análisis con recuadros de detección" hidden>
+                        <p id="vision-result-image-missing" class="vision-help" hidden>Imagen anotada no disponible.</p>
+                    </div>
+                    <figcaption class="vision-help mt-2">Imagen anotada</figcaption>
+                </figure>
+            </div>
+        </section>
+    </section>
 
-                    <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
-                        <span class="text-slate-400">
-                            {% if d.conteo_insectos > 0 %}
-                            {{ d.conteo_insectos }} insectos
-                            {% elif d.severidad_porcentaje > 0 %}
-                            {{ d.severidad_porcentaje|floatformat:1 }}% daño
-                            {% else %}
-                            Estado Sano
-                            {% endif %}
-                        </span>
-                        <span class="font-mono text-slate-500 text-[10px]">{{ d.timestamp|date:"d/m H:i" }}</span>
-                    </div>
+    <section class="ui-panel vision-history" aria-labelledby="vision-history-heading">
+        <header class="vision-heading">
+            <h2 id="vision-history-heading">Historial de detecciones</h2>
+            {% if detecciones %}<p class="vision-help ui-data">Detecciones recientes: {{ detecciones|length }}</p>{% endif %}
+        </header>
+
+        {% if detecciones %}
+        {% if not request.user.is_authenticated %}
+        <p class="vision-help vision-history-empty">
+            Para ver las imágenes, <a class="vision-history-action" href="{% url 'login' %}?next={% url 'dashboard:vision' %}">inicia sesión como operador</a>.
+        </p>
+        {% elif not request.user.is_active or not request.user.is_staff %}
+        <p class="vision-help vision-history-empty">Se requiere acceso de operador para ver las imágenes.</p>
+        {% endif %}
+        <ul class="vision-history-list" role="list">
+            {% for d in detecciones %}
+            <li class="vision-history-record"{% if not d.ruta_imagen_anotada and not d.ruta_imagen_original %} data-image-missing{% endif %}>
+                {% if request.user.is_authenticated and request.user.is_active and request.user.is_staff %}
+                <div class="vision-history-media">
+                    {% if d.ruta_imagen_anotada or d.ruta_imagen_original %}
+                    <img src="{{ d.imagen_url }}"
+                         alt="{% if d.ruta_imagen_anotada %}Imagen anotada{% else %}Imagen original{% endif %} de la detección: {{ d.clase_detectada|default:"sin clase registrada" }}"
+                         {% if forloop.counter > 4 %}loading="lazy" decoding="async"{% endif %}>
+                    {% endif %}
+                    <p class="vision-help" tabindex="-1">Imagen no disponible</p>
                 </div>
-            </div>
-            {% empty %}
-            <div class="col-span-full py-12 text-center text-slate-500">
-                <i data-lucide="inbox" class="w-12 h-12 mx-auto mb-2 stroke-1"></i>
-                <p>No se han registrado detecciones visuales en la base de datos aún.</p>
-            </div>
+                {% endif %}
+                <div>
+                    <h3>{{ d.clase_detectada|default:"Sin clase registrada" }}</h3>
+                    <p class="vision-help">
+                        <time datetime="{{ d.timestamp|date:'c' }}">{{ d.timestamp|date:"d/m/Y H:i" }}</time>
+                        {% if d.simulado %} · <span class="vision-history-demo">Demostración</span>{% endif %}
+                    </p>
+                    <p class="vision-help">
+                        {{ d.nodo_camara_id }} ·
+                        {% if d.tipo_origen == 'HOJA_FOLLAJE' %}Hoja o follaje de papa
+                        {% elif d.tipo_origen == 'TRAMPA_AMARILLA' %}Trampa cromática amarilla
+                        {% else %}{{ d.tipo_origen }}{% endif %}
+                        {% if d.procesado_con_sahi %} · SAHI{% endif %}
+                    </p>
+                    <p class="vision-help ui-data">
+                        Confianza {{ d.confianza|floatformat:2 }}
+                        {% if d.conteo_insectos > 0 %}
+                        · {{ d.conteo_insectos }} insecto{{ d.conteo_insectos|pluralize }}
+                        {% elif d.severidad_porcentaje > 0 %}
+                        · {{ d.severidad_porcentaje|floatformat:1 }}% daño
+                        {% else %}
+                        · Sin insectos ni daño registrados
+                        {% endif %}
+                    </p>
+                </div>
+                {% if request.user.is_authenticated and request.user.is_active and request.user.is_staff %}
+                    {% if d.ruta_imagen_anotada or d.ruta_imagen_original %}
+                    <a class="vision-history-action" href="{{ d.imagen_url }}">
+                        {% if d.ruta_imagen_anotada %}Ampliar imagen anotada{% else %}Ampliar imagen original{% endif %}
+                    </a>
+                    {% endif %}
+                {% endif %}
+            </li>
             {% endfor %}
-        </div>
-    </div>
+        </ul>
+        {% else %}
+        <p class="vision-help vision-history-empty">Aún no hay detecciones registradas. Puedes seleccionar una imagen en el formulario de análisis.</p>
+        {% endif %}
+    </section>
 </div>
 {% endblock %}
 
 {% block scripts %}
 <script>
-    async function subirYProcesar() {
+    (() => {
+        const form = document.getElementById('vision-upload');
         const fileInput = document.getElementById('input-archivo');
-        if (!fileInput.files.length) {
-            alert("Por favor seleccione un archivo de imagen antes de procesar.");
-            return;
+        const button = document.getElementById('btn-procesar');
+        const feedback = document.getElementById('vision-feedback');
+        const result = document.getElementById('vision-result');
+        const emptyResult = document.getElementById('resultado-vacio');
+        const resultData = document.getElementById('resultado-datos');
+        const resultImage = document.getElementById('res-img-anotada');
+        const missingImage = document.getElementById('vision-result-image-missing');
+
+        function announce(state, message) {
+            feedback.dataset.state = state;
+            feedback.textContent = message;
         }
 
-        const btn = document.getElementById('btn-procesar');
-        btn.disabled = true;
-        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Procesando con YOLO11n...`;
-        lucide.createIcons();
+        function showImageFallback() {
+            resultImage.hidden = true;
+            missingImage.hidden = false;
+        }
 
-        const formData = new FormData();
-        formData.append("imagen", fileInput.files[0]);
-        formData.append("tipo_origen", document.getElementById('select-origen').value);
-        formData.append("usar_sahi", document.getElementById('check-sahi').checked);
-
-        try {
-            const resp = await fetch("{% url 'dashboard:api_subir_imagen' %}", {
-                method: "POST",
-                body: formData
-            });
-            const data = await resp.json();
-
-            if (data.status === "success") {
-                if (data.simulado) alert("Resultado de demostración; no se envía al control automático.");
-                document.getElementById('resultado-vacio').classList.add('hidden');
-                document.getElementById('resultado-datos').classList.remove('hidden');
-
-                document.getElementById('res-clase').innerText = data.clase_detectada;
-                document.getElementById('res-confianza').innerText = (data.confianza * 100).toFixed(1) + "%";
-                document.getElementById('res-conteo').innerText = data.conteo_insectos + " ind.";
-                document.getElementById('res-severidad').innerText = (data.severidad_porcentaje).toFixed(1) + "%";
-                document.getElementById('res-tiempo').innerText = (data.tiempo_ms).toFixed(1) + " ms";
-                
-                // Extraer nombre de archivo para servirlo
-                const partes = data.ruta_anotada.split("/");
-                const filename = partes[partes.length - 1];
-                document.getElementById('res-img-anotada').src = data.ruta_anotada;
-            } else {
-                alert("Error en la inferencia: " + data.message);
+        function failureMessage(status, data) {
+            switch (status) {
+                case 401:
+                    return 'Inicia sesión como operador y vuelve a intentarlo.';
+                case 403:
+                    return 'Se requiere acceso de operador. Comprueba tu sesión y vuelve a intentarlo.';
+                case 413:
+                    return 'La imagen supera el tamaño permitido. Selecciona un archivo más pequeño.';
+                case 503:
+                    return 'El servicio de análisis no está disponible. Vuelve a intentarlo en unos minutos.';
+                case 400:
+                    if (typeof data?.message === 'string' && data.message) {
+                        return data.message;
+                    }
             }
-        } catch (err) {
-            alert("Error de conexión durante inferencia: " + err);
-        } finally {
-            btn.disabled = false;
-            btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i><span>Ejecutar Inferencia YOLO11n</span>`;
-            lucide.createIcons();
+            return 'No se pudo analizar la imagen. Vuelve a intentarlo.';
         }
-    }
+
+        function renderResult(data) {
+            document.getElementById('res-clase').textContent = data.clase_detectada;
+            document.getElementById('res-confianza').textContent = (data.confianza * 100).toFixed(1) + '%';
+            document.getElementById('res-conteo').textContent = data.conteo_insectos + ' ind.';
+            document.getElementById('res-severidad').textContent = data.severidad_porcentaje.toFixed(1) + '%';
+            document.getElementById('res-tiempo').textContent = data.tiempo_ms.toFixed(1) + ' ms';
+
+            if (data.ruta_anotada) {
+                missingImage.hidden = true;
+                resultImage.hidden = false;
+                resultImage.src = data.ruta_anotada;
+            } else {
+                showImageFallback();
+            }
+            emptyResult.hidden = true;
+            resultData.hidden = false;
+        }
+
+        resultImage.addEventListener('error', showImageFallback);
+        fileInput.addEventListener('change', () => {
+            if (fileInput.hasAttribute('aria-invalid')) {
+                fileInput.removeAttribute('aria-invalid');
+                announce('', '');
+            }
+        });
+
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (button.disabled) return;
+
+            emptyResult.hidden = false;
+            resultData.hidden = true;
+            const file = fileInput.files[0];
+            if (!file) {
+                fileInput.setAttribute('aria-invalid', 'true');
+                fileInput.focus();
+                announce('error', 'Selecciona un archivo de imagen para empezar.');
+                return;
+            }
+
+            const focusWasOnButton = document.activeElement === button;
+            button.disabled = true;
+            result.setAttribute('aria-busy', 'true');
+            announce('busy', 'Procesando la imagen…');
+            const controller = new AbortController();
+            const deadline = setTimeout(() => controller.abort(), 120000);
+
+            try {
+                const formData = new FormData();
+                formData.append('imagen', file);
+                formData.append('tipo_origen', document.getElementById('select-origen').value);
+                formData.append('usar_sahi', document.getElementById('check-sahi').checked);
+
+                const response = await fetch(form.action, {method: 'POST', body: formData, signal: controller.signal});
+                const data = await response.json().catch(error => {
+                    if (controller.signal.aborted) throw error;
+                    return null;
+                });
+                if (!response.ok || data?.status !== 'success') {
+                    announce('error', failureMessage(response.status, data));
+                    return;
+                }
+                if (![data.confianza, data.conteo_insectos, data.severidad_porcentaje, data.tiempo_ms].every(Number.isFinite)) {
+                    announce('error', 'El servicio devolvió un resultado incompleto. Vuelve a intentarlo.');
+                    return;
+                }
+
+                renderResult(data);
+                announce('success', data.simulado
+                    ? 'Resultado de demostración. No se envía al control automático.'
+                    : 'Análisis completado. Consulta el resultado.');
+                if (fileInput.files[0] === file) fileInput.value = '';
+            } catch {
+                announce('error', controller.signal.aborted
+                    ? 'No se pudo confirmar el resultado a tiempo. Consulta el historial antes de volver a enviar la imagen.'
+                    : 'Se interrumpió la conexión con el servicio. Vuelve a intentarlo.');
+            } finally {
+                clearTimeout(deadline);
+                result.removeAttribute('aria-busy');
+                button.disabled = false;
+                if (focusWasOnButton && document.activeElement === document.body) button.focus();
+            }
+        });
+
+        const history = document.querySelector('.vision-history');
+        const historyImages = [...history.querySelectorAll('img')];
+
+        function showHistoryImageFallback(image) {
+            const record = image.closest('.vision-history-record');
+            const linkWasFocused = document.activeElement === record.querySelector('.vision-history-action');
+            record.setAttribute('data-image-missing', '');
+            if (linkWasFocused) record.querySelector('.vision-history-media p').focus();
+        }
+
+        history.addEventListener('error', event => {
+            if (event.target instanceof HTMLImageElement) showHistoryImageFallback(event.target);
+        }, true);
+
+        for (const image of historyImages) {
+            if (image.complete && image.currentSrc && !image.naturalWidth) showHistoryImageFallback(image);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const visibleLazyImages = historyImages.filter(image => {
+                if (image.loading !== 'lazy') return false;
+                const bounds = image.getBoundingClientRect();
+                return bounds.top < window.innerHeight && bounds.bottom > 0;
+            });
+            for (const image of visibleLazyImages) image.loading = 'eager';
+        }, { once: true });
+    })();
 </script>
 {% endblock %}

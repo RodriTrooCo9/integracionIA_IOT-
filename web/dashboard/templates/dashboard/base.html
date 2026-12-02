@@ -1,13 +1,14 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="es" class="h-full bg-slate-950 text-slate-100">
+<html lang="es" class="h-full ui-shell" data-updates-paused="false">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ titulo }} | Tesis IoT-PID-IA Papa</title>
+    <title>{% block title %}{{ titulo }}{% endblock %} | Tesis IoT-PID-IA Papa</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
+        if (window.tailwind) window.tailwind.config = {
             theme: {
                 extend: {
                     colors: {
@@ -22,89 +23,85 @@
             }
         }
     </script>
-    <!-- Chart.js CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {% block chart_library %}{% endblock %}
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(51, 65, 85, 0.6);
-        }
-    </style>
+    <link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">
+    {% block page_head %}{% endblock %}
 </head>
-<body class="h-full flex flex-col font-sans antialiased">
-    <!-- Navbar Superior -->
-    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                    <i data-lucide="sprout" class="w-6 h-6 text-white"></i>
-                </div>
+<body class="h-full flex flex-col antialiased">
+    <a class="ui-skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <header class="ui-header">
+        <div class="ui-shell-width">
+            <div class="ui-header-row">
                 <div>
-                    <span class="font-bold text-lg text-white tracking-tight">AgriControl IoT–IA</span>
-                    <span class="hidden sm:inline-block text-xs px-2 py-0.5 ml-2 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Papa • La Paz 3600m</span>
+                    <strong class="ui-brand">AgriControl IoT–IA</strong>
+                    <div class="ui-context">Papa · La Paz 3600m · <span id="reloj-vivo">--:--:--</span></div>
                 </div>
+                <a class="ui-admin" href="/admin/" target="_blank" rel="noopener" title="Administración Django (nueva pestaña)">Administración</a>
             </div>
-
-            <nav class="hidden md:flex items-center gap-1">
-                <a href="{% url 'dashboard:index' %}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-slate-800 hover:text-white {% if request.resolver_match.url_name == 'index' %}bg-slate-800 text-emerald-400{% else %}text-slate-400{% endif %}">
-                    <i data-lucide="layout-dashboard" class="w-4 h-4 inline mr-1"></i> En Vivo
-                </a>
-                <a href="{% url 'dashboard:control_pid' %}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-slate-800 hover:text-white {% if request.resolver_match.url_name == 'control_pid' %}bg-slate-800 text-emerald-400{% else %}text-slate-400{% endif %}">
-                    <i data-lucide="sliders" class="w-4 h-4 inline mr-1"></i> Control PID
-                </a>
-                <a href="{% url 'dashboard:vision' %}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-slate-800 hover:text-white {% if request.resolver_match.url_name == 'vision' %}bg-slate-800 text-emerald-400{% else %}text-slate-400{% endif %}">
-                    <i data-lucide="camera" class="w-4 h-4 inline mr-1"></i> Visión YOLO
-                </a>
-                <a href="{% url 'dashboard:gemelo_digital' %}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-slate-800 hover:text-white {% if request.resolver_match.url_name == 'gemelo_digital' %}bg-slate-800 text-emerald-400{% else %}text-slate-400{% endif %}">
-                    <i data-lucide="box" class="w-4 h-4 inline mr-1"></i> Gemelo Digital
-                </a>
-                <a href="{% url 'dashboard:experimentos' %}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-slate-800 hover:text-white {% if request.resolver_match.url_name == 'experimentos' %}bg-slate-800 text-emerald-400{% else %}text-slate-400{% endif %}">
-                    <i data-lucide="flask-conical" class="w-4 h-4 inline mr-1"></i> Ensayos E1-E8
-                </a>
+            <nav class="ui-nav" aria-label="Navegación principal">
+                <a href="{% url 'dashboard:index' %}"{% if request.resolver_match.url_name == 'index' %} aria-current="page"{% endif %}>Panel</a>
+                <a href="{% url 'dashboard:control_pid' %}"{% if request.resolver_match.url_name == 'control_pid' %} aria-current="page"{% endif %}>Control PID</a>
+                <a href="{% url 'dashboard:vision' %}"{% if request.resolver_match.url_name == 'vision' %} aria-current="page"{% endif %}>Visión YOLO</a>
+                <a href="{% url 'dashboard:gemelo_digital' %}"{% if request.resolver_match.url_name == 'gemelo_digital' %} aria-current="page"{% endif %}>Gemelo Digital</a>
+                <a href="{% url 'dashboard:experimentos' %}"{% if request.resolver_match.url_name == 'experimentos' %} aria-current="page"{% endif %}>Ensayos E1–E8</a>
             </nav>
-
-            <div class="flex items-center gap-3">
-                <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 text-xs">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span class="text-slate-300 font-mono" id="reloj-vivo">--:--:--</span>
-                </div>
-                <a href="/admin/" target="_blank" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors" title="Django Admin Backoffice">
-                    <i data-lucide="shield" class="w-4 h-4"></i>
-                </a>
-            </div>
         </div>
     </header>
 
-    <div class="text-center text-sm py-2 bg-amber-950 text-amber-200">
-        Panel de demostración: las gráficas muestran un gemelo simulado.
-        {% if not request.user.is_authenticated %}<a href="/accounts/login/" class="underline">Iniciar sesión de operador</a>{% endif %}
+    <div class="ui-demo">
+        <div class="ui-shell-width ui-demo-row">
+            <p>Panel de demostración: las gráficas muestran un gemelo simulado.</p>
+            <div class="ui-demo-actions">
+                <button type="button" id="toggle-updates" aria-pressed="false" hidden>Pausa de datos</button>
+                {% if not request.user.is_authenticated %}<a href="/accounts/login/"{% if request.resolver_match.url_name == 'login' %} aria-current="page"{% endif %}>Iniciar sesión de operador</a>{% endif %}
+            </div>
+        </div>
     </div>
-    <!-- Contenido Principal -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main id="contenido-principal" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {% block content %}{% endblock %}
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-900 bg-slate-950 py-4 text-center text-xs text-slate-500">
+    <footer class="ui-footer py-4 text-center text-xs">
         <p>Prototipo de Tesis: Sistema Integrado IoT–PID–IA para la Regulación Microclimática y Detección de Plagas en Papa • La Paz, Bolivia</p>
     </footer>
 
     <script>
-        lucide.createIcons();
-        function actualizarReloj() {
-            const ahora = new Date();
-            document.getElementById('reloj-vivo').innerText = ahora.toLocaleTimeString();
-        }
-        setInterval(actualizarReloj, 1000);
-        actualizarReloj();
+        (() => {
+            const root = document.documentElement;
+            const toggle = document.getElementById('toggle-updates');
+            const clock = document.getElementById('reloj-vivo');
+            const format = new Intl.DateTimeFormat('es-BO', {
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+            });
+            let timer;
+
+            function syncClock() {
+                clearInterval(timer);
+                if (root.dataset.updatesPaused === 'true' || document.hidden) return;
+                const tick = () => { clock.textContent = format.format(new Date()); };
+                tick();
+                timer = setInterval(tick, 1000);
+            }
+
+            toggle.addEventListener('click', () => {
+                const paused = root.dataset.updatesPaused !== 'true';
+                root.dataset.updatesPaused = String(paused);
+                toggle.setAttribute('aria-pressed', String(paused));
+                syncClock();
+                window.dispatchEvent(new CustomEvent('agricontrol:updates', { detail: { paused } }));
+            });
+            document.addEventListener('visibilitychange', syncClock);
+            toggle.hidden = false;
+            syncClock();
+        })();
     </script>
     <script>
         const originalFetch = window.fetch.bind(window);
         window.fetch = (input, options = {}) => {
-            const url = new URL(typeof input === 'string' ? input : input.url, location.href);
+            const url = new URL(input.url ?? input, location.href);
             const method = (options.method || (input && input.method) || 'GET').toUpperCase();
             if (url.origin === location.origin && !['GET', 'HEAD', 'OPTIONS'].includes(method)) {
                 const csrf = document.cookie.split('; ').find(v => v.startsWith('csrftoken='));
@@ -115,6 +112,12 @@
             return originalFetch(input, options);
         };
     </script>
+    <script>
+        // Visión vuelve a pintar iconos al enviar imágenes, incluso si el CDN falla.
+        window.lucide ??= { createIcons() {} };
+        window.lucide.createIcons();
+    </script>
     {% block scripts %}{% endblock %}
+    {% block page_scripts %}{% endblock %}
 </body>
 </html>
