@@ -105,3 +105,15 @@ backups/
 *.tar.gz
 
 thesis/capitulos/*.
+
+# Skill local de apoyo a la tesis (no se publica)
+/.agents/skills/revisar-tesis-investigativa/
+
+# Skill local de formato APA 7 USB
+/.agents/skills/aplicar-apa7-usb/
+
+# Skill local de redacción académica (no se publica)
+/.agents/skills/redaccion-academica-natural/
+
+# Skill local de coherencia verbal investigativa (no se publica)
+/.agents/skills/redaccion-tesis-investigacion/

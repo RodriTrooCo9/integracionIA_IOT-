@@ -1,0 +1,281 @@
+[
+  {
+    "id": "agrios2005",
+    "cita": "Agrios (2005)",
+    "referencia": "Agrios, G. N. (2005). *Plant pathology* (5.ª ed.). Elsevier Academic Press. https://doi.org/10.1016/C2009-0-02037-6",
+    "urls": [
+      "https://doi.org/10.1016/C2009-0-02037-6",
+      "https://www.sciencedirect.com/book/monograph/9780120445653/plant-pathology"
+    ],
+    "evidencia": "Editor Elsevier confirma quinta edición 2005, ISBN 9780120445653; índice y descripción. No se cotejaron páginas interiores para parámetros específicos.",
+    "estado": "identidad primaria confirmada; contenido parcial",
+    "usada": true
+  },
+  {
+    "id": "akyon2022",
+    "cita": "Akyon et al. (2022)",
+    "referencia": "Akyon, F. C., Altinuc, S. O., & Temizel, A. (2022). Slicing aided hyper inference and fine-tuning for small object detection. En *2022 IEEE International Conference on Image Processing (ICIP)* (pp. 966–970). IEEE. https://doi.org/10.1109/ICIP46576.2022.9897990",
+    "urls": [
+      "https://doi.org/10.1109/ICIP46576.2022.9897990",
+      "https://arxiv.org/abs/2202.06934"
+    ],
+    "evidencia": "Original de autores arXiv 2202.06934 confirma título, autores y DOI ICIP. SAHI aborda objetos pequeños; sus resultados aéreos no prueban aumento de recall en insectos locales.",
+    "estado": "primaria consultada",
+    "usada": true
+  },
+  {
+    "id": "allen1998",
+    "cita": "Allen et al. (1998)",
+    "referencia": "Allen, R. G., Pereira, L. S., Raes, D., & Smith, M. (1998). *Crop evapotranspiration: Guidelines for computing crop water requirements* (FAO Irrigation and Drainage Paper No. 56). Food and Agriculture Organization of the United Nations. https://www.fao.org/4/x0490e/x0490e00.htm",
+    "urls": [
+      "https://www.fao.org/4/x0490e/x0490e00.htm"
+    ],
+    "evidencia": "FAO confirma cuatro autores, Roma 1998, documento 56; capítulos de humedad, presión y evapotranspiración. No es validación de consignas de un cultivar local.",
+    "estado": "primaria consultada",
+    "usada": true
+  },
+  {
+    "id": "ayaz2019",
+    "cita": "Ayaz et al. (2019)",
+    "referencia": "Ayaz, M., Ammad-Uddin, M., Sharif, Z., Mansour, A., & Aggoune, E.-H. M. (2019). Internet-of-Things (IoT)-based smart agriculture: Toward making the fields talk. *IEEE Access*, *7*, 129551–129583. https://doi.org/10.1109/ACCESS.2019.2932609",
+    "urls": [
+      "https://doi.org/10.1109/ACCESS.2019.2932609",
+      "https://researchportal.ip-paris.fr/en/publications/internet-of-things-iot-based-smart-agriculture-toward-making-the-/"
+    ],
+    "evidencia": "Repositorio de autores del Institut Polytechnique de Paris confirma artículo IEEE Access 7, 129551–129583. Revisión de sensores y comunicaciones; no ensayo boliviano.",
+    "estado": "primaria institucional consultada",
+    "usada": true
+  },
+  {
+    "id": "devaux2020",
+    "cita": "Devaux et al. (2020)",
+    "referencia": "Devaux, A., Goffart, J.-P., Petsakos, A., Kromann, P., Gatto, M., Okello, J. J., Suarez, V., & Hareau, G. (2020). Global food security, contributions from sustainable potato agri-food systems. En H. Campos & O. Ortiz (Eds.), *The potato crop: Its agricultural, nutritional and social contribution to humankind* (pp. 3–35). Springer. https://doi.org/10.1007/978-3-030-28683-5_1",
+    "urls": [
+      "https://doi.org/10.1007/978-3-030-28683-5_1",
+      "https://link.springer.com/chapter/10.1007/978-3-030-28683-5_1"
+    ],
+    "evidencia": "Capítulo abierto Springer, pp. 3–35, ocho autores. Fundamenta sostenibilidad y seguridad alimentaria; no diagnóstico del recinto.",
+    "estado": "primaria consultada",
+    "usada": true
+  },
+  {
+    "id": "espressif2026",
+    "cita": "Espressif Systems (2026)",
+    "referencia": "Espressif Systems. (2026). *ESP32 series datasheet* (Versión 5.3). https://documentation.espressif.com/esp32_datasheet_en.pdf",
+    "urls": [
+      "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+    ],
+    "evidencia": "PDF oficial actual versión 5.3: historial p. 70 indica julio de 2026; copyright 2026 p. 78. Historial p. 71 registra v4.3, julio de 2023; esa edición completa no se recuperó. Especificaciones del fabricante, no medidas del montaje.",
+    "estado": "primaria consultada; edición actual corregida",
+    "usada": true
+  },
+  {
+    "id": "cpe2009",
+    "cita": "Estado Plurinacional de Bolivia (2009)",
+    "referencia": "Estado Plurinacional de Bolivia. (2009). *Constitución Política del Estado Plurinacional de Bolivia*. Gaceta Oficial del Estado Plurinacional de Bolivia. https://www.gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/154183",
+    "urls": [
+      "https://www.gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/154183"
+    ],
+    "evidencia": "Texto de Gaceta: artículos 103.I–III y 407.1/4, investigación, TIC, seguridad alimentaria y protección agropecuaria. No prescribe PID/YOLO ni acredita aprobación. Consolidación integral no auditada.",
+    "estado": "existencia y artículos primarios confirmados; consolidación no auditada",
+    "usada": true
+  },
+  {
+    "id": "ley1642011",
+    "cita": "Estado Plurinacional de Bolivia (2011)",
+    "referencia": "Estado Plurinacional de Bolivia. (2011). *Ley N.º 164, de 8 de agosto de 2011, Ley General de Telecomunicaciones, Tecnologías de Información y Comunicación, y del Servicio Postal*. Gaceta Oficial del Estado Plurinacional de Bolivia. https://www.sea.gob.bo/digesto/CompendioII/H/49_L_164.pdf",
+    "urls": [
+      "https://www.sea.gob.bo/digesto/CompendioII/H/49_L_164.pdf"
+    ],
+    "evidencia": "Registro Gaceta 139394 y texto oficial SEA de 39 páginas. Artículo 72.III.4, p. 29: TIC productivas. Artículo 56: redes públicas/proveedores; no trasladar automáticamente a LAN de laboratorio. Consolidación no auditada.",
+    "estado": "existencia y artículos primarios confirmados; consolidación no auditada",
+    "usada": true
+  },
+  {
+    "id": "ley8302016",
+    "cita": "Estado Plurinacional de Bolivia (2016)",
+    "referencia": "Estado Plurinacional de Bolivia. (2016). *Ley N.º 830, de 6 de septiembre de 2016, Ley de Sanidad Agropecuaria e Inocuidad Alimentaria*. Gaceta Oficial del Estado Plurinacional de Bolivia. https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/153936",
+    "urls": [
+      "https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/153936"
+    ],
+    "evidencia": "Gaceta 153936, 06/09/2016. Artículos 1, 3, 8 y 11.I: marco sanitario, ámbito, SENASAG y sanidad vegetal. No sustituye diagnóstico/autorización competente. Consolidación y tasas actuales no auditadas.",
+    "estado": "existencia y artículos primarios confirmados; consolidación no auditada",
+    "usada": true
+  },
+  {
+    "id": "huang2024",
+    "cita": "Huang et al. (2024)",
+    "referencia": "Huang, S., Xiang, H., Leng, C., Dai, T., & He, G. (2024). Intelligent regulation of temperature and humidity in vegetable greenhouses based on Single Neuron PID algorithm. *Electronics*, *13*(11), 2083. https://doi.org/10.3390/electronics13112083",
+    "urls": [
+      "https://doi.org/10.3390/electronics13112083",
+      "https://www.mdpi.com/2079-9292/13/11/2083"
+    ],
+    "evidencia": "MDPI confirma autores, Electronics 13(11), 2083 y SNPID. Resumen informa RMSE térmico 0.734 frente a 1.594 en sus condiciones. No extrapolar a papa/altura local ni comparar RMSE y mAP.",
+    "estado": "primaria consultada",
+    "usada": true
+  },
+  {
+    "id": "hurlbert1984",
+    "cita": "Hurlbert (1984)",
+    "referencia": "Hurlbert, S. H. (1984). Pseudoreplication and the design of ecological field experiments. *Ecological Monographs, 54*(2), 187–211. https://doi.org/10.2307/1942661",
+    "urls": [
+      "https://esajournals.onlinelibrary.wiley.com/doi/10.2307/1942661"
+    ],
+    "evidencia": "EditorialESA/Wiley: autor,título,año1984,vol54n2,pp187–211 y resumen primario que define pseudorreplicación por ausencia de replicación de tratamiento o falta de independencia. Se aplica al distinguir cuatro plantas, lecturas y unidad de asignación, no para atribuir potencia o causalidad al diseño local.",
+    "estado": "resumen primario y metadatos editoriales consultados",
+    "usada": true
+  },
+  {
+    "id": "iniafsf",
+    "cita": "Instituto Nacional de Innovación Agropecuaria y Forestal (s. f.)",
+    "referencia": "Instituto Nacional de Innovación Agropecuaria y Forestal. (s. f.). *Oferentes de semillas y material vegetal: Departamental La Paz*. Recuperado el 1 de diciembre de 2026, de https://lapaz.iniaf.gob.bo/lista/",
+    "urls": [
+      "https://lapaz.iniaf.gob.bo/lista/"
+    ],
+    "evidencia": "Listado institucional indexado: oferta Huaycha, Marcela, Jatun Puka y Desirée. No acredita ranking de variedades más comunes, rendimiento ni resistencia. Recurso dinámico, consulta 01/12/2026.",
+    "estado": "primaria indexada consultada; web dinámica",
+    "usada": true
+  },
+  {
+    "id": "liwu2024",
+    "cita": "Li, Wu et al. (2024)",
+    "referencia": "Li, J., Wu, J., Liu, R., Shu, G., Liu, X., Zhu, K., Wang, C., & Zhu, T. (2024). Potato late blight leaf detection in complex environments. *Scientific Reports*, *14*, 31046. https://doi.org/10.1038/s41598-024-82272-3",
+    "urls": [
+      "https://doi.org/10.1038/s41598-024-82272-3",
+      "https://www.nature.com/articles/s41598-024-82272-3",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11681068/"
+    ],
+    "evidencia": "Editor Nature: 28/12/2024, Scientific Reports 14, artículo 31046, DOI 82272-3; corrige 30519 y Wang, C. Describe AP 77.65% y mejora 3.22% en su tarea. No mide severidad ni acredita desempeño local. La raíz recuperó el original completo en PMC11681068: métodosShuffleNetV2/atencióncoordenadas/BiFPN y parámetros7,02a3,87M,FLOPs15,94a8,4G. No se transfieren cifras al montaje local.",
+    "estado": "primaria indexada consultada; metadatos corregidos",
+    "usada": true
+  },
+  {
+    "id": "mohanty2016",
+    "cita": "Mohanty et al. (2016)",
+    "referencia": "Mohanty, S. P., Hughes, D. P., & Salathé, M. (2016). Using deep learning for image-based plant disease detection. *Frontiers in Plant Science*, *7*, Article 1419. https://doi.org/10.3389/fpls.2016.01419",
+    "urls": [
+      "https://doi.org/10.3389/fpls.2016.01419",
+      "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.01419/full"
+    ],
+    "evidencia": "Original Frontiers, artículo 1419, reconocimiento de enfermedades en imágenes. Exactitud de PlantVillage no es validación local; distinguir dominio controlado y generalización.",
+    "estado": "primaria consultada",
+    "usada": true
+  },
+  {
+    "id": "oasis2014",
+    "cita": "OASIS (2014)",
+    "referencia": "OASIS. (2014). *MQTT Version 3.1.1* [OASIS Standard]. https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html",
+    "urls": [
+      "https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html"
+    ],
+    "evidencia": "OASIS Standard, 29/10/2014: pub/sub sobre TCP y QoS 0/1/2; QoS 1 admite duplicados. No garantiza disponibilidad ni mide latencia por sí mismo.",
+    "estado": "primaria consultada",
+    "usada": true
+  },
+  {
+    "id": "padilla2020",
+    "cita": "Padilla et al. (2020)",
+    "referencia": "Padilla, R., Netto, S. L., & da Silva, E. A. B. (2020). A survey on performance metrics for object-detection algorithms. En *2020 International Conference on Systems, Signals and Image Processing (IWSSIP)* (pp. 237–242). IEEE. https://doi.org/10.1109/IWSSIP48289.2020.9145130",
+    "urls": [
+      "https://doi.org/10.1109/IWSSIP48289.2020.9145130",
+      "https://www02.smt.ufrj.br/~sergioln/papers/IC70.pdf"
+    ],
+    "evidencia": "Original IEEE y PDF de autores UFRJ confirman autoría, DOI y variantes de AP. Sustenta distinguir accuracy, mAP50 y mAP50–95.",
+    "estado": "primaria consultada",
+    "usada": true
+  },
+  {
+    "id": "ley13331992",
+    "cita": "República de Bolivia (1992)",
+    "referencia": "República de Bolivia. (1992). *Ley N.º 1333, de 27 de abril de 1992, Ley del Medio Ambiente*. Gaceta Oficial de Bolivia. https://www.gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/21921",
+    "urls": [
+      "https://www.gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/21921"
+    ],
+    "evidencia": "Gaceta 21921, 27/04/1992: artículos 1, 36–39 y 43 sobre ambiente, agua, vertidos y suelo. No prueba ahorro ni determina trámite concreto. Texto original, no consolidación auditada.",
+    "estado": "existencia y artículos primarios confirmados; consolidación no auditada",
+    "usada": true
+  },
+  {
+    "id": "sensirion2022",
+    "cita": "Sensirion (2022)",
+    "referencia": "Sensirion. (2022). *Datasheet SHT3x-DIS: Humidity and temperature sensor* (Version 7). https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf",
+    "urls": [
+      "https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf"
+    ],
+    "evidencia": "PDF oficial, diciembre 2022, v7. Tablas 1–2 p. 2: SHT31 típico ±2% HR y ±0.2 °C entre 0–90 °C, sujeto a condiciones. Portada ±1.5% HR/±0.1 °C corresponde SHT35. No sustituye contraste local.",
+    "estado": "primaria consultada",
+    "usada": true
+  },
+  {
+    "id": "singh2020",
+    "cita": "Singh et al. (2020)",
+    "referencia": "Singh, D., Jain, N., Jain, P., Kayal, P., Kumawat, S., & Batra, N. (2020). PlantDoc: A dataset for visual plant disease detection. En *Proceedings of the 7th ACM IKDD CoDS and 25th COMAD* (pp. 249–253). ACM. https://doi.org/10.1145/3371158.3371196",
+    "urls": [
+      "https://doi.org/10.1145/3371158.3371196",
+      "https://arxiv.org/abs/1911.10317"
+    ],
+    "evidencia": "Original de autores 2019 y DOI proceedings 2020: PlantDoc global tiene 2598 imágenes, 13 especies y hasta 17 enfermedades. La submuestra local de 219 imágenes de papa no es el total original.",
+    "estado": "primaria consultada",
+    "usada": true
+  },
+  {
+    "id": "skogestad2003",
+    "cita": "Skogestad (2003)",
+    "referencia": "Skogestad, S. (2003). Simple analytic rules for model reduction and PID controller tuning. *Journal of Process Control*, *13*(4), 291–309. https://doi.org/10.1016/S0959-1524(02)00062-8",
+    "urls": [
+      "https://doi.org/10.1016/S0959-1524(02)00062-8",
+      "https://skoge.folk.ntnu.no/publications/2003/tuningPID/README.html"
+    ],
+    "evidencia": "Página académica del autor NTNU y artículo JPC 13, 291–309: reglas SIMC y modelos con retardo; enlaza erratas. No identifica una planta física sin datos de ensayo.",
+    "estado": "primaria de autor consultada",
+    "usada": true
+  },
+  {
+    "id": "struik2007",
+    "cita": "Struik (2007)",
+    "referencia": "Struik, P. C. (2007). Responses of the potato plant to temperature. En D. Vreugdenhil, J. Bradshaw, C. Gebhardt, F. Govers, D. K. L. MacKerron, M. A. Taylor, & H. A. Ross (Eds.), *Potato biology and biotechnology: Advances and perspectives* (pp. 367–393). Elsevier. https://doi.org/10.1016/B978-044451018-1/50060-9",
+    "urls": [
+      "https://doi.org/10.1016/B978-044451018-1/50060-9",
+      "https://www.sciencedirect.com/book/edited-volume/9780444510181/potato-biology-and-biotechnology"
+    ],
+    "evidencia": "Índice editorial Elsevier: capítulo 18, autor Paul C. Struik, pp. 367–393. Acceso directo 403; no se cotejaron rangos interiores. No atribuir consignas locales exactas.",
+    "estado": "identidad editorial confirmada; contenido parcial",
+    "usada": true
+  },
+  {
+    "id": "ultralytics2026",
+    "cita": "Ultralytics (2026)",
+    "referencia": "Ultralytics. (2026). *Ultralytics YOLO26: End-to-end NMS-free object detection documentation*. https://docs.ultralytics.com/models/yolo26/",
+    "urls": [
+      "https://docs.ultralytics.com/models/yolo26/"
+    ],
+    "evidencia": "Documentación oficial consultada 01/12/2026: NMS-free opcional con nms=False; ruta one-to-many predeterminada usa NMS. No extrapolar benchmarks COCO al piloto; documento mutable.",
+    "estado": "primaria consultada; documento dinámico",
+    "usada": true
+  },
+  {
+    "id": "vargas2023",
+    "cita": "Vargas Saravia y Machicao Terrazas (2023)",
+    "referencia": "Vargas Saravia, I. R., & Machicao Terrazas, L. F. (2023). Aplicación web para la identificación y monitoreo de plagas (complejo gorgojo y complejo polillas) en el cultivo de la papa. *Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales, 10*(1), 44–54. https://doi.org/10.53287/pqyj8962ae54v",
+    "urls": [
+      "https://riiarn.umsa.bo/index.php/RIIARn/article/view/259",
+      "https://doi.org/10.53287/pqyj8962ae54v",
+      "https://api.crossref.org/works/10.53287/pqyj8962ae54v"
+    ],
+    "evidencia": "Página primaria UMSA: autores, volumen 10(1), DOI; resumen de MIPapa/ArcGIS y altiplano. Registro Crossref recuperado confirma páginas 44–54 y fecha 30/04/2023 frente a 01/05/2023 del editor; año coincidente. PDF no recuperado. Contraejemplo a ausencia universal, no integración IoT–PID–IA.",
+    "estado": "registro editorial, resumen y metadatos DOI consultados; PDF no recuperado",
+    "usada": true
+  },
+  {
+    "id": "wardihani2024",
+    "cita": "Wardihani et al. (2024)",
+    "referencia": "Wardihani, E. D., Sari, E. U., Helmy, Nugroho, A. S., Badruzzaman, Y., Nursyahid, A., Setyawan, T. A., & Nugraha, M. F. I. (2024). Monitoring and controlling of IoT-based greenhouse parameters with the MQTT protocol. *Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 13*(1), 38–43. https://doi.org/10.22146/jnteti.v13i1.8564",
+    "urls": [
+      "https://journal.ugm.ac.id/v3/JNTETI/article/view/8564",
+      "https://doi.org/10.22146/jnteti.v13i1.8564"
+    ],
+    "evidencia": "Página editorial primaria abierta01/12/2026: ocho autores, publicación19/02/2024,vol13n1,pp38–43. Resumen confirma sensores/actuaciónMQTT y resultados medios10,6% pérdida,1,9s gateway-servidor y7,1s servidor-gateway. No se traslada su desempeño al montaje local.",
+    "estado": "primaria consultada",
+    "usada": true
+  }
+]

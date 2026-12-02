@@ -1,0 +1,48 @@
+- generic [ref=e1]:
+  - generic [ref=e3]: Cargando
+  - main [ref=e6]:
+    - main [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e804]:
+          - paragraph [ref=e827]: "Nota: En caso de ser de elaboración propia, no es necesario aclarar la fuente, sólo se describe la fuente cuando es extraído de otro autor."
+          - list [ref=e863]:
+            - listitem [ref=e864]:
+              - paragraph [ref=e865]: Puede ser de elaboración propia o material extraído de fuentes verificables.
+            - listitem [ref=e866]:
+              - paragraph [ref=e867]: "Su configuración comprende: número, título, imagen, leyenda (para gráficos estadísticos) y nota según corresponda."
+          - paragraph [ref=e874]: "Nota importante: Las figuras en las que se presenta diagramas de sectores o cualquier herramienta estadística, usada específicamente en tesis debe ser legible y contener toda la información para la interpretación del lector."
+          - paragraph [ref=e881]: "Ejemplo ilustrativo:"
+          - paragraph [ref=e888]: 2.7.1. Tipos de gráficos
+          - paragraph [ref=e895]: a) Gráfico de barras o columnas
+          - paragraph [ref=e902]: Destinado al uso para visualización rápida de conjunto de datos por columnas o barras que representan diferentes categorías, se recomienda el uso para visibilizar el resultado de encuestas y datos comparativos.
+        - generic [ref=e80]:
+          - generic [ref=e84]:
+            - slider "Barra de progreso de la presentación" [ref=e85]: "23"
+            - generic [ref=e86] [cursor=pointer]
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - button "Página anterior (Izquierda)" [ref=e91] [cursor=pointer]
+              - button "Ir a la página 23 de 37" [ref=e903] [cursor=pointer]:
+                - generic [ref=e652]: 23/37
+              - button "Página siguiente (Derecha)" [active] [ref=e97] [cursor=pointer]
+            - generic [ref=e99]:
+              - button "Ampliar y reducir" [ref=e103] [cursor=pointer]
+              - button "Dibujar en la página" [ref=e107] [cursor=pointer]
+              - button "Atajos Mágicos (K)" [ref=e187] [cursor=pointer]
+              - button "Más" [ref=e119] [cursor=pointer]
+              - separator [ref=e121]
+              - button "Presentar en pantalla completa" [ref=e905] [cursor=pointer]
+    - generic [ref=e127]:
+      - button "Terms & Support" [ref=e128]
+      - button "Privacy Policy" [ref=e129]
+      - link "Designed with Canva" [ref=e130] [cursor=pointer]:
+        - /url: https://www.canva.com
+        - text: Designed with
+  - generic [aria-hidden] [ref=e155]: Página anterior
+  - generic [aria-hidden] [ref=e157]: Página siguiente
+  - generic [aria-hidden] [ref=e158]: Ampliar y reducir
+  - generic [aria-hidden] [ref=e159]: Dibujar en la página
+  - generic [aria-hidden] [ref=e161]: Más
+  - generic [aria-hidden] [ref=e192]: Atajos Mágicos
+  - generic [aria-hidden] [ref=e656]: Ir a la página
+  - generic [aria-hidden] [ref=e907]: Presentar en pantalla completa

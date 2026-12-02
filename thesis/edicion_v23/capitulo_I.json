@@ -1,0 +1,729 @@
+[
+  {
+    "pagina": 1,
+    "section": "1.1",
+    "heading": "CAPÍTULO I. INTRODUCCIÓN",
+    "blocks": [
+      {
+        "kind": "h1",
+        "text": "CAPÍTULO I. INTRODUCCIÓN"
+      },
+      {
+        "kind": "h2",
+        "text": "1.1 Contexto y antecedentes"
+      },
+      {
+        "kind": "h3",
+        "text": "1.1.1 Contexto institucional, social o tecnológico"
+      },
+      {
+        "kind": "p",
+        "text": "La producción agrícola ha incorporado procedimientos de seguimiento que permiten observar con mayor detalle las condiciones en las que se desarrollan los cultivos. En un invernadero, conocer la temperatura, la humedad y el estado visible de las plantas resulta pertinente para examinar el manejo del recinto. Sin embargo, disponer de información ambiental y foliar no equivale a conocer su calidad ni a establecer cómo se relaciona con las decisiones de actuación. Para ello se requiere identificar qué se observa, durante cuánto tiempo y con qué referencias se interpreta cada registro."
+      },
+      {
+        "kind": "p",
+        "text": "La presente tesis se desarrolla en el ámbito de la Ingeniería de Sistemas de la Universidad Salesiana de Bolivia y estudia un cultivo delimitado de papa, Solanum tuberosum, bajo invernadero. Su interés se concentra en el desempeño del seguimiento ambiental, la regulación térmica y la vigilancia de signos foliares visibles. El trabajo mantiene una finalidad investigativa: examinar un comportamiento mediante evidencia trazable. La construcción del prototipo constituye un medio para obtenerla y organizarla; no representa, por sí misma, una respuesta sobre la eficacia del manejo del cultivo."
+      },
+      {
+        "kind": "p",
+        "text": "El autor ha previsto cuatro plantas en total y desea incorporar dos variedades. También proporcionó el punto geográfico −16.522099, −68.123293 como ubicación prevista. Estos datos delimitan el caso que se pretende estudiar, aunque todavía deben confirmarse el recinto disponible, sus condiciones de acceso y el montaje que albergará las plantas [VERIFICAR]. El punto no permite atribuir al ensayo una altitud, una dirección institucional o unas condiciones climáticas medidas. La descripción definitiva del entorno deberá proceder del reconocimiento y del registro del lugar."
+      }
+    ],
+    "paragraphs": [
+      "La producción agrícola ha incorporado procedimientos de seguimiento que permiten observar con mayor detalle las condiciones en las que se desarrollan los cultivos. En un invernadero, conocer la temperatura, la humedad y el estado visible de las plantas resulta pertinente para examinar el manejo del recinto. Sin embargo, disponer de información ambiental y foliar no equivale a conocer su calidad ni a establecer cómo se relaciona con las decisiones de actuación. Para ello se requiere identificar qué se observa, durante cuánto tiempo y con qué referencias se interpreta cada registro.",
+      "La presente tesis se desarrolla en el ámbito de la Ingeniería de Sistemas de la Universidad Salesiana de Bolivia y estudia un cultivo delimitado de papa, Solanum tuberosum, bajo invernadero. Su interés se concentra en el desempeño del seguimiento ambiental, la regulación térmica y la vigilancia de signos foliares visibles. El trabajo mantiene una finalidad investigativa: examinar un comportamiento mediante evidencia trazable. La construcción del prototipo constituye un medio para obtenerla y organizarla; no representa, por sí misma, una respuesta sobre la eficacia del manejo del cultivo.",
+      "El autor ha previsto cuatro plantas en total y desea incorporar dos variedades. También proporcionó el punto geográfico −16.522099, −68.123293 como ubicación prevista. Estos datos delimitan el caso que se pretende estudiar, aunque todavía deben confirmarse el recinto disponible, sus condiciones de acceso y el montaje que albergará las plantas [VERIFICAR]. El punto no permite atribuir al ensayo una altitud, una dirección institucional o unas condiciones climáticas medidas. La descripción definitiva del entorno deberá proceder del reconocimiento y del registro del lugar."
+    ],
+    "word_count": 272
+  },
+  {
+    "pagina": 2,
+    "section": "1.1",
+    "heading": null,
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "Las condiciones del recinto forman parte de la interpretación del comportamiento observado. La ubicación de una planta, la posición de los sensores y la exposición de la cubierta pueden producir situaciones diferentes dentro de un mismo espacio. El estudio deberá documentar la distribución del cultivo y distinguir las condiciones compartidas de las particularidades de cada planta. Esa descripción permitirá interpretar los registros sin presentar el módulo como representación automática de otros invernaderos."
+      },
+      {
+        "kind": "p",
+        "text": "La relación entre el trabajo académico y su aplicación agrícola se plantea de forma gradual. En una primera instancia se necesita conocer si las mediciones y las observaciones pueden conservarse con identidad y secuencia temporal suficientes. Después corresponde examinar la respuesta del manejo térmico y la oportunidad de los avisos visuales. Una transferencia a productores requeriría, además, estudiar sus condiciones de operación, recursos y necesidades. Esa etapa no se considera ejecutada ni se utiliza para atribuir beneficios sociales al montaje previsto."
+      },
+      {
+        "kind": "p",
+        "text": "La incorporación de instrumentos digitales también modifica la manera de revisar una intervención. Una observación aislada puede mostrar una condición puntual, mientras una secuencia permite reconocer cambios y periodos sin información. El valor de esa secuencia depende de la calidad de la medición y de su correspondencia con el momento observado. Registrar más datos no elimina la necesidad de comprobarlos. La evaluación deberá reconocer errores, interrupciones y limitaciones de referencia, en lugar de asumir que una plataforma de consulta convierte cada lectura en evidencia suficiente."
+      },
+      {
+        "kind": "p",
+        "text": "El objeto de estudio se sitúa así en un entorno académico concreto, con un cultivo de pequeña escala y un alcance técnico delimitado. Su interés no reside en describir toda la producción de papa de una región, sino en establecer qué puede conocerse del funcionamiento del montaje bajo condiciones documentadas. La información regional requeriría fuentes identificables y relación con la pregunta; no sustituye el diagnóstico del caso."
+      }
+    ],
+    "paragraphs": [
+      "Las condiciones del recinto forman parte de la interpretación del comportamiento observado. La ubicación de una planta, la posición de los sensores y la exposición de la cubierta pueden producir situaciones diferentes dentro de un mismo espacio. El estudio deberá documentar la distribución del cultivo y distinguir las condiciones compartidas de las particularidades de cada planta. Esa descripción permitirá interpretar los registros sin presentar el módulo como representación automática de otros invernaderos.",
+      "La relación entre el trabajo académico y su aplicación agrícola se plantea de forma gradual. En una primera instancia se necesita conocer si las mediciones y las observaciones pueden conservarse con identidad y secuencia temporal suficientes. Después corresponde examinar la respuesta del manejo térmico y la oportunidad de los avisos visuales. Una transferencia a productores requeriría, además, estudiar sus condiciones de operación, recursos y necesidades. Esa etapa no se considera ejecutada ni se utiliza para atribuir beneficios sociales al montaje previsto.",
+      "La incorporación de instrumentos digitales también modifica la manera de revisar una intervención. Una observación aislada puede mostrar una condición puntual, mientras una secuencia permite reconocer cambios y periodos sin información. El valor de esa secuencia depende de la calidad de la medición y de su correspondencia con el momento observado. Registrar más datos no elimina la necesidad de comprobarlos. La evaluación deberá reconocer errores, interrupciones y limitaciones de referencia, en lugar de asumir que una plataforma de consulta convierte cada lectura en evidencia suficiente.",
+      "El objeto de estudio se sitúa así en un entorno académico concreto, con un cultivo de pequeña escala y un alcance técnico delimitado. Su interés no reside en describir toda la producción de papa de una región, sino en establecer qué puede conocerse del funcionamiento del montaje bajo condiciones documentadas. La información regional requeriría fuentes identificables y relación con la pregunta; no sustituye el diagnóstico del caso."
+    ],
+    "word_count": 305
+  },
+  {
+    "pagina": 3,
+    "section": "1.1",
+    "heading": "1.1.2 Evidencias y antecedentes de la situación",
+    "blocks": [
+      {
+        "kind": "h3",
+        "text": "1.1.2 Evidencias y antecedentes de la situación"
+      },
+      {
+        "kind": "p",
+        "text": "Los antecedentes sobre agricultura digital permiten reconocer posibilidades de adquisición, comunicación y consulta de variables ambientales. Ayaz et al. (2019) revisan aplicaciones del Internet de las Cosas en agricultura y muestran que su utilización comprende distintas tareas y configuraciones. Para esta tesis, ese antecedente ofrece un marco tecnológico de referencia. No demuestra que el recinto elegido tenga interrupciones de seguimiento ni acredita el desempeño de los sensores disponibles. La pertinencia de una tecnología debe distinguirse de la evidencia necesaria para evaluar su funcionamiento en el caso local."
+      },
+      {
+        "kind": "p",
+        "text": "En vigilancia foliar, Mohanty et al. (2016) estudian el reconocimiento de enfermedades vegetales mediante aprendizaje profundo a partir de imágenes. El antecedente permite examinar la diferencia entre evaluar una tarea visual sobre un conjunto de prueba y utilizarla en un cultivo determinado. La tesis retoma esta distinción al separar los archivos públicos empleados en el piloto computacional de las observaciones que deberán obtenerse de las cuatro plantas. Las fotografías externas no documentan la aparición de signos ni la evolución de las plantas del módulo previsto."
+      },
+      {
+        "kind": "p",
+        "text": "La documentación del proyecto contiene código, configuraciones y modelos entrenados, además de registros de simulación. Tales materiales respaldan la existencia de artefactos de desarrollo y de pruebas computacionales identificables. El inventario de evidencias no acredita, en cambio, una campaña física local con mediciones crudas y observación agronómica independiente. Esta diferencia determina el punto de partida del estudio: es posible describir capacidades inspeccionadas, pero la evaluación del cultivo requiere producir y conservar evidencia propia. El contenido de un archivo o de una pantalla deberá interpretarse conforme a su origen antes de utilizarse para fundamentar una conclusión."
+      }
+    ],
+    "paragraphs": [
+      "Los antecedentes sobre agricultura digital permiten reconocer posibilidades de adquisición, comunicación y consulta de variables ambientales. Ayaz et al. (2019) revisan aplicaciones del Internet de las Cosas en agricultura y muestran que su utilización comprende distintas tareas y configuraciones. Para esta tesis, ese antecedente ofrece un marco tecnológico de referencia. No demuestra que el recinto elegido tenga interrupciones de seguimiento ni acredita el desempeño de los sensores disponibles. La pertinencia de una tecnología debe distinguirse de la evidencia necesaria para evaluar su funcionamiento en el caso local.",
+      "En vigilancia foliar, Mohanty et al. (2016) estudian el reconocimiento de enfermedades vegetales mediante aprendizaje profundo a partir de imágenes. El antecedente permite examinar la diferencia entre evaluar una tarea visual sobre un conjunto de prueba y utilizarla en un cultivo determinado. La tesis retoma esta distinción al separar los archivos públicos empleados en el piloto computacional de las observaciones que deberán obtenerse de las cuatro plantas. Las fotografías externas no documentan la aparición de signos ni la evolución de las plantas del módulo previsto.",
+      "La documentación del proyecto contiene código, configuraciones y modelos entrenados, además de registros de simulación. Tales materiales respaldan la existencia de artefactos de desarrollo y de pruebas computacionales identificables. El inventario de evidencias no acredita, en cambio, una campaña física local con mediciones crudas y observación agronómica independiente. Esta diferencia determina el punto de partida del estudio: es posible describir capacidades inspeccionadas, pero la evaluación del cultivo requiere producir y conservar evidencia propia. El contenido de un archivo o de una pantalla deberá interpretarse conforme a su origen antes de utilizarse para fundamentar una conclusión."
+    ],
+    "word_count": 274
+  },
+  {
+    "pagina": 4,
+    "section": "1.1",
+    "heading": null,
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "En Bolivia, Vargas Saravia y Machicao Terrazas (2023) presentan una aplicación web para la identificación y el monitoreo de plagas asociadas con la papa en el Altiplano. Este antecedente muestra que existen trabajos tecnológicos relacionados con el cultivo y su vigilancia en ese contexto. Por ello, la revisión no permite afirmar ausencia de investigaciones bolivianas o de estudios en altura. El vacío se limita a que, entre las fuentes consultadas, no se identificó una evaluación directamente equivalente que reúna seguimiento ambiental, comparación térmica y oportunidad visual en las condiciones del caso previsto."
+      },
+      {
+        "kind": "p",
+        "text": "El material disponible ofrece, por tanto, antecedentes de dos tipos. Las publicaciones permiten reconocer problemas de evaluación y alternativas tecnológicas externas, mientras los archivos del proyecto permiten identificar qué componentes se han desarrollado y qué pruebas computacionales se han registrado. Ninguno sustituye la observación del cultivo local. Su comparación ayuda a delimitar el estudio: utilizar lo existente como punto de partida y reservar las afirmaciones físicas para los ensayos documentados."
+      },
+      {
+        "kind": "p",
+        "text": "También es necesario mantener una separación entre la presencia de dos variedades y una investigación varietal. El autor desea trabajar con cuatro plantas y dos variedades, pero todavía debe aprobar su identificación nominal y la procedencia del material. Este tamaño no representa la producción regional. La variedad se registrará como característica de cada planta, junto con su estado de establecimiento y su ubicación, para reconocer diferencias de contexto que puedan influir en las observaciones."
+      },
+      {
+        "kind": "p",
+        "text": "A partir de estos antecedentes, la necesidad investigativa se concentra en obtener una caracterización verificable del desempeño en el recinto seleccionado. Antes de atribuir mejoras al manejo, deberá conocerse cómo se observa y compara ese desempeño. El planteamiento que sigue desarrolla el vacío, sus posibles explicaciones operativas y las preguntas que orientan la evaluación, sin asumir que los resultados favorables del piloto digital se reproducirán en las condiciones del cultivo."
+      }
+    ],
+    "paragraphs": [
+      "En Bolivia, Vargas Saravia y Machicao Terrazas (2023) presentan una aplicación web para la identificación y el monitoreo de plagas asociadas con la papa en el Altiplano. Este antecedente muestra que existen trabajos tecnológicos relacionados con el cultivo y su vigilancia en ese contexto. Por ello, la revisión no permite afirmar ausencia de investigaciones bolivianas o de estudios en altura. El vacío se limita a que, entre las fuentes consultadas, no se identificó una evaluación directamente equivalente que reúna seguimiento ambiental, comparación térmica y oportunidad visual en las condiciones del caso previsto.",
+      "El material disponible ofrece, por tanto, antecedentes de dos tipos. Las publicaciones permiten reconocer problemas de evaluación y alternativas tecnológicas externas, mientras los archivos del proyecto permiten identificar qué componentes se han desarrollado y qué pruebas computacionales se han registrado. Ninguno sustituye la observación del cultivo local. Su comparación ayuda a delimitar el estudio: utilizar lo existente como punto de partida y reservar las afirmaciones físicas para los ensayos documentados.",
+      "También es necesario mantener una separación entre la presencia de dos variedades y una investigación varietal. El autor desea trabajar con cuatro plantas y dos variedades, pero todavía debe aprobar su identificación nominal y la procedencia del material. Este tamaño no representa la producción regional. La variedad se registrará como característica de cada planta, junto con su estado de establecimiento y su ubicación, para reconocer diferencias de contexto que puedan influir en las observaciones.",
+      "A partir de estos antecedentes, la necesidad investigativa se concentra en obtener una caracterización verificable del desempeño en el recinto seleccionado. Antes de atribuir mejoras al manejo, deberá conocerse cómo se observa y compara ese desempeño. El planteamiento que sigue desarrolla el vacío, sus posibles explicaciones operativas y las preguntas que orientan la evaluación, sin asumir que los resultados favorables del piloto digital se reproducirán en las condiciones del cultivo."
+    ],
+    "word_count": 306
+  },
+  {
+    "pagina": 5,
+    "section": "1.2",
+    "heading": "1.2 Descripción y formulación del problema",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "1.2 Descripción y formulación del problema"
+      },
+      {
+        "kind": "h3",
+        "text": "1.2.1 Síntomas, causas y efectos respaldados"
+      },
+      {
+        "kind": "p",
+        "text": "En el cultivo de papa del módulo bajo invernadero que será objeto de estudio, el seguimiento de las condiciones ambientales, la regulación de la temperatura y la observación del estado foliar deberán examinarse de forma conjunta. Actualmente no se dispone, en la evidencia revisada, de registros locales trazables que permitan cuantificar ese desempeño ni establecer si las condiciones de manejo previstas ofrecen diferencias verificables. El problema central se delimita a la falta de una caracterización comparativa sustentada del manejo ambiental y de la oportunidad de la vigilancia visual, dentro de condiciones de ensayo identificables."
+      },
+      {
+        "kind": "p",
+        "text": "La limitación documental tiene consecuencias para la interpretación del caso. Sin una secuencia de observaciones no puede establecerse cuánto tiempo permanece una condición determinada, si una intervención coincide con un cambio o si un aviso corresponde al mismo signo observado por una persona. Tampoco es posible reconocer qué parte del periodo quedó sin información. Estas dificultades describen lo que todavía no puede concluirse con el material disponible; no constituyen un diagnóstico de deficiencia general del productor ni una prueba de pérdidas en las plantas previstas."
+      },
+      {
+        "kind": "p",
+        "text": "El problema integra tres dimensiones de una misma evaluación. La primera se refiere a la continuidad y calidad de lo observado; la segunda, a la respuesta térmica respecto de una referencia; y la tercera, al reconocimiento y momento de identificación de signos foliares. Se examinan dentro del mismo cultivo, aunque no comparten necesariamente la unidad de análisis. La temperatura corresponde al ambiente del montaje; un signo foliar pertenece a un caso identificado. Esa diferencia deberá mantenerse para no acumular observaciones heterogéneas como si fueran repeticiones equivalentes."
+      }
+    ],
+    "paragraphs": [
+      "En el cultivo de papa del módulo bajo invernadero que será objeto de estudio, el seguimiento de las condiciones ambientales, la regulación de la temperatura y la observación del estado foliar deberán examinarse de forma conjunta. Actualmente no se dispone, en la evidencia revisada, de registros locales trazables que permitan cuantificar ese desempeño ni establecer si las condiciones de manejo previstas ofrecen diferencias verificables. El problema central se delimita a la falta de una caracterización comparativa sustentada del manejo ambiental y de la oportunidad de la vigilancia visual, dentro de condiciones de ensayo identificables.",
+      "La limitación documental tiene consecuencias para la interpretación del caso. Sin una secuencia de observaciones no puede establecerse cuánto tiempo permanece una condición determinada, si una intervención coincide con un cambio o si un aviso corresponde al mismo signo observado por una persona. Tampoco es posible reconocer qué parte del periodo quedó sin información. Estas dificultades describen lo que todavía no puede concluirse con el material disponible; no constituyen un diagnóstico de deficiencia general del productor ni una prueba de pérdidas en las plantas previstas.",
+      "El problema integra tres dimensiones de una misma evaluación. La primera se refiere a la continuidad y calidad de lo observado; la segunda, a la respuesta térmica respecto de una referencia; y la tercera, al reconocimiento y momento de identificación de signos foliares. Se examinan dentro del mismo cultivo, aunque no comparten necesariamente la unidad de análisis. La temperatura corresponde al ambiente del montaje; un signo foliar pertenece a un caso identificado. Esa diferencia deberá mantenerse para no acumular observaciones heterogéneas como si fueran repeticiones equivalentes."
+    ],
+    "word_count": 277
+  },
+  {
+    "pagina": 6,
+    "section": "1.2",
+    "heading": null,
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "La supervisión discontinua se considera una explicación operativa por contrastar. Cuando las observaciones se realizan en momentos separados, puede quedar un intervalo cuyo comportamiento se desconoce. Todavía deben definirse el seguimiento de referencia y su frecuencia efectiva. Por ello, no corresponde afirmar que el recinto funciona con dos lecturas diarias o que el operador omite cambios relevantes. Primero deberá describirse el manejo que se acuerde y distinguirlo del procedimiento utilizado para evaluar su desempeño."
+      },
+      {
+        "kind": "p",
+        "text": "Otra explicación posible es la demora entre reconocer una desviación y realizar una actuación sobre el ambiente. Su duración y consecuencia térmica requieren observar ambas acciones. Una lectura elevada no permite reconstruir por sí sola cuándo se decidió intervenir ni qué condiciones exteriores concurrieron. El estudio deberá diferenciar los cambios asociados temporalmente al manejo de aquellos cuya explicación resulte incierta. De este modo, la relación entre causa y efecto se mantendrá como objeto de contraste y no como una conclusión previa."
+      },
+      {
+        "kind": "p",
+        "text": "La periodicidad de la inspección foliar también puede influir en el momento en que se reconoce una alteración visible. Si entre dos observaciones aparece un signo, su inicio no se conoce necesariamente con precisión. Solo se dispone de una última observación sin ese signo y una primera en la que se reconoce. La evaluación deberá conservar ese intervalo y la identidad del caso. Una inspección posterior no demuestra que el signo haya aparecido en ese instante, ni que estuviera ausente durante todo el periodo anterior."
+      },
+      {
+        "kind": "p",
+        "text": "Las tres explicaciones se relacionan con la disponibilidad y oportunidad de la información, pero no se presentan como causas comprobadas del estado del cultivo. No se dispone de evidencia local que permita atribuir enfermedades recurrentes, consumo excesivo de agua o daño económico a esos procedimientos. Su inclusión permite orientar qué hechos deberán observarse y qué relaciones podrán analizarse cuando exista una bitácora del ensayo."
+      }
+    ],
+    "paragraphs": [
+      "La supervisión discontinua se considera una explicación operativa por contrastar. Cuando las observaciones se realizan en momentos separados, puede quedar un intervalo cuyo comportamiento se desconoce. Todavía deben definirse el seguimiento de referencia y su frecuencia efectiva. Por ello, no corresponde afirmar que el recinto funciona con dos lecturas diarias o que el operador omite cambios relevantes. Primero deberá describirse el manejo que se acuerde y distinguirlo del procedimiento utilizado para evaluar su desempeño.",
+      "Otra explicación posible es la demora entre reconocer una desviación y realizar una actuación sobre el ambiente. Su duración y consecuencia térmica requieren observar ambas acciones. Una lectura elevada no permite reconstruir por sí sola cuándo se decidió intervenir ni qué condiciones exteriores concurrieron. El estudio deberá diferenciar los cambios asociados temporalmente al manejo de aquellos cuya explicación resulte incierta. De este modo, la relación entre causa y efecto se mantendrá como objeto de contraste y no como una conclusión previa.",
+      "La periodicidad de la inspección foliar también puede influir en el momento en que se reconoce una alteración visible. Si entre dos observaciones aparece un signo, su inicio no se conoce necesariamente con precisión. Solo se dispone de una última observación sin ese signo y una primera en la que se reconoce. La evaluación deberá conservar ese intervalo y la identidad del caso. Una inspección posterior no demuestra que el signo haya aparecido en ese instante, ni que estuviera ausente durante todo el periodo anterior.",
+      "Las tres explicaciones se relacionan con la disponibilidad y oportunidad de la información, pero no se presentan como causas comprobadas del estado del cultivo. No se dispone de evidencia local que permita atribuir enfermedades recurrentes, consumo excesivo de agua o daño económico a esos procedimientos. Su inclusión permite orientar qué hechos deberán observarse y qué relaciones podrán analizarse cuando exista una bitácora del ensayo."
+    ],
+    "word_count": 304
+  },
+  {
+    "pagina": 7,
+    "section": "1.2",
+    "heading": null,
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "Los efectos planteados son posibilidades verificables. Entre ellos se encuentran los periodos sin información, las desviaciones térmicas no advertidas y el reconocimiento tardío de signos visibles. Su evaluación no requiere asumir de antemano una disminución de productividad. Una diferencia en el seguimiento puede resultar técnicamente relevante aunque durante la observación no se registre una enfermedad o no se complete un ciclo productivo. Las consecuencias agronómicas necesitarían otras variables, un periodo apropiado y un diseño que las sustentara."
+      },
+      {
+        "kind": "p",
+        "text": "La expresión identificación tardía exige una referencia temporal explícita. Sin una observación independiente del mismo caso, solo puede conocerse el momento de un aviso, no cuánto se retrasó respecto de la aparición visible. Además, un signo que no recibió aviso y una falsa alerta constituyen situaciones distintas. La descripción del problema debe abarcar ambas para evitar que el análisis posterior se limite a los casos en que hubo coincidencia. Reconocer únicamente aciertos produciría una imagen incompleta del desempeño que se busca caracterizar."
+      },
+      {
+        "kind": "p",
+        "text": "Las condiciones de manejo también deberán delimitarse antes de establecer diferencias. Si las referencias térmicas, la duración o el estado del cultivo cambian entre periodos, el contraste puede recoger esas variaciones junto con el efecto del manejo. El problema no consiste en obtener dos curvas distintas, sino en conocer si sus diferencias resultan interpretables bajo condiciones documentadas. El recinto, su exposición exterior y los cambios de las plantas deberán acompañar la descripción de cada episodio para reconocer los límites del contraste."
+      },
+      {
+        "kind": "p",
+        "text": "De esta manera, el vacío de conocimiento se concreta en un caso de alcance local. Se requiere saber cómo se comportan las dimensiones señaladas y qué comparaciones puede sostener la evidencia disponible. La ausencia de esa caracterización justifica la investigación, pero no prueba una carencia tecnológica universal. El estudio conservará esa delimitación al formular sus preguntas y al interpretar cualquier observación que se obtenga durante el seguimiento."
+      }
+    ],
+    "paragraphs": [
+      "Los efectos planteados son posibilidades verificables. Entre ellos se encuentran los periodos sin información, las desviaciones térmicas no advertidas y el reconocimiento tardío de signos visibles. Su evaluación no requiere asumir de antemano una disminución de productividad. Una diferencia en el seguimiento puede resultar técnicamente relevante aunque durante la observación no se registre una enfermedad o no se complete un ciclo productivo. Las consecuencias agronómicas necesitarían otras variables, un periodo apropiado y un diseño que las sustentara.",
+      "La expresión identificación tardía exige una referencia temporal explícita. Sin una observación independiente del mismo caso, solo puede conocerse el momento de un aviso, no cuánto se retrasó respecto de la aparición visible. Además, un signo que no recibió aviso y una falsa alerta constituyen situaciones distintas. La descripción del problema debe abarcar ambas para evitar que el análisis posterior se limite a los casos en que hubo coincidencia. Reconocer únicamente aciertos produciría una imagen incompleta del desempeño que se busca caracterizar.",
+      "Las condiciones de manejo también deberán delimitarse antes de establecer diferencias. Si las referencias térmicas, la duración o el estado del cultivo cambian entre periodos, el contraste puede recoger esas variaciones junto con el efecto del manejo. El problema no consiste en obtener dos curvas distintas, sino en conocer si sus diferencias resultan interpretables bajo condiciones documentadas. El recinto, su exposición exterior y los cambios de las plantas deberán acompañar la descripción de cada episodio para reconocer los límites del contraste.",
+      "De esta manera, el vacío de conocimiento se concreta en un caso de alcance local. Se requiere saber cómo se comportan las dimensiones señaladas y qué comparaciones puede sostener la evidencia disponible. La ausencia de esa caracterización justifica la investigación, pero no prueba una carencia tecnológica universal. El estudio conservará esa delimitación al formular sus preguntas y al interpretar cualquier observación que se obtenga durante el seguimiento."
+    ],
+    "word_count": 307
+  },
+  {
+    "pagina": 8,
+    "section": "1.2",
+    "heading": "1.2.2 Pregunta general y preguntas específicas, si corresponden",
+    "blocks": [
+      {
+        "kind": "h3",
+        "text": "1.2.2 Pregunta general y preguntas específicas, si corresponden"
+      },
+      {
+        "kind": "p",
+        "text": "Pregunta general. ¿Qué desempeño presenta el prototipo integrado en el seguimiento ambiental, la regulación térmica y la oportunidad de detección de signos foliares visibles en el cultivo de papa del módulo bajo estudio, y qué diferencias térmicas se observan frente a una condición de manejo de referencia durante ensayos equivalentes?"
+      },
+      {
+        "kind": "p",
+        "text": "Pregunta específica 1. ¿Qué continuidad y calidad presentan los registros ambientales del módulo durante el periodo observado, según cobertura temporal, completitud, correspondencia temporal y concordancia con las referencias disponibles?"
+      },
+      {
+        "kind": "p",
+        "text": "Pregunta específica 2. ¿Qué diferencias presenta la respuesta térmica de la condición integrada frente a la condición de manejo de referencia, respecto de una misma consigna y bajo ensayos equivalentes?"
+      },
+      {
+        "kind": "p",
+        "text": "Pregunta específica 3. ¿Qué desempeño de identificación visual y qué oportunidad de alerta se obtienen ante signos foliares visibles de los casos elegibles del cultivo delimitado, con referencia independiente y distinguiendo el piloto público de la evaluación local?"
+      },
+      {
+        "kind": "p",
+        "text": "La pregunta general reúne el objeto evaluado y el contraste térmico, sin suponer que todas sus dimensiones deban mostrar una mejora. Las preguntas específicas cumplen funciones complementarias: describir la calidad de la información, comparar una respuesta y estimar el reconocimiento visual y su oportunidad. La mención del prototipo identifica el objeto de evaluación; no transforma el problema previamente delimitado en la necesidad de instalar una tecnología determinada. Cada respuesta deberá conservar su propia evidencia y su alcance."
+      },
+      {
+        "kind": "p",
+        "text": "Estas preguntas se refieren a las condiciones efectivamente observadas en el módulo. No se plantea inferir el rendimiento del cultivo ni comparar la resistencia de variedades. La falta de casos foliares elegibles limitaría la respuesta temporal de la tercera pregunta, aunque se disponga de una prueba computacional externa. Esa limitación deberá declararse y no sustituirse por una medida de rapidez del procesamiento."
+      }
+    ],
+    "paragraphs": [
+      "Pregunta general. ¿Qué desempeño presenta el prototipo integrado en el seguimiento ambiental, la regulación térmica y la oportunidad de detección de signos foliares visibles en el cultivo de papa del módulo bajo estudio, y qué diferencias térmicas se observan frente a una condición de manejo de referencia durante ensayos equivalentes?",
+      "Pregunta específica 1. ¿Qué continuidad y calidad presentan los registros ambientales del módulo durante el periodo observado, según cobertura temporal, completitud, correspondencia temporal y concordancia con las referencias disponibles?",
+      "Pregunta específica 2. ¿Qué diferencias presenta la respuesta térmica de la condición integrada frente a la condición de manejo de referencia, respecto de una misma consigna y bajo ensayos equivalentes?",
+      "Pregunta específica 3. ¿Qué desempeño de identificación visual y qué oportunidad de alerta se obtienen ante signos foliares visibles de los casos elegibles del cultivo delimitado, con referencia independiente y distinguiendo el piloto público de la evaluación local?",
+      "La pregunta general reúne el objeto evaluado y el contraste térmico, sin suponer que todas sus dimensiones deban mostrar una mejora. Las preguntas específicas cumplen funciones complementarias: describir la calidad de la información, comparar una respuesta y estimar el reconocimiento visual y su oportunidad. La mención del prototipo identifica el objeto de evaluación; no transforma el problema previamente delimitado en la necesidad de instalar una tecnología determinada. Cada respuesta deberá conservar su propia evidencia y su alcance.",
+      "Estas preguntas se refieren a las condiciones efectivamente observadas en el módulo. No se plantea inferir el rendimiento del cultivo ni comparar la resistencia de variedades. La falta de casos foliares elegibles limitaría la respuesta temporal de la tercera pregunta, aunque se disponga de una prueba computacional externa. Esa limitación deberá declararse y no sustituirse por una medida de rapidez del procesamiento."
+    ],
+    "word_count": 294
+  },
+  {
+    "pagina": 9,
+    "section": "1.2",
+    "heading": null,
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "La relación entre las preguntas se expresa en una evaluación conjunta con resultados diferenciados. La calidad del registro permite juzgar qué observaciones están disponibles para interpretar el funcionamiento. El contraste térmico permite conocer las diferencias entre dos condiciones de manejo dentro de ventanas delimitadas. La revisión visual permite examinar coincidencias y errores frente a una referencia independiente. Ninguna de estas respuestas deberá utilizarse como sustituto de otra: una secuencia completa puede contener mediciones discordantes y una buena respuesta térmica no acredita un reconocimiento foliar correcto."
+      },
+      {
+        "kind": "p",
+        "text": "La comparación se formulará sobre el paquete de manejo efectivamente ensayado. Si entre las condiciones cambian varias intervenciones, la diferencia observada corresponderá al conjunto. Para atribuirla exclusivamente a un algoritmo sería necesario un contraste adicional que aislara su aporte. Esta precisión evita que una pregunta sobre el desempeño integrado derive, durante el análisis, en una afirmación causal que el diseño no permite sostener. Las decisiones sobre referencia, orden y unidades deberán quedar registradas antes del ensayo."
+      },
+      {
+        "kind": "p",
+        "text": "Respecto de la vigilancia foliar, se diferenciará la identificación de una clase visual de la confirmación de su causa biológica. Una imagen puede ofrecer características compatibles con una alteración, pero su interpretación requiere atender al alcance del conjunto de entrenamiento y a la referencia utilizada. La pregunta no presupone que todas las clases de interés estarán presentes en las cuatro plantas ni que aparecerán durante la observación. La elegibilidad de los casos y el cierre del seguimiento deberán definirse con criterio agronómico [VERIFICAR]."
+      },
+      {
+        "kind": "p",
+        "text": "La matriz de consistencia del anexo vinculará cada pregunta con su objetivo, sus variables, la unidad de observación y la evidencia requerida. Esa relación permitirá reconocer componentes evaluados y pendientes. La matriz organiza la trazabilidad, sin reemplazar el método ni acreditar ejecución. Su utilidad será mantener el alcance de las respuestas dentro de los límites que permitan los registros reales."
+      }
+    ],
+    "paragraphs": [
+      "La relación entre las preguntas se expresa en una evaluación conjunta con resultados diferenciados. La calidad del registro permite juzgar qué observaciones están disponibles para interpretar el funcionamiento. El contraste térmico permite conocer las diferencias entre dos condiciones de manejo dentro de ventanas delimitadas. La revisión visual permite examinar coincidencias y errores frente a una referencia independiente. Ninguna de estas respuestas deberá utilizarse como sustituto de otra: una secuencia completa puede contener mediciones discordantes y una buena respuesta térmica no acredita un reconocimiento foliar correcto.",
+      "La comparación se formulará sobre el paquete de manejo efectivamente ensayado. Si entre las condiciones cambian varias intervenciones, la diferencia observada corresponderá al conjunto. Para atribuirla exclusivamente a un algoritmo sería necesario un contraste adicional que aislara su aporte. Esta precisión evita que una pregunta sobre el desempeño integrado derive, durante el análisis, en una afirmación causal que el diseño no permite sostener. Las decisiones sobre referencia, orden y unidades deberán quedar registradas antes del ensayo.",
+      "Respecto de la vigilancia foliar, se diferenciará la identificación de una clase visual de la confirmación de su causa biológica. Una imagen puede ofrecer características compatibles con una alteración, pero su interpretación requiere atender al alcance del conjunto de entrenamiento y a la referencia utilizada. La pregunta no presupone que todas las clases de interés estarán presentes en las cuatro plantas ni que aparecerán durante la observación. La elegibilidad de los casos y el cierre del seguimiento deberán definirse con criterio agronómico [VERIFICAR].",
+      "La matriz de consistencia del anexo vinculará cada pregunta con su objetivo, sus variables, la unidad de observación y la evidencia requerida. Esa relación permitirá reconocer componentes evaluados y pendientes. La matriz organiza la trazabilidad, sin reemplazar el método ni acreditar ejecución. Su utilidad será mantener el alcance de las respuestas dentro de los límites que permitan los registros reales."
+    ],
+    "word_count": 304
+  },
+  {
+    "pagina": 10,
+    "section": "1.3",
+    "heading": "1.3 Objetivos de la investigación",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "1.3 Objetivos de la investigación"
+      },
+      {
+        "kind": "h3",
+        "text": "1.3.1 Objetivo general"
+      },
+      {
+        "kind": "p",
+        "text": "Evaluar el desempeño de un prototipo de sistema integrado IoT–PID–inteligencia artificial en el seguimiento ambiental, la regulación térmica y la oportunidad de detección de signos foliares visibles en el cultivo de papa del módulo bajo invernadero definido para el estudio, mediante indicadores trazables y una comparación térmica con una condición de manejo de referencia durante ensayos equivalentes."
+      },
+      {
+        "kind": "p",
+        "text": "El verbo evaluar orienta el trabajo hacia una respuesta sustentada en observaciones y criterios explícitos. El resultado esperado no consiste únicamente en disponer de dispositivos conectados, sino en establecer qué comportamiento puede documentarse al utilizarlos en el entorno delimitado. La evaluación deberá reunir evidencia de las tres dimensiones y reconocer sus diferencias. Si alguna no puede examinarse por falta de referencia o de casos, esa situación formará parte del balance del objetivo y no se presentará como un resultado favorable."
+      },
+      {
+        "kind": "p",
+        "text": "El objetivo conserva la integración tecnológica como objeto de estudio y limita la comparación principal al desempeño térmico. La temperatura del aire se tratará como magnitud regulada, mientras la humedad relativa y la humedad del sustrato formarán parte del seguimiento ambiental, salvo evidencia adicional de actuación efectiva. Esta precisión corresponde al alcance inspeccionado de los componentes y evita extender la evaluación a funciones que solo aparecen previstas en la documentación."
+      },
+      {
+        "kind": "p",
+        "text": "Hipótesis de investigación, componente térmico.",
+        "bold": true
+      },
+      {
+        "kind": "p",
+        "text": "Al evaluar comparativamente el prototipo durante ventanas equivalentes del módulo bajo estudio, la condición integrada presentará un menor error absoluto térmico medio respecto de una misma consigna que la condición de manejo de referencia."
+      },
+      {
+        "kind": "p",
+        "text": "Se define [EQ_ET], donde el IAE integra el valor absoluto de la diferencia entre la temperatura del aire y la consigna durante la ventana de duración D, expresada en segundos. Eₜ se expresa en °C. La hipótesis corresponde a una diferencia Eₜ de la condición integrada menos Eₜ de la referencia menor que cero. El IAE se expresará en °C·s. No se formula una hipótesis global de superioridad visual."
+      }
+    ],
+    "paragraphs": [
+      "Evaluar el desempeño de un prototipo de sistema integrado IoT–PID–inteligencia artificial en el seguimiento ambiental, la regulación térmica y la oportunidad de detección de signos foliares visibles en el cultivo de papa del módulo bajo invernadero definido para el estudio, mediante indicadores trazables y una comparación térmica con una condición de manejo de referencia durante ensayos equivalentes.",
+      "El verbo evaluar orienta el trabajo hacia una respuesta sustentada en observaciones y criterios explícitos. El resultado esperado no consiste únicamente en disponer de dispositivos conectados, sino en establecer qué comportamiento puede documentarse al utilizarlos en el entorno delimitado. La evaluación deberá reunir evidencia de las tres dimensiones y reconocer sus diferencias. Si alguna no puede examinarse por falta de referencia o de casos, esa situación formará parte del balance del objetivo y no se presentará como un resultado favorable.",
+      "El objetivo conserva la integración tecnológica como objeto de estudio y limita la comparación principal al desempeño térmico. La temperatura del aire se tratará como magnitud regulada, mientras la humedad relativa y la humedad del sustrato formarán parte del seguimiento ambiental, salvo evidencia adicional de actuación efectiva. Esta precisión corresponde al alcance inspeccionado de los componentes y evita extender la evaluación a funciones que solo aparecen previstas en la documentación.",
+      "Hipótesis de investigación, componente térmico.",
+      "Al evaluar comparativamente el prototipo durante ventanas equivalentes del módulo bajo estudio, la condición integrada presentará un menor error absoluto térmico medio respecto de una misma consigna que la condición de manejo de referencia.",
+      "Se define E_T = (1/τ) ∫₀^τ |T_aire(t) − r(t)| dt, en °C, con duración τ en segundos. La hipótesis corresponde a E_T,integrada − E_T,referencia < 0. El IAE sin normalizar se expresará en °C·s. No se formula una hipótesis global de superioridad visual."
+    ],
+    "word_count": 297
+  },
+  {
+    "pagina": 11,
+    "section": "1.3",
+    "heading": "1.3.2 Objetivos específicos",
+    "blocks": [
+      {
+        "kind": "h3",
+        "text": "1.3.2 Objetivos específicos"
+      },
+      {
+        "kind": "p",
+        "text": "OE1. Caracterizar la continuidad y la calidad del registro de temperatura del aire, humedad relativa y humedad del sustrato del módulo, mediante indicadores de cobertura temporal, completitud de registros, correspondencia temporal y concordancia con referencias de medición cuando estén disponibles."
+      },
+      {
+        "kind": "p",
+        "text": "OE2. Comparar el desempeño de la regulación térmica entre la condición de manejo de referencia y la condición integrada, mediante el error respecto de una misma consigna, el tiempo fuera del intervalo térmico fundamentado y la respuesta ante perturbaciones equivalentes."
+      },
+      {
+        "kind": "p",
+        "text": "OE3. Estimar el desempeño de identificación visual y la oportunidad de las alertas ante signos foliares visibles, mediante anotaciones independientes y seguimiento de casos del cultivo delimitado, distinguiendo la evaluación local prevista del piloto ya documentado sobre imágenes públicas."
+      },
+      {
+        "kind": "p",
+        "text": "Los objetivos responden, respectivamente, a las tres preguntas específicas. Caracterizar exige describir la información efectivamente obtenida; comparar exige conservar una base de contraste común; y estimar exige identificar los casos y la referencia que sostiene cada medida. Programar, instalar, integrar o entrenar serán actividades necesarias para producir esas respuestas, sin constituir objetivos específicos adicionales. La documentación de las interacciones entre componentes servirá transversalmente para verificar el origen y la secuencia de los registros."
+      },
+      {
+        "kind": "p",
+        "text": "El cumplimiento se revisará objetivo por objetivo. OE1 no permitirá afirmar exactitud metrológica sin referencia adecuada; OE2 no permitirá atribuir independencia a lecturas repetidas; y OE3 no se considerará alcanzado localmente con archivos públicos. Si faltan casos foliares elegibles, el componente de oportunidad se informará como no estimable. Esta forma de cierre conserva la correspondencia entre lo propuesto, lo ejecutado y lo que podrá concluirse sin forzar una confirmación de la hipótesis."
+      }
+    ],
+    "paragraphs": [
+      "OE1. Caracterizar la continuidad y la calidad del registro de temperatura del aire, humedad relativa y humedad del sustrato del módulo, mediante indicadores de cobertura temporal, completitud de registros, correspondencia temporal y concordancia con referencias de medición cuando estén disponibles.",
+      "OE2. Comparar el desempeño de la regulación térmica entre la condición de manejo de referencia y la condición integrada, mediante el error respecto de una misma consigna, el tiempo fuera del intervalo térmico fundamentado y la respuesta ante perturbaciones equivalentes.",
+      "OE3. Estimar el desempeño de identificación visual y la oportunidad de las alertas ante signos foliares visibles, mediante anotaciones independientes y seguimiento de casos del cultivo delimitado, distinguiendo la evaluación local prevista del piloto ya documentado sobre imágenes públicas.",
+      "Los objetivos responden, respectivamente, a las tres preguntas específicas. Caracterizar exige describir la información efectivamente obtenida; comparar exige conservar una base de contraste común; y estimar exige identificar los casos y la referencia que sostiene cada medida. Programar, instalar, integrar o entrenar serán actividades necesarias para producir esas respuestas, sin constituir objetivos específicos adicionales. La documentación de las interacciones entre componentes servirá transversalmente para verificar el origen y la secuencia de los registros.",
+      "El cumplimiento se revisará objetivo por objetivo. OE1 no permitirá afirmar exactitud metrológica sin referencia adecuada; OE2 no permitirá atribuir independencia a lecturas repetidas; y OE3 no se considerará alcanzado localmente con archivos públicos. Si faltan casos foliares elegibles, el componente de oportunidad se informará como no estimable. Esta forma de cierre conserva la correspondencia entre lo propuesto, lo ejecutado y lo que podrá concluirse sin forzar una confirmación de la hipótesis."
+    ],
+    "word_count": 267
+  },
+  {
+    "pagina": 12,
+    "section": "1.4",
+    "heading": "1.4 Justificación, delimitación y alcance",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "1.4 Justificación, delimitación y alcance"
+      },
+      {
+        "kind": "h3",
+        "text": "1.4.1 Relevancia y aportes esperados"
+      },
+      {
+        "kind": "p",
+        "text": "La relevancia del estudio se organiza en cuatro dimensiones complementarias y vinculadas. La técnica se refiere a la posibilidad de examinar el funcionamiento integrado; la social, al acceso y comprensión de la información por parte de quienes participan; la económica, a la identificación de recursos; y la científica, al contraste mediante evidencia. Estas dimensiones justifican el trabajo sin anticipar que el montaje producirá beneficios agronómicos. Su valoración dependerá de los registros y de los límites del caso, especialmente por la pequeña escala del cultivo previsto."
+      },
+      {
+        "kind": "p",
+        "text": "Justificación técnica.",
+        "bold": true
+      },
+      {
+        "kind": "p",
+        "text": "La investigación permitirá diseñar y evaluar la comunicación entre el entorno físico, los módulos de procesamiento y la plataforma de consulta. Su relevancia técnica residirá en comprobar que las mediciones, las referencias de control, las órdenes de actuación y las detecciones visuales puedan registrarse y relacionarse durante los ensayos. Se evaluará la operación conjunta sin suponer que la integración asegure, por sí sola, estabilidad ambiental o identificación correcta de plagas. Los productos técnicos serán la arquitectura documentada, el prototipo, sus configuraciones y los registros de prueba."
+      },
+      {
+        "kind": "p",
+        "text": "Justificación social.",
+        "bold": true
+      },
+      {
+        "kind": "p",
+        "text": "La propuesta buscará facilitar al operador la consulta de condiciones ambientales y de alertas, y permitirá que los participantes académicos examinan el funcionamiento de un sistema aplicado al cultivo de papa. Ese apoyo se entenderá como acceso a información y supervisión del prototipo. No se afirmará reducción del trabajo de los productores, disminución de exposición a agroquímicos ni efectos sobre seguridad alimentaria sin una evaluación específica."
+      }
+    ],
+    "paragraphs": [
+      "La relevancia del estudio se organiza en cuatro dimensiones complementarias y vinculadas. La técnica se refiere a la posibilidad de examinar el funcionamiento integrado; la social, al acceso y comprensión de la información por parte de quienes participan; la económica, a la identificación de recursos; y la científica, al contraste mediante evidencia. Estas dimensiones justifican el trabajo sin anticipar que el montaje producirá beneficios agronómicos. Su valoración dependerá de los registros y de los límites del caso, especialmente por la pequeña escala del cultivo previsto.",
+      "Justificación técnica.",
+      "La investigación permitirá diseñar y evaluar la comunicación entre el entorno físico, los módulos de procesamiento y la plataforma de consulta. Su relevancia técnica residirá en comprobar que las mediciones, las referencias de control, las órdenes de actuación y las detecciones visuales puedan registrarse y relacionarse durante los ensayos. Se evaluará la operación conjunta sin suponer que la integración asegure, por sí sola, estabilidad ambiental o identificación correcta de plagas. Los productos técnicos serán la arquitectura documentada, el prototipo, sus configuraciones y los registros de prueba.",
+      "Justificación social.",
+      "La propuesta buscará facilitar al operador la consulta de condiciones ambientales y de alertas, y permitirá que los participantes académicos examinan el funcionamiento de un sistema aplicado al cultivo de papa. Ese apoyo se entenderá como acceso a información y supervisión del prototipo. No se afirmará reducción del trabajo de los productores, disminución de exposición a agroquímicos ni efectos sobre seguridad alimentaria sin una evaluación específica."
+    ],
+    "word_count": 251
+  },
+  {
+    "pagina": 13,
+    "section": "1.4",
+    "heading": null,
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "Justificación económica.",
+        "bold": true
+      },
+      {
+        "kind": "p",
+        "text": "El trabajo permitirá identificar los componentes y las condiciones de operación que deberán considerarse al estimar los recursos del prototipo. Se podrán registrar materiales, consumo de agua y funcionamiento de actuadores, sin transformar esos registros en una afirmación de rentabilidad. El ahorro de agua requerirá comparar condiciones equivalentes."
+      },
+      {
+        "kind": "p",
+        "text": "Justificación científica.",
+        "bold": true
+      },
+      {
+        "kind": "p",
+        "text": "La investigación propondrá contrastar el comportamiento de una integración tecnológica mediante indicadores observables y un procedimiento reproducible. Se distinguirá la validación de cada módulo de la evaluación de sus interacciones, y se examinará si los datos respaldan las mejoras formuladas en la hipótesis. El aporte científico dependerá de explicitar la condición de comparación, los instrumentos, las unidades de análisis y los límites de interpretación. La sola utilización de IoT, PID o IA no se presentará como evidencia de novedad ni de superioridad frente a otros trabajos."
+      },
+      {
+        "kind": "p",
+        "text": "Aportes esperados.",
+        "bold": true
+      },
+      {
+        "kind": "p",
+        "text": "La investigación buscará aportar una caracterización documentada de la integración entre seguimiento ambiental, regulación térmica y vigilancia visual en el cultivo delimitado. Las posibles mejoras se establecerán únicamente si la comparación y las referencias utilizadas las respaldan. El aporte previsto consiste en relacionar configuraciones, registros y criterios de evaluación de modo que otros trabajos puedan comprender qué se ensayó y bajo qué condiciones. No se afirmará optimización hídrica, sostenibilidad o superioridad por la sola presencia de los componentes tecnológicos."
+      },
+      {
+        "kind": "p",
+        "text": "Desde el ámbito académico, el trabajo permitirá discutir la relación entre una arquitectura desarrollada y la evidencia necesaria para evaluar su desempeño. La descripción de aciertos, errores y funciones pendientes contribuirá a identificar qué aspectos requieren ajustes antes de una aplicación de mayor escala. Una limitación documentada también tendrá valor para esa discusión, siempre que se distinga de un resultado no observado o de una conclusión fundada solamente en expectativas."
+      }
+    ],
+    "paragraphs": [
+      "Justificación económica.",
+      "El trabajo permitirá identificar los componentes y las condiciones de operación que deberán considerarse al estimar los recursos del prototipo. Se podrán registrar materiales, consumo de agua y funcionamiento de actuadores, sin transformar esos registros en una afirmación de rentabilidad. El ahorro de agua requerirá comparar condiciones equivalentes.",
+      "Justificación científica.",
+      "La investigación propondrá contrastar el comportamiento de una integración tecnológica mediante indicadores observables y un procedimiento reproducible. Se distinguirá la validación de cada módulo de la evaluación de sus interacciones, y se examinará si los datos respaldan las mejoras formuladas en la hipótesis. El aporte científico dependerá de explicitar la condición de comparación, los instrumentos, las unidades de análisis y los límites de interpretación. La sola utilización de IoT, PID o IA no se presentará como evidencia de novedad ni de superioridad frente a otros trabajos.",
+      "Aportes esperados.",
+      "La investigación buscará aportar una caracterización documentada de la integración entre seguimiento ambiental, regulación térmica y vigilancia visual en el cultivo delimitado. Las posibles mejoras se establecerán únicamente si la comparación y las referencias utilizadas las respaldan. El aporte previsto consiste en relacionar configuraciones, registros y criterios de evaluación de modo que otros trabajos puedan comprender qué se ensayó y bajo qué condiciones. No se afirmará optimización hídrica, sostenibilidad o superioridad por la sola presencia de los componentes tecnológicos.",
+      "Desde el ámbito académico, el trabajo permitirá discutir la relación entre una arquitectura desarrollada y la evidencia necesaria para evaluar su desempeño. La descripción de aciertos, errores y funciones pendientes contribuirá a identificar qué aspectos requieren ajustes antes de una aplicación de mayor escala. Una limitación documentada también tendrá valor para esa discusión, siempre que se distinga de un resultado no observado o de una conclusión fundada solamente en expectativas."
+    ],
+    "word_count": 289
+  },
+  {
+    "pagina": 14,
+    "section": "1.4",
+    "heading": "1.4.2 Delimitación y alcance del trabajo",
+    "blocks": [
+      {
+        "kind": "h3",
+        "text": "1.4.2 Delimitación y alcance del trabajo"
+      },
+      {
+        "kind": "p",
+        "text": "La delimitación espacial de la investigación corresponde al punto previsto por el autor, −16.522099, −68.123293. El nombre del recinto, sus condiciones de acceso, la disponibilidad para instalar el módulo y la descripción física del montaje permanecen [VERIFICAR]. La dirección universitaria incluida en el borrador no se adopta como ubicación de ejecución. Tampoco se deduce una altitud del punto geográfico ni de los supuestos usados en las simulaciones. El registro del lugar deberá permitir identificar dónde se obtuvieron las mediciones y reconocer sus condiciones de exposición."
+      },
+      {
+        "kind": "p",
+        "text": "La población local prevista comprende cuatro plantas de papa en total, distribuidas entre dos variedades cuyos nombres requieren confirmación. Como recomendación de selección se propone Huaycha y Marcela, con dos plantas de cada una, sujeta a disponibilidad e identificación de semilla. El registro departamental de oferentes del Instituto Nacional de Innovación Agropecuaria y Forestal, INIAF (s. f.), documenta la oferta de ambas variedades en La Paz. Esa fuente respalda su presencia en la oferta consultada, no un ranking de cultivo, venta o rendimiento regional."
+      },
+      {
+        "kind": "p",
+        "text": "La propuesta varietal deberá revisarse con asesoramiento agronómico y con información sobre procedencia, establecimiento y etapa de las plantas [VERIFICAR]. Su incorporación busca describir el material utilizado, sin formular un experimento para demostrar superioridad entre variedades. Dos plantas de cada una no ofrecen, por sí mismas, una base para generalizar diferencias de resistencia o productividad. La posición de cada planta se documentará para evitar que variedad y ubicación queden confundidas al interpretar una observación foliar o ambiental."
+      }
+    ],
+    "paragraphs": [
+      "La delimitación espacial de la investigación corresponde al punto previsto por el autor, −16.522099, −68.123293. El nombre del recinto, sus condiciones de acceso, la disponibilidad para instalar el módulo y la descripción física del montaje permanecen [VERIFICAR]. La dirección universitaria incluida en el borrador no se adopta como ubicación de ejecución. Tampoco se deduce una altitud del punto geográfico ni de los supuestos usados en las simulaciones. El registro del lugar deberá permitir identificar dónde se obtuvieron las mediciones y reconocer sus condiciones de exposición.",
+      "La población local prevista comprende cuatro plantas de papa en total, distribuidas entre dos variedades cuyos nombres requieren confirmación. Como recomendación de selección se propone Huaycha y Marcela, con dos plantas de cada una, sujeta a disponibilidad e identificación de semilla. El registro departamental de oferentes del Instituto Nacional de Innovación Agropecuaria y Forestal, INIAF (s.f.), documenta la oferta de ambas variedades en La Paz. Esa fuente respalda su presencia en la oferta consultada, no un ranking de cultivo, venta o rendimiento regional.",
+      "La propuesta varietal deberá revisarse con asesoramiento agronómico y con información sobre procedencia, establecimiento y etapa de las plantas [VERIFICAR]. Su incorporación busca describir el material utilizado, sin formular un experimento para demostrar superioridad entre variedades. Dos plantas de cada una no ofrecen, por sí mismas, una base para generalizar diferencias de resistencia o productividad. La posición de cada planta se documentará para evitar que variedad y ubicación queden confundidas al interpretar una observación foliar o ambiental."
+    ],
+    "word_count": 251
+  },
+  {
+    "pagina": 15,
+    "section": "1.4",
+    "heading": null,
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "La delimitación temporal se plantea como recomendación de ocho semanas de trabajo técnico: dos de puesta a punto y seis de observación, contadas desde la disponibilidad del montaje y el establecimiento documentado de las plantas. No corresponde a una campaña ya ejecutada ni a una duración biológica atribuida a las variedades. Las fechas reales deberán acordarse conforme al recinto, al material vegetal y a la asesoría agronómica [VERIFICAR]. Si se parte de tubérculos o semilla, el establecimiento previo deberá añadirse según su evolución observada, sin prometer cosecha dentro de ese plazo."
+      },
+      {
+        "kind": "p",
+        "text": "La puesta a punto permitirá revisar la identidad de los instrumentos, la conservación de las marcas temporales y la disponibilidad del registro. Durante ella deberá reconocerse la respuesta térmica del montaje para definir ventanas de observación y estabilización. No se utilizará esa fase para escoger retrospectivamente las condiciones que produzcan una diferencia favorable. Sus decisiones deberán anotarse antes de la comparación y conservarse junto con los cambios de configuración, de modo que pueda reconstruirse la razón de cada ajuste."
+      },
+      {
+        "kind": "p",
+        "text": "Si se confirma un único módulo, la comparación se desarrollará secuencialmente dentro de ese caso. El módulo-periodo podrá constituir la unidad de asignación y contraste, con dependencia reconocida entre periodos. Las cuatro plantas compartirán el ambiente y no serán cuatro réplicas térmicas independientes. La cantidad efectiva de módulos, los bloques y el orden de las condiciones permanecen pendientes. La recomendación de alternar periodos requiere comprobar su viabilidad y controlar el arrastre, sin presentar una alternancia propuesta como una asignación ya realizada."
+      },
+      {
+        "kind": "p",
+        "text": "El análisis se limitará a los ensayos y casos efectivamente observados. No se extrapolarán resultados a invernaderos industriales, a otras especies o a toda la producción de papa de La Paz. El alcance local permite evaluar una operación delimitada y reconocer restricciones para futuros estudios, siempre que las conclusiones mantengan visibles las condiciones que hicieron posible cada observación."
+      }
+    ],
+    "paragraphs": [
+      "La delimitación temporal se plantea como recomendación de ocho semanas de trabajo técnico: dos de puesta a punto y seis de observación, contadas desde la disponibilidad del montaje y el establecimiento documentado de las plantas. No corresponde a una campaña ya ejecutada ni a una duración biológica atribuida a las variedades. Las fechas reales deberán acordarse conforme al recinto, al material vegetal y a la asesoría agronómica [VERIFICAR]. Si se parte de tubérculos o semilla, el establecimiento previo deberá añadirse según su evolución observada, sin prometer cosecha dentro de ese plazo.",
+      "La puesta a punto permitirá revisar la identidad de los instrumentos, la conservación de las marcas temporales y la disponibilidad del registro. Durante ella deberá reconocerse la respuesta térmica del montaje para definir ventanas de observación y estabilización. No se utilizará esa fase para escoger retrospectivamente las condiciones que produzcan una diferencia favorable. Sus decisiones deberán anotarse antes de la comparación y conservarse junto con los cambios de configuración, de modo que pueda reconstruirse la razón de cada ajuste.",
+      "Si se confirma un único módulo, la comparación se desarrollará secuencialmente dentro de ese caso. El módulo-periodo podrá constituir la unidad de asignación y contraste, con dependencia reconocida entre periodos. Las cuatro plantas compartirán el ambiente y no serán cuatro réplicas térmicas independientes. La cantidad efectiva de módulos, los bloques y el orden de las condiciones permanecen pendientes. La recomendación de alternar periodos requiere comprobar su viabilidad y controlar el arrastre, sin presentar una alternancia propuesta como una asignación ya realizada.",
+      "El análisis se limitará a los ensayos y casos efectivamente observados. No se extrapolarán resultados a invernaderos industriales, a otras especies o a toda la producción de papa de La Paz. El alcance local permite evaluar una operación delimitada y reconocer restricciones para futuros estudios, siempre que las conclusiones mantengan visibles las condiciones que hicieron posible cada observación."
+    ],
+    "word_count": 309
+  },
+  {
+    "pagina": 16,
+    "section": "1.4",
+    "heading": null,
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "El alcance tecnológico incluye el seguimiento ambiental y la regulación térmica que puedan verificarse en el montaje. La lectura de humedad relativa o de humedad del sustrato no se interpretará automáticamente como regulación de esas magnitudes. Asimismo, una señal de un sensor capacitivo no se denominará humedad volumétrica calibrada sin un procedimiento que fundamente su conversión. La evaluación deberá distinguir la magnitud física, la salida instrumental y el dato almacenado, pues cada paso puede introducir diferencias que afecten la interpretación del registro."
+      },
+      {
+        "kind": "p",
+        "text": "En visión, el alcance se limita a las clases que los modelos efectivamente admitan y a los signos visibles que puedan contrastarse con una referencia independiente. Los checkpoints disponibles se relacionan con imágenes de hojas y clases de tizones; no acreditan detección de insectos ni diagnóstico etiológico en las cuatro plantas. Su desarrollo dependerá del estado real del cultivo, de la calidad de las imágenes y de la posibilidad de revisión agronómica [VERIFICAR]."
+      },
+      {
+        "kind": "p",
+        "text": "La evaluación temprana requiere un seguimiento temporal propio. Si no existen casos elegibles o no puede establecerse una referencia adecuada, ese componente se informará como no estimable. El procesamiento rápido de una imagen podrá describirse como latencia operativa, pero no sustituirá el conocimiento del primer signo visible. Esta delimitación conserva la finalidad expresada en el título y evita presentarla como una capacidad ya demostrada por el material digital disponible."
+      },
+      {
+        "kind": "p",
+        "text": "Se excluyen del alcance la estimación de rendimiento, la rentabilidad y la reducción de enfermedad o de consumo hídrico como efectos demostrados. Los recursos utilizados podrán describirse cuando exista registro suficiente, sin convertirlo en una comparación económica no diseñada. La ejecución física, los instrumentos de referencia y el protocolo agronómico son condiciones de viabilidad pendientes. Mantenerlas explícitas permite distinguir lo que la tesis podrá evaluar de aquello que requerirá otra escala o una investigación posterior."
+      }
+    ],
+    "paragraphs": [
+      "El alcance tecnológico incluye el seguimiento ambiental y la regulación térmica que puedan verificarse en el montaje. La lectura de humedad relativa o de humedad del sustrato no se interpretará automáticamente como regulación de esas magnitudes. Asimismo, una señal de un sensor capacitivo no se denominará humedad volumétrica calibrada sin un procedimiento que fundamente su conversión. La evaluación deberá distinguir la magnitud física, la salida instrumental y el dato almacenado, pues cada paso puede introducir diferencias que afecten la interpretación del registro.",
+      "En visión, el alcance se limita a las clases que los modelos efectivamente admitan y a los signos visibles que puedan contrastarse con una referencia independiente. Los checkpoints disponibles se relacionan con imágenes de hojas y clases de tizones; no acreditan detección de insectos ni diagnóstico etiológico en las cuatro plantas. Su desarrollo dependerá del estado real del cultivo, de la calidad de las imágenes y de la posibilidad de revisión agronómica [VERIFICAR].",
+      "La evaluación temprana requiere un seguimiento temporal propio. Si no existen casos elegibles o no puede establecerse una referencia adecuada, ese componente se informará como no estimable. El procesamiento rápido de una imagen podrá describirse como latencia operativa, pero no sustituirá el conocimiento del primer signo visible. Esta delimitación conserva la finalidad expresada en el título y evita presentarla como una capacidad ya demostrada por el material digital disponible.",
+      "Se excluyen del alcance la estimación de rendimiento, la rentabilidad y la reducción de enfermedad o de consumo hídrico como efectos demostrados. Los recursos utilizados podrán describirse cuando exista registro suficiente, sin convertirlo en una comparación económica no diseñada. La ejecución física, los instrumentos de referencia y el protocolo agronómico son condiciones de viabilidad pendientes. Mantenerlas explícitas permite distinguir lo que la tesis podrá evaluar de aquello que requerirá otra escala o una investigación posterior."
+    ],
+    "word_count": 299
+  },
+  {
+    "pagina": 17,
+    "section": "1.5",
+    "heading": "1.5 Idea preliminar de solución o intervención sistémica, cuando corresponda",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "1.5 Idea preliminar de solución o intervención sistémica, cuando corresponda"
+      },
+      {
+        "kind": "h3",
+        "text": "1.5.1 Concepto, beneficiarios y relación con el problema"
+      },
+      {
+        "kind": "p",
+        "text": "La solución se concebirá como un prototipo ciberfísico que relaciona el entorno del cultivo con funciones de adquisición, regulación y vigilancia visual. Los sensores aportarán mediciones; el controlador utilizará la temperatura y su referencia para producir órdenes; y el módulo visual analizará imágenes identificadas. La plataforma de consulta reunirá esos registros para facilitar la revisión del funcionamiento. Esta organización permitirá producir evidencia para responder las preguntas, sin asumir que la integración garantiza estabilidad térmica o identificación correcta de alteraciones."
+      },
+      {
+        "kind": "p",
+        "text": "Su relación con el problema se establecerá mediante la posibilidad de reconstruir qué se observó, qué actuación se ordenó y qué aviso se generó dentro de un periodo determinado. La información deberá conservar el origen y la secuencia de los hechos. Así podrá examinarse la diferencia entre una función prevista, una ejecución registrada y un efecto observado. El prototipo será útil para la investigación en la medida en que esas relaciones puedan comprobarse, incluso cuando se detecten interrupciones, errores de clasificación o límites de actuación."
+      },
+      {
+        "kind": "p",
+        "text": "Los beneficiarios directos previstos serán el operador del montaje y los participantes del trabajo académico, quienes podrán consultar los registros y revisar los ensayos. Los productores y las instituciones interesadas constituirán destinatarios potenciales de una transferencia posterior. Esa posibilidad estará condicionada a nuevas pruebas y a la validación de sus necesidades. La plataforma apoyará la supervisión y la revisión de avisos, sin sustituir el reconocimiento agronómico de una alteración ni ordenar tratamientos fitosanitarios a partir de una predicción visual."
+      }
+    ],
+    "paragraphs": [
+      "La solución se concebirá como un prototipo ciberfísico que relaciona el entorno del cultivo con funciones de adquisición, regulación y vigilancia visual. Los sensores aportarán mediciones; el controlador utilizará la temperatura y su referencia para producir órdenes; y el módulo visual analizará imágenes identificadas. La plataforma de consulta reunirá esos registros para facilitar la revisión del funcionamiento. Esta organización permitirá producir evidencia para responder las preguntas, sin asumir que la integración garantiza estabilidad térmica o identificación correcta de alteraciones.",
+      "Su relación con el problema se establecerá mediante la posibilidad de reconstruir qué se observó, qué actuación se ordenó y qué aviso se generó dentro de un periodo determinado. La información deberá conservar el origen y la secuencia de los hechos. Así podrá examinarse la diferencia entre una función prevista, una ejecución registrada y un efecto observado. El prototipo será útil para la investigación en la medida en que esas relaciones puedan comprobarse, incluso cuando se detecten interrupciones, errores de clasificación o límites de actuación.",
+      "Los beneficiarios directos previstos serán el operador del montaje y los participantes del trabajo académico, quienes podrán consultar los registros y revisar los ensayos. Los productores y las instituciones interesadas constituirán destinatarios potenciales de una transferencia posterior. Esa posibilidad estará condicionada a nuevas pruebas y a la validación de sus necesidades. La plataforma apoyará la supervisión y la revisión de avisos, sin sustituir el reconocimiento agronómico de una alteración ni ordenar tratamientos fitosanitarios a partir de una predicción visual."
+    ],
+    "word_count": 261
+  },
+  {
+    "pagina": 18,
+    "section": "1.5",
+    "heading": "1.5.2 Sistema, componentes e interacciones principales",
+    "blocks": [
+      {
+        "kind": "h3",
+        "text": "1.5.2 Sistema, componentes e interacciones principales"
+      },
+      {
+        "kind": "p",
+        "text": "El sistema se organizará alrededor de un nodo ESP32, un circuito de actuación térmica y servicios locales de registro y consulta. La documentación inspeccionada contiene lecturas programadas de temperatura y humedad del aire mediante SHT31, iluminancia mediante BH1750 y temperatura del sustrato mediante DS18B20. También contempla una entrada capacitiva de suelo. Estos elementos describen la configuración de adquisición disponible; su instalación, calibración y comportamiento físico deberán comprobarse en el montaje antes de considerarlos instrumentos del ensayo."
+      },
+      {
+        "kind": "p",
+        "text": "El firmware contiene un controlador PID térmico con salida en rango partido para calefacción y extracción. La orden positiva se vincula con el calefactor y la negativa con el extractor. Esta implementación de software permite describir una estrategia de regulación, pero no acredita por sí sola que las cargas estén conectadas o respondan conforme a lo previsto. La prueba física deberá relacionar medición, referencia, señal de actuación y respuesta del recinto. Los parámetros cargados se conservarán junto con el registro del ensayo."
+      },
+      {
+        "kind": "p",
+        "text": "Las configuraciones incluyen comunicación MQTT y servicios para recepción, almacenamiento y consulta. El propósito de estas interacciones será conservar las mediciones y vincularlas con eventos del sistema. La existencia de archivos de despliegue no demuestra servicios en ejecución continua ni transmisión física ininterrumpida. Para la evaluación deberá establecerse qué componentes estuvieron activos y cómo se recuperaron o perdieron los registros ante una interrupción. Esta revisión permitirá distinguir un fallo de adquisición de un fallo de transporte o de almacenamiento."
+      },
+      {
+        "kind": "p",
+        "text": "La Figura 1 presenta el diagrama de hardware disponible en el proyecto. Su lectura se limita a la especificación de conexiones y capacidades programadas. La revisión del montaje deberá contrastar esa representación con los componentes efectivamente presentes, evitando interpretar una salida declarada como una función física ya validada."
+      }
+    ],
+    "paragraphs": [
+      "El sistema se organizará alrededor de un nodo ESP32, un circuito de actuación térmica y servicios locales de registro y consulta. La documentación inspeccionada contiene lecturas programadas de temperatura y humedad del aire mediante SHT31, iluminancia mediante BH1750 y temperatura del sustrato mediante DS18B20. También contempla una entrada capacitiva de suelo. Estos elementos describen la configuración de adquisición disponible; su instalación, calibración y comportamiento físico deberán comprobarse en el montaje antes de considerarlos instrumentos del ensayo.",
+      "El firmware contiene un controlador PID térmico con salida en rango partido para calefacción y extracción. La orden positiva se vincula con el calefactor y la negativa con el extractor. Esta implementación de software permite describir una estrategia de regulación, pero no acredita por sí sola que las cargas estén conectadas o respondan conforme a lo previsto. La prueba física deberá relacionar medición, referencia, señal de actuación y respuesta del recinto. Los parámetros cargados se conservarán junto con el registro del ensayo.",
+      "Las configuraciones incluyen comunicación MQTT y servicios para recepción, almacenamiento y consulta. El propósito de estas interacciones será conservar las mediciones y vincularlas con eventos del sistema. La existencia de archivos de despliegue no demuestra servicios en ejecución continua ni transmisión física ininterrumpida. Para la evaluación deberá establecerse qué componentes estuvieron activos y cómo se recuperaron o perdieron los registros ante una interrupción. Esta revisión permitirá distinguir un fallo de adquisición de un fallo de transporte o de almacenamiento.",
+      "La Figura 1 presenta el diagrama de hardware disponible en el proyecto. Su lectura se limita a la especificación de conexiones y capacidades programadas. La revisión del montaje deberá contrastar esa representación con los componentes efectivamente presentes, evitando interpretar una salida declarada como una función física ya validada."
+    ],
+    "word_count": 291
+  },
+  {
+    "pagina": 19,
+    "section": "1.5",
+    "heading": null,
+    "blocks": [
+      {
+        "kind": "caption",
+        "text": "Figura 1. Especificación de hardware del prototipo derivada de su configuración"
+      },
+      {
+        "kind": "image",
+        "text": "Diagrama de bloques del proyecto",
+        "path": "/home/rodrigo/Desktop/IOTtesis/hardware/diagrama_bloques.png"
+      },
+      {
+        "kind": "note",
+        "text": "Nota. Diagrama existente del proyecto, derivado de config_invernadero.h. Representa pines, componentes y frecuencias programadas; no es fotografía ni prueba de montaje, seguridad o desempeño físico. El PID inspeccionado es térmico. Humidificador, bomba y flotador figuran en la configuración, sin acreditarse regulación automática o protección activa en el bucle revisado. Las frecuencias rotuladas no constituyen mediciones de ejecución sostenida."
+      },
+      {
+        "kind": "p",
+        "text": "La figura permite reconocer la relación entre entradas sensoriales, procesamiento en el nodo y salidas previstas. Su aporte al argumento consiste en hacer visible qué deberá verificarse antes de atribuir una observación al funcionamiento del prototipo. Cada componente utilizado en los ensayos requerirá identidad, posición y configuración documentadas. Los elementos que no se comprueben permanecerán fuera de las afirmaciones de desempeño."
+      },
+      {
+        "kind": "p",
+        "text": "Las conexiones representadas no describen por completo el módulo de visión ni el procedimiento de evaluación. La revisión de las imágenes, la referencia independiente y el registro temporal de los casos deberán organizarse de manera complementaria. Esa separación evita confundir la especificación eléctrica con una validación integral del sistema."
+      }
+    ],
+    "paragraphs": [
+      "La figura permite reconocer la relación entre entradas sensoriales, procesamiento en el nodo y salidas previstas. Su aporte al argumento consiste en hacer visible qué deberá verificarse antes de atribuir una observación al funcionamiento del prototipo. Cada componente utilizado en los ensayos requerirá identidad, posición y configuración documentadas. Los elementos que no se comprueben permanecerán fuera de las afirmaciones de desempeño.",
+      "Las conexiones representadas no describen por completo el módulo de visión ni el procedimiento de evaluación. La revisión de las imágenes, la referencia independiente y el registro temporal de los casos deberán organizarse de manera complementaria. Esa separación evita confundir la especificación eléctrica con una validación integral del sistema."
+    ],
+    "word_count": 179
+  },
+  {
+    "pagina": 20,
+    "section": "1.5",
+    "heading": null,
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "El módulo visual procesará imágenes asociadas con una planta y un momento de observación, conservará las detecciones y permitirá revisar las alertas. La documentación disponible incluye modelos de clasificación y detección entrenados con imágenes públicas. Estos artefactos podrán utilizarse como punto de partida técnico, manteniendo separadas la tarea de clasificación de una imagen y la localización mediante cajas. Una caja de hoja completa no cuantifica el porcentaje de tejido lesionado, por lo que no se empleará como medida de severidad."
+      },
+      {
+        "kind": "p",
+        "text": "Para relacionar un aviso con la evolución de un caso se requerirá una secuencia local y una referencia independiente. Se registrarán una última observación sin signo y una primera con signo, junto con el momento de la alerta correcta. Cuando el inicio solo pueda ubicarse entre dos observaciones, se conservará ese intervalo. El criterio para denominar temprana una identificación deberá fundamentarse antes del ensayo y revisarse con asesoramiento agronómico [VERIFICAR]. No se adoptarán porcentajes de severidad o tiempos universales sin esa justificación."
+      },
+      {
+        "kind": "p",
+        "text": "El seguimiento incluirá también signos sin aviso, falsas alertas, imágenes no evaluables y pérdidas. Deberán definirse la ventana y el cierre por caso, los denominadores y el tratamiento de observaciones incompletas. Los avisos repetidos del mismo evento se agruparán según una regla previa, sin contarlos como casos independientes. Si una planta se mantiene sin signos, su observación contribuirá a describir la exposición negativa; no constituirá un retraso de detección igual a cero. El análisis deberá conservar estas diferencias para no representar solamente los aciertos."
+      },
+      {
+        "kind": "p",
+        "text": "La latencia entre captura, inferencia y emisión del aviso se registrará aparte. Su reducción describiría rapidez operativa del software, mientras la oportunidad fitosanitaria depende de la relación con el signo observado. Una alerta anterior a la siguiente inspección humana puede deberse a una frecuencia de observación mayor; por ello, cualquier comparación con personas necesitará calendarios y condiciones comparables."
+      }
+    ],
+    "paragraphs": [
+      "El módulo visual procesará imágenes asociadas con una planta y un momento de observación, conservará las detecciones y permitirá revisar las alertas. La documentación disponible incluye modelos de clasificación y detección entrenados con imágenes públicas. Estos artefactos podrán utilizarse como punto de partida técnico, manteniendo separadas la tarea de clasificación de una imagen y la localización mediante cajas. Una caja de hoja completa no cuantifica el porcentaje de tejido lesionado, por lo que no se empleará como medida de severidad.",
+      "Para relacionar un aviso con la evolución de un caso se requerirá una secuencia local y una referencia independiente. Se registrarán una última observación sin signo y una primera con signo, junto con el momento de la alerta correcta. Cuando el inicio solo pueda ubicarse entre dos observaciones, se conservará ese intervalo. El criterio para denominar temprana una identificación deberá fundamentarse antes del ensayo y revisarse con asesoramiento agronómico [VERIFICAR]. No se adoptarán porcentajes de severidad o tiempos universales sin esa justificación.",
+      "El seguimiento incluirá también signos sin aviso, falsas alertas, imágenes no evaluables y pérdidas. Deberán definirse la ventana y el cierre por caso, los denominadores y el tratamiento de observaciones incompletas. Los avisos repetidos del mismo evento se agruparán según una regla previa, sin contarlos como casos independientes. Si una planta se mantiene sin signos, su observación contribuirá a describir la exposición negativa; no constituirá un retraso de detección igual a cero. El análisis deberá conservar estas diferencias para no representar solamente los aciertos.",
+      "La latencia entre captura, inferencia y emisión del aviso se registrará aparte. Su reducción describiría rapidez operativa del software, mientras la oportunidad fitosanitaria depende de la relación con el signo observado. Una alerta anterior a la siguiente inspección humana puede deberse a una frecuencia de observación mayor; por ello, cualquier comparación con personas necesitará calendarios y condiciones comparables."
+    ],
+    "word_count": 304
+  },
+  {
+    "pagina": 21,
+    "section": "1.5",
+    "heading": "1.5.3 Resultado esperado, restricciones y supuestos",
+    "blocks": [
+      {
+        "kind": "h3",
+        "text": "1.5.3 Resultado esperado, restricciones y supuestos"
+      },
+      {
+        "kind": "p",
+        "text": "El resultado esperado será una evaluación documentada del funcionamiento del prototipo en el cultivo delimitado. Comprenderá registros identificables, una comparación térmica interpretable y, si existen casos elegibles, una estimación del desempeño visual y de su oportunidad. La arquitectura y las configuraciones constituirán productos de apoyo para reconstruir los ensayos. Los resultados podrán ser favorables, desfavorables o no estimables; la contribución residirá en explicar qué evidencia respalda cada respuesta y qué límites condicionan su utilización."
+      },
+      {
+        "kind": "p",
+        "text": "La ejecución depende de disponer del recinto y del montaje, establecer las cuatro plantas y obtener referencias apropiadas de medición y observación foliar. La selección definitiva de las variedades y el calendario se mantendrán pendientes hasta su confirmación. También deberá comprobarse que la operación térmica no comprometa el cultivo ni introduzca intervenciones diferentes sin registro. Las condiciones agronómicas se acordarán con una persona competente [VERIFICAR], sin convertir valores por defecto del código en recomendaciones de cultivo."
+      },
+      {
+        "kind": "p",
+        "text": "La disponibilidad de código, pesos y simulaciones reduce parte del trabajo de preparación, pero no elimina esas restricciones. Los datos sintéticos permiten estudiar un comportamiento calculado; los valores fijados en un tablero permiten mostrar una interfaz. Ninguno será utilizado como medición local. El piloto público de visión conservará su identificación propia y sus límites de partición y semántica de clases. Una nueva evaluación requerirá conciliar los manifiestos y evitar incorporar imágenes anotadas de salida como muestras adicionales de prueba."
+      },
+      {
+        "kind": "p",
+        "text": "La discusión posterior relacionará las respuestas con el alcance aprobado y con la dependencia entre observaciones. Si la comparación no puede ejecutarse en condiciones suficientes, se declarará el límite sin confirmar la hipótesis. Si no aparecen casos foliares evaluables, la oportunidad local quedará no estimable. Estas posibilidades forman parte de un estudio prospectivo de pequeña escala y permiten mantener una relación verificable entre la pregunta, las actividades realizadas y las conclusiones."
+      }
+    ],
+    "paragraphs": [
+      "El resultado esperado será una evaluación documentada del funcionamiento del prototipo en el cultivo delimitado. Comprenderá registros identificables, una comparación térmica interpretable y, si existen casos elegibles, una estimación del desempeño visual y de su oportunidad. La arquitectura y las configuraciones constituirán productos de apoyo para reconstruir los ensayos. Los resultados podrán ser favorables, desfavorables o no estimables; la contribución residirá en explicar qué evidencia respalda cada respuesta y qué límites condicionan su utilización.",
+      "La ejecución depende de disponer del recinto y del montaje, establecer las cuatro plantas y obtener referencias apropiadas de medición y observación foliar. La selección definitiva de las variedades y el calendario se mantendrán pendientes hasta su confirmación. También deberá comprobarse que la operación térmica no comprometa el cultivo ni introduzca intervenciones diferentes sin registro. Las condiciones agronómicas se acordarán con una persona competente [VERIFICAR], sin convertir valores por defecto del código en recomendaciones de cultivo.",
+      "La disponibilidad de código, pesos y simulaciones reduce parte del trabajo de preparación, pero no elimina esas restricciones. Los datos sintéticos permiten estudiar un comportamiento calculado; los valores fijados en un tablero permiten mostrar una interfaz. Ninguno será utilizado como medición local. El piloto público de visión conservará su identificación propia y sus límites de partición y semántica de clases. Una nueva evaluación requerirá conciliar los manifiestos y evitar incorporar imágenes anotadas de salida como muestras adicionales de prueba.",
+      "La discusión posterior relacionará las respuestas con el alcance aprobado y con la dependencia entre observaciones. Si la comparación no puede ejecutarse en condiciones suficientes, se declarará el límite sin confirmar la hipótesis. Si no aparecen casos foliares evaluables, la oportunidad local quedará no estimable. Estas posibilidades forman parte de un estudio prospectivo de pequeña escala y permiten mantener una relación verificable entre la pregunta, las actividades realizadas y las conclusiones."
+    ],
+    "word_count": 306
+  }
+]

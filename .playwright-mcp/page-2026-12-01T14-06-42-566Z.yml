@@ -1,0 +1,60 @@
+- generic [ref=e1]:
+  - generic [ref=e3]: Cargando
+  - main [ref=e6]:
+    - main [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e525]:
+          - paragraph [ref=e556]: "Nota: Debe utilizar los niveles de títulos consecutivamente. Si su documento cuenta con tres niveles de títulos, entonces debes utilizar los tres primeros estilos de encabezados mostrados en la tabla anterior."
+          - paragraph [ref=e563]: "Ejemplo ilustrativo:"
+          - paragraph [ref=e570]: "Recomendaciones: Evite tener solo un subtítulo debajo de un nivel; No etiquete los títulos y subtítulos con números o letras; Los títulos y subtítulos deben tener interlineado doble. No agregue líneas en blanco encima o debajo de los títulos o subtítulos, incluso si cae al final de una página."
+          - paragraph [ref=e577]: 2.6. Formato de tablas
+          - paragraph [ref=e584]: Las tablas deben tener un formato claro y consistente, con encabezados descriptivos y notas explicativas. Son elementos que complementan, facilitan y describen la información acorde al texto.
+          - generic [ref=e591]:
+            - generic:
+              - generic:
+                - generic [ref=e600]: Consideraciones generales
+                - generic [ref=e604]: Ejemplos
+              - generic:
+                - generic [ref=e608]: Existe gran variedad de tablas según la información que contenga
+                - generic [ref=e612]: Tablas cualitativas, cuantitativas y mixtas. (con números, datos estadísticos, explicaciones en texto, etc.)
+              - generic:
+                - generic [ref=e620]:
+                  - paragraph [ref=e621]: El formato sobrio no cambia para algún caso, no contempla añadir colores o tonos de gris para
+                  - paragraph [ref=e622]: diferenciar filas o columnas
+                - generic [ref=e623]: Se ejemplifica en la siguiente figura.
+              - generic:
+                - generic [ref=e631]:
+                  - paragraph [ref=e632]: Contempla en su estructura el número de tabla,
+                  - paragraph [ref=e633]: título, encabezado, cuerpo, nota
+                - generic [ref=e634]: Se ejemplifica en la siguiente figura.
+        - generic [ref=e80]:
+          - generic [ref=e84]:
+            - slider "Barra de progreso de la presentación" [ref=e85]: "21"
+            - generic [ref=e86] [cursor=pointer]
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - button "Página anterior (Izquierda)" [ref=e91] [cursor=pointer]
+              - button "Ir a la página 21 de 37" [ref=e651] [cursor=pointer]:
+                - generic [ref=e652]: 21/37
+              - button "Página siguiente (Derecha)" [active] [ref=e97] [cursor=pointer]
+            - generic [ref=e99]:
+              - button "Ampliar y reducir" [ref=e103] [cursor=pointer]
+              - button "Dibujar en la página" [ref=e107] [cursor=pointer]
+              - button "Atajos Mágicos (K)" [ref=e187] [cursor=pointer]
+              - button "Más" [ref=e119] [cursor=pointer]
+              - separator [ref=e121]
+              - button "Presentar en pantalla completa" [ref=e654] [cursor=pointer]
+    - generic [ref=e127]:
+      - button "Terms & Support" [ref=e128]
+      - button "Privacy Policy" [ref=e129]
+      - link "Designed with Canva" [ref=e130] [cursor=pointer]:
+        - /url: https://www.canva.com
+        - text: Designed with
+  - generic [aria-hidden] [ref=e155]: Página anterior
+  - generic [aria-hidden] [ref=e157]: Página siguiente
+  - generic [aria-hidden] [ref=e158]: Ampliar y reducir
+  - generic [aria-hidden] [ref=e159]: Dibujar en la página
+  - generic [aria-hidden] [ref=e161]: Más
+  - generic [aria-hidden] [ref=e192]: Atajos Mágicos
+  - generic [aria-hidden] [ref=e656]: Ir a la página
+  - generic [aria-hidden] [ref=e657]: Presentar en pantalla completa

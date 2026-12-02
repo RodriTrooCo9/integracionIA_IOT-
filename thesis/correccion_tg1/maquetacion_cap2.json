@@ -1,0 +1,117 @@
+[
+  {
+    "pagina": 30,
+    "altura_pt": 479.5,
+    "inicio": "CAPÍTULO II: FUNDAMENTACIÓN TEÓRICA Y LEGAL"
+  },
+  {
+    "pagina": 31,
+    "altura_pt": 523.0,
+    "inicio": "Perez Rojas y Cortes (2007) desarrollaron modelación térmica y respuestas simuladas de control P, PI y PID, con sintonización de Ziegler–Nichols (pp. 61–71). El documento plantea una implementación posterior (p. 74); por ello no se le atribuye validación física ni superioridad cuantificada de error estacionario. Avanzando hacia la integración telemétrica, Wardihani et al. (2024) implementaron monitoreo y actuación remota mediante MQTT y nodos embebidos; sin embargo, su regulación operó por umbrales discretos (*On/Off*) sin optimización dinámica. Para superar las oscilaciones del control discreto y los retardos térmicos, Huang et al. (2024) propusieron un algoritmo PID de neurona única (*Single Neuron PID*) sobre microcontrolador con RT-Thread, reduciendo el error estacionario y el tiempo de establecimiento frente al PID clásico, aunque sin incorporar detección visual de plagas ni riesgo fitopatológico."
+  },
+  {
+    "pagina": 32,
+    "altura_pt": 480.5,
+    "inicio": "c) Sistemas integrados IoT, control automático e inteligencia artificial"
+  },
+  {
+    "pagina": 33,
+    "altura_pt": 473.5,
+    "inicio": "En Bolivia, Donaire Eguívar y Garcia (2006) compararon tratamientos agroecológico, químico y del agricultor contra *P. infestans* en dos sistemas de producción de Candelaria, Colomi (Cochabamba). Este antecedente corresponde a parcelas de campo y no valida el desempeño de un invernadero IoT. En la UMSS, el resumen institucional de Mamani Rivas (2021, fecha del registro) describe regulación PID mediante SIMATIC S7 y el bloque CONT_C; el de Cruz Huanca (2022, fecha del registro) describe gestión IoT de humedad, ventilación y soluciones para cultivos aeropónicos verticales. Ambos archivos completos tienen acceso restringido: no se han verificado sus costos, métricas ni la ausencia de módulos de IA. Estos registros delimitan antecedentes consultables, pero no bastan para afirmar que toda la literatura boliviana utiliza PLC costosos o carece de integración."
+  },
+  {
+    "pagina": 34,
+    "altura_pt": 518.5,
+    "inicio": "Tabla 3"
+  },
+  {
+    "pagina": 35,
+    "altura_pt": 418,
+    "inicio": ""
+  },
+  {
+    "pagina": 36,
+    "altura_pt": 566.0,
+    "inicio": "Tabla 4"
+  },
+  {
+    "pagina": 37,
+    "altura_pt": 534.5,
+    "inicio": "Fisiología de *Solanum tuberosum* L., física de invernadero y fitosanidad"
+  },
+  {
+    "pagina": 38,
+    "altura_pt": 592.6259659735349,
+    "inicio": "Figura 2"
+  },
+  {
+    "pagina": 39,
+    "altura_pt": 529.5,
+    "inicio": "Tabla 5"
+  },
+  {
+    "pagina": 40,
+    "altura_pt": 499.0,
+    "inicio": "Dinámica térmica y control PID"
+  },
+  {
+    "pagina": 41,
+    "altura_pt": 502.02515662650603,
+    "inicio": "Para impedir el *integral windup* ante saturación $[u_{\\min}, u_{\\max}]$, se aplica **anti-windup por *clamping* condicional**. La salida normalizada $u[k] \\in [-100, +100]$ gobierna una estrategia en **rango partido (*split-range*)**: $u > 0$ modula calefacción mediante SSR y $u < 0$ comanda extracción por PWM, con banda muerta central. El lazo interno rápido se subordina a un lazo externo supervisor en **cascada** (Ogata, 2010), según muestra la **Figura 3**."
+  },
+  {
+    "pagina": 42,
+    "altura_pt": 511.0,
+    "inicio": "Finalmente, el lazo cerrado se evalúa con métricas temporales ($t_r$, $t_s$, $M_p$, $e_{ss}$), criterios integrales de error y variación total de control ($TV_u$) (Ogata, 2010; Skogestad, 2003):"
+  },
+  {
+    "pagina": 43,
+    "altura_pt": 477.0624846416382,
+    "inicio": "Para explorar señales de riesgo, sin acreditar anticipación biológica, el riesgo bioclimático se modela con **XGBoost** (Chen & Guestrin, 2016), ajustado mediante **calibración isotónica** (Zadrozny & Elkan, 2002) y evaluado con **Brier Score** (Brier, 1950), **ROC-AUC** (Fawcett, 2006) y **PR-AUC** (Saito & Rehmsmeier, 2015). Su interpretabilidad local se obtiene con valores **SHAP** (Lundberg & Lee, 2017), integrándose en una **fusión multimodal ponderada** con la evidencia visual de YOLO+SAHI (**Figura 4**)."
+  },
+  {
+    "pagina": 44,
+    "altura_pt": 516.5837108433734,
+    "inicio": "La integración se evaluará mediante registros correlacionables, métricas visuales y latencia de alerta. La explicación del modelo no demuestra causalidad ni anticipación de una infección."
+  },
+  {
+    "pagina": 45,
+    "altura_pt": 386.0,
+    "inicio": "El nodo de campo previsto empleará un microcontrolador **ESP32** (Xtensa® LX6 doble núcleo, 240 MHz, 520 KB SRAM, Wi-Fi 802.11 b/g/n) con SAR ADC de 12 bits, **LEDC PWM** por hardware, buses $\\text{I}^2\\text{C}$/OneWire y **Watchdog Timer** de 10 s (Espressif Systems, 2023). La **Tabla 6** detalla los transductores propuestos."
+  },
+  {
+    "pagina": 46,
+    "altura_pt": 396.5,
+    "inicio": "El **SHT31** supera en estabilidad al DHT22 (Sensirion, 2022), el **capacitivo v1.2** evita la electrólisis de sondas resistivas YL-69, y, como extensión hidráulica, la **caudalimetría de efecto Hall** posibilita cuantificar el consumo hídrico ($\\text{L/m}^2/\\text{semana}$). La etapa de potencia propuesta contempla un **calefactor PTC 220 V AC** con SSR *zero-cross* (ventana 2.000 ms, `GPIO 23`), un **extractor DC 12 V** gobernado por MOSFET **IRLZ44N** ($55\\,\\text{V}$, $47\\,\\text{A}$, $R_{DS(\\text{on})} \\le 22\\,\\text{m}\\Omega$; Infineon Technologies, 2014) con **PWM a 25 kHz** (`GPIO 19`), y relés optoacoplados para **humidificador ultrasónico** (`GPIO 18`) y **bomba de diafragma** (`GPIO 26`)."
+  },
+  {
+    "pagina": 47,
+    "altura_pt": 435.5,
+    "inicio": "El *broker* **Mosquitto 2.0.18** se propone para alimentar a **Telegraf 1.30.0 → InfluxDB 2.7.5 → Grafana 10.4.1**, junto con **FastAPI**, **Django**, alertas en **Telegram** y persistencia relacional en **SQLite WAL** (SQLite Consortium, 2024). Bajo computación en el borde (Shi et al., 2016), se prevé que el ESP32 ejecute el filtrado y el PID a 10 Hz localmente para sostener la estabilidad ante caídas de red, aplicando controles de ciberseguridad IoT (Boeckl et al., 2019) con autenticación **PBKDF2-SHA512** en Mosquitto, *tokens* de API y validación física de rangos."
+  },
+  {
+    "pagina": 48,
+    "altura_pt": 452.0,
+    "inicio": "4. **Déficit de presión de vapor (DPV / VPD).** Gradiente entre presión de vapor de saturación ($e_s$) y real ($e_a$) en kPa que impulsa la transpiración y regula los estomas (Allen et al., 1998)."
+  },
+  {
+    "pagina": 49,
+    "altura_pt": 459.0,
+    "inicio": "12. **Detección temprana de plagas.** Identificación de indicios visibles o vectores; su oportunidad se define frente a una referencia independiente, sin fijar aquí severidad biológica ni anticipación desde infección (AHDB, 2020; Wilches Ortiz et al., 2022)."
+  },
+  {
+    "pagina": 50,
+    "altura_pt": 516.0,
+    "inicio": "La papa (*Solanum tuberosum* L.) tiene relevancia alimentaria en Bolivia y la región andina (Devaux et al., 2020). En los cuadros del Instituto Nacional de Estadística [INE] consultados el 1 de diciembre de 2026, el año agrícola **2021–2022 (preliminar)** registra aproximadamente **196.068 ha** y **1.254.891 t** de papa en Bolivia; para **2022–2023 (preliminar)** se registran **208.897 ha** y **1.167.305 t**. En La Paz, las mismas series registran **55.789 ha y 269.672 t** en 2021–2022 y **61.237 ha y 190.796 t** en 2022–2023 (INE, s. f.-a, s. f.-b). Son años agrícolas, no años civiles; la nota del cultivo incluye la campaña de invierno del año anterior. Se conservaron los archivos, las celdas y sus hashes en el informe de verificación. Las cifras sustituyen los intervalos incompatibles del borrador, sin atribuir causalmente sus variaciones a heladas o plagas ni extrapolarlas al recinto de la tesis. [DATO FALTANTE: fuente primaria para el diagnóstico productivo local y sus causas.]"
+  },
+  {
+    "pagina": 51,
+    "altura_pt": 494.0,
+    "inicio": "Tabla 8"
+  },
+  {
+    "pagina": 52,
+    "altura_pt": 586.5,
+    "inicio": ""
+  }
+]

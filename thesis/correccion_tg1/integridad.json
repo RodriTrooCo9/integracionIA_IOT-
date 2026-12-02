@@ -1,0 +1,25 @@
+{
+  "fecha": "2026-12-01",
+  "archivos": [
+    {
+      "archivo": "/home/rodrigo/Downloads/TG-I_Tesis_alvaro_rodrigo-2.pdf",
+      "sha256": "c93231c3e7b65ea6310183d3ddff2c8c92a1effc5ad0198cd5ef533c51f61f91",
+      "bytes": 1486599
+    },
+    {
+      "archivo": "/home/rodrigo/Downloads/Relatoria TG-1 (capítulo I y II) - Alvaro de la Barra-1.pdf",
+      "sha256": "a69726da5c7943546c504e8959e5b4d1670a6fcc20ec4f86d17fc916c65a6d0b",
+      "bytes": 307835
+    },
+    {
+      "archivo": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/correccion_tg1/TG-I_Tesis_CORREGIDA_64_paginas.pdf",
+      "sha256": "0eab90fd9e117439557124bede4ec41d66473f4c1aafd21de4e6b630f48bd6a6",
+      "bytes": 1391640
+    },
+    {
+      "archivo": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/correccion_tg1/TG-I_Tesis_CORREGIDA_64_paginas.docx",
+      "sha256": "9369a7ffd390adfb08cd220e00a2d4d3cfbdf194c645d6dd896b709192f901b6",
+      "bytes": 1524309
+    }
+  ]
+}
