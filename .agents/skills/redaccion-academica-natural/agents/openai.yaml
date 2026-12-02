@@ -1,0 +1,4 @@
+interface:
+  display_name: "Redacción académica natural"
+  short_description: "Revisa tesis con voz propia y rigor académico"
+  default_prompt: "Usa $redaccion-academica-natural para revisar este texto de tesis conservando ideas, datos y citas."

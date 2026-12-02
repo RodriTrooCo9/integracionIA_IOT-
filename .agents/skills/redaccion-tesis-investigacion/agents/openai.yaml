@@ -1,0 +1,4 @@
+interface:
+  display_name: "Redacción de tesis de investigación"
+  short_description: "Alinea verbos, objetivos y conclusiones de tesis"
+  default_prompt: "Usa $redaccion-tesis-investigacion para construir el mapa de verbos de mi tesis y revisar su coherencia antes de reescribir."

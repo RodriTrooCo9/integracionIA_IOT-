@@ -63,15 +63,15 @@ Usar el registro de observaciones sin afirmar que son defectos comprobados de to
 
 ## Skill local
 
-Para una revisión o corrección de esta tesis, si está presente, leer `.agents/skills/revisar-tesis-investigativa/SKILL.md`. La skill permanece local e ignorada por Git; sus criterios esenciales están en este archivo y en `thesis/revision/`, para que el repositorio siga siendo útil sin ella. Si falta, continuar con estas instrucciones; no asumir que se distribuye con el repositorio.
+Para una revisión o corrección de esta tesis, si está presente, leer `.agents/skills/revisar-tesis-investigativa/SKILL.md`. La skill se distribuye con el repositorio por instrucción del autor; sus criterios esenciales también están en este archivo y en `thesis/revision/`. Si falta, continuar con estas instrucciones.
 
 ## Redacción académica natural
 
-Para reescribir, parafrasear, variar verbos o mejorar la fluidez de la tesis, usar, si está disponible, `.agents/skills/redaccion-academica-natural/SKILL.md`. Pedir una muestra de escritura propia y el nivel de intervención cuando falten. Conservar significado, datos, citas, términos técnicos, párrafos y fuerza de la evidencia; señalar dudas con `[VERIFICAR]`. Entregar texto revisado, tabla de hasta diez cambios relevantes y notas para el autor. La revisión de estilo no verifica fuentes ni garantiza resultados frente a detectores. La skill permanece local e ignorada por Git.
+Para reescribir, parafrasear, variar verbos o mejorar la fluidez de la tesis, usar, si está disponible, `.agents/skills/redaccion-academica-natural/SKILL.md`. Pedir una muestra de escritura propia y el nivel de intervención cuando falten. Conservar significado, datos, citas, términos técnicos, párrafos y fuerza de la evidencia; señalar dudas con `[VERIFICAR]`. Entregar texto revisado, tabla de hasta diez cambios relevantes y notas para el autor. La revisión de estilo no verifica fuentes ni garantiza resultados frente a detectores. La skill se distribuye con el repositorio.
 
 ## Mapa de verbos y coherencia vertical
 
-Para alinear la redacción de objetivos, metodología, resultados, discusión y conclusiones, usar, si está disponible, `.agents/skills/redaccion-tesis-investigacion/SKILL.md`. Esta revisión se distingue de una edición local de fluidez: construye un mapa de verbos a partir de los insumos reales, lo muestra al autor y espera su aprobación antes de reescribir, conforme al flujo solicitado. Cada objetivo debe tener respuesta trazable; declarar un resultado no estimable no equivale a confirmar ni refutar una hipótesis. No inventar métodos o evidencia al precisar verbos. Entregar mapa, texto revisado, hasta doce cambios relevantes y notas. La skill permanece local e ignorada por Git y no modifica automáticamente la tesis.
+Para alinear la redacción de objetivos, metodología, resultados, discusión y conclusiones, usar, si está disponible, `.agents/skills/redaccion-tesis-investigacion/SKILL.md`. Esta revisión se distingue de una edición local de fluidez: construye un mapa de verbos a partir de los insumos reales, lo muestra al autor y espera su aprobación antes de reescribir, conforme al flujo solicitado. Cada objetivo debe tener respuesta trazable; declarar un resultado no estimable no equivale a confirmar ni refutar una hipótesis. No inventar métodos o evidencia al precisar verbos. Entregar mapa, texto revisado, hasta doce cambios relevantes y notas. La skill se distribuye con el repositorio y no modifica automáticamente la tesis.
 
 ## Arquitectura declarada, pendiente de comprobación por componente
 
@@ -83,7 +83,7 @@ El texto siguiente conserva el contexto previo del repositorio. Es una declaraci
 
 ## Guía institucional APA 7 y skill local
 
-Para formato, citas, referencias, preliminares, tablas y figuras de la tesis, leer [guia_apa7_usb.md](thesis/revision/guia_apa7_usb.md), elaborada a partir de las 37 páginas de la [guía Canva USB](https://xn--guia-de-aplicacin-apa7-bgc.my.canva.site/gu-a-de-aplicaci-n-apa7/#page-b), consulta del 01/12/2026. Si está disponible, usar la skill local `.agents/skills/aplicar-apa7-usb/SKILL.md`, ignorada por Git. Si falta, continuar con la referencia versionada.
+Para formato, citas, referencias, preliminares, tablas y figuras de la tesis, leer [guia_apa7_usb.md](thesis/revision/guia_apa7_usb.md), elaborada a partir de las 37 páginas de la [guía Canva USB](https://xn--guia-de-aplicacin-apa7-bgc.my.canva.site/gu-a-de-aplicaci-n-apa7/#page-b), consulta del 01/12/2026. Si está disponible, usar la skill local `.agents/skills/aplicar-apa7-usb/SKILL.md`, incluida en el repositorio. Si falta, continuar con la referencia versionada.
 
 La guía es una adaptación institucional basada en APA 7. Sus pautas locales comprobadas incluyen Arial 12 negrita para capítulos, Arial 11 para subtítulos/contenido, márgenes 2,54 cm más 1 cm de encuadernación a izquierda, interlineado general 1,5, justificado según el alcance indicado y folio superior derecho desde el capítulo I. No atribuir estos valores indistintamente al manual universal APA. Las excepciones y discrepancias U01–U12 siguen documentadas en la referencia.
 
@@ -122,3 +122,5 @@ Datos aportados para esta fase: cuatro plantas en total, dos variedades deseadas
 Actualización de extensión del autor para este encargo: capítuloI exactamente21hojas; capítuloII exactamente28hojas, confirmado posteriormente por el autor. Comprobar espacio de referencias/anexos dentro de64totales. El reparto anterior19/22 queda sustituido; no recortar fuentes necesarias ni comprimir formato para forzar el conteo. Distribución vigente en `thesis/revision_v23/distribucion_64_hojas.md`.
 
 El autor aprobó expresamente el núcleo investigativo y el mapa el01/12/2026. Proceder a redactar y preparar la versión revisable dentro del alcance autorizado; no volver a pedir esa aprobación. Mantener la segunda aprobación de la versión revisable antes de considerarla entrega final. El vacío altoandino se formula según la búsqueda documentada: no afirmar ausencia universal de estudios de plagas en Bolivia.
+
+El 01/12/2026 el autor revocó la exclusión de las cuatro skills de tesis y solicitó subir todos los archivos pendientes, incluidos sus recursos en `.agents/skills/`. Se versionan esas skills; esta decisión sustituye las menciones históricas de que permanecerían ignoradas.
