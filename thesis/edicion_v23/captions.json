@@ -1,0 +1,27 @@
+[
+  {
+    "label": "Figura",
+    "n": 1,
+    "titulo": "Especificación de hardware del prototipo derivada de su configuración"
+  },
+  {
+    "label": "Tabla",
+    "n": 1,
+    "titulo": "Síntesis comparativa de antecedentes y alcance de su aporte a la tesis"
+  },
+  {
+    "label": "Anexo",
+    "n": 1,
+    "titulo": "Matriz de consistencia del estudio"
+  },
+  {
+    "label": "Tabla",
+    "n": 2,
+    "titulo": "Relación entre problema, objetivos, hipótesis, indicadores y método"
+  },
+  {
+    "label": "Tabla",
+    "n": 3,
+    "titulo": "Operacionalización básica y condiciones de interpretación"
+  }
+]

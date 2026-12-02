@@ -1,0 +1,25 @@
+[
+  {
+    "archivo": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/edicion_v23/figuras/diagrama_bloques.png",
+    "fuente": "/home/rodrigo/Desktop/IOTtesis/hardware/diagrama_bloques.png",
+    "sha256": "53a4aad9bea1363701eaef00b6eb0dc62f783cda772b571b11ebb14ea4407b69"
+  },
+  {
+    "archivo": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/edicion_v23/figuras/logo_usb.png",
+    "fuente": "/home/rodrigo/Downloads/TG-I_Tesis_alvaro_rodrigo-delabarra-velasco2.3.pdf",
+    "ubicacion_fuente": "portada, página física 1",
+    "elemento": "USB",
+    "tratamiento": "extracción del original; máscara de transparencia conservada para IUS",
+    "sha256": "dfcd134686d54dc530655c19ca8586c5c9ff658b071252174edb355fe8b62b78",
+    "alcance": "identidad visual de portada; no evidencia experimental"
+  },
+  {
+    "archivo": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/edicion_v23/figuras/logo_ius.png",
+    "fuente": "/home/rodrigo/Downloads/TG-I_Tesis_alvaro_rodrigo-delabarra-velasco2.3.pdf",
+    "ubicacion_fuente": "portada, página física 1",
+    "elemento": "IUS",
+    "tratamiento": "extracción del original; máscara de transparencia conservada para IUS",
+    "sha256": "d779fd0b417a39c6f5d29ce21ab1951c039c6e90c5cbe5692ae668736f78fdae",
+    "alcance": "identidad visual de portada; no evidencia experimental"
+  }
+]

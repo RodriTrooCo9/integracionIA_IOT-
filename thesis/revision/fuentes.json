@@ -1,0 +1,25 @@
+{
+  "fecha_incorporacion": "2026-11-30",
+  "archivos": [
+    {
+      "archivo": "TG-I_Tesis_alvaro_rodrigo-2.pdf",
+      "sha256": "c93231c3e7b65ea6310183d3ddff2c8c92a1effc5ad0198cd5ef533c51f61f91",
+      "bytes": 1486599
+    },
+    {
+      "archivo": "Relatoria TG-1 (capítulo I y II) - Alvaro de la Barra-1.pdf",
+      "sha256": "a69726da5c7943546c504e8959e5b4d1670a6fcc20ec4f86d17fc916c65a6d0b",
+      "bytes": 307835
+    },
+    {
+      "archivo": "guia-orientadora-talleres-grado-paneles 2-26-1.pdf",
+      "sha256": "02dae2bb13ae9ee72de6eb2b289587a5bd76f47204c2ed2a5059936aa7bc87b4",
+      "bytes": 1014533
+    },
+    {
+      "archivo": "Capítulo I para Taller de Grado I(1).docx",
+      "sha256": "9125416ffac9b307ffa4464faf9104df01e04930e171876b0a351e7450dacd8c",
+      "bytes": 23077
+    }
+  ]
+}

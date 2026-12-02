@@ -1,0 +1,43 @@
+- generic [ref=e1]:
+  - generic [ref=e3]: Cargando
+  - main [ref=e6]:
+    - main [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e28]:
+          - paragraph [ref=e57]:
+            - generic [ref=e58]: GUÍA PARAAPLICACIÓN DEFORMATO
+          - generic [ref=e73]:
+            - paragraph [ref=e74]: Basado en el Manual de Publicaciones de la
+            - paragraph [ref=e75]: American Psychological
+            - paragraph [ref=e76]: Association (APA) 7º Edición
+        - generic [ref=e80]:
+          - generic [ref=e84]:
+            - slider "Barra de progreso de la presentación" [ref=e85]: "1"
+            - generic [ref=e86] [cursor=pointer]
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - button "Página anterior (Izquierda)" [disabled] [ref=e91]
+              - generic [ref=e176]:
+                - spinbutton "Ir a la página" [active] [ref=e179]: "1"
+                - paragraph [ref=e181]: de 37
+              - button "Página siguiente (Derecha)" [ref=e97] [cursor=pointer]
+            - generic [ref=e99]:
+              - button "Ampliar y reducir" [ref=e103] [cursor=pointer]
+              - button "Dibujar en la página" [ref=e107] [cursor=pointer]
+              - button "Atajos Mágicos (K)" [ref=e187] [cursor=pointer]
+              - button "Más" [ref=e119] [cursor=pointer]
+              - separator [ref=e121]
+              - button "Presentar en pantalla completa" [ref=e190] [cursor=pointer]
+    - generic [ref=e127]:
+      - button "Terms & Support" [ref=e128]
+      - button "Privacy Policy" [ref=e129]
+      - link "Designed with Canva" [ref=e130] [cursor=pointer]:
+        - /url: https://www.canva.com
+        - text: Designed with
+  - generic [aria-hidden] [ref=e155]: Página anterior
+  - generic [aria-hidden] [ref=e157]: Página siguiente
+  - generic [aria-hidden] [ref=e158]: Ampliar y reducir
+  - generic [aria-hidden] [ref=e159]: Dibujar en la página
+  - generic [aria-hidden] [ref=e161]: Más
+  - generic [aria-hidden] [ref=e192]: Atajos Mágicos
+  - generic [aria-hidden] [ref=e193]: Presentar en pantalla completa

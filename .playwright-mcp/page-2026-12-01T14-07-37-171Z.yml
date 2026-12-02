@@ -1,0 +1,46 @@
+- generic [ref=e1]:
+  - generic [ref=e3]: Cargando
+  - main [ref=e6]:
+    - main [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e1159]:
+          - paragraph [ref=e1185]: "Chois y Casas (2017) indican: “En el primer caso, se trata de un estudiante más aventajado que ayuda a otro de nivel inferior para contribuir a la apropiación de los contenidos de un curso en particular”. (p. 167)"
+          - paragraph [ref=e1195]: "Chois et al. (2017) indican: “En el primer caso, se trata de un estudiante más aventajado que ayuda a otro de nivel inferior para contribuir a la apropiación de los contenidos de un curso en particular”. (p. 167)"
+          - paragraph [ref=e1202]: "Cita parentética: Cuando se coloca el contenido por delante entre comillas, seguido del paréntesis que contiene apellido del autor, año, página."
+          - paragraph [ref=e1209]: "Ejemplo ilustrativo:"
+          - paragraph [ref=e1219]: “En el primer caso, se trata de un estudiante más aventajado que ayuda a otro de nivel inferior para contribuir a la apropiación de los contenidos de un curso en particular”. (Chois, 2017, p. 167)
+          - paragraph [ref=e1229]: “En el primer caso, se trata de un estudiante más aventajado que ayuda a otro de nivel inferior para contribuir a la apropiación de los contenidos de un curso en particular”. (Chois y Casas, 2017, p. 167)
+          - paragraph [ref=e1239]: "Chois et al. (2017) indican: “En el primer caso, se trata de un estudiante más aventajado que ayuda a otro de nivel inferior para contribuir a la apropiación de los contenidos de un curso en particular”. (p. 167)"
+          - paragraph [ref=e1246]: "b) Cita directa larga: El texto debe presentarse sin comillas, en un párrafo aparte que contenga más de 40 palabras."
+          - paragraph [ref=e1253]: "Cita narrativa: En la cita narrativa el autor va antes de la cita siempre seguido del año"
+        - generic [ref=e80]:
+          - generic [ref=e84]:
+            - slider "Barra de progreso de la presentación" [ref=e85]: "28"
+            - generic [ref=e86] [cursor=pointer]
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - button "Página anterior (Izquierda)" [ref=e91] [cursor=pointer]
+              - button "Ir a la página 28 de 37" [ref=e1255] [cursor=pointer]:
+                - generic [ref=e1256]: 28/37
+              - button "Página siguiente (Derecha)" [active] [ref=e97] [cursor=pointer]
+            - generic [ref=e99]:
+              - button "Ampliar y reducir" [ref=e103] [cursor=pointer]
+              - button "Dibujar en la página" [ref=e107] [cursor=pointer]
+              - button "Atajos Mágicos (K)" [ref=e187] [cursor=pointer]
+              - button "Más" [ref=e119] [cursor=pointer]
+              - separator [ref=e121]
+              - button "Presentar en pantalla completa" [ref=e1258] [cursor=pointer]
+    - generic [ref=e127]:
+      - button "Terms & Support" [ref=e128]
+      - button "Privacy Policy" [ref=e129]
+      - link "Designed with Canva" [ref=e130] [cursor=pointer]:
+        - /url: https://www.canva.com
+        - text: Designed with
+  - generic [aria-hidden] [ref=e155]: Página anterior
+  - generic [aria-hidden] [ref=e157]: Página siguiente
+  - generic [aria-hidden] [ref=e158]: Ampliar y reducir
+  - generic [aria-hidden] [ref=e159]: Dibujar en la página
+  - generic [aria-hidden] [ref=e161]: Más
+  - generic [aria-hidden] [ref=e192]: Atajos Mágicos
+  - generic [aria-hidden] [ref=e1260]: Ir a la página
+  - generic [aria-hidden] [ref=e1261]: Presentar en pantalla completa

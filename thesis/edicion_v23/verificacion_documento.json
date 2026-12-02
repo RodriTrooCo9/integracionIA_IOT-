@@ -1,0 +1,42 @@
+{
+  "paginas_totales": 64,
+  "pretextuales": 9,
+  "capitulo_I": {
+    "inicio": 10,
+    "fin": 30,
+    "hojas": 21
+  },
+  "capitulo_II": {
+    "inicio": 31,
+    "fin": 58,
+    "hojas": 28
+  },
+  "referencias": {
+    "inicio": 59,
+    "fin": 62,
+    "obras": 24
+  },
+  "anexo": {
+    "inicio": 63,
+    "fin": 64
+  },
+  "indices_TOC": 4,
+  "ecuaciones_OMML": 2,
+  "encabezados_reales": 27,
+  "dibujos": 3,
+  "justificaciones_literales": 4,
+  "originales_sin_cambio": true,
+  "aprobacion_final": "pendiente",
+  "entregables": [
+    {
+      "archivo": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/edicion_v23/TG-I_v2.3_REVISION_64_hojas.docx",
+      "sha256": "5fd16a8f9d0d053b6fc5b1e860661e5e0d2c34301cf7f4937bf888e50d81d89d",
+      "bytes": 340022
+    },
+    {
+      "archivo": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/edicion_v23/TG-I_v2.3_REVISION_64_hojas.pdf",
+      "sha256": "63d1d8cec14ef04fa677612ceb77f5ef10f650825ea0b3ddd615fca8d21e6aec",
+      "bytes": 605969
+    }
+  ]
+}

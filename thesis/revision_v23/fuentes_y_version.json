@@ -1,0 +1,36 @@
+{
+  "fase": "0–1; diagnóstico y propuestas para aprobación, sin reescribir capítulos",
+  "fecha": "2026-12-01",
+  "archivos": [
+    {
+      "ruta": "/home/rodrigo/Downloads/TG-I_Tesis_alvaro_rodrigo-delabarra-velasco2.3.pdf",
+      "bytes": 1486599,
+      "sha256": "c93231c3e7b65ea6310183d3ddff2c8c92a1effc5ad0198cd5ef533c51f61f91"
+    },
+    {
+      "ruta": "/home/rodrigo/Desktop/IOTtesis/thesis/documentoREF/TG-I_Tesis_alvaro_rodrigo-delabarra-velasco2.3.pdf",
+      "bytes": 1486599,
+      "sha256": "c93231c3e7b65ea6310183d3ddff2c8c92a1effc5ad0198cd5ef533c51f61f91"
+    },
+    {
+      "ruta": "/home/rodrigo/Downloads/Relatoria TG-1 (capítulo I y II) - Alvaro de la Barra-1.pdf",
+      "bytes": 307835,
+      "sha256": "a69726da5c7943546c504e8959e5b4d1670a6fcc20ec4f86d17fc916c65a6d0b"
+    },
+    {
+      "ruta": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/revision/guia-orientadora-talleres-grado-paneles 2-26-1.pdf",
+      "bytes": 1014533,
+      "sha256": "02dae2bb13ae9ee72de6eb2b289587a5bd76f47204c2ed2a5059936aa7bc87b4"
+    },
+    {
+      "ruta": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/revision/Capítulo I para Taller de Grado I(1).docx",
+      "bytes": 23077,
+      "sha256": "9125416ffac9b307ffa4464faf9104df01e04930e171876b0a351e7450dacd8c"
+    }
+  ],
+  "web": {
+    "url": "https://xn--guia-de-aplicacin-apa7-bgc.my.canva.site/gu-a-de-aplicaci-n-apa7/#page-b",
+    "paginas": 37,
+    "lectura": "Recorrido secuencial por navegador; p19 y37 también vistas por captura. Referencia mantenida de criterios visuales del01/12/2026."
+  }
+}

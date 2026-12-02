@@ -1,0 +1,2354 @@
+[
+  [
+    {
+      "kind": "title",
+      "text": "UNIVERSIDAD SALESIANA DE BOLIVIA",
+      "fontSize": 22,
+      "center": true
+    },
+    {
+      "kind": "title",
+      "text": "INGENIERÍA DE SISTEMAS",
+      "fontSize": 18,
+      "center": true
+    },
+    {
+      "kind": "title",
+      "text": "TESIS",
+      "fontSize": 20,
+      "center": true
+    },
+    {
+      "kind": "image",
+      "text": "",
+      "path": "/tmp/tg1-edicion/logo-000.png",
+      "width": 114
+    },
+    {
+      "kind": "p",
+      "text": "Para optar al grado académico de Licenciatura en Ingeniería de Sistemas",
+      "fontSize": 14,
+      "center": true
+    },
+    {
+      "kind": "title",
+      "text": "EVALUACIÓN DEL DESEMPEÑO DE UN SISTEMA INTEGRADO IoT–PID–IA PARA EL MONITOREO AMBIENTAL, LA REGULACIÓN TÉRMICA Y LA DETECCIÓN VISUAL DE ANOMALÍAS FOLIARES EN UN PROTOTIPO DE INVERNADERO PARA PAPA A ESCALA DE LABORATORIO"
+    },
+    {
+      "kind": "p",
+      "text": "Postulante: Alvaro Rodrigo De La Barra Velasco",
+      "fontSize": 12,
+      "center": true
+    },
+    {
+      "kind": "p",
+      "text": "Docente guía: Freddy Cosme Garnica Carrasco",
+      "fontSize": 12,
+      "center": true
+    },
+    {
+      "kind": "p",
+      "text": "LA PAZ — BOLIVIA\n2026",
+      "fontSize": 12,
+      "center": true
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "ÍNDICE GENERAL"
+    },
+    {
+      "kind": "note",
+      "text": "CAPÍTULO I. PLANTEAMIENTO DEL PROBLEMA ................................ 9"
+    },
+    {
+      "kind": "note",
+      "text": "1.1 Contexto y antecedentes ................................ 10"
+    },
+    {
+      "kind": "note",
+      "text": "1.1.1 Contexto institucional, social y tecnológico ................................ 10"
+    },
+    {
+      "kind": "note",
+      "text": "1.1.2 Evidencias y antecedentes de la situación ................................ 11"
+    },
+    {
+      "kind": "note",
+      "text": "1.2 Descripción y formulación del problema ................................ 12"
+    },
+    {
+      "kind": "note",
+      "text": "1.2.1 Problema central ................................ 12"
+    },
+    {
+      "kind": "note",
+      "text": "1.2.2 Pregunta general y preguntas específicas ................................ 13"
+    },
+    {
+      "kind": "note",
+      "text": "1.3 Objetivos de la investigación ................................ 14"
+    },
+    {
+      "kind": "note",
+      "text": "1.3.1 Objetivo general ................................ 14"
+    },
+    {
+      "kind": "note",
+      "text": "1.3.2 Objetivos específicos ................................ 15"
+    },
+    {
+      "kind": "note",
+      "text": "1.3.3 Hipótesis de investigación ................................ 16"
+    },
+    {
+      "kind": "note",
+      "text": "1.3.4 Variables, unidades y condición de comparación ................................ 18"
+    },
+    {
+      "kind": "note",
+      "text": "1.3.5 Matriz de consistencia ................................ 22"
+    },
+    {
+      "kind": "note",
+      "text": "1.3.6 Operacionalización de variables ................................ 23"
+    },
+    {
+      "kind": "note",
+      "text": "1.4 Justificación, delimitación y alcance ................................ 24"
+    },
+    {
+      "kind": "note",
+      "text": "1.4.1 Relevancia técnica y científica ................................ 24"
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "Índice general — continuación"
+    },
+    {
+      "kind": "note",
+      "text": "1.4.2 Delimitación y alcance del estudio ................................ 26"
+    },
+    {
+      "kind": "note",
+      "text": "1.5 Idea preliminar de solución o intervención sistémica ................................ 27"
+    },
+    {
+      "kind": "note",
+      "text": "1.5.1 Concepto, beneficiarios y relación con el problema ................................ 27"
+    },
+    {
+      "kind": "note",
+      "text": "1.5.2 Componentes e interacciones principales ................................ 28"
+    },
+    {
+      "kind": "note",
+      "text": "1.5.3 Resultado esperado, restricciones y supuestos ................................ 29"
+    },
+    {
+      "kind": "note",
+      "text": "CAPÍTULO II: FUNDAMENTACIÓN TEÓRICA Y LEGAL ................................ 30"
+    },
+    {
+      "kind": "note",
+      "text": "2.1 Antecedentes y estado del arte ................................ 30"
+    },
+    {
+      "kind": "note",
+      "text": "2.1.1 Estudios previos pertinentes ................................ 30"
+    },
+    {
+      "kind": "note",
+      "text": "2.1.2 Aportes y vacíos relacionados con el proyecto ................................ 33"
+    },
+    {
+      "kind": "note",
+      "text": "2.2 Bases teóricas y tecnológicas ................................ 36"
+    },
+    {
+      "kind": "note",
+      "text": "2.2.1 Modelos y fundamentos que sustentan el estudio ................................ 36"
+    },
+    {
+      "kind": "note",
+      "text": "2.2.2 Fundamentos tecnológicos, si corresponden ................................ 44"
+    },
+    {
+      "kind": "note",
+      "text": "2.3 Marco conceptual y contextual ................................ 47"
+    },
+    {
+      "kind": "note",
+      "text": "2.3.1 Conceptos centrales ................................ 47"
+    },
+    {
+      "kind": "note",
+      "text": "2.3.2 Contexto institucional y marco legal, cuando aplique ................................ 49"
+    },
+    {
+      "kind": "note",
+      "text": "Referencias ................................ 53"
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "RESUMEN"
+    },
+    {
+      "kind": "p",
+      "text": "Esta tesis propone evaluar el desempeño técnico de un sistema integrado de Internet de las Cosas (IoT), control proporcional, integral y derivativo (PID) e inteligencia artificial (IA) para un prototipo de invernadero de papa a escala de laboratorio. El problema consiste en determinar la calidad del monitoreo ambiental, la respuesta de la regulación térmica y la concordancia de las detecciones visuales bajo condiciones documentadas. La integración tecnológica será un medio para obtener evidencia, no una demostración previa de superioridad."
+    },
+    {
+      "kind": "p",
+      "text": "Se plantean dos hipótesis direccionales: mayor cobertura temporal de registros y menor error absoluto integrado de temperatura respecto de una condición de referencia, con ensayos equivalentes. La detección visual se evaluará por separado sobre imágenes de prueba independientes mediante precisión, sensibilidad, puntuación F1, mAP con IoU declarado y latencia operativa. El protocolo deberá confirmar unidades físicas, bloques, orden de aplicación, instrumentos y periodo antes de generar inferencias."
+    },
+    {
+      "kind": "p",
+      "text": "El documento desarrolla el planteamiento y su fundamentación teórica y legal. No presenta resultados de experimentos ejecutados ni afirma reducción de enfermedad, incremento productivo o anticipación de infección. Los aspectos sin evidencia suficiente permanecen delimitados como pendientes."
+    },
+    {
+      "kind": "note",
+      "text": "Palabras clave: investigación aplicada, IoT, PID, detección visual, papa, invernadero, evaluación de desempeño."
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "ÍNDICE DE TABLAS"
+    },
+    {
+      "kind": "p",
+      "text": "Tabla 1 ................................ 22"
+    },
+    {
+      "kind": "p",
+      "text": "Tabla 2 ................................ 23"
+    },
+    {
+      "kind": "p",
+      "text": "Tabla 3 ................................ 34"
+    },
+    {
+      "kind": "p",
+      "text": "Tabla 4 ................................ 36"
+    },
+    {
+      "kind": "p",
+      "text": "Tabla 5 ................................ 39"
+    },
+    {
+      "kind": "p",
+      "text": "Tabla 6 ................................ 45"
+    },
+    {
+      "kind": "p",
+      "text": "Tabla 7 ................................ 46"
+    },
+    {
+      "kind": "p",
+      "text": "Tabla 8 ................................ 51"
+    },
+    {
+      "kind": "p",
+      "text": "Las tablas distinguen criterios propuestos y resultados. Los valores que aún requieren validación no se consideran evidencia de cumplimiento."
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "ÍNDICE DE FIGURAS"
+    },
+    {
+      "kind": "p",
+      "text": "Figura 1 ................................ 28"
+    },
+    {
+      "kind": "p",
+      "text": "Figura 2 ................................ 38"
+    },
+    {
+      "kind": "p",
+      "text": "Figura 3 ................................ 41"
+    },
+    {
+      "kind": "p",
+      "text": "Figura 4 ................................ 43"
+    },
+    {
+      "kind": "p",
+      "text": "Figura 5 ................................ 44"
+    },
+    {
+      "kind": "p",
+      "text": "Los esquemas representan relaciones conceptuales. Su inclusión no acredita que los componentes estén implementados ni que el prototipo haya sido validado."
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "SIGLAS Y SÍMBOLOS"
+    },
+    {
+      "kind": "table",
+      "text": "",
+      "rows": [
+        [
+          "Símbolo",
+          "Significado"
+        ],
+        [
+          "IoT",
+          "Internet de las Cosas"
+        ],
+        [
+          "PID",
+          "Control proporcional, integral y derivativo"
+        ],
+        [
+          "IA",
+          "Inteligencia artificial"
+        ],
+        [
+          "IAE",
+          "Integral del error absoluto; °C·s si el tiempo se expresa en segundos"
+        ],
+        [
+          "HR",
+          "Humedad relativa del aire; %"
+        ],
+        [
+          "DPV",
+          "Déficit de presión de vapor; kPa"
+        ],
+        [
+          "mAP",
+          "Media de precisiones promedio; declarar tarea y umbral de IoU"
+        ],
+        [
+          "IoU",
+          "Intersección sobre unión de regiones"
+        ],
+        [
+          "F1",
+          "Media armónica de precisión y sensibilidad"
+        ],
+        [
+          "MQTT",
+          "Protocolo de mensajería por publicación/suscripción"
+        ],
+        [
+          "SHAP",
+          "Atribuciones de variables a la salida de un modelo"
+        ],
+        [
+          "UDE / NDE",
+          "Umbral de acción y nivel de daño económico; no se fijan aquí como valores universales"
+        ]
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Las siglas se desarrollan al introducirse en el argumento. Las magnitudes físicas conservan su unidad y el periodo o soporte que determina su interpretación."
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "INTRODUCCIÓN GENERAL"
+    },
+    {
+      "kind": "p",
+      "text": "El estudio se orienta a producir evidencia sobre el funcionamiento conjunto del monitoreo ambiental, la regulación térmica y la detección visual en laboratorio. La existencia de sensores o algoritmos no garantiza que los registros sean completos, que el control responda adecuadamente o que las detecciones correspondan a las etiquetas de referencia. Por ello se distinguirán el diseño previsto, la implementación inspeccionada y los resultados efectivamente medidos."
+    },
+    {
+      "kind": "p",
+      "text": "El capítulo I delimita un problema de conocimiento sobre desempeño técnico, formula preguntas y objetivos de evaluación y presenta hipótesis contrastables. Las unidades, las condiciones comparables y los instrumentos necesarios se explicitan como decisiones que deberán cerrarse en el protocolo, sin convertir observaciones repetidas en réplicas independientes."
+    },
+    {
+      "kind": "p",
+      "text": "El capítulo II reúne antecedentes, teoría y fundamentos tecnológicos, conceptos y contexto institucional y legal. Las fuentes se interpretan según su alcance: una simulación no acredita un ensayo físico, un resumen no equivale a un documento completo y un registro institucional no valida automáticamente una cifra. La literatura orientará indicadores y decisiones; la evidencia del propio sistema deberá producirse y analizarse separadamente."
+    },
+    {
+      "kind": "p",
+      "text": "La investigación se limita a las configuraciones y condiciones que lleguen a ensayarse. El reconocimiento de anomalías visibles y la oportunidad de una alerta no se interpretarán como diagnóstico etiológico ni como anticipación biológica. La falta de evidencia se informará como un límite del estudio."
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "CAPÍTULO I. PLANTEAMIENTO DEL PROBLEMA"
+    },
+    {
+      "kind": "p",
+      "text": "Introducción"
+    },
+    {
+      "kind": "p",
+      "text": "Esta investigación evaluará el desempeño técnico de un sistema integrado de Internet de las Cosas, control proporcional, integral y derivativo e inteligencia artificial aplicado a un prototipo de invernadero para papa a escala de laboratorio. El interés investigativo consiste en establecer cómo se comportan conjuntamente el monitoreo ambiental, la regulación térmica y la detección visual de anomalías foliares bajo condiciones de ensayo documentadas. La construcción del prototipo será un medio para obtener evidencia y no constituirá, por sí sola, el resultado de conocimiento."
+    },
+    {
+      "kind": "p",
+      "text": "El estudio distinguirá tres aspectos: la continuidad y oportunidad de los registros ambientales, la respuesta térmica frente a referencias y perturbaciones, y la concordancia de las detecciones visuales con etiquetas independientes. También examinará la trazabilidad entre mediciones, decisiones, actuaciones y alertas. Esta integración permitirá investigar interacciones y fallos que una comprobación aislada de componentes podría omitir."
+    },
+    {
+      "kind": "p",
+      "text": "El alcance se limitará al desempeño observado en laboratorio. No se supondrá que la automatización disminuye enfermedades, aumenta el rendimiento o anticipa infecciones. Para sostener tales afirmaciones se requerirían diseños y evidencias adicionales. En este capítulo se formula el problema, se relacionan preguntas, objetivos e hipótesis y se delimitan las variables, las comparaciones y las restricciones que orientarán el protocolo metodológico."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.1 Contexto y antecedentes"
+    },
+    {
+      "kind": "h",
+      "text": "1.1.1 Contexto institucional, social y tecnológico"
+    },
+    {
+      "kind": "p",
+      "text": "La aplicación de tecnologías digitales al cultivo protegido permite relacionar observaciones ambientales con acciones de supervisión y control. Sin embargo, la disponibilidad de sensores, comunicaciones y modelos computacionales no demuestra que una integración específica produzca mejores resultados. Para conocer su desempeño se necesitan mediciones trazables, condiciones de comparación y criterios de análisis adecuados al entorno donde se realizará la evaluación."
+    },
+    {
+      "kind": "p",
+      "text": "El contexto académico de esta tesis corresponde a Ingeniería de Sistemas de la Universidad Salesiana de Bolivia. El recinto efectivo de experimentación, la disponibilidad de equipos y plantas, los permisos de acceso y el periodo de ejecución permanecen pendientes de confirmación. La identificación institucional no se utilizará como evidencia de que existe un invernadero operativo ni como autorización para realizar ensayos."
+    },
+    {
+      "kind": "p",
+      "text": "La papa constituye el cultivo de referencia del prototipo. Su inclusión delimita los parámetros que deberán fundamentarse y las clases visuales que podrán estudiarse; no convierte las pruebas técnicas en una evaluación productiva. La selección de variedad, etapa de desarrollo y condiciones de mantenimiento deberá registrarse cuando esos elementos intervengan en los ensayos. Asimismo, se distinguirán las plantas físicas utilizadas en laboratorio de las imágenes externas que pudieran incorporarse al entrenamiento o a la evaluación visual."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.1.2 Evidencias y antecedentes de la situación"
+    },
+    {
+      "kind": "p",
+      "text": "Perez Rojas y Cortes (2007) estudiaron la simulación y el control de temperatura dentro de un invernadero. Las páginas 61–71 de su trabajo describen simulaciones con estrategias P, PI y PID, mientras que la página 74 plantea una implementación posterior. Este antecedente sustenta la pertinencia de examinar respuestas de control, pero sus resultados no se presentarán como ensayos físicos ni como prueba del desempeño del prototipo de esta investigación."
+    },
+    {
+      "kind": "p",
+      "text": "En el ámbito nacional, el resumen institucional de Mamani Rivas (2021) menciona control PID y componentes SIMATIC S7 para un invernadero de tomate. El acceso parcial al documento no permite afirmar superioridad, costos elevados o ausencia de visión artificial. Por otra parte, Donaire Eguívar y Garcia (2006) evaluaron tratamientos frente al tizón tardío en Colomi. Ese ensayo ofrece contexto fitosanitario, aunque no constituye evidencia del laboratorio propuesto."
+    },
+    {
+      "kind": "p",
+      "text": "Estas fuentes muestran antecedentes pertinentes con objetos, cultivos y condiciones diferentes. Su utilidad reside en orientar preguntas y decisiones metodológicas, no en demostrar una carencia local ya medida. El vacío abordado será la falta de evidencia específica sobre el desempeño y las limitaciones de la integración propuesta. El diagnóstico del recinto y la factibilidad material deberán documentarse antes de ejecutar la comparación."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.2 Descripción y formulación del problema"
+    },
+    {
+      "kind": "h",
+      "text": "1.2.1 Problema central"
+    },
+    {
+      "kind": "p",
+      "text": "Los antecedentes permiten reconocer posibilidades de monitoreo, regulación y reconocimiento visual, pero no establecen cómo funcionará su integración en el prototipo de laboratorio de esta tesis. Se desconoce con qué continuidad y oportunidad se conservarán las mediciones ambientales, cómo responderá el sistema térmico ante perturbaciones comparables y qué concordancia tendrán las detecciones visuales con las etiquetas de referencia. Tampoco está acreditado que los registros de los distintos componentes puedan relacionarse sin pérdidas ni ambigüedades temporales."
+    },
+    {
+      "kind": "p",
+      "text": "El problema central consiste en determinar el desempeño técnico del sistema integrado IoT–PID–IA y los límites de su funcionamiento bajo condiciones definidas. La discontinuidad de la supervisión manual, los retrasos de intervención y la inspección visual periódica se considerarán condiciones que deben caracterizarse, y no causas locales demostradas previamente. Una línea de referencia permitirá describirlas cuando exista acceso al entorno y al equipamiento."
+    },
+    {
+      "kind": "p",
+      "text": "La evaluación deberá separar las limitaciones del instrumento, las fallas de comunicación, la respuesta del control y los errores de reconocimiento. Esa distinción evitará interpretar toda diferencia como efecto de la automatización. También permitirá reconocer resultados desfavorables o ausencia de mejora sin alterar los criterios establecidos después de conocer los datos. El estudio conservará así una pregunta susceptible de respuesta empírica."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.2.2 Pregunta general y preguntas específicas"
+    },
+    {
+      "kind": "p",
+      "text": "Pregunta general: ¿Qué desempeño presenta el sistema integrado IoT–PID–IA en la continuidad y oportunidad del monitoreo ambiental, la regulación térmica y la detección visual de anomalías foliares de papa, bajo condiciones de laboratorio y frente a una condición de referencia definida mediante protocolo?"
+    },
+    {
+      "kind": "p",
+      "text": "Pregunta específica 1: ¿Qué completitud, cobertura temporal, latencia y concordancia de medición presenta el monitoreo ambiental, y con qué trazabilidad se relacionan sus registros con los eventos del sistema? La respuesta requerirá conocer tanto la frecuencia de adquisición prevista como los registros efectivamente disponibles."
+    },
+    {
+      "kind": "p",
+      "text": "Pregunta específica 2: ¿Qué diferencias se observan en el error de seguimiento térmico, el tiempo fuera de la banda de referencia y la respuesta a perturbaciones entre el sistema integrado y la condición de referencia, cuando se mantienen condiciones de ensayo equivalentes? La comparación deberá considerar las diferencias iniciales y los efectos del orden de ejecución."
+    },
+    {
+      "kind": "p",
+      "text": "Pregunta específica 3: ¿Qué desempeño alcanza el módulo visual para localizar y clasificar las anomalías seleccionadas en imágenes independientes, y qué tiempo transcurre entre su captura y la alerta registrada? Esta pregunta se refiere a patrones visibles y oportunidad operativa. No pregunta si el sistema detecta infecciones antes de que aparezcan síntomas ni si evita una enfermedad; esas inferencias necesitarían referencias biológicas y seguimiento adicional."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.3 Objetivos de la investigación"
+    },
+    {
+      "kind": "h",
+      "text": "1.3.1 Objetivo general"
+    },
+    {
+      "kind": "p",
+      "text": "Evaluar el desempeño del sistema integrado IoT–PID–IA para el monitoreo ambiental, la regulación térmica y la detección visual de anomalías foliares de papa en un prototipo de invernadero a escala de laboratorio, mediante indicadores verificables y un protocolo de comparación con una condición de referencia."
+    },
+    {
+      "kind": "p",
+      "text": "El resultado esperado será una caracterización sustentada de lo que el sistema logra, de los errores que presenta y de las condiciones bajo las cuales se obtienen sus resultados. Esa caracterización deberá apoyarse en registros, imágenes, configuraciones y cálculos que permitan revisar el análisis. El prototipo será el instrumento de intervención y observación, mientras que la evidencia sobre su desempeño constituirá el aporte central de la tesis."
+    },
+    {
+      "kind": "p",
+      "text": "El objetivo general comprende el comportamiento conjunto de los componentes. Por ello, además de comprobar funciones individuales, se examinará si las mediciones conservan su identidad temporal, si las órdenes corresponden a las referencias configuradas y si cada alerta puede vincularse con la imagen que la originó. No se asumirá que la comunicación entre servicios garantiza calidad del dato o eficacia del control. Las limitaciones detectadas se incorporarán al análisis, incluso cuando restrinjan la interpretación o impidan estimar alguno de los indicadores previstos."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.3.2 Objetivos específicos"
+    },
+    {
+      "kind": "p",
+      "text": "1. Cuantificar la completitud, la cobertura temporal, la latencia y la concordancia de las mediciones ambientales registradas por el subsistema IoT, verificando su trazabilidad y su relación con los eventos de control y detección visual."
+    },
+    {
+      "kind": "p",
+      "text": "2. Comparar el error de seguimiento de la temperatura, el tiempo fuera de la banda de referencia y la respuesta a perturbaciones del sistema integrado frente a la condición de referencia, bajo condiciones de ensayo equivalentes."
+    },
+    {
+      "kind": "p",
+      "text": "3. Estimar el desempeño del módulo de detección visual mediante mAP, precisión, sensibilidad, puntuación F1 y latencia de captura a alerta, utilizando un conjunto de prueba independiente con etiquetas de referencia, y verificar la correspondencia entre detecciones y registros de la plataforma."
+    },
+    {
+      "kind": "p",
+      "text": "Los tres objetivos producirán resultados diferenciados que contribuirán a la evaluación del sistema completo. Implementar sensores, configurar servicios, programar el controlador y entrenar modelos serán actividades necesarias para obtener esos resultados, pero no se utilizarán como sustitutos de objetivos de conocimiento. Cada actividad deberá relacionarse con el indicador cuya medición posibilita."
+    },
+    {
+      "kind": "p",
+      "text": "La valoración final integrará los hallazgos sin ocultar diferencias entre componentes. Una buena disponibilidad de telemetría no compensará automáticamente errores visuales, y una detección correcta no demostrará estabilidad térmica. La interpretación de conjunto conservará esta separación y explicará las interacciones observadas durante los ensayos."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.3.3 Hipótesis de investigación"
+    },
+    {
+      "kind": "p",
+      "text": "La contrastación principal se centrará en dos diferencias observables entre el sistema integrado y la condición de referencia. Las hipótesis se expresan antes de fijar valores de aceptación o examinar los resultados, para evitar que la conclusión dependa de criterios elegidos después del ensayo."
+    },
+    {
+      "kind": "p",
+      "text": "H1a: Bajo condiciones de observación equivalentes, el sistema integrado IoT–PID–IA presentará una mayor cobertura temporal de registros ambientales disponibles que la condición de referencia definida en el protocolo. H0a: La cobertura temporal del sistema integrado será menor o igual que la de referencia."
+    },
+    {
+      "kind": "p",
+      "text": "H1b: Bajo consignas y perturbaciones comparables, el sistema integrado IoT–PID–IA presentará un menor error absoluto integrado de seguimiento de la temperatura que la condición de referencia. H0b: El error absoluto integrado del sistema integrado será mayor o igual que el de referencia."
+    },
+    {
+      "kind": "p",
+      "text": "La detección visual se evaluará mediante estimación de desempeño sobre imágenes independientes. No se impondrá una hipótesis de superioridad frente a operadores humanos sin disponer de un diseño que mida ambas condiciones de manera comparable. Si se propone posteriormente una hipótesis visual de cumplimiento, el umbral y su justificación deberán establecerse antes del análisis. La ausencia de evidencia favorable a una hipótesis no demostrará equivalencia entre condiciones ni eficacia agronómica del sistema."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.3.3.1 Diseño previsto y alcance de la contrastación"
+    },
+    {
+      "kind": "p",
+      "text": "Se propone una evaluación cuantitativa de desempeño técnico con comparación entre condiciones de manejo y pruebas independientes del módulo visual. La estrategia concreta dependerá de las unidades físicas disponibles. Si se utilizan periodos sucesivos de un mismo módulo, se documentarán el orden, el restablecimiento de condiciones iniciales y los efectos temporales. Si existen módulos diferentes, deberán caracterizarse sus diferencias y la forma de asignación del tratamiento."
+    },
+    {
+      "kind": "p",
+      "text": "El número de bloques, su duración, la cantidad de unidades y el procedimiento de análisis permanecen pendientes de justificación. No se considerarán réplicas independientes todas las lecturas tomadas dentro de un mismo ensayo. El análisis deberá atender la agrupación por módulo, periodo o sesión, así como la dependencia temporal y la posible persistencia de efectos entre pruebas."
+    },
+    {
+      "kind": "p",
+      "text": "Las hipótesis se evaluarán mediante diferencias entre condiciones y estimaciones de incertidumbre compatibles con el diseño finalmente viable. La elección de pruebas estadísticas requerirá conocer la estructura de datos y la independencia disponible. No se anticiparán valores de significación ni resultados."
+    },
+    {
+      "kind": "p",
+      "text": "El modelo en V podrá orientar la construcción y verificación de componentes. Sin embargo, no reemplazará la definición de unidades, comparaciones, instrumentos, muestreo y análisis. El diseño investigativo establecerá qué evidencia permite responder las preguntas y qué afirmaciones quedan fuera del alcance."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.3.4 Variables, unidades y condición de comparación"
+    },
+    {
+      "kind": "p",
+      "text": "La condición de manejo constituirá la variable de intervención cuando se realice la comparación. Se distinguirán una condición de referencia y una condición con el sistema integrado activo. La primera deberá describir cómo se mide, cómo se decide una actuación y con qué periodicidad se supervisa el módulo. No se fijarán horarios ni procedimientos manuales sin comprobar que representan una condición factible y documentada."
+    },
+    {
+      "kind": "p",
+      "text": "La intervención abarcará el conjunto de adquisición, comunicación, registro, control y supervisión configurado para el ensayo. Si también cambian consignas, ventilación, riego u otras decisiones, una diferencia observada corresponderá al tratamiento completo. No podrá atribuirse exclusivamente al algoritmo PID o a la inteligencia artificial sin una comparación adicional que aísle esos componentes."
+    },
+    {
+      "kind": "p",
+      "text": "La unidad experimental será la entidad a la que se asigne una condición de manejo. Los registros sensoriales serán observaciones repetidas; las plantas y las imágenes podrán constituir unidades de observación diferentes. Su número no se sumará automáticamente para producir un tamaño experimental único."
+    },
+    {
+      "kind": "p",
+      "text": "La población objetivo deberá delimitarse según el alcance de laboratorio. Quedan pendientes la cantidad de módulos, plantas, periodos y sesiones, así como el origen y tamaño del conjunto visual. Estas decisiones se justificarán por factibilidad y precisión requerida, sin extrapolar automáticamente a invernaderos comerciales."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.3.4.1 Calidad del monitoreo ambiental"
+    },
+    {
+      "kind": "p",
+      "text": "La completitud describirá la proporción de registros válidos recibidos respecto de los registros esperados conforme al plan de adquisición de cada condición. Su cálculo exigirá definir frecuencia, inicio, fin y reglas para duplicados o datos inválidos. Una completitud elevada indicará cumplimiento del plan, pero no demostrará por sí sola que el monitoreo cubre adecuadamente el tiempo de observación."
+    },
+    {
+      "kind": "p",
+      "text": "La cobertura temporal se calculará sobre ventanas comunes previamente establecidas para ambas condiciones. Se determinará qué proporción de esas ventanas contiene información ambiental válida y utilizable. Este indicador permitirá contrastar H1a sin confundir dos lecturas manuales recibidas de dos previstas con un seguimiento de mayor frecuencia que también cumple su propio plan."
+    },
+    {
+      "kind": "p",
+      "text": "La latencia expresará el tiempo entre adquisición y recepción o almacenamiento, según el punto de término especificado. Los relojes y sus diferencias deberán verificarse antes de interpretar los intervalos. La trazabilidad requerirá conservar identificadores de dispositivo, marcas temporales y estado de validez."
+    },
+    {
+      "kind": "p",
+      "text": "La concordancia de medición se evaluará frente a instrumentos de referencia identificados y mediante un procedimiento documentado. No se afirmará disponer de calibración certificada hasta acreditarla. La humedad del sustrato solo se reportará como contenido volumétrico cuando exista una calibración adecuada; de lo contrario, se describirá la señal disponible y su limitación."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.3.4.2 Desempeño de la regulación térmica"
+    },
+    {
+      "kind": "p",
+      "text": "La temperatura del aire será la variable principal de regulación asociada al PID. La humedad relativa y las variables del sustrato podrán monitorearse o recibir supervisión específica, pero no se describirán como reguladas mediante PID si ese mecanismo no corresponde a su funcionamiento efectivo. Las referencias térmicas deberán justificarse para las condiciones de prueba y permanecer registradas durante cada ensayo."
+    },
+    {
+      "kind": "p",
+      "text": "El error de seguimiento será la diferencia entre la referencia y la temperatura medida. El error absoluto integrado, IAE, acumulará el valor absoluto de esa diferencia durante una ventana común. Su unidad será °C·s o °C·min, según la escala temporal elegida. En registros discretos se considerará el intervalo efectivo entre mediciones, evitando tratar la suma simple de errores como una magnitud adimensional."
+    },
+    {
+      "kind": "p",
+      "text": "También se describirán el tiempo fuera de una banda térmica definida previamente, el sobreimpulso en grados Celsius y, cuando sea identificable, el tiempo de establecimiento. La comparación mantendrá duración, consigna, perturbaciones y condiciones iniciales equivalentes o explicará sus diferencias."
+    },
+    {
+      "kind": "p",
+      "text": "No se normalizará un error térmico mediante porcentajes de temperatura Celsius sin una definición físicamente justificada. La respuesta del sistema completo permitirá contrastar H1b, pero no demostrará reducción de enfermedad ni beneficio fisiológico o productivo para las plantas."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.3.4.3 Detección visual y registro hídrico"
+    },
+    {
+      "kind": "p",
+      "text": "La evaluación visual medirá la localización y clasificación de anomalías foliares visibles. Se definirán las clases efectivamente disponibles, la procedencia de las etiquetas y su revisión independiente. Las imágenes de una misma planta o sesión deberán agruparse al separar entrenamiento, ajuste y prueba, para reducir filtraciones de información entre conjuntos."
+    },
+    {
+      "kind": "p",
+      "text": "Se informarán mAP con su umbral de intersección sobre unión, precisión, sensibilidad y F1 con umbrales de confianza explícitos. El soporte por clase y los errores de detección acompañarán las métricas agregadas. La configuración de YOLO y cualquier procesamiento mediante SAHI deberán quedar identificados para reproducir la evaluación."
+    },
+    {
+      "kind": "p",
+      "text": "La latencia captura–alerta será una medida operativa. No equivale al tiempo desde la infección ni demuestra anticipación presintomática. Las cajas delimitadoras tampoco cuantifican por sí mismas la proporción de tejido enfermo. Una estimación biológica de anticipación exigiría seguimiento longitudinal y eventos de referencia independientes; si faltan casos elegibles, se declarará no estimable."
+    },
+    {
+      "kind": "p",
+      "text": "El consumo de agua podrá registrarse descriptivamente mediante volumen dosificado u otro instrumento trazable. Solo se expresará en litros por superficie y tiempo cuando esas magnitudes estén documentadas. Sin medición comparable no se afirmará ahorro hídrico. Este indicador complementario no sustituirá las respuestas principales ni ampliará las hipótesis."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.3.5 Matriz de consistencia"
+    },
+    {
+      "kind": "p",
+      "text": "La matriz relaciona preguntas, resultados de conocimiento y evidencia necesaria. Su función será hacer revisable la correspondencia entre lo que se pregunta y lo que efectivamente puede observarse. Las tres líneas convergen en el desempeño integrado, conservando indicadores y límites distintos."
+    },
+    {
+      "kind": "p",
+      "text": "Las condiciones de comparación deberán describirse antes de ejecutar los ensayos. La estimación visual utilizará referencia anotada independiente; no se presentará como comparación causal con el manejo manual. Ninguna fila autoriza inferencias de rendimiento, reducción de enfermedades o adopción por productores."
+    },
+    {
+      "kind": "p",
+      "text": "La evidencia producida deberá conservar relación con cada ensayo, versión de configuración y conjunto de prueba. Cuando un dato requerido no esté disponible, se explicará qué parte de la pregunta queda sin respuesta. La matriz se actualizará con decisiones metodológicas justificadas, sin modificar los objetivos para acomodarlos retrospectivamente a resultados favorables."
+    },
+    {
+      "kind": "h",
+      "text": "Tabla 1"
+    },
+    {
+      "kind": "note",
+      "text": "Matriz de consistencia"
+    },
+    {
+      "kind": "table",
+      "text": "",
+      "rows": [
+        [
+          "Pregunta y objetivo",
+          "Indicadores",
+          "Unidad y evidencia",
+          "Conclusión permitida"
+        ],
+        [
+          "Continuidad y oportunidad; OE1, H1a",
+          "Completitud, cobertura temporal, latencia, concordancia",
+          "Ventanas y registros agrupados por ensayo; plan y bitácoras",
+          "Calidad del monitoreo en condiciones ensayadas"
+        ],
+        [
+          "Respuesta térmica; OE2, H1b",
+          "IAE, tiempo fuera de banda, sobreimpulso",
+          "Unidad de asignación y periodos comparables; temperatura y consignas",
+          "Diferencia del tratamiento completo"
+        ],
+        [
+          "Concordancia visual; OE3",
+          "mAP, precisión, sensibilidad, F1 y latencia",
+          "Imágenes agrupadas por origen; etiquetas y predicciones independientes",
+          "Desempeño visual del conjunto probado"
+        ]
+      ]
+    },
+    {
+      "kind": "note",
+      "text": "Nota. Formulación del estudio y evidencia requerida; no representa resultados medidos."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.3.6 Operacionalización de variables"
+    },
+    {
+      "kind": "p",
+      "text": "La operacionalización establecerá el procedimiento de medición y evitará que términos generales como mejora, precisión u oportunidad cambien de significado durante el análisis. Los criterios de validez y exclusión deberán aplicarse de igual manera a todas las condiciones pertinentes. La ausencia de datos no se reemplazará con valores simulados para completar resultados experimentales."
+    },
+    {
+      "kind": "p",
+      "text": "Los criterios de aceptación técnica, si se utilizan, necesitarán una justificación vinculada con los requisitos del ensayo. No se fijan porcentajes de disponibilidad, metas de mAP ni límites de alerta sin fundamento documentado. La comparación de hipótesis se distinguirá del cumplimiento de esos criterios."
+    },
+    {
+      "kind": "p",
+      "text": "Las unidades y ventanas se conservarán en las bases de cálculo. Los cambios de configuración se anotarán porque pueden alterar tanto la respuesta física como el procesamiento visual. Cualquier indicador no estimable se identificará junto con la causa y el efecto que esa ausencia tenga sobre la interpretación."
+    },
+    {
+      "kind": "h",
+      "text": "Tabla 2"
+    },
+    {
+      "kind": "note",
+      "text": "Operacionalización de los indicadores"
+    },
+    {
+      "kind": "table",
+      "text": "",
+      "rows": [
+        [
+          "Variable o indicador",
+          "Definición operativa",
+          "Unidad y fuente"
+        ],
+        [
+          "Condición de manejo",
+          "Referencia o integración activa; protocolo identificado",
+          "Categoría; configuración y bitácora"
+        ],
+        [
+          "Cobertura temporal",
+          "Ventanas comunes con información válida sobre ventanas previstas",
+          "Porcentaje; marcas temporales"
+        ],
+        [
+          "Completitud",
+          "Registros válidos recibidos sobre registros esperados del plan",
+          "Porcentaje; adquisición y almacenamiento"
+        ],
+        [
+          "Error absoluto integrado",
+          "Acumulación temporal del error térmico absoluto",
+          "°C·s o °C·min; temperatura y consigna"
+        ],
+        [
+          "Desempeño visual",
+          "Métricas sobre prueba independiente y umbrales declarados",
+          "Proporción; anotaciones y predicciones"
+        ],
+        [
+          "Latencia de alerta",
+          "Intervalo entre captura y alerta registrada",
+          "Segundos; reloj verificado"
+        ]
+      ]
+    },
+    {
+      "kind": "note",
+      "text": "Nota. Formulación del estudio y evidencia requerida; no representa resultados medidos."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.4 Justificación, delimitación y alcance"
+    },
+    {
+      "kind": "h",
+      "text": "1.4.1 Relevancia técnica y científica"
+    },
+    {
+      "kind": "p",
+      "text": "La relevancia técnica de la investigación radica en examinar una integración donde datos físicos, decisiones automáticas y análisis visual deben conservar correspondencia. Un sensor que transmite, un controlador que actúa y un detector que procesa imágenes pueden funcionar individualmente sin que sus resultados se relacionen correctamente. Evaluar esa relación permitirá identificar pérdidas de información, desajustes temporales y restricciones de operación que afecten el desempeño conjunto."
+    },
+    {
+      "kind": "p",
+      "text": "La justificación científica se concentra en producir evidencia contrastable sobre preguntas delimitadas. El aporte dependerá de la claridad del comparador, la calidad de los instrumentos, la independencia de la evaluación y la posibilidad de revisar los cálculos. La sola utilización de IoT, PID o IA no constituirá prueba de novedad ni de superioridad frente a otros sistemas."
+    },
+    {
+      "kind": "p",
+      "text": "Los productos técnicos previstos serán el prototipo, su arquitectura documentada, las configuraciones y los registros de prueba. Los resultados investigativos serán las estimaciones de desempeño, las diferencias observadas y sus límites. Esta distinción permitirá valorar también los resultados negativos y los fallos, siempre que se documenten de forma suficiente. La información obtenida podrá orientar nuevas preguntas sobre integración, pero no se generalizará a instalaciones o condiciones que no formen parte de los ensayos."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.4.1.1 Relevancia social, económica y académica"
+    },
+    {
+      "kind": "p",
+      "text": "El operador del prototipo y los participantes académicos serán beneficiarios directos previstos porque podrán consultar registros, revisar alertas y examinar el comportamiento del sistema. Ese beneficio se entenderá como disponibilidad de información y apoyo a la supervisión. No se afirmará una reducción del trabajo de productores, de la exposición a agroquímicos o de pérdidas agrícolas sin una evaluación específica de esas dimensiones."
+    },
+    {
+      "kind": "p",
+      "text": "La relevancia económica consistirá en documentar los componentes y recursos necesarios para construir y operar el prototipo. Cuando existan mediciones trazables, podrán describirse consumos y necesidades de mantenimiento. Estos datos no equivaldrán a rentabilidad comercial ni justificarán una promesa de ahorro. Una comparación de costos requeriría incluir condiciones, recursos y periodos equivalentes, además de los elementos que queden fuera del montaje de laboratorio."
+    },
+    {
+      "kind": "p",
+      "text": "En el ámbito académico, el estudio permitirá relacionar adquisición de datos, control automático y reconocimiento visual con un procedimiento de evaluación. La contribución será más útil si otros investigadores pueden identificar las configuraciones y comprender por qué un resultado se obtuvo bajo determinadas condiciones."
+    },
+    {
+      "kind": "p",
+      "text": "Los productores e instituciones interesadas serán destinatarios potenciales de una transferencia futura. Su participación, necesidades y posibilidades de adopción no se supondrán acreditadas por la existencia del prototipo ni por la pertinencia general del cultivo."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.4.2 Delimitación y alcance del estudio"
+    },
+    {
+      "kind": "p",
+      "text": "La investigación se delimitará a un prototipo o módulo funcional de laboratorio para el cultivo de papa. No comprenderá instalación industrial ni validación comercial. El lugar efectivo, el periodo de evaluación, la cantidad de unidades y las condiciones de acceso permanecen pendientes de confirmación. Estos datos deberán incorporarse al protocolo antes de ejecutar ensayos y no se completarán mediante supuestos."
+    },
+    {
+      "kind": "p",
+      "text": "El alcance funcional incluirá monitoreo ambiental, regulación térmica y detección de clases visuales disponibles. Las variables adicionales del sustrato y la supervisión de humedad o riego se describirán conforme a su implementación comprobada. La posibilidad de ampliar taxonomías o incorporar otros cultivos no se presentará como capacidad evaluada."
+    },
+    {
+      "kind": "p",
+      "text": "El alcance visual se limitará al conjunto independiente de prueba y a sus condiciones de captura. El desempeño con imágenes externas no demostrará automáticamente funcionamiento equivalente sobre plantas del laboratorio. Se documentarán diferencias de iluminación, fondo, escala y procedencia que afecten la transferencia entre dominios."
+    },
+    {
+      "kind": "p",
+      "text": "No se medirán efectos productivos ni disminución de enfermedad como respuestas principales. El riesgo bioclimático, si se explora, requerirá distinguir etiquetas empíricas de reglas construidas para generar datos. Reproducir una regla no validará enfermedad real. Las conclusiones indicarán qué resultados son medidos, cuáles permanecen exploratorios y cuáles no pudieron estimarse."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.5 Idea preliminar de solución o intervención sistémica"
+    },
+    {
+      "kind": "h",
+      "text": "1.5.1 Concepto, beneficiarios y relación con el problema"
+    },
+    {
+      "kind": "p",
+      "text": "Se propone un sistema ciberfísico que vincule el entorno del prototipo con adquisición, procesamiento, actuación y consulta. Los sensores proporcionarán mediciones; el módulo de control utilizará la temperatura y su referencia para decidir acciones; el módulo visual procesará imágenes; y la plataforma permitirá consultar estados, registros y alertas. La solución se plantea como instrumento de investigación cuyo funcionamiento deberá verificarse."
+    },
+    {
+      "kind": "p",
+      "text": "La relación con el problema se establecerá mediante tres funciones observables: conservar información ambiental con trazabilidad, regular la temperatura bajo condiciones documentadas y generar detecciones visuales contrastables con referencias anotadas. Estas funciones permitirán responder las preguntas sin suponer que la integración garantiza un resultado favorable. El operador conservará responsabilidad de supervisión y de revisión de avisos."
+    },
+    {
+      "kind": "p",
+      "text": "El sistema no ordenará tratamientos fitosanitarios por el solo reconocimiento de una anomalía. Una alerta expresará la salida de un modelo con las limitaciones de sus clases y datos, y no una confirmación etiológica. Asimismo, una actuación térmica indicará una decisión del control configurado, sin certificar que la planta obtuvo un beneficio biológico."
+    },
+    {
+      "kind": "p",
+      "text": "La propuesta se mantendrá preliminar hasta comprobar componentes y condiciones de ensayo. Sus configuraciones deberán identificarse para relacionar los resultados con el sistema que realmente se evaluó."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.5.2 Componentes e interacciones principales"
+    },
+    {
+      "kind": "p",
+      "text": "La capa de adquisición prevista utilizará un nodo ESP32 y sensores para temperatura del aire, humedad relativa, iluminancia y variables del sustrato. La selección incluye SHT31, BH1750, DS18B20 y un sensor capacitivo, sujeta a verificación de disponibilidad, calibración y funcionamiento. Las mediciones conservarán identidad, unidad y momento de adquisición para examinar su calidad y relacionarlas con otros eventos."
+    },
+    {
+      "kind": "p",
+      "text": "El control térmico previsto empleará un PID discreto con actuación sobre calefacción y extracción. La lógica de rango partido, los límites de salida y las protecciones deberán documentarse en la configuración ensayada. Las acciones de humedad o riego, si se implementan, se describirán separadamente para evitar atribuir al PID funciones de otro mecanismo."
+    },
+    {
+      "kind": "p",
+      "text": "La comunicación y el almacenamiento podrán articular MQTT, servicios de adquisición y bases de datos para telemetría y eventos. La consulta web mostrará estados y alertas vinculados con sus registros de origen. El módulo visual previsto empleará YOLO26 y, si corresponde, SAHI; su versión y parámetros deberán quedar asociados a las predicciones."
+    },
+    {
+      "kind": "p",
+      "text": "La integración se comprobará siguiendo eventos entre componentes: una medición deberá relacionarse con su recepción, una actuación con su referencia y una detección con su imagen. Las interrupciones o inconsistencias constituirán resultados de la evaluación y no se ocultarán tras la descripción de la arquitectura."
+    },
+    {
+      "kind": "h",
+      "text": "Figura 1"
+    },
+    {
+      "kind": "note",
+      "text": "Arquitectura preliminar de adquisición, regulación y registro"
+    },
+    {
+      "kind": "image",
+      "text": "",
+      "path": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/correccion_tg1/arquitectura_preliminar.png",
+      "width": 340
+    },
+    {
+      "kind": "note",
+      "text": "Nota. Esquema conceptual propio. La realimentación corresponde al circuito térmico; la visión registra eventos y alertas. No acredita implementación ni desempeño."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "1.5.3 Resultado esperado, restricciones y supuestos"
+    },
+    {
+      "kind": "p",
+      "text": "El resultado esperado será un prototipo evaluable y un conjunto de evidencias que permitan responder las preguntas formuladas. Se conservarán el protocolo, los registros, las configuraciones y los cálculos necesarios para examinar resultados. La expectativa de funcionamiento no se presentará como implementación comprobada ni como validación concluida."
+    },
+    {
+      "kind": "p",
+      "text": "La viabilidad depende de acceso al recinto, disponibilidad de instrumentos de referencia, condiciones de mantenimiento del cultivo y obtención de imágenes con etiquetas adecuadas. Estos recursos no se consideran confirmados. La ausencia de alguno podrá restringir indicadores o exigir una delimitación metodológica explícita, sin inventar mediciones ni sustituir silenciosamente ensayos físicos por simulaciones."
+    },
+    {
+      "kind": "p",
+      "text": "La Figura 1 sintetizará la arquitectura preliminar: entorno y sensores; adquisición y registro; control térmico y actuadores; captura y detección visual; consulta y alertas para el operador. Las flechas de retroalimentación corresponderán a la medición y actuación térmica. La salida visual se dirigirá al registro y supervisión; cualquier conexión con decisiones automáticas adicionales deberá justificarse y evaluarse por separado."
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "CAPÍTULO II: FUNDAMENTACIÓN TEÓRICA Y LEGAL"
+    },
+    {
+      "kind": "p",
+      "text": "El presente capítulo desarrolla el sustento científico, tecnológico, conceptual y normativo de la evaluación planteada en el Capítulo I para el monitoreo ambiental, la regulación térmica y la detección temprana de plagas en cultivos de papa (*Solanum tuberosum* L.) bajo invernadero. En coherencia con los objetivos específicos y la hipótesis del estudio, se abordan: (1) los antecedentes y vacíos del estado del arte; (2) las bases teóricas y tecnológicas de fisiología vegetal, control PID en rango partido, visión artificial con fusión multimodal y arquitectura IoT; y (3) los conceptos centrales y el marco institucional y legal boliviano para justificar las decisiones del estudio."
+    },
+    {
+      "kind": "h",
+      "text": "2.1 Antecedentes y estado del arte"
+    },
+    {
+      "kind": "h",
+      "text": "2.1.1 Estudios previos pertinentes"
+    },
+    {
+      "kind": "p",
+      "text": "La convergencia entre el Internet de las Cosas (IoT), el control automático de procesos y la visión por computadora ha impulsado la gestión de cultivos protegidos dentro de la Agricultura 4.0 (Liu et al., 2021). Para contextualizar el prototipo propuesto, se analizaron investigaciones recientes en cuatro ejes temáticos."
+    },
+    {
+      "kind": "h",
+      "text": "a) Control climático IoT y regulación PID en invernaderos"
+    },
+    {
+      "kind": "p",
+      "text": "Las redes de sensores basadas en microcontroladores de bajo consumo y protocolos ligeros han reemplazado progresivamente a los sistemas cableados de alto costo. En una revisión sistemática, Ayaz et al. (2019) analizaron la integración de sensores de temperatura, humedad relativa y humedad del sustrato con plataformas inalámbricas, evidenciando mejoras en la estabilidad térmica bajo cubierta, aunque advirtieron deficiencias en la calibración de sensores económicos y en la resiliencia ante cortes de red. De modo complementario, Farooq et al. (2020) compararon arquitecturas IoT agrícolas y señalaron que los esquemas publicación/suscripción optimizan el ancho de banda frente a HTTP, pero destacaron que la mayoría de los prototipos se limitan al monitoreo pasivo sin cerrar el lazo de control."
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "text": "Perez Rojas y Cortes (2007) desarrollaron modelación térmica y respuestas simuladas de control P, PI y PID, con sintonización de Ziegler–Nichols (pp. 61–71). El documento plantea una implementación posterior (p. 74); por ello no se le atribuye validación física ni superioridad cuantificada de error estacionario. Avanzando hacia la integración telemétrica, Wardihani et al. (2024) implementaron monitoreo y actuación remota mediante MQTT y nodos embebidos; sin embargo, su regulación operó por umbrales discretos (*On/Off*) sin optimización dinámica. Para superar las oscilaciones del control discreto y los retardos térmicos, Huang et al. (2024) propusieron un algoritmo PID de neurona única (*Single Neuron PID*) sobre microcontrolador con RT-Thread, reduciendo el error estacionario y el tiempo de establecimiento frente al PID clásico, aunque sin incorporar detección visual de plagas ni riesgo fitopatológico."
+    },
+    {
+      "kind": "h",
+      "text": "b) Visión artificial para la detección de plagas y enfermedades en papa"
+    },
+    {
+      "kind": "p",
+      "text": "El diagnóstico visual automatizado mediante aprendizaje profundo ofrece una alternativa objetiva frente a la inspección manual tardía. Mohanty et al. (2016) entrenaron redes neuronales convolucionales (CNN) sobre *PlantVillage* —incluyendo hojas de papa sanas y con tizón temprano y tardío—, logrando 99,35 % de exactitud en laboratorio, pero documentaron una fuerte caída de desempeño en imágenes de campo con fondos complejos. Para cerrar esta brecha, Singh et al. (2020) presentaron *PlantDoc*, un conjunto de datos en condiciones reales anotado mediante cajas delimitadoras a nivel de hoja completa."
+    },
+    {
+      "kind": "p",
+      "text": "Con detectores de una etapa, Li, Wu et al. (2024) adaptaron YOLOv5 con ShuffleNetV2, atención por coordenadas y BiFPN para detectar *Phytophthora infestans* en campo, logrando +3,22 % en mAP respecto al modelo base. Asimismo, Li, Chen et al. (2024) combinaron YOLOv5s con convoluciones deformables, módulos CBAM, pérdida WIoU y SRN-DeblurNet, alcanzando 90,3 % de precisión ante oclusiones; no obstante, ambos trabajos operan sobre bancos de imágenes desconectados de sensores y actuadores. En el ámbito hispanoamericano, Pineda Medina et al. (2023) desarrollaron una plataforma web en Python para diagnosticar *Alternaria solani* y *Phytophthora infestans* en *Solanum tuberosum* L., aunque mediante carga manual diferida y sin particionado de alta resolución para lesiones incipientes."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "c) Sistemas integrados IoT, control automático e inteligencia artificial"
+    },
+    {
+      "kind": "p",
+      "text": "La articulación simultánea de sensórica IoT, actuación cerrada e inteligencia artificial sigue siendo limitada por restricciones de latencia y heterogeneidad de protocolos (Liu et al., 2021). Arias Barragán et al. (2025) diseñaron un invernadero inteligente que combina telemetría IoT, control ambiental e IA de supervisión, demostrando viabilidad conceptual pero sin abordar la epidemiología de *Phytophthora infestans* ni objetos diminutos. Por su parte, Zhang et al. (2023) integraron trampas cromáticas LED con cámara fija y YOLOv5 mejorado (*copy-paste*) para detectar insectos pequeños en tiempo real (mosca blanca, trips, áfidos y minadores), aunque sin regulación PID ni riesgo fúngico. Igualmente, Mac et al. (2024) propusieron un robot móvil con control difuso y CNN+DCGAN para tomate en invernadero, sin que la revisión realizada permita establecer una comparación de costos con este prototipo."
+    },
+    {
+      "kind": "h",
+      "text": "d) Estudios en Bolivia, la región andina y Latinoamérica"
+    },
+    {
+      "kind": "p",
+      "text": "En los Andes, Andrade-Piedra et al. (2005), junto con el CIP, parametrizaron el modelo *LATEBLIGHT* para *Phytophthora infestans*, demostrando su alta sensibilidad a la temperatura nocturna y la duración de humedad elevada. En Colombia y Ecuador, Wilches Ortiz et al. (2022) confirmaron la correlación directa entre temperatura, humedad relativa y severidad del tizón tardío en papa. En ingeniería aplicada, Chanchí-Golondrino et al. (2022) implementaron en Colombia monitoreo IoT de bajo costo sin control PID ni visión; Valle-Medina et al. (2025) lograron 99,18 % de exactitud y F1 de 98,7 % con *Vision Transformers* sobre *PlantVillage* en laboratorio."
+    },
+    {
+      "kind": "p",
+      "text": "En Ecuador, Aguilar Polit (2025) presenta monitoreo IoT para *Solanum phureja*. El resumen institucional disponible (p. 8 del PDF de nueve páginas) reporta un ahorro de agua del **32,7 %**, pero también declara que no se obtuvieron tubérculos en el sistema aeropónico. Al no disponer allí de metodología y datos completos, el porcentaje se conserva únicamente como resultado declarado por el autor, no recalculado, y no acredita rendimiento de tubérculos ni ausencia de PID o visión."
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "text": "En Bolivia, Donaire Eguívar y Garcia (2006) compararon tratamientos agroecológico, químico y del agricultor contra *P. infestans* en dos sistemas de producción de Candelaria, Colomi (Cochabamba). Este antecedente corresponde a parcelas de campo y no valida el desempeño de un invernadero IoT. En la UMSS, el resumen institucional de Mamani Rivas (2021, fecha del registro) describe regulación PID mediante SIMATIC S7 y el bloque CONT_C; el de Cruz Huanca (2022, fecha del registro) describe gestión IoT de humedad, ventilación y soluciones para cultivos aeropónicos verticales. Ambos archivos completos tienen acceso restringido: no se han verificado sus costos, métricas ni la ausencia de módulos de IA. Estos registros delimitan antecedentes consultables, pero no bastan para afirmar que toda la literatura boliviana utiliza PLC costosos o carece de integración."
+    },
+    {
+      "kind": "p",
+      "text": "En síntesis, aunque existen avances maduros por separado en IoT, PID y visión profunda, persiste una escasez de prototipos integrados de bajo costo para papa en condiciones altoandinas, lo que sustenta directamente la pertinencia del presente proyecto."
+    },
+    {
+      "kind": "h",
+      "text": "2.1.2 Aportes y vacíos relacionados con el proyecto"
+    },
+    {
+      "kind": "p",
+      "text": "El contraste de los antecedentes confirma aportes consolidados en telemetría MQTT (Ayaz et al., 2019; Farooq et al., 2020; Wardihani et al., 2024), análisis simulado de regulación PID (Perez Rojas & Cortes, 2007), evaluación de control (Huang et al., 2024) y capacidad discriminativa de detectores YOLO y ViT (Li, Wu et al., 2024; Valle-Medina et al., 2025). No obstante, persisten tres vacíos transversales: (1) la necesidad de comprobar integración entre regulación y riesgo fitosanitario en los casos revisados; (2) la pérdida de sensibilidad visual ante lesiones incipientes e insectos diminutos por submuestreo y cambio de dominio laboratorio-campo; y (3) la necesidad de evaluar la fusión explicable entre microclima y visión. La **Tabla 3** resume los estudios más representativos y la **Tabla 4** sintetiza los vacíos frente al aporte del proyecto."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "Tabla 3"
+    },
+    {
+      "kind": "p",
+      "text": "*Síntesis comparativa de estudios previos relevantes sobre control climático IoT/PID, visión artificial y sistemas integrados*"
+    },
+    {
+      "kind": "table",
+      "text": "",
+      "rows": [
+        [
+          "Autor / Año",
+          "País",
+          "Cultivo",
+          "Tecnología IoT / Control",
+          "Método IA",
+          "Métrica reportada",
+          "Limitación o vacío"
+        ],
+        [
+          "Mohanty et al. (2016)",
+          "Suiza / EE. UU.",
+          "Múltiples (incl. papa)",
+          "No aplica (*offline*)",
+          "CNN (AlexNet / GoogLeNet)",
+          "Exactitud 99,35 % (*PlantVillage*)",
+          "Caída en campo real; sin IoT ni control"
+        ],
+        [
+          "Singh et al. (2020)",
+          "India",
+          "Múltiples (incl. papa)",
+          "No aplica (*dataset* campo)",
+          "Faster R-CNN / SSD",
+          "mAP base en *PlantDoc*",
+          "Hoja completa; sin telemetría"
+        ],
+        [
+          "Mamani Rivas (2021, registro)",
+          "Bolivia (UMSS)",
+          "Tomate",
+          "SIMATIC S7 / PID CONT_C, según resumen",
+          "No comprobado",
+          "Sin métrica cotejada",
+          "PDF restringido; costo no comprobado"
+        ],
+        [
+          "Chanchí-Golondrino et al. (2022)",
+          "Colombia",
+          "Agricultura urbana",
+          "Nodos embebidos IoT",
+          "No incluye",
+          "Persistencia telemática",
+          "Monitoreo pasivo; sin PID ni IA"
+        ],
+        [
+          "Cruz Huanca (2022, registro)",
+          "Bolivia (UMSS)",
+          "Aeropónicos",
+          "IoT, humedad y ventilación, según resumen",
+          "No comprobado",
+          "Sin métrica cotejada",
+          "PDF restringido; ausencia de PID/IA no acreditada"
+        ],
+        [
+          "Arias Barragán et al. (2025)",
+          "Colombia",
+          "Bajo cubierta",
+          "Sensórica IoT + control",
+          "Supervisión con IA",
+          "Operación integrada",
+          "Sin validación en papa ni XAI"
+        ],
+        [
+          "Pineda Medina et al. (2023)",
+          "Cuba",
+          "Papa (*S. tuberosum*)",
+          "App web Python",
+          "Clasificación IA (*A. solani*, *P. infestans*)",
+          "Diagnóstico funcional web",
+          "Carga manual diferida; sin IoT ni control"
+        ]
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "table",
+      "text": "",
+      "rows": [
+        [
+          "Autor / Año",
+          "País",
+          "Cultivo",
+          "Tecnología IoT / Control",
+          "Método IA",
+          "Métrica reportada",
+          "Limitación o vacío"
+        ],
+        [
+          "Zhang et al. (2023)",
+          "China",
+          "Invernadero",
+          "Trampa LED + cámara",
+          "YOLOv5 + *copy-paste*",
+          "Detección en tiempo real",
+          "Sin control PID ni riesgo fúngico"
+        ],
+        [
+          "Huang et al. (2024)",
+          "China",
+          "Hortalizas",
+          "MCU + RT-Thread / SNPID",
+          "Neurona única (control)",
+          "Menor error vs. PID clásico",
+          "Sin visión artificial ni alerta MIP"
+        ],
+        [
+          "Li, Wu et al. (2024)",
+          "China",
+          "Papa (*S. tuberosum*)",
+          "No aplica (visual)",
+          "YOLOv5 + ShuffleNetV2 + BiFPN",
+          "+3,22 % mAP sobre base",
+          "Desconectado de sensores y actuadores"
+        ],
+        [
+          "Wardihani et al. (2024)",
+          "Indonesia",
+          "Invernadero",
+          "Nodos IoT + MQTT",
+          "No incluye",
+          "Control remoto en tiempo real",
+          "Umbrales discretos; sin PID ni IA"
+        ],
+        [
+          "Aguilar Polit (2025)",
+          "Ecuador",
+          "Papa (*S. phureja*)",
+          "Monitoreo IoT",
+          "No comprobado",
+          "Ahorro 32,7 % declarado en resumen",
+          "PDF disponible de 9 pp.; sin tubérculos ni datos completos"
+        ],
+        [
+          "Valle-Medina et al. (2025)",
+          "Ecuador",
+          "Papa (*S. tuberosum*)",
+          "No aplica (*PlantVillage*)",
+          "Vision Transformer (ViT)",
+          "Exactitud 99,18 %; F1 98,7 %",
+          "Solo laboratorio; sin despliegue IoT"
+        ]
+      ]
+    },
+    {
+      "kind": "note",
+      "text": "*Nota.* Síntesis de fuentes con distintos niveles de acceso: los registros UMSS y el resumen UISEK no equivalen a una revisión de sus trabajos completos. Véase verificacion_fuentes.md."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "Tabla 4"
+    },
+    {
+      "kind": "p",
+      "text": "*Matriz de vacíos identificados en el estado del arte frente a la propuesta del proyecto*"
+    },
+    {
+      "kind": "table",
+      "text": "",
+      "rows": [
+        [
+          "Dimensión",
+          "Vacío identificado en la literatura",
+          "Respuesta planteada por el proyecto"
+        ],
+        [
+          "**Integración arquitectónica**",
+          "Desconexión entre telemetría IoT, control climático e inferencia visual.",
+          "Arquitectura ciberfísica unificada (ESP32 + MQTT + FastAPI/InfluxDB + visión y riesgo)."
+        ],
+        [
+          "**Regulación microclimática**",
+          "Integración entre control y riesgo pendiente de comparación en los casos revisados.",
+          "PID discreto en rango partido (*split-range*) en ESP32 con filtrado y sintonía SIMC / Optuna."
+        ],
+        [
+          "**Objetos pequeños**",
+          "Pérdida de sensibilidad en lesiones incipientes y vectores por submuestreo.",
+          "Detección YOLO26n/YOLO11n asistida por inferencia particionada SAHI (320×320 px)."
+        ],
+        [
+          "**Fusión clima-visión y XAI**",
+          "Ausencia de correlación entre historial microclimático y alertas comprensibles.",
+          "Modelo multimodal (XGBoost calibrado + valores SHAP) combinando clima y visión."
+        ],
+        [
+          "**Contexto andino**",
+          "Escasez de prototipos integrados de bajo costo para *S. tuberosum* en altura.",
+          "Prototipo reproducible adaptado a rangos de papa en altura, con recinto y altitud por confirmar"
+        ]
+      ]
+    },
+    {
+      "kind": "note",
+      "text": "*Nota.* Elaboración propia a partir del contraste entre los antecedentes y el alcance del proyecto."
+    },
+    {
+      "kind": "p",
+      "text": "En consecuencia, la contribución central del proyecto consiste en integrar en una plataforma accesible la regulación térmica PID en borde, la detección visual particionada y la estimación explicable de riesgo fitosanitario para papa bajo invernadero andino."
+    },
+    {
+      "kind": "h",
+      "text": "2.2 Bases teóricas y tecnológicas"
+    },
+    {
+      "kind": "h",
+      "text": "2.2.1 Modelos y fundamentos que sustentan el estudio"
+    },
+    {
+      "kind": "p",
+      "text": "Establecidos los vacíos del estado del arte, se desarrollan los modelos físicos, matemáticos y computacionales que sustentan la fisiología del cultivo, la dinámica térmica de control y la analítica de inteligencia artificial."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "Fisiología de *Solanum tuberosum* L., física de invernadero y fitosanidad"
+    },
+    {
+      "kind": "p",
+      "text": "El cultivo de papa (*Solanum tuberosum* L.) forma parte de los sistemas alimentarios andinos (FAO, 2009). [DATO FALTANTE: confirmar cultivar empleado y fuente primaria para su clasificación y requerimientos; no se confirmó el informe INIAF de 2023 citado en el borrador.] En La Paz (~$3.600\\text{ m s. n. m.}$), la ecuación hipsométrica de Allen et al. (1998) indica una presión barométrica cercana a $65\\text{ kPa}$ ($P = 101{,}3\\,[(293 - 0{,}0065z)/293]^{5{,}26}$), lo que reduce la densidad del aire y la constante psicrométrica ($\\gamma = 0{,}665 \\times 10^{-3} P \\approx 0{,}043\\text{ kPa }^\\circ\\text{C}^{-1}$). El invernadero actúa como volumen de control termodinámico que amortigua heladas nocturnas y estabiliza el intercambio de energía y vapor de agua (van Straten et al., 2011; FAO, 2013)."
+    },
+    {
+      "kind": "p",
+      "text": "Fisiológicamente, el crecimiento foliar óptimo requiere $20\\text{--}25\\,^\\circ\\text{C}$ diurnos y la tuberización exige noches frescas ($10\\text{--}15\\,^\\circ\\text{C}$) y temperaturas edáficas de $15\\text{--}18\\,^\\circ\\text{C}$; temperaturas nocturnas $> 20\\text{--}25\\,^\\circ\\text{C}$ inhiben la señal tuberígena *StSP6A* (Struik, 2007; Haverkort, 2018). El intercambio gaseoso depende de la humedad relativa ($\\text{HR}$) y del déficit de presión de vapor ($\\text{DPV}$), calculado mediante la ecuación de Tetens-Magnus (Allen et al., 1998):"
+    },
+    {
+      "kind": "p",
+      "text": "e_s(T) = 0,6108 exp[17,27T / (T + 237,3)]; DPV = e_s(T)(1 − HR/100)."
+    },
+    {
+      "kind": "p",
+      "text": "Rangos de $\\text{HR}$ de $60\\text{--}80\\,\\%$ y $\\text{DPV}$ de $0{,}4\\text{--}1{,}2\\text{ kPa}$ sostienen la transpiración, mientras $\\text{DPV} < 0{,}4\\text{ kPa}$ favorece patógenos y $\\text{DPV} > 1{,}5\\text{ kPa}$ induce cierre estomático; asimismo, se requieren $\\text{PAR}$ de $300\\text{--}600\\,\\mu\\text{mol m}^{-2}\\text{s}^{-1}$ y humedad de sustrato de $25\\text{--}35\\,\\%$ VWC (FAO, 2013; Haverkort, 2018). Cuando el enfriamiento radiativo nocturno reduce la temperatura foliar por debajo del punto de rocío ($T_{dp}$), obtenido por inversión a partir de la presión de vapor real $e_a$:"
+    },
+    {
+      "kind": "p",
+      "text": "T_dp = 237,3 ln(e_a/0,6108) / [17,27 − ln(e_a/0,6108)]."
+    },
+    {
+      "kind": "p",
+      "text": "se condensa agua libre sobre el follaje, detonando procesos infecciosos (Allen et al., 1998; van Straten et al., 2011)."
+    },
+    {
+      "kind": "p",
+      "text": "La incidencia fitosanitaria responde al triángulo epidemiológico entre hospedante, patógeno y microclima favorable, cuya interrupción mediante control IoT–PID y alerta temprana se representa en la **Figura 2**."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "Figura 2"
+    },
+    {
+      "kind": "p",
+      "text": "*Triángulo fitopatológico y regulación microclimática en el cultivo de papa (Solanum tuberosum L.) bajo invernadero*"
+    },
+    {
+      "kind": "image",
+      "text": "",
+      "path": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/correccion_tg1/figuras/fig1_triangulo_enfermedad_microclima.png"
+    },
+    {
+      "kind": "note",
+      "text": "*Nota.* Elaboración propia con base en Agrios (2005), Allen et al. (1998), Andrade-Piedra et al. (2005) y Kroschel et al. (2020)."
+    },
+    {
+      "kind": "p",
+      "text": "Entre las enfermedades foliares, *Phytophthora infestans* (tizón tardío) esporula entre $12\\text{ y }18\\,^\\circ\\text{C}$ y expande lesiones entre $18\\text{ y }22\\,^\\circ\\text{C}$ con $\\text{HR} \\ge 90\\,\\%$ y horas de hoja mojada ($\\text{LWH}$), cuantificándose su riesgo mediante los criterios de Hutton (dos días con $T_{\\min} \\ge 10\\,^\\circ\\text{C}$ y $\\ge 6\\text{ h}$ de $\\text{HR} \\ge 90\\,\\%$) y el modelo *LATEBLIGHT* (Agrios, 2005; Andrade-Piedra et al., 2005). El tizón temprano (*Alternaria solani*) prospera entre $20\\text{ y }28\\,^\\circ\\text{C}$ con humedad alternante (Agrios, 2005). En plagas entomológicas destacan las moscas blancas (*Trialeurodes vaporariorum*, $24\\text{--}28\\,^\\circ\\text{C}$; *Bemisia tabaci*, $26\\text{--}32\\,^\\circ\\text{C}$), la mosca minadora (*Liriomyza huidobrensis*), el pulgón verde (*Myzus persicae*, vector de PVY y PLRV) y la polilla de la papa (*Phthorimaea operculella*) (Kroschel et al., 2020). El Manejo Integrado de Plagas (Stern et al., 1959) requiere distinguir monitoreo de umbrales de acción. [DATO FALTANTE: validar el criterio de severidad del 5 % y los umbrales específicos; no se los considera UDE universal ni diagnóstico confirmado de esta tesis.] (**Tabla 5**)."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "Tabla 5"
+    },
+    {
+      "kind": "p",
+      "text": "*Rangos microclimáticos óptimos y umbrales fitosanitarios críticos para Solanum tuberosum L. bajo invernadero*"
+    },
+    {
+      "kind": "table",
+      "text": "",
+      "rows": [
+        [
+          "Variable / Agente",
+          "Rango óptimo o seguro",
+          "Umbral crítico o de riesgo",
+          "Fuente indicada / estado"
+        ],
+        [
+          "Temperatura del aire (día / noche)",
+          "$20\\text{--}25\\,^\\circ\\text{C}$ / $10\\text{--}15\\,^\\circ\\text{C}$",
+          "$< 2\\,^\\circ\\text{C}$ (helada) o $> 25\\,^\\circ\\text{C}$ noche",
+          "Struik (2007); Haverkort (2018)"
+        ],
+        [
+          "Temperatura del sustrato / suelo",
+          "$15\\text{--}18\\,^\\circ\\text{C}$",
+          "$< 8\\,^\\circ\\text{C}$ o $> 24\\,^\\circ\\text{C}$",
+          "Struik (2007)"
+        ],
+        [
+          "Humedad relativa ($\\text{HR}$) y $\\text{DPV}$",
+          "$60\\text{--}80\\,\\%$ / $0{,}4\\text{--}1{,}2\\text{ kPa}$",
+          "$\\text{HR} \\ge 90\\,\\%$ ($\\text{DPV} < 0{,}4$) o $\\text{DPV} > 1{,}5\\text{ kPa}$",
+          "Allen et al. (1998); FAO (2013)"
+        ],
+        [
+          "Radiación ($\\text{PAR}$) y suelo ($\\text{VWC}$)",
+          "$300\\text{--}600\\,\\mu\\text{mol m}^{-2}\\text{s}^{-1}$ / $25\\text{--}35\\,\\%$",
+          "$< 150\\,\\mu\\text{mol m}^{-2}\\text{s}^{-1}$ / $< 20\\,\\%$ VWC",
+          "Haverkort (2018)"
+        ],
+        [
+          "Tizón tardío (*Phytophthora infestans*)",
+          "$\\text{HR} < 85\\,\\%$, sin agua libre",
+          "$12\\text{--}22\\,^\\circ\\text{C}$, $\\text{HR} \\ge 90\\,\\%$ ($\\text{LWH} \\ge 6\\text{ h}$); sev. $> 5\\,\\%$",
+          "Andrade-Piedra et al. (2005); Agrios (2005)"
+        ],
+        [
+          "Tizón temprano (*Alternaria solani*)",
+          "$\\text{HR} < 80\\,\\%$, ventilación activa",
+          "$20\\text{--}28\\,^\\circ\\text{C}$ con $\\text{HR} > 90\\,\\%$ alterna; sev. $> 5\\,\\%$",
+          "Agrios (2005)"
+        ],
+        [
+          "Moscas blancas (*T. vap.* / *B. tabaci*)",
+          "$< 22\\,^\\circ\\text{C}$, malla antiáfidos",
+          "$24\\text{--}32\\,^\\circ\\text{C}$; $\\ge 10$ ninfas / $100$ hojas",
+          "Kroschel et al. (2020)"
+        ],
+        [
+          "Mosca minadora (*L. huidobrensis*)",
+          "Parasitoides naturales",
+          "Daño foliar temprano $\\le 5\\,\\%$ / minas activas",
+          "Kroschel et al. (2020)"
+        ],
+        [
+          "Pulgón (*Myzus persicae*)",
+          "Exclusión y trampas amarillas",
+          "$3\\text{--}10$ áfidos / $100$ hojas (semilla)",
+          "Kroschel et al. (2020)"
+        ],
+        [
+          "Polilla (*Phthorimaea operculella*)",
+          "Aporque alto y feromonas",
+          "[DATO FALTANTE: umbral de acción validado para especie, trampa y contexto]",
+          "Fuente específica por confirmar; manual SENASAG (2022) no localizado"
+        ]
+      ]
+    },
+    {
+      "kind": "note",
+      "text": "*Nota.* Rangos heredados pendientes de validación agronómica específica; esta revisión no confirma todos los umbrales de la tabla. Se retiraron los valores de polilla sin respaldo recuperable."
+    },
+    {
+      "kind": "p",
+      "text": "Los rangos propuestos requieren justificar especie, cultivar y contexto antes de adoptarse como consignas o alertas del prototipo."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "Dinámica térmica y control PID"
+    },
+    {
+      "kind": "p",
+      "text": "En lazo cerrado, el controlador opera sobre el error $e(t) = r(t) - y(t)$ entre consigna y variable medida para generar una acción $u(t)$ que rechace perturbaciones externas $d(t)$ (Ogata, 2010). A diferencia del control *On/Off* con histéresis $\\Delta h$, que induce oscilaciones límite y desgaste mecánico por inercia y retardo (Åström & Hägglund, 1995), la dinámica térmica del invernadero se modela como un sistema de primer orden con tiempo muerto (**FOPDT**):"
+    },
+    {
+      "kind": "p",
+      "text": "G(s) = Y(s)/U(s) = K exp(−θs)/(τs + 1). (1)"
+    },
+    {
+      "kind": "p",
+      "text": "donde $K$ es la ganancia estática ($\\Delta y_{ss} / \\Delta u$), $\\tau$ la constante de tiempo térmica y $\\theta$ el tiempo muerto de transporte; la razón $\\theta / \\tau$ cuantifica la dificultad de control (Åström & Hägglund, 1995; Skogestad, 2003). El controlador **PID** continuo (formas ISA y paralela) se expresa como (Ogata, 2010):"
+    },
+    {
+      "kind": "p",
+      "text": "u(t) = Kp e(t) + Ki ∫ e(t) dt + Kd de(t)/dt. (2)"
+    },
+    {
+      "kind": "p",
+      "text": "donde P aporta respuesta inmediata, I anula el error estacionario ($e_{ss} \\to 0$) y D amortigua la tendencia del error. Para sintonizar $(K_p, T_i, T_d)$ destacan: (1) **Ziegler y Nichols (1942)**, agresivo ante retardos; (2) **Cohen-Coon (1953)**, que incorpora $\\theta / \\tau$; (3) **IMC / SIMC de Skogestad (2003)**, parametrizado por la constante deseada $\\tau_c$:"
+    },
+    {
+      "kind": "p",
+      "text": "Kp = τ/[K(τc + θ)]; Ti = min[τ, 4(τc + θ)]. (3)"
+    },
+    {
+      "kind": "p",
+      "text": "y (4) **optimización bayesiana con Optuna / TPE**, que minimiza un costo multiobjetivo $J(\\boldsymbol{\\phi})$ mediante densidades condicionales $p(\\boldsymbol{\\phi} \\mid J < J^*)$ y $p(\\boldsymbol{\\phi} \\mid J \\ge J^*)$ (Bergstra et al., 2011; Akiba et al., 2019)."
+    },
+    {
+      "kind": "p",
+      "text": "En microcontroladores con periodo $T_s$, para evitar el *derivative kick* ante saltos de $r[k]$, la acción derivativa se calcula sobre la variable de proceso filtrada $y_f[k]$ (Åström & Hägglund, 1995):"
+    },
+    {
+      "kind": "p",
+      "text": "uP[k] = Kp e[k]; uI[k] = uI[k−1] + Ki Ts e[k]; uD[k] = −Kd(yf[k]−yf[k−1])/Ts. (4)"
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "text": "Para impedir el *integral windup* ante saturación $[u_{\\min}, u_{\\max}]$, se aplica **anti-windup por *clamping* condicional**. La salida normalizada $u[k] \\in [-100, +100]$ gobierna una estrategia en **rango partido (*split-range*)**: $u > 0$ modula calefacción mediante SSR y $u < 0$ comanda extracción por PWM, con banda muerta central. El lazo interno rápido se subordina a un lazo externo supervisor en **cascada** (Ogata, 2010), según muestra la **Figura 3**."
+    },
+    {
+      "kind": "h",
+      "text": "Figura 3"
+    },
+    {
+      "kind": "p",
+      "text": "*Lazo de control PID discreto en rango partido y lazo externo supervisor en cascada*"
+    },
+    {
+      "kind": "image",
+      "text": "",
+      "path": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/correccion_tg1/figuras/fig2_lazo_control_pid_cascada.png"
+    },
+    {
+      "kind": "note",
+      "text": "*Nota.* Elaboración propia con base en Åström y Hägglund (1995), Ogata (2010), Pearson (2002) y Skogestad (2003)."
+    },
+    {
+      "kind": "p",
+      "text": "La señal medida se protege mediante un **filtro de Hampel** ($|y[k] - m_k| > \\gamma \\cdot 1{,}4826\\,\\text{MAD}_k$; Pearson, 2002) seguido de un **promedio móvil exponencial (EMA)**:"
+    },
+    {
+      "kind": "p",
+      "text": "yf[k] = α yHampel[k] + (1 − α) yf[k−1], 0 < α ≤ 1. (5)"
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "text": "Finalmente, el lazo cerrado se evalúa con métricas temporales ($t_r$, $t_s$, $M_p$, $e_{ss}$), criterios integrales de error y variación total de control ($TV_u$) (Ogata, 2010; Skogestad, 2003):"
+    },
+    {
+      "kind": "p",
+      "text": "IAE = ∫ |e(t)| dt; ISE = ∫ e(t)² dt; ITAE = ∫ t |e(t)| dt. (6)"
+    },
+    {
+      "kind": "p",
+      "text": "TVu = Σ |u[k] − u[k−1]|. (7)"
+    },
+    {
+      "kind": "p",
+      "text": "Estas ecuaciones fundamentan el modelado térmico del invernadero, la sintonización híbrida SIMC/Optuna y la implementación discreta en el nodo embebido."
+    },
+    {
+      "kind": "h",
+      "text": "Modelos de inteligencia artificial, visión por computadora y fusión multimodal de riesgo"
+    },
+    {
+      "kind": "p",
+      "text": "Las redes neuronales convolucionales (**CNN**) extraen jerarquías espaciales desde bordes cromáticos hasta morfologías de lesiones (LeCun et al., 2015). Mediante **aprendizaje por transferencia** (Pan & Yang, 2010), se reutilizan pesos preentrenados para reducir el sobreajuste en conjuntos agrícolas limitados, distinguiendo entre clasificación foliar global y **detección de objetos** con cajas delimitadoras (semántica de hoja completa frente a lesión o vector). Frente a detectores de dos etapas como **Faster R-CNN** (Ren et al., 2017), la familia **YOLO** de una etapa (Redmon et al., 2016) ofrece baja latencia en CPU."
+    },
+    {
+      "kind": "p",
+      "text": "Se propone evaluar **YOLO11n** y **YOLO26n** (Ultralytics, 2026); este último incorpora inferencia *NMS-free*, supresión de pérdida DFL, balanceo *ProgLoss*, asignación *STAL* para objetos pequeños y optimizador *MuSGD*. Para evitar pérdida de resolución en insectos diminutos y lesiones tempranas, se propone integrar **SAHI** (*Slicing Aided Hyper Inference*), ejecutando el detector sobre parches superpuestos de $320 \\times 320$ píxeles antes de fusionar cajas (Akyon et al., 2022). Durante el entrenamiento se aplica aumento de datos y filtrado de duplicados para prevenir **fuga de datos**, evaluando con *Precision*, *Recall*, *F1-Score*, **IoU** y **mAP@0.50 / mAP@0.50:0.95** (Padilla et al., 2020), mitigando el cambio de dominio entre *PlantVillage* (Mohanty et al., 2016) y *PlantDoc* (Singh et al., 2020) con despliegue en **ONNX Runtime**."
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "text": "Para explorar señales de riesgo, sin acreditar anticipación biológica, el riesgo bioclimático se modela con **XGBoost** (Chen & Guestrin, 2016), ajustado mediante **calibración isotónica** (Zadrozny & Elkan, 2002) y evaluado con **Brier Score** (Brier, 1950), **ROC-AUC** (Fawcett, 2006) y **PR-AUC** (Saito & Rehmsmeier, 2015). Su interpretabilidad local se obtiene con valores **SHAP** (Lundberg & Lee, 2017), integrándose en una **fusión multimodal ponderada** con la evidencia visual de YOLO+SAHI (**Figura 4**)."
+    },
+    {
+      "kind": "h",
+      "text": "Figura 4"
+    },
+    {
+      "kind": "p",
+      "text": "*Flujo conceptual de detección visual con YOLO y SAHI y fusión multimodal mediante XGBoost y valores SHAP*"
+    },
+    {
+      "kind": "image",
+      "text": "",
+      "path": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/correccion_tg1/figuras/fig3_flujo_vision_sahi_fusion.png"
+    },
+    {
+      "kind": "note",
+      "text": "*Nota.* Esquema propuesto: las cajas no miden proporción de tejido afectado; la severidad requeriría segmentación o una escala independiente validada. Elaboración propia con base en Akyon et al. (2022), Chen y Guestrin (2016), Lundberg y Lee (2017), Ultralytics (2026) y Zadrozny y Elkan (2002)."
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "text": "La integración se evaluará mediante registros correlacionables, métricas visuales y latencia de alerta. La explicación del modelo no demuestra causalidad ni anticipación de una infección."
+    },
+    {
+      "kind": "h",
+      "text": "2.2.2 Fundamentos tecnológicos, si corresponden"
+    },
+    {
+      "kind": "p",
+      "text": "La arquitectura propuesta toma como referencia las recomendaciones **ITU-T Y.4000** (ITU, 2012; Atzori et al., 2010) y **ISO/IEC 30141** (ISO/IEC, 2018, 2024), articulándose en cuatro capas —percepción en borde, red y transporte, procesamiento/*middleware* y aplicación— bajo el Modelo en V de **VDI/VDE 2206** (2021) (**Figura 5**)."
+    },
+    {
+      "kind": "h",
+      "text": "Figura 5"
+    },
+    {
+      "kind": "p",
+      "text": "*Arquitectura IoT por capas basada en ISO/IEC 30141 e ITU-T Y.4000 alineada al prototipo*"
+    },
+    {
+      "kind": "image",
+      "text": "",
+      "path": "/home/rodrigo/.codex/worktrees/7681/IOTtesis/thesis/correccion_tg1/figuras/fig4_arquitectura_iot_capas.png"
+    },
+    {
+      "kind": "note",
+      "text": "*Nota.* Elaboración propia con base en ISO/IEC (2018, 2024), ITU (2012), Boeckl et al. (2019) y VDI/VDE (2021)."
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "text": "El nodo de campo previsto empleará un microcontrolador **ESP32** (Xtensa® LX6 doble núcleo, 240 MHz, 520 KB SRAM, Wi-Fi 802.11 b/g/n) con SAR ADC de 12 bits, **LEDC PWM** por hardware, buses $\\text{I}^2\\text{C}$/OneWire y **Watchdog Timer** de 10 s (Espressif Systems, 2023). La **Tabla 6** detalla los transductores propuestos."
+    },
+    {
+      "kind": "h",
+      "text": "Tabla 6"
+    },
+    {
+      "kind": "p",
+      "text": "*Especificaciones técnicas de los sensores previstos para el nodo de campo*"
+    },
+    {
+      "kind": "table",
+      "text": "",
+      "rows": [
+        [
+          "Sensor",
+          "Variable medida",
+          "Principio físico",
+          "Interfaz / Pin",
+          "Rango y exactitud nominal"
+        ],
+        [
+          "**Sensirion SHT31**",
+          "T° y HR del aire",
+          "CMOSens® capacitivo + *bandgap*",
+          "$\\text{I}^2\\text{C}$ (`0x44`)",
+          "$-40\\text{ a }+125\\,^\\circ\\text{C}$ ($\\pm 0{,}2\\,^\\circ\\text{C}$); $0\\text{–}100\\,\\%\\text{ HR}$ ($\\pm 2\\,\\%$)"
+        ],
+        [
+          "**Rohm BH1750FVI**",
+          "Iluminancia",
+          "Fotodiodo $V(\\lambda)$ + ADC 16 bits",
+          "$\\text{I}^2\\text{C}$ (`0x23`)",
+          "$1\\text{–}65.535\\text{ lx}$ (ext. $100.000\\text{ lx}$); $\\pm 20\\,\\%$"
+        ],
+        [
+          "**DS18B20**",
+          "T° del suelo",
+          "Unión semiconductora",
+          "OneWire",
+          "$-55\\text{ a }+125\\,^\\circ\\text{C}$ ($\\pm 0{,}5\\,^\\circ\\text{C}$); 9–12 bits"
+        ],
+        [
+          "**Capacitivo v1.2**",
+          "Humedad suelo",
+          "Permitividad ($\\varepsilon_r$) + NE555",
+          "ADC (`GPIO 34`)",
+          "Salida ~1,0–3,0 V; sin corrosión electrolítica"
+        ],
+        [
+          "**Flotador magnético**",
+          "Nivel de agua",
+          "*Reed switch* + imán",
+          "Digital (`GPIO 35`)",
+          "Binario (protección marcha en seco)"
+        ]
+      ]
+    },
+    {
+      "kind": "note",
+      "text": "*Nota.* Datos nominales de Analog Devices (2019), ROHM Semiconductor (2011) y Sensirion (2022)."
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "text": "El **SHT31** supera en estabilidad al DHT22 (Sensirion, 2022), el **capacitivo v1.2** evita la electrólisis de sondas resistivas YL-69, y, como extensión hidráulica, la **caudalimetría de efecto Hall** posibilita cuantificar el consumo hídrico ($\\text{L/m}^2/\\text{semana}$). La etapa de potencia propuesta contempla un **calefactor PTC 220 V AC** con SSR *zero-cross* (ventana 2.000 ms, `GPIO 23`), un **extractor DC 12 V** gobernado por MOSFET **IRLZ44N** ($55\\,\\text{V}$, $47\\,\\text{A}$, $R_{DS(\\text{on})} \\le 22\\,\\text{m}\\Omega$; Infineon Technologies, 2014) con **PWM a 25 kHz** (`GPIO 19`), y relés optoacoplados para **humidificador ultrasónico** (`GPIO 18`) y **bomba de diafragma** (`GPIO 26`)."
+    },
+    {
+      "kind": "p",
+      "text": "Se propone que las comunicaciones empleen **MQTT** (ISO/IEC 20922, 2016) sobre Wi-Fi (QoS 0 para telemetría 1 Hz; QoS 1 para consignas) frente a **CoAP** (Shelby et al., 2014) y **HTTP/REST** (**Tabla 7**)."
+    },
+    {
+      "kind": "h",
+      "text": "Tabla 7"
+    },
+    {
+      "kind": "p",
+      "text": "*Comparación técnica de protocolos de comunicación IoT*"
+    },
+    {
+      "kind": "table",
+      "text": "",
+      "rows": [
+        [
+          "Criterio",
+          "MQTT (ISO/IEC 20922)",
+          "CoAP (RFC 7252)",
+          "HTTP/REST"
+        ],
+        [
+          "**Transporte / Paradigma**",
+          "TCP / Pub-Sub (*broker*)",
+          "UDP / Petición-Respuesta",
+          "TCP / Petición-Respuesta"
+        ],
+        [
+          "**Fiabilidad / Sobrecarga**",
+          "QoS 0, 1, 2 / Muy baja (≥2 B)",
+          "CON / NON / Muy baja (4 B)",
+          "TCP / Alta (cabeceras texto)"
+        ],
+        [
+          "**Uso en el proyecto**",
+          "**Telemetría 1 Hz y comandos**",
+          "Descartado (6LoWPAN)",
+          "**APIs de gestión e inferencia**"
+        ]
+      ]
+    },
+    {
+      "kind": "note",
+      "text": "*Nota.* Elaboración propia basada en ISO/IEC (2016) y Shelby et al. (2014)."
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "text": "El *broker* **Mosquitto 2.0.18** se propone para alimentar a **Telegraf 1.30.0 → InfluxDB 2.7.5 → Grafana 10.4.1**, junto con **FastAPI**, **Django**, alertas en **Telegram** y persistencia relacional en **SQLite WAL** (SQLite Consortium, 2024). Bajo computación en el borde (Shi et al., 2016), se prevé que el ESP32 ejecute el filtrado y el PID a 10 Hz localmente para sostener la estabilidad ante caídas de red, aplicando controles de ciberseguridad IoT (Boeckl et al., 2019) con autenticación **PBKDF2-SHA512** en Mosquitto, *tokens* de API y validación física de rangos."
+    },
+    {
+      "kind": "p",
+      "text": "De este modo, la plataforma tecnológica propuesta articulará adquisición determinista en el nodo ESP32, mensajería ligera MQTT y persistencia dual para soportar el control climático en tiempo real y la analítica fitosanitaria del prototipo."
+    },
+    {
+      "kind": "h",
+      "text": "2.3 Marco conceptual y contextual"
+    },
+    {
+      "kind": "h",
+      "text": "2.3.1 Conceptos centrales"
+    },
+    {
+      "kind": "p",
+      "text": "Con el fin de unificar el vocabulario técnico del estudio, se definen dieciséis conceptos centrales alineados con la arquitectura del proyecto:"
+    },
+    {
+      "kind": "p",
+      "text": "1. **Sistema ciberfísico (CPS).** Integración de cómputo, comunicación y control con procesos físicos mediante retroalimentación en tiempo real (Lee, 2008; Baheti & Gill, 2011)."
+    },
+    {
+      "kind": "p",
+      "text": "2. **IoT agrícola.** Interconexión de sensores, microcontroladores y actuadores mediante protocolos ligeros para adquirir y procesar variables agroclimáticas en tiempo real (Ayaz et al., 2019; Farooq et al., 2020)."
+    },
+    {
+      "kind": "p",
+      "text": "3. **Microclima de invernadero.** Condiciones físicas inmediatas que rodean al dosel vegetal en un volumen semicerrado según su balance energético e hídrico (van Straten et al., 2011)."
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "text": "4. **Déficit de presión de vapor (DPV / VPD).** Gradiente entre presión de vapor de saturación ($e_s$) y real ($e_a$) en kPa que impulsa la transpiración y regula los estomas (Allen et al., 1998)."
+    },
+    {
+      "kind": "p",
+      "text": "5. **Punto de rocío ($T_{dp}$).** Temperatura a la cual el aire alcanza saturación ($100\\,\\%\\text{ HR}$), generando agua libre sobre las hojas propicia para *Phytophthora infestans* (Allen et al., 1998; Andrade-Piedra et al., 2005)."
+    },
+    {
+      "kind": "p",
+      "text": "6. **Controlador PID.** Algoritmo en lazo cerrado que combina acciones proporcional ($K_p$), integral ($K_i$) y derivativa ($K_d$) sobre el error para estabilizar el proceso (Åström & Hägglund, 1995)."
+    },
+    {
+      "kind": "p",
+      "text": "7. **Sistema FOPDT.** Modelo lineal de primer orden con tiempo muerto caracterizado por ganancia ($K$), constante de tiempo ($\\tau$) y retardo ($\\theta$) (Skogestad, 2003)."
+    },
+    {
+      "kind": "p",
+      "text": "8. **Control en rango partido (*split-range*).** Partición de una única señal continua de control para comandar dos actuadores opuestos —calefactor y extractor— de forma excluyente (Seborg et al., 2016)."
+    },
+    {
+      "kind": "p",
+      "text": "9. **Control en cascada.** Arquitectura jerárquica donde un lazo externo supervisor ajusta dinámicamente la consigna de un lazo interno rápido (Åström & Hägglund, 1995; Seborg et al., 2016)."
+    },
+    {
+      "kind": "p",
+      "text": "10. **Aprendizaje profundo y visión por computadora.** Redes neuronales multicapa que aprenden representaciones visuales jerárquicas directamente desde píxeles (LeCun et al., 2015)."
+    },
+    {
+      "kind": "p",
+      "text": "11. **Detección de objetos frente a clasificación.** Localización de múltiples instancias mediante cajas delimitadoras evaluadas con IoU y mAP, frente a una etiqueta global única (Amjoud & Amrouch, 2023; Padilla et al., 2020)."
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "text": "12. **Detección temprana de plagas.** Identificación de indicios visibles o vectores; su oportunidad se define frente a una referencia independiente, sin fijar aquí severidad biológica ni anticipación desde infección (AHDB, 2020; Wilches Ortiz et al., 2022)."
+    },
+    {
+      "kind": "p",
+      "text": "13. **Manejo Integrado de Plagas (MIP).** Estrategia sistémica que combina monitoreo, umbrales de acción y control ambiental para mantener plagas bajo el nivel de daño económico (Cruz-Trujillo et al., 2021; Stern et al., 1959)."
+    },
+    {
+      "kind": "p",
+      "text": "14. **Telemetría y serie temporal.** Adquisición, transmisión y almacenamiento cronológico indexado por *timestamp* para auditar redes y entrenar modelos (Chanchí-Golondrino et al., 2022; OASIS, 2014)."
+    },
+    {
+      "kind": "p",
+      "text": "15. **Computación en el borde (*Edge*) frente a la nube.** Ejecución local de tareas críticas de baja latencia (PID a 10 Hz) en el nodo físico, reservando al servidor la analítica pesada (Shi et al., 2016; Liu et al., 2021)."
+    },
+    {
+      "kind": "p",
+      "text": "16. **Fusión multimodal e IA explicable (XAI).** Combinación de datos climáticos y visuales con atribuciones cuantitativas (SHAP) para auditar cada alerta (Chen & Guestrin, 2016; Lundberg & Lee, 2017)."
+    },
+    {
+      "kind": "p",
+      "text": "Estos dieciséis conceptos delimitan con precisión el dominio terminológico que articula la fundamentación teórica con el diseño metodológico."
+    },
+    {
+      "kind": "h",
+      "text": "2.3.2 Contexto institucional y marco legal, cuando aplique"
+    },
+    {
+      "kind": "h",
+      "text": "Contexto institucional y productivo"
+    },
+    {
+      "kind": "p",
+      "text": "La investigación se vincula académicamente con la Universidad Salesiana de Bolivia. [DATO PENDIENTE: recinto efectivo, acceso, altitud medida y periodo de ensayo.] Una dirección institucional no acredita las condiciones reales del módulo experimental."
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "text": "La papa (*Solanum tuberosum* L.) tiene relevancia alimentaria en Bolivia y la región andina (Devaux et al., 2020). En los cuadros del Instituto Nacional de Estadística [INE] consultados el 1 de diciembre de 2026, el año agrícola **2021–2022 (preliminar)** registra aproximadamente **196.068 ha** y **1.254.891 t** de papa en Bolivia; para **2022–2023 (preliminar)** se registran **208.897 ha** y **1.167.305 t**. En La Paz, las mismas series registran **55.789 ha y 269.672 t** en 2021–2022 y **61.237 ha y 190.796 t** en 2022–2023 (INE, s. f.-a, s. f.-b). Son años agrícolas, no años civiles; la nota del cultivo incluye la campaña de invierno del año anterior. Se conservaron los archivos, las celdas y sus hashes en el informe de verificación. Las cifras sustituyen los intervalos incompatibles del borrador, sin atribuir causalmente sus variaciones a heladas o plagas ni extrapolarlas al recinto de la tesis. [DATO FALTANTE: fuente primaria para el diagnóstico productivo local y sus causas.]"
+    },
+    {
+      "kind": "h",
+      "text": "Marco legal boliviano y normativo técnico aplicable"
+    },
+    {
+      "kind": "p",
+      "text": "El prototipo se inscribe en disposiciones constitucionales, leyes sectoriales y normas técnicas citadas como contexto, cuya vigencia y aplicabilidad específica no se certifican en esta revisión, con carácter estrictamente técnico-académico. La **Constitución Política del Estado (CPE, 2009)** establece el derecho a la alimentación (Art. 16), el mandato universitario en investigación y TIC (Art. 103), la conservación ambiental (Art. 342) y la soberanía alimentaria (Arts. 405 y 407) (Estado Plurinacional de Bolivia, 2009). En el ámbito agrario y ambiental aplican la **Ley N.º 144** (Revolución Productiva Comunitaria Agropecuaria, 2011), la **Ley N.º 300** (Madre Tierra y Vivir Bien, 2012) y la **Ley N.º 1333** (Medio Ambiente, 1992) (Estado Plurinacional de Bolivia, 2011a, 2012; República de Bolivia, 1992). En sanidad vegetal e innovación rigen la **Ley N.º 830** (2016) —que consolidó al **SENASAG** derogando los arts. 2–4 de la **Ley N.º 2061** (2000)— y el **Decreto Supremo N.º 29611** (2008) que creó el **INIAF** (Estado Plurinacional de Bolivia, 2008, 2016; República de Bolivia, 2000). En telecomunicaciones y estándares técnicos aplican la **Ley N.º 164** (2011), la norma eléctrica boliviana **NB 777:2024** (IBNORCA, 2024), **ISO/IEC 20922:2016** (MQTT) e **ISO/IEC 30141:2024** (arquitectura IoT) (Estado Plurinacional de Bolivia, 2011b; ISO/IEC, 2016, 2024) (**Tabla 8**)."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "Tabla 8"
+    },
+    {
+      "kind": "p",
+      "text": "*Síntesis del marco legal boliviano y normativo técnico aplicable al proyecto*"
+    },
+    {
+      "kind": "table",
+      "text": "",
+      "rows": [
+        [
+          "Norma / Estándar",
+          "Año",
+          "Ente emisor",
+          "Relación directa con el proyecto",
+          "Vigencia por cotejar"
+        ],
+        [
+          "CPE (Arts. 16, 103, 342, 405, 407)",
+          "2009",
+          "Estado Plurinacional de Bolivia",
+          "Derecho alimentario, rol universitario en TIC y soberanía alimentaria.",
+          "Vigencia por cotejar"
+        ],
+        [
+          "Ley N.º 144",
+          "2011",
+          "Asamblea Legislativa Plurinacional",
+          "Innovación y productividad sostenible en cultivos estratégicos (papa).",
+          "Vigencia por cotejar"
+        ],
+        [
+          "Ley N.º 300",
+          "2012",
+          "Asamblea Legislativa Plurinacional",
+          "Manejo agroecológico y reducción de agroquímicos mediante MIP.",
+          "Vigencia por cotejar"
+        ],
+        [
+          "Ley N.º 1333",
+          "1992",
+          "Congreso Nacional de Bolivia",
+          "Conservación hídrica y prevención de contaminación ambiental.",
+          "Vigencia por cotejar"
+        ],
+        [
+          "Ley N.º 830 y Ley N.º 2061",
+          "2016 / 2000",
+          "Asamblea / Congreso Nacional",
+          "Régimen fitosanitario (SENASAG); Ley 830 derogó arts. 2–4 de Ley 2061.",
+          "Ley 830 Vigencia por cotejar"
+        ],
+        [
+          "Decreto Supremo N.º 29611",
+          "2008",
+          "Órgano Ejecutivo de Bolivia",
+          "Investigación agropecuaria y certificación de semilla (INIAF).",
+          "Vigencia por cotejar"
+        ]
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "table",
+      "text": "",
+      "rows": [
+        [
+          "Norma / Estándar",
+          "Año",
+          "Ente emisor",
+          "Relación directa con el proyecto",
+          "Vigencia por cotejar"
+        ],
+        [
+          "Ley N.º 164",
+          "2011",
+          "Asamblea Legislativa Plurinacional",
+          "Regulación del espectro radioeléctrico y enlaces TIC (Wi-Fi IoT).",
+          "Vigencia por cotejar"
+        ],
+        [
+          "Norma Boliviana NB 777",
+          "2024",
+          "IBNORCA",
+          "Seguridad eléctrica en baja tensión (etapa 220 V AC del calefactor).",
+          "Vigencia por cotejar, 3.ª rev."
+        ],
+        [
+          "ISO/IEC 20922 (MQTT v3.1.1)",
+          "2016",
+          "ISO / IEC / OASIS",
+          "Estandarización de mensajería publicación/suscripción IoT.",
+          "Vigencia por cotejar"
+        ],
+        [
+          "ISO/IEC 30141 (IoT)",
+          "2024",
+          "ISO / IEC",
+          "Arquitectura de referencia, interoperabilidad y resiliencia IoT.",
+          "Vigencia por cotejar, 2.ª ed."
+        ]
+      ]
+    },
+    {
+      "kind": "note",
+      "text": "*Nota.* Síntesis de las referencias normativas citadas en el texto base. Su vigencia y aplicabilidad requieren cotejo específico; esta edición no las certifica."
+    },
+    {
+      "kind": "p",
+      "text": "El contexto institucional y productivo motiva la pregunta de evaluación. La pertinencia no sustituye el diagnóstico local, la comprobación del acceso ni la revisión de aplicabilidad normativa."
+    },
+    {
+      "kind": "h",
+      "text": "Síntesis del capítulo"
+    },
+    {
+      "kind": "p",
+      "text": "La fundamentación teórica, tecnológica y legal desarrollada proporciona el soporte integral para el diseño metodológico del Capítulo III. A partir de los vacíos del estado del arte (Tablas 3 y 4), se reunieron criterios fisiológicos y epidemiológicos que requieren validación específica de *Solanum tuberosum* L. bajo condiciones cuya altitud efectiva permanece por confirmar (Tabla 5 y Figura 2), el modelado FOPDT y control PID discreto en rango partido y cascada con filtrado Hampel–EMA (Figura 3 y Ecuaciones 1–7), y el flujo de visión YOLO26n/YOLO11n + SAHI fusionado con XGBoost y SHAP (Figura 4). Asimismo, la arquitectura IoT por capas (Figura 5, Tablas 6 y 7) y el marco legal aplicable (Tabla 8) sientan las bases para estructurar en el Capítulo III la ingeniería en Modelo en V y la validación cuasiexperimental comparativa."
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "REFERENCIAS"
+    },
+    {
+      "kind": "ref",
+      "text": "Agriculture and Horticulture Development Board [AHDB]. (2020). *Development and implementation of a new national warning system for potato late blight in Great Britain (Hutton Criteria)*. AHDB Horticulture. https://horticulture.ahdb.org.uk/development-and-implementation-of-a-new-national-warning-system-for-potato-late-blight-in-great-britain-hutton-criteria"
+    },
+    {
+      "kind": "ref",
+      "text": "Agrios, G. N. (2005). *Plant pathology* (5.ª ed.). Elsevier Academic Press."
+    },
+    {
+      "kind": "ref",
+      "text": "Aguilar Polit, M. A. (2025). *Evaluación de la eficiencia en el crecimiento de la papa “Solanum phureja” mediante el uso de IoT y sensórica en producción hidropónica* [Trabajo de titulación, Universidad Internacional SEK Ecuador; grado específico por aclarar]. https://repositorio.uisek.edu.ec/handle/123456789/5442"
+    },
+    {
+      "kind": "ref",
+      "text": "Akiba, T., Sano, S., Yanase, T., Ohta, T., & Koyama, M. (2019). Optuna: A next-generation hyperparameter optimization framework. En *Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining* (pp. 2623–2631). ACM. https://doi.org/10.1145/3292500.3330701"
+    },
+    {
+      "kind": "ref",
+      "text": "Akyon, F. C., Altinuc, S. O., & Temizel, A. (2022). Slicing aided hyper inference and fine-tuning for small object detection. En *2022 IEEE International Conference on Image Processing (ICIP)* (pp. 966–970). IEEE. https://doi.org/10.1109/ICIP46576.2022.9897990"
+    },
+    {
+      "kind": "ref",
+      "text": "Allen, R. G., Pereira, L. S., Raes, D., & Smith, M. (1998). *Crop evapotranspiration: Guidelines for computing crop water requirements* (FAO Irrigation and Drainage Paper No. 56). Food and Agriculture Organization of the United Nations. https://www.fao.org/4/x0490e/x0490e00.htm"
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "Referencias — continuación"
+    },
+    {
+      "kind": "ref",
+      "text": "Amjoud, A. B., & Amrouch, M. (2023). Object detection using deep learning, CNNs and vision transformers: A review. *IEEE Access*, *11*, 35479–35516. https://doi.org/10.1109/ACCESS.2023.3266093"
+    },
+    {
+      "kind": "ref",
+      "text": "Analog Devices. (2019). *DS18B20: Programmable resolution 1-Wire digital thermometer* [Hoja de datos]. https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf"
+    },
+    {
+      "kind": "ref",
+      "text": "Andrade-Piedra, J. L., Hijmans, R. J., Forbes, G. A., Fry, W. E., & Nelson, R. J. (2005). Simulation of potato late blight in the Andes. I: Modification and parameterization of the LATEBLIGHT model. *Phytopathology*, *95*(10), 1191–1199. https://doi.org/10.1094/PHYTO-95-1191"
+    },
+    {
+      "kind": "ref",
+      "text": "Arias Barragán, L., Aparicio, A., Alirio González, R., Nuncira, T., & Penagos, D. (2025). Invernadero inteligente con control de variables de cultivos usando herramientas de IA. *Encuentro Internacional de Educación en Ingeniería (ACOFI)*. https://doi.org/10.26507/paper.4274"
+    },
+    {
+      "kind": "ref",
+      "text": "Åström, K. J., & Hägglund, T. (1995). *PID controllers: Theory, design, and tuning* (2.ª ed.). Instrument Society of America."
+    },
+    {
+      "kind": "ref",
+      "text": "Atzori, L., Iera, A., & Morabito, G. (2010). The Internet of Things: A survey. *Computer Networks*, *54*(15), 2787–2805. https://doi.org/10.1016/j.comnet.2010.05.010"
+    },
+    {
+      "kind": "ref",
+      "text": "Ayaz, M., Ammad-Uddin, M., Sharif, Z., Mansour, A., & Aggoune, E.-H. M. (2019). Internet-of-Things (IoT)-based smart agriculture: Toward making the fields talk. *IEEE Access*, *7*, 129551–129583. https://doi.org/10.1109/ACCESS.2019.2932609"
+    },
+    {
+      "kind": "ref",
+      "text": "Baheti, R., & Gill, H. (2011). Cyber-physical systems. En T. Samad & A. M. Annaswamy (Eds.), *The impact of control technology* (pp. 161–166). IEEE Control Systems Society."
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "Referencias — continuación"
+    },
+    {
+      "kind": "ref",
+      "text": "Bergstra, J., Bardenet, R., Bengio, Y., & Kégl, B. (2011). Algorithms for hyper-parameter optimization. En *Advances in Neural Information Processing Systems* (Vol. 24, pp. 2546–2554). Curran Associates."
+    },
+    {
+      "kind": "ref",
+      "text": "Boeckl, K., Fagan, M., Fisher, W., Lefkovitz, N., Megas, K., Nadeau, E., Piccarreta, B., O’Rourke, D. G., & Scarfone, K. (2019). *Considerations for managing Internet of Things (IoT) cybersecurity and privacy risks* (NISTIR 8228). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.IR.8228"
+    },
+    {
+      "kind": "ref",
+      "text": "Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. *Monthly Weather Review*, *78*(1), 1–3. https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2"
+    },
+    {
+      "kind": "ref",
+      "text": "Chanchí-Golondrino, G. E., Ospina-Alarcón, M. A., & Saba, M. (2022). Sistema IoT para el monitoreo de variables climatológicas en cultivos de agricultura urbana. *Revista Científica*, *44*(2), 257–271. https://doi.org/10.14483/23448350.18470"
+    },
+    {
+      "kind": "ref",
+      "text": "Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. En *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '16)* (pp. 785–794). ACM. https://doi.org/10.1145/2939672.2939785"
+    },
+    {
+      "kind": "ref",
+      "text": "Cohen, G. H., & Coon, G. A. (1953). Theoretical consideration of retarded control. *Transactions of the ASME*, *75*(5), 827–834."
+    },
+    {
+      "kind": "ref",
+      "text": "Cruz Huanca, G. (2022). *Automatizacion y gestion de procesos de cultivos aeroponicos verticales utilizando tecnología IoT* [Registro institucional de trabajo de diplomado, Universidad Mayor de San Simón; PDF restringido]. http://ddigital.umss.edu.bo/handle/123456789/34974"
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "Referencias — continuación"
+    },
+    {
+      "kind": "ref",
+      "text": "Cruz-Trujillo, J. J., Hernández-Gutiérrez, V., Sánchez-Leal, L. C., & Fuentes-Quintero, L. S. (2021). Alternativas de control biorracionales sobre *Phytophthora infestans*, fitopatógeno causante de la gota en papa. *Nova*, *19*(36), 31–48. https://doi.org/10.22490/24629448.5287"
+    },
+    {
+      "kind": "ref",
+      "text": "Devaux, A., Goffart, J.-P., Petsakos, A., Kromann, P., Gatto, M., Okello, J. J., Suarez, V., & Hareau, G. (2020). Global food security, contributions from sustainable potato agri-food systems. En H. Campos & O. Ortiz (Eds.), *The potato crop: Its agricultural, nutritional and social contribution to humankind* (pp. 3–35). Springer. https://doi.org/10.1007/978-3-030-28683-5_1"
+    },
+    {
+      "kind": "ref",
+      "text": "Donaire Eguívar, R., & Garcia, W. (2006). Alternativa agroecológica para el control del tizón tardío, *Phytophthora infestans*, de la papa en Colomi - Bolivia. *Acta Nova*, *3*(3), 564–577. https://www.scielo.org.bo/scielo.php?pid=S1683-07892006000200009&script=sci_arttext"
+    },
+    {
+      "kind": "ref",
+      "text": "Espressif Systems. (2023). *ESP32 series datasheet* (Version 4.3). https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+    },
+    {
+      "kind": "ref",
+      "text": "Estado Plurinacional de Bolivia. (2008). *Decreto Supremo N.º 29611, de 25 de junio de 2008, que crea el Instituto Nacional de Innovación Agropecuaria y Forestal (INIAF)*. Gaceta Oficial del Estado Plurinacional de Bolivia. https://www.gacetaoficialdebolivia.gob.bo/"
+    },
+    {
+      "kind": "ref",
+      "text": "Estado Plurinacional de Bolivia. (2009). *Constitución Política del Estado Plurinacional de Bolivia*. Gaceta Oficial del Estado Plurinacional de Bolivia. https://www.gacetaoficialdebolivia.gob.bo/"
+    },
+    {
+      "kind": "ref",
+      "text": "Estado Plurinacional de Bolivia. (2011a). *Ley N.º 144, de 26 de junio de 2011, Ley de la Revolución Productiva Comunitaria Agropecuaria*. Gaceta Oficial del Estado Plurinacional de Bolivia. https://www.gacetaoficialdebolivia.gob.bo/"
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "Referencias — continuación"
+    },
+    {
+      "kind": "ref",
+      "text": "Estado Plurinacional de Bolivia. (2011b). *Ley N.º 164, de 8 de agosto de 2011, Ley General de Telecomunicaciones, Tecnologías de Información y Comunicación, y del Servicio Postal*. Gaceta Oficial del Estado Plurinacional de Bolivia. https://www.gacetaoficialdebolivia.gob.bo/"
+    },
+    {
+      "kind": "ref",
+      "text": "Estado Plurinacional de Bolivia. (2012). *Ley N.º 300, de 15 de octubre de 2012, Ley Marco de la Madre Tierra y Desarrollo Integral para Vivir Bien*. Gaceta Oficial del Estado Plurinacional de Bolivia. https://www.gacetaoficialdebolivia.gob.bo/"
+    },
+    {
+      "kind": "ref",
+      "text": "Estado Plurinacional de Bolivia. (2016). *Ley N.º 830, de 6 de septiembre de 2016, Ley de Sanidad Agropecuaria e Inocuidad Alimentaria*. Gaceta Oficial del Estado Plurinacional de Bolivia. https://www.gacetaoficialdebolivia.gob.bo/"
+    },
+    {
+      "kind": "ref",
+      "text": "Farooq, M. S., Riaz, S., Abid, A., Umer, T., & Zikria, Y. B. (2020). Role of IoT technology in agriculture: A systematic literature review. *Electronics*, *9*(2), 319. https://doi.org/10.3390/electronics9020319"
+    },
+    {
+      "kind": "ref",
+      "text": "Fawcett, T. (2006). An introduction to ROC analysis. *Pattern Recognition Letters*, *27*(8), 861–874. https://doi.org/10.1016/j.patrec.2005.10.010"
+    },
+    {
+      "kind": "ref",
+      "text": "Haverkort, A. J. (2018). *Potato handbook: Crop of the future*. PotatoWorld."
+    },
+    {
+      "kind": "ref",
+      "text": "Huang, S., Xiang, H., Leng, C., Dai, T., & He, G. (2024). Intelligent regulation of temperature and humidity in vegetable greenhouses based on Single Neuron PID algorithm. *Electronics*, *13*(11), 2083. https://doi.org/10.3390/electronics13112083"
+    },
+    {
+      "kind": "ref",
+      "text": "Infineon Technologies. (2014). *IRLZ44N: HEXFET power MOSFET* [Hoja de datos]. https://www.infineon.com/dgdl/irlz44npbf.pdf"
+    },
+    {
+      "kind": "ref",
+      "text": "Instituto Boliviano de Normalización y Calidad [IBNORCA]. (2024). *Norma Boliviana NB 777 (Partes 1–4): Diseño y construcción de instalaciones eléctricas interiores en baja tensión* (3.ª rev.). IBNORCA. https://www.ibnorca.org/"
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "Referencias — continuación"
+    },
+    {
+      "kind": "ref",
+      "text": "Instituto Nacional de Estadística [INE]. (s. f.-a). *Bolivia: Producción por año agrícola, según cultivos, 1984–2025* [Conjunto de datos; incluye hojas departamentales]. Recuperado el 1 de diciembre de 2026, de https://nube.ine.gob.bo/index.php/s/sDryAo3LRxEvQcr/download"
+    },
+    {
+      "kind": "ref",
+      "text": "Instituto Nacional de Estadística [INE]. (s. f.-b). *Bolivia: Superficie cultivada, por año agrícola, según cultivo, 1984–2025* [Conjunto de datos; incluye hojas departamentales]. Recuperado el 1 de diciembre de 2026, de https://nube.ine.gob.bo/index.php/s/6kBAE1i0Ys4tF0U/download"
+    },
+    {
+      "kind": "ref",
+      "text": "International Organization for Standardization & International Electrotechnical Commission [ISO/IEC]. (2016). *Information technology — Message Queuing Telemetry Transport (MQTT) v3.1.1* (ISO/IEC 20922:2016). https://www.iso.org/standard/69466.html"
+    },
+    {
+      "kind": "ref",
+      "text": "International Organization for Standardization & International Electrotechnical Commission [ISO/IEC]. (2018). *Internet of Things (IoT) — Reference architecture* (ISO/IEC 30141:2018). https://www.iso.org/standard/65695.html"
+    },
+    {
+      "kind": "ref",
+      "text": "International Organization for Standardization & International Electrotechnical Commission [ISO/IEC]. (2024). *Internet of Things (IoT) — Reference architecture* (ISO/IEC 30141:2024, 2.ª ed.). ISO."
+    },
+    {
+      "kind": "ref",
+      "text": "International Telecommunication Union [ITU]. (2012). *Overview of the Internet of things* (Recommendation ITU-T Y.4000/Y.2060). https://www.itu.int/rec/T-REC-Y.2060-201206-I"
+    },
+    {
+      "kind": "ref",
+      "text": "Kroschel, J., Mujica, N., Okonya, J., & Alyokhin, A. (2020). Insect pests affecting potatoes in tropical, subtropical, and temperate regions. En H. Campos & O. Ortiz (Eds.), *The potato crop: Its agricultural, nutritional and social contribution to humankind* (pp. 251–306). Springer. https://doi.org/10.1007/978-3-030-28683-5_8"
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "Referencias — continuación"
+    },
+    {
+      "kind": "ref",
+      "text": "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. *Nature*, *521*(7553), 436–444. https://doi.org/10.1038/nature14539"
+    },
+    {
+      "kind": "ref",
+      "text": "Lee, E. A. (2008). Cyber physical systems: Design challenges. En *2008 11th IEEE International Symposium on Object and Component-Oriented Real-Time Distributed Computing (ISORC)* (pp. 363–369). IEEE. https://doi.org/10.1109/ISORC.2008.25"
+    },
+    {
+      "kind": "ref",
+      "text": "Li, J., Chen, H., Li, G., Liu, Y., Yang, Y., Liu, X., & Wang, C. Y. (2024). Detection method of potato leaf disease based on YOLOv5s. *Journal of Agricultural Engineering*, *55*(3), 1587. https://doi.org/10.4081/jae.2024.1587"
+    },
+    {
+      "kind": "ref",
+      "text": "Li, J., Wu, J., Liu, R., Shu, G., Liu, X., Zhu, K., Wang, C. L., & Zhu, T. (2024). Potato late blight leaf detection in complex environments. *Scientific Reports*, *14*, 30519. https://doi.org/10.1038/s41598-024-82272-3"
+    },
+    {
+      "kind": "ref",
+      "text": "Liu, Y., Ma, X., Shu, L., Hancke, G. P., & Abu-Mahfouz, A. M. (2021). From Industry 4.0 to Agriculture 4.0: Current status, enabling technologies, and research challenges. *IEEE Transactions on Industrial Informatics*, *17*(6), 4322–4334. https://doi.org/10.1109/TII.2020.3003910"
+    },
+    {
+      "kind": "ref",
+      "text": "Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. En *Advances in Neural Information Processing Systems* (Vol. 30, pp. 4765–4774). Curran Associates. https://doi.org/10.48550/arXiv.1705.07874"
+    },
+    {
+      "kind": "ref",
+      "text": "Mac, T. T., Nguyen, T.-D., Dang, H.-K., Nguyen, D.-T., & Nguyen, X.-T. (2024). Intelligent agricultural robotic detection system for greenhouse tomato leaf diseases using soft computing techniques and deep learning. *Scientific Reports*, *14*, 23887. https://doi.org/10.1038/s41598-024-75285-5"
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "Referencias — continuación"
+    },
+    {
+      "kind": "ref",
+      "text": "Mamani Rivas, R. (2021). *Diseño de la automatización de un invernadero, para el cultivo de tomate* [Registro institucional de trabajo, Universidad Mayor de San Simón; grado específico y año de portada por confirmar, PDF restringido]. http://ddigital.umss.edu.bo/handle/123456789/25048"
+    },
+    {
+      "kind": "ref",
+      "text": "Mohanty, S. P., Hughes, D. P., & Salathé, M. (2016). Using deep learning for image-based plant disease detection. *Frontiers in Plant Science*, *7*, Article 1419. https://doi.org/10.3389/fpls.2016.01419"
+    },
+    {
+      "kind": "ref",
+      "text": "OASIS. (2014). *MQTT Version 3.1.1* [OASIS Standard]. https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html"
+    },
+    {
+      "kind": "ref",
+      "text": "Ogata, K. (2010). *Modern control engineering* (5.ª ed.). Prentice Hall."
+    },
+    {
+      "kind": "ref",
+      "text": "Organización de las Naciones Unidas para la Alimentación y la Agricultura [FAO]. (2009). *Año Internacional de la Papa 2008: Nueva luz sobre un tesoro enterrado*. FAO."
+    },
+    {
+      "kind": "ref",
+      "text": "Organización de las Naciones Unidas para la Alimentación y la Agricultura [FAO]. (2013). *Good agricultural practices for greenhouse vegetable crops: Principles for Mediterranean climate areas* (FAO Plant Production and Protection Paper No. 217). FAO."
+    },
+    {
+      "kind": "ref",
+      "text": "Padilla, R., Netto, S. L., & da Silva, E. A. B. (2020). A survey on performance metrics for object-detection algorithms. En *2020 International Conference on Systems, Signals and Image Processing (IWSSIP)* (pp. 237–242). IEEE. https://doi.org/10.1109/IWSSIP48289.2020.9145130"
+    },
+    {
+      "kind": "ref",
+      "text": "Pan, S. J., & Yang, Q. (2010). A survey on transfer learning. *IEEE Transactions on Knowledge and Data Engineering*, *22*(10), 1345–1359. https://doi.org/10.1109/TKDE.2009.191"
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "Referencias — continuación"
+    },
+    {
+      "kind": "ref",
+      "text": "Pearson, R. K. (2002). Outliers in process modeling and identification. *IEEE Transactions on Control Systems Technology*, *10*(1), 55–63. https://doi.org/10.1109/87.974338"
+    },
+    {
+      "kind": "ref",
+      "text": "Perez Rojas, H., & Cortes, M. de P. (2007). *Simulación y control de la temperatura dentro de un invernadero* [Trabajo de grado para optar al título de Ingeniero de Diseño y Automatización Electrónica, Universidad de La Salle]. https://hdl.handle.net/20.500.14625/25016"
+    },
+    {
+      "kind": "ref",
+      "text": "Pineda Medina, D., Miranda Cabrera, I., Alfonso de la Cruz, R., Guerra Arzuaga, L., Canales Becerra, H., Gonzáles Torres, J., & Amari, S. (2023). Sistema para el diagnóstico de plagas de *Solanum tuberosum* L. mediante técnicas de inteligencia artificial. *Revista de Protección Vegetal*, *38*, e16. https://censa.edicionescervantes.com/index.php/RPV/article/view/1298"
+    },
+    {
+      "kind": "ref",
+      "text": "Redmon, J., Divvala, S., Girshick, R., & Farhadi, A. (2016). You Only Look Once: Unified, real-time object detection. En *2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)* (pp. 779–788). IEEE. https://doi.org/10.1109/CVPR.2016.91"
+    },
+    {
+      "kind": "ref",
+      "text": "Ren, S., He, K., Girshick, R., & Sun, J. (2017). Faster R-CNN: Towards real-time object detection with region proposal networks. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, *39*(6), 1137–1149. https://doi.org/10.1109/TPAMI.2016.2577031"
+    },
+    {
+      "kind": "ref",
+      "text": "República de Bolivia. (1992). *Ley N.º 1333, de 27 de abril de 1992, Ley del Medio Ambiente*. Gaceta Oficial de Bolivia. https://www.gacetaoficialdebolivia.gob.bo/"
+    },
+    {
+      "kind": "ref",
+      "text": "República de Bolivia. (2000). *Ley N.º 2061, de 16 de marzo de 2000, Ley de Creación del Servicio Nacional de Sanidad Agropecuaria e Inocuidad Alimentaria (SENASAG)*. Gaceta Oficial de Bolivia. https://www.gacetaoficialdebolivia.gob.bo/"
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "Referencias — continuación"
+    },
+    {
+      "kind": "ref",
+      "text": "ROHM Semiconductor. (2011). *BH1750FVI: Digital 16bit serial output type ambient light sensor IC* [Hoja de datos]. https://www.rohm.com/products/sensors-mems/ambient-light-sensor-ics/bh1750fvi-product [ENLACE PRIMARIO POR CONFIRMAR: la página de producto devuelve 404 el 01/12/2026; no se presenta como enlace reparado.]"
+    },
+    {
+      "kind": "ref",
+      "text": "Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. *PLOS ONE*, *10*(3), Article e0118432. https://doi.org/10.1371/journal.pone.0118432"
+    },
+    {
+      "kind": "ref",
+      "text": "Seborg, D. E., Edgar, T. F., Mellichamp, D. A., & Doyle, F. J., III. (2016). *Process dynamics and control* (4.ª ed.). John Wiley & Sons."
+    },
+    {
+      "kind": "ref",
+      "text": "Sensirion. (2022). *Datasheet SHT3x-DIS: Humidity and temperature sensor* (Version 7). https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf"
+    },
+    {
+      "kind": "ref",
+      "text": "Shelby, Z., Hartke, K., & Bormann, C. (2014). *The Constrained Application Protocol (CoAP)* (RFC 7252). Internet Engineering Task Force (IETF). https://doi.org/10.17487/RFC7252"
+    },
+    {
+      "kind": "ref",
+      "text": "Shi, W., Cao, J., Zhang, Q., Li, Y., & Xu, L. (2016). Edge computing: Vision and challenges. *IEEE Internet of Things Journal*, *3*(5), 637–646. https://doi.org/10.1109/JIOT.2016.2579198"
+    },
+    {
+      "kind": "ref",
+      "text": "Singh, D., Jain, N., Jain, P., Kayal, P., Kumawat, S., & Batra, N. (2020). PlantDoc: A dataset for visual plant disease detection. En *Proceedings of the 7th ACM IKDD CoDS and 25th COMAD* (pp. 249–253). ACM. https://doi.org/10.1145/3371158.3371196"
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "Referencias — continuación"
+    },
+    {
+      "kind": "ref",
+      "text": "Skogestad, S. (2003). Simple analytic rules for model reduction and PID controller tuning. *Journal of Process Control*, *13*(4), 291–309. https://doi.org/10.1016/S0959-1524(02)00062-8"
+    },
+    {
+      "kind": "ref",
+      "text": "SQLite Consortium. (2024). *Write-Ahead Logging*. SQLite Documentation. https://www.sqlite.org/wal.html"
+    },
+    {
+      "kind": "ref",
+      "text": "Stern, V. M., Smith, R. F., van den Bosch, R., & Hagen, K. S. (1959). The integrated control concept. *Hilgardia*, *29*(2), 81–101. https://doi.org/10.3733/hilg.v29n02p081"
+    },
+    {
+      "kind": "ref",
+      "text": "Struik, P. C. (2007). Responses of the potato plant to temperature. En D. Vreugdenhil, J. Bradshaw, C. Gebhardt, F. Govers, D. K. L. MacKerron, M. A. Taylor, & H. A. Ross (Eds.), *Potato biology and biotechnology: Advances and perspectives* (pp. 367–393). Elsevier. https://doi.org/10.1016/B978-044451018-1/50060-9"
+    },
+    {
+      "kind": "ref",
+      "text": "Ultralytics. (2026). *Ultralytics YOLO26: End-to-end NMS-free object detection documentation*. https://docs.ultralytics.com/models/yolo26/"
+    },
+    {
+      "kind": "ref",
+      "text": "Universidad Salesiana de Bolivia [USB]. (2026a). *Carrera de Ingeniería de Sistemas — Campus La Paz (Achachicala)*. https://www.usalesiana.edu.bo/"
+    },
+    {
+      "kind": "ref",
+      "text": "Universidad Salesiana de Bolivia [USB]. (2026b). *Misión, visión y modelo educativo salesiano*. https://www.usalesiana.edu.bo/"
+    },
+    {
+      "kind": "ref",
+      "text": "Valle-Medina, F. D., Castillo-Heredia, L. J., Correa-Peralta, M. A., & Guzmán-Seraquive, J. E. (2025). Clasificación de enfermedades en hojas de papa utilizando Transformadores de Visión. *Novasinergia*, *8*(1), 142–156. https://doi.org/10.37135/ns.01.15.06"
+    }
+  ],
+  [
+    {
+      "kind": "title",
+      "text": "Referencias — continuación"
+    },
+    {
+      "kind": "ref",
+      "text": "van Straten, G., van Willigenburg, G., van Henten, E., & van Ooteghem, R. (2011). *Optimal control of greenhouse cultivation*. CRC Press. https://doi.org/10.1201/b10321"
+    },
+    {
+      "kind": "ref",
+      "text": "Verein Deutscher Ingenieure & Verband der Elektrotechnik Elektronik Informationstechnik [VDI/VDE]. (2021). *Development of mechatronic and cyber-physical systems* (VDI/VDE 2206:2021-11). Beuth Verlag."
+    },
+    {
+      "kind": "ref",
+      "text": "Wardihani, E. D., Sari, E. U., Helmy, Nugroho, A. S., Badruzzaman, Y., Nursyahid, A., Setyawan, T. A., & Nugraha, M. F. I. (2024). Monitoring and controlling of IoT-based greenhouse parameters with the MQTT protocol. *Jurnal Nasional Teknik Elektro dan Teknologi Informasi*, *13*(1), 38–43. https://doi.org/10.22146/jnteti.v13i1.8564"
+    },
+    {
+      "kind": "ref",
+      "text": "Wilches Ortiz, W. A., Vargas Díaz, R., & Espitia Malagón, E. (2022). Efectos del clima y su relación con el tizón tardío (*Phytophthora infestans* (Mont.) de Bary) en cultivo de papa (*Solanum tuberosum* L.). *Siembra*, *9*(2), e4008. https://doi.org/10.29166/siembra.v9i2.4008"
+    },
+    {
+      "kind": "ref",
+      "text": "Zadrozny, B., & Elkan, C. (2002). Transforming classifier scores into accurate multiclass probability estimates. En *Proceedings of the Eighth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '02)* (pp. 694–699). ACM. https://doi.org/10.1145/775047.775151"
+    },
+    {
+      "kind": "ref",
+      "text": "Zhang, X., Bu, J., Zhou, X., & Wang, X. (2023). Automatic pest identification system in the greenhouse based on deep learning and machine vision. *Frontiers in Plant Science*, *14*, 1255719. https://doi.org/10.3389/fpls.2023.1255719"
+    },
+    {
+      "kind": "ref",
+      "text": "Ziegler, J. G., & Nichols, N. B. (1942). Optimum settings for automatic controllers. *Transactions of the ASME*, *64*(8), 759–765. https://doi.org/10.1115/1.4019264"
+    }
+  ]
+]

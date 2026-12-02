@@ -1,0 +1,67 @@
+- generic [ref=e1]:
+  - generic [ref=e3]: Cargando
+  - main [ref=e6]:
+    - main [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e1046]:
+          - generic [ref=e1069]:
+            - generic:
+              - generic:
+                - generic [ref=e1080]:
+                  - paragraph [ref=e1081]: Grupo de autores (con aclaración de la abreviatura en las citas
+                  - paragraph [ref=e1082]: siguientes)
+                - generic [ref=e1087]:
+                  - paragraph [ref=e1088]: (Instituto Nacional de Estadística [INE], 2021)
+                  - paragraph [ref=e1089]: (INE, 2021)
+                - generic [ref=e1094]:
+                  - paragraph [ref=e1095]: Instituto Nacional de Estadística (INE, (2021)
+                  - paragraph [ref=e1096]: INE (2021)
+              - generic:
+                - generic [ref=e1101]:
+                  - paragraph [ref=e1102]: APA restringe el uso de
+                  - paragraph [ref=e1103]: ambos apellidos, salvo
+                - generic [ref=e1104]: (Castillo-Hernández, 2021)
+                - generic [ref=e1108]: Castillo-Hernández (2021)
+          - paragraph [ref=e1118]: Antes denominadas “Bibliografía” en documentos académico-científicos, ahora denominadas “Referencias” por centrarse solo en mostrar los trabajos utilizados en la investigación.
+          - paragraph [ref=e1125]: 2.9. Referencias
+          - paragraph [ref=e1132]: "Las referencias deben agruparse según el tipo de fuente, una forma de categorizarlas es la siguiente:"
+          - list [ref=e1139]:
+            - listitem [ref=e1140]:
+              - paragraph [ref=e1141]: Los grupos de referencia son obras físicas (publicaciones periódicas, libros y obras de referencia, capítulos de libros editados y entradas de obras de referencia, y disertaciones y tesis)
+            - listitem [ref=e1142]:
+              - paragraph [ref=e1143]: Los grupos de referencia son obras en línea o web (medios sociales y páginas web y sitios web)
+            - listitem [ref=e1144]:
+              - paragraph [ref=e1145]: Si el material que desea referenciar no se halla dentro de las especificaciones de esta Guía puede comparar con una semejante y adaptarla.
+            - listitem [ref=e1146]:
+              - paragraph [ref=e1147]: Se sugiere utilizar Tesis de Postgrado.
+        - generic [ref=e80]:
+          - generic [ref=e84]:
+            - slider "Barra de progreso de la presentación" [ref=e85]: "31"
+            - generic [ref=e86] [cursor=pointer]
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - button "Página anterior (Izquierda)" [ref=e91] [cursor=pointer]
+              - button "Ir a la página 31 de 37" [ref=e1148] [cursor=pointer]:
+                - generic [ref=e1034]: 31/37
+              - button "Página siguiente (Derecha)" [active] [ref=e97] [cursor=pointer]
+            - generic [ref=e99]:
+              - button "Ampliar y reducir" [ref=e103] [cursor=pointer]
+              - button "Dibujar en la página" [ref=e107] [cursor=pointer]
+              - button "Atajos Mágicos (K)" [ref=e187] [cursor=pointer]
+              - button "Más" [ref=e119] [cursor=pointer]
+              - separator [ref=e121]
+              - button "Presentar en pantalla completa" [ref=e1150] [cursor=pointer]
+    - generic [ref=e127]:
+      - button "Terms & Support" [ref=e128]
+      - button "Privacy Policy" [ref=e129]
+      - link "Designed with Canva" [ref=e130] [cursor=pointer]:
+        - /url: https://www.canva.com
+        - text: Designed with
+  - generic [aria-hidden] [ref=e155]: Página anterior
+  - generic [aria-hidden] [ref=e157]: Página siguiente
+  - generic [aria-hidden] [ref=e158]: Ampliar y reducir
+  - generic [aria-hidden] [ref=e159]: Dibujar en la página
+  - generic [aria-hidden] [ref=e161]: Más
+  - generic [aria-hidden] [ref=e192]: Atajos Mágicos
+  - generic [aria-hidden] [ref=e1038]: Ir a la página
+  - generic [aria-hidden] [ref=e1152]: Presentar en pantalla completa

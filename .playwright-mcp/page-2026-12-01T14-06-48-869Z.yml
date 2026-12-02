@@ -1,0 +1,64 @@
+- generic [ref=e1]:
+  - generic [ref=e3]: Cargando
+  - main [ref=e6]:
+    - main [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e664]:
+          - generic [ref=e687]:
+            - generic:
+              - generic:
+                - generic [ref=e696]: No lleva bordes ni líneas separadoras verticales
+                - generic [ref=e700]: Se ejemplifica en la siguiente figura.
+              - generic:
+                - generic [ref=e708]:
+                  - paragraph [ref=e709]: El espaciado entre el número y título es el mismo
+                  - paragraph [ref=e710]: aplicado a todo el texto
+                - generic [ref=e711]: Se ejemplifica en la siguiente figura.
+              - generic:
+                - generic [ref=e719]:
+                  - paragraph [ref=e720]: El espaciado en el contenido de la tabla es
+                  - paragraph [ref=e721]: sencillo.
+                - generic [ref=e722]: Se ejemplifica en la siguiente figura.
+              - generic:
+                - generic [ref=e726]: La nota se alinea al ras de la tabla
+                - generic [ref=e730]: Se ejemplifica en la siguiente figura.
+          - paragraph [ref=e748]: "Ejemplo ilustrativo:"
+          - paragraph [ref=e755]: "Nota: Cuando la tabla se extrae de la investigación de otro autor, se debe redactar una nota citando la fuente, en cambio, cuando es elaboración propia del investigador, la tabla no debe tener ninguna nota o fuente."
+          - paragraph [ref=e762]: 2.7. Formato de figuras
+          - paragraph [ref=e769]: "Son elementos de información complementaria, aclaratoria o ilustrativa del documento, por ello se recomienda:"
+          - list [ref=e776]:
+            - listitem [ref=e777]:
+              - paragraph [ref=e778]: No confundirlo con imágenes que pueden ir en los Anexos.
+            - listitem [ref=e779]:
+              - paragraph [ref=e780]: No añadir figuras que no sean significativas para el texto o que no tenga relación con la temática.
+        - generic [ref=e80]:
+          - generic [ref=e84]:
+            - slider "Barra de progreso de la presentación" [ref=e85]: "22"
+            - generic [ref=e86] [cursor=pointer]
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - button "Página anterior (Izquierda)" [ref=e91] [cursor=pointer]
+              - button "Ir a la página 22 de 37" [ref=e793] [cursor=pointer]:
+                - generic [ref=e652]: 22/37
+              - button "Página siguiente (Derecha)" [active] [ref=e97] [cursor=pointer]
+            - generic [ref=e99]:
+              - button "Ampliar y reducir" [ref=e103] [cursor=pointer]
+              - button "Dibujar en la página" [ref=e107] [cursor=pointer]
+              - button "Atajos Mágicos (K)" [ref=e187] [cursor=pointer]
+              - button "Más" [ref=e119] [cursor=pointer]
+              - separator [ref=e121]
+              - button "Presentar en pantalla completa" [ref=e795] [cursor=pointer]
+    - generic [ref=e127]:
+      - button "Terms & Support" [ref=e128]
+      - button "Privacy Policy" [ref=e129]
+      - link "Designed with Canva" [ref=e130] [cursor=pointer]:
+        - /url: https://www.canva.com
+        - text: Designed with
+  - generic [aria-hidden] [ref=e155]: Página anterior
+  - generic [aria-hidden] [ref=e157]: Página siguiente
+  - generic [aria-hidden] [ref=e158]: Ampliar y reducir
+  - generic [aria-hidden] [ref=e159]: Dibujar en la página
+  - generic [aria-hidden] [ref=e161]: Más
+  - generic [aria-hidden] [ref=e192]: Atajos Mágicos
+  - generic [aria-hidden] [ref=e656]: Ir a la página
+  - generic [aria-hidden] [ref=e797]: Presentar en pantalla completa

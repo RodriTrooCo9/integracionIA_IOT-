@@ -1,0 +1,46 @@
+- generic [ref=e1]:
+  - generic [ref=e3]: Cargando
+  - main [ref=e6]:
+    - main [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e207]:
+          - paragraph [ref=e251]: 2.4.4. Fuente
+          - paragraph [ref=e258]: "Ejemplo ilustrativo:"
+          - paragraph [ref=e265]: "El contenido de todo trabajo de grado debe cumplir con la uniformidad en todo el documento, por tanto, para la configuración de fuente se debe considerar los siguientes parámetros:"
+          - paragraph [ref=e272]: "Para títulos de capítulo:"
+          - paragraph [ref=e279]: "Ejemplo ilustrativo:"
+          - paragraph [ref=e286]: "Para subtítulos y contenido:"
+          - paragraph [ref=e293]: 2.4.5. Alineación de texto
+          - paragraph [ref=e300]: "Ejemplo ilustrativo:"
+          - paragraph [ref=e307]: El texto responde a una estructura ordenada que se debe visibilizar igualmente, este ajuste se debe realizar en los párrafos que no se encuentran a inicio de capítulo.
+        - generic [ref=e80]:
+          - generic [ref=e84]:
+            - slider "Barra de progreso de la presentación" [ref=e85]: "19"
+            - generic [ref=e86] [cursor=pointer]
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - button "Página anterior (Izquierda)" [ref=e91] [cursor=pointer]
+              - button "Ir a la página 19 de 37" [active] [ref=e309] [cursor=pointer]:
+                - generic [ref=e310]: 19/37
+              - button "Página siguiente (Derecha)" [ref=e97] [cursor=pointer]
+            - generic [ref=e99]:
+              - button "Ampliar y reducir" [ref=e103] [cursor=pointer]
+              - button "Dibujar en la página" [ref=e107] [cursor=pointer]
+              - button "Atajos Mágicos (K)" [ref=e187] [cursor=pointer]
+              - button "Más" [ref=e119] [cursor=pointer]
+              - separator [ref=e121]
+              - button "Presentar en pantalla completa" [ref=e312] [cursor=pointer]
+    - generic [ref=e127]:
+      - button "Terms & Support" [ref=e128]
+      - button "Privacy Policy" [ref=e129]
+      - link "Designed with Canva" [ref=e130] [cursor=pointer]:
+        - /url: https://www.canva.com
+        - text: Designed with
+  - generic [aria-hidden] [ref=e155]: Página anterior
+  - generic [aria-hidden] [ref=e157]: Página siguiente
+  - generic [aria-hidden] [ref=e158]: Ampliar y reducir
+  - generic [aria-hidden] [ref=e159]: Dibujar en la página
+  - generic [aria-hidden] [ref=e161]: Más
+  - generic [aria-hidden] [ref=e192]: Atajos Mágicos
+  - generic [aria-hidden] [ref=e314]: Ir a la página
+  - generic [aria-hidden] [ref=e315]: Presentar en pantalla completa

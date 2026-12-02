@@ -1,0 +1,57 @@
+- generic [ref=e1]:
+  - generic [ref=e3]: Cargando
+  - main [ref=e6]:
+    - main [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e325]:
+          - paragraph [ref=e351]: a.
+          - paragraph [ref=e361]: b.
+          - paragraph [ref=e371]: c.
+          - paragraph [ref=e381]: d.
+          - paragraph [ref=e391]: e.
+          - paragraph [ref=e401]: f.
+          - paragraph [ref=e411]: g.
+          - paragraph [ref=e421]: h.
+          - paragraph [ref=e433]: El Logo de Instituciones Salesianas de Educación Superior debe ir ubicado en la esquina superior derecha de la carátula en calidad nítida para su identificación.
+          - paragraph [ref=e440]: "Aclaraciones:"
+          - paragraph [ref=e447]: 2.2. Índice de contenidos
+          - paragraph [ref=e454]: Debe listar todas las títulos, subtítulos, secciones y subsecciones del trabajo, con sus correspondientes números de página. Tamaño de fuente 11 y fuente Arial.
+          - paragraph [ref=e461]: "Ejemplo ilustrativo:"
+          - paragraph [ref=e468]: "La modalidad de graduación debe estar centrada en fuente arial y tamaño de fuente 20. Ejemplo: TESIS"
+          - paragraph [ref=e475]: El nombre de la Universidad, debe estar centrado, en fuente Arial y en tamaño de fuente 22, seguido del nombre de la carrera en fuente Arial con tamaño de fuente 18 párrafo interlineado de 1,0.
+          - paragraph [ref=e482]: El Logo Oficial de la Universidad Salesiana de Bolivia debe estar ubicado en el centro de la carátula en calidad nítida.
+          - paragraph [ref=e489]: "La especificación del grado académico que se busca obtener con la investigación debe estar centrada, en fuente Arial, tamaño de fuente 14 y párrafo interlineado de 1,0. Ejemplo: Licenciatura en Ciencias de la Educación"
+          - paragraph [ref=e496]: El Título de la investigación se detalla en letras mayúsculas, párrafo alineado al centro, sin comillas ni paréntesis.
+          - paragraph [ref=e503]: El nombre del postulante y del docente guía, se debe redactar considerando mayúsculas y minúsculas en fuente arial y tamaño de fuente 12.
+          - paragraph [ref=e510]: El departamento, país y año donde se desarrolló la investigación se coloca centrado en la parte inferior de la carátula en fuente arial, letras mayúscula y tamaño de fuente 12.
+        - generic [ref=e80]:
+          - generic [ref=e84]:
+            - slider "Barra de progreso de la presentación" [ref=e85]: "16"
+            - generic [ref=e86] [cursor=pointer]
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - button "Página anterior (Izquierda)" [ref=e91] [cursor=pointer]
+              - button "Ir a la página 16 de 37" [ref=e512] [cursor=pointer]:
+                - generic [ref=e513]: 16/37
+              - button "Página siguiente (Derecha)" [active] [ref=e97] [cursor=pointer]
+            - generic [ref=e99]:
+              - button "Ampliar y reducir" [ref=e103] [cursor=pointer]
+              - button "Dibujar en la página" [ref=e107] [cursor=pointer]
+              - button "Atajos Mágicos (K)" [ref=e187] [cursor=pointer]
+              - button "Más" [ref=e119] [cursor=pointer]
+              - separator [ref=e121]
+              - button "Presentar en pantalla completa" [ref=e515] [cursor=pointer]
+    - generic [ref=e127]:
+      - button "Terms & Support" [ref=e128]
+      - button "Privacy Policy" [ref=e129]
+      - link "Designed with Canva" [ref=e130] [cursor=pointer]:
+        - /url: https://www.canva.com
+        - text: Designed with
+  - generic [aria-hidden] [ref=e155]: Página anterior
+  - generic [aria-hidden] [ref=e157]: Página siguiente
+  - generic [aria-hidden] [ref=e158]: Ampliar y reducir
+  - generic [aria-hidden] [ref=e159]: Dibujar en la página
+  - generic [aria-hidden] [ref=e161]: Más
+  - generic [aria-hidden] [ref=e192]: Atajos Mágicos
+  - generic [aria-hidden] [ref=e517]: Ir a la página
+  - generic [aria-hidden] [ref=e518]: Presentar en pantalla completa
