@@ -34,6 +34,7 @@ float temp_aire_raw = 18.0f, temp_aire_filtrada = 18.0f;
 float hum_aire_raw = 70.0f, hum_aire_filtrada = 70.0f;
 float temp_suelo_filtrada = 16.0f;
 float hum_suelo_pct = 60.0f;
+int adc_suelo_lectura = 0;
 float luz_lux_val = 0.0f;
 float vpd_kpa = 0.6f;
 float punto_rocio = 12.0f;
@@ -42,6 +43,19 @@ unsigned long ultima_lectura_valida = 0;
 bool humidificador_activo = false;
 unsigned long t_conversion_suelo = 0;
 portMUX_TYPE control_mux = portMUX_INITIALIZER_UNLOCKED;
+
+// Snapshot of commanded outputs. These are not electrical feedback measurements.
+struct EstadoControl {
+    bool activo = false;
+    float sp_temperatura = 0;
+    float sp_humedad = 0;
+    float calefactor_pct = 0;
+    float extractor_pct = 0;
+    bool calefactor_encendido = false;
+    bool humidificador_encendido = false;
+    bool bomba_encendida = false;
+};
+EstadoControl estado_control;
 
 // Filtro EMA (Exponential Moving Average): y[k] = alpha * x[k] + (1 - alpha) * y[k-1]
 const float EMA_ALPHA_TEMP = 0.15f;
@@ -146,7 +160,8 @@ void leer_sensores() {
 
     // 3. Sensor capacitivo de humedad de suelo (ADC1_CH6)
     int adc_suelo = analogRead(PIN_ADC_SUELO);
-    // Mapeo lineal restringido entre calibración de aire seco y saturación de agua
+    adc_suelo_lectura = adc_suelo;
+    // Índice relativo de dos puntos. No representa contenido volumétrico de agua.
     float hum_calc = map(adc_suelo, ADC_SUELO_AIRE_SECO, ADC_SUELO_AGUA_SAT, 0, 100);
     hum_suelo_pct = constrain(hum_calc, 0.0f, 100.0f);
 
@@ -171,6 +186,9 @@ void apagar_actuadores() {
     termino_i = 0;
     cv_salida = 0;
     pv_previa = temp_aire_filtrada;
+    portENTER_CRITICAL(&control_mux);
+    estado_control = EstadoControl{};
+    portEXIT_CRITICAL(&control_mux);
 }
 
 void ejecutar_control_pid(float dt) {
@@ -183,6 +201,9 @@ void ejecutar_control_pid(float dt) {
         apagar_actuadores();
         ledcWrite(PWM_LEDC_CHANNEL, 255);
         cv_salida = -100;
+        portENTER_CRITICAL(&control_mux);
+        estado_control.extractor_pct = 100;
+        portEXIT_CRITICAL(&control_mux);
         return;
     }
     float local_sp, local_hum, local_kp, local_ki, local_kd;
@@ -190,6 +211,7 @@ void ejecutar_control_pid(float dt) {
     local_sp = setpoint_temperatura; local_hum = setpoint_humedad;
     local_kp = kp; local_ki = ki; local_kd = kd;
     portEXIT_CRITICAL(&control_mux);
+    if (local_ki == 0.0f) termino_i = 0.0f;
     error_actual = local_sp - temp_aire_filtrada;
 
     // Aplicación de banda muerta para evitar oscilación innecesaria de actuadores
@@ -269,11 +291,22 @@ void ejecutar_control_pid(float dt) {
     }
 
     unsigned long tiempo_encendido_ssr = (unsigned long)((pwm_calefactor / 100.0f) * SSR_VENTANA_TIEMPO_MS);
-    if ((t_actual - t_inicio_ventana_ssr) < tiempo_encendido_ssr) {
+    bool calefactor_encendido = (t_actual - t_inicio_ventana_ssr) < tiempo_encendido_ssr;
+    if (calefactor_encendido) {
         digitalWrite(PIN_SSR_CALEFACTOR, HIGH); // SSR Encendido
     } else {
         digitalWrite(PIN_SSR_CALEFACTOR, LOW);  // SSR Apagado
     }
+    portENTER_CRITICAL(&control_mux);
+    estado_control.activo = true;
+    estado_control.sp_temperatura = local_sp;
+    estado_control.sp_humedad = local_hum;
+    estado_control.calefactor_pct = pwm_calefactor;
+    estado_control.extractor_pct = pwm_extractor;
+    estado_control.calefactor_encendido = calefactor_encendido;
+    estado_control.humidificador_encendido = humidificador_activo;
+    estado_control.bomba_encendida = false;
+    portEXIT_CRITICAL(&control_mux);
 }
 
 // ==============================================================================
@@ -325,13 +358,21 @@ void callback_mqtt(char* topic, byte* payload, unsigned int length) {
         accepted = true;
     }
     if (accepted) {
-        StaticJsonDocument<256> ack;
+        StaticJsonDocument<512> ack;
         ack["command_id"] = doc["command_id"] | "";
         ack["estado"] = "RECIBIDO";
+        ack["nodo_id"] = MQTT_CLIENT_ID;
+        ack["origen_datos"] = ORIGEN_DATOS;
+        ack["tipo"] = received == TOPIC_CONTROL_SP ? "setpoints" :
+                      (received == TOPIC_CONTROL_GANANCIAS ? "ganancias" : "modo");
         ack["sp_temperatura"] = setpoint_temperatura;
         ack["sp_humedad"] = setpoint_humedad;
+        ack["kp"] = kp;
+        ack["ki"] = ki;
+        ack["kd"] = kd;
+        ack["modo"] = modo_auto ? "AUTO" : "SAFE";
         ack["timestamp"] = int64_t(now);
-        char response[256]; serializeJson(ack, response);
+        char response[512]; serializeJson(ack, response);
         mqttClient.publish(TOPIC_CONTROL_ESTADO, response);
     }
 }
@@ -364,6 +405,7 @@ void publicar_telemetria() {
     // 1. Mensaje de Microclima
     StaticJsonDocument<512> doc_clima;
     doc_clima["nodo_id"] = MQTT_CLIENT_ID;
+    doc_clima["origen_datos"] = ORIGEN_DATOS;
     doc_clima["zona"] = "zona_a_central";
     doc_clima["timestamp"] = (int64_t)time(nullptr);
     doc_clima["uptime_ms"] = (uint64_t)millis();
@@ -371,22 +413,35 @@ void publicar_telemetria() {
     doc_clima["hum_aire"] = round(hum_aire_filtrada * 100.0f) / 100.0f;
     doc_clima["temp_suelo"] = round(temp_suelo_filtrada * 100.0f) / 100.0f;
     doc_clima["hum_suelo"] = round(hum_suelo_pct * 10.0f) / 10.0f;
+    doc_clima["hum_suelo_relativa_pct"] = round(hum_suelo_pct * 10.0f) / 10.0f;
+    doc_clima["hum_suelo_unidad"] = "indice_relativo_pct";
+    doc_clima["adc_suelo"] = adc_suelo_lectura;
     doc_clima["luz_lux"] = round(luz_lux_val);
     doc_clima["vpd_kpa"] = round(vpd_kpa * 1000.0f) / 1000.0f;
     doc_clima["punto_rocio"] = round(punto_rocio * 100.0f) / 100.0f;
     doc_clima["sensores_ok"] = sensores_ok;
 
-    char buffer_clima[512];
+    char buffer_clima[768];
     serializeJson(doc_clima, buffer_clima);
     mqttClient.publish(TOPIC_TELEMETRIA_CLIMA, buffer_clima);
 
     // 2. Mensaje de Control PID
     StaticJsonDocument<512> doc_pid;
+    EstadoControl estado;
+    portENTER_CRITICAL(&control_mux);
+    estado = estado_control;
+    portEXIT_CRITICAL(&control_mux);
     doc_pid["nodo_id"] = MQTT_CLIENT_ID;
+    doc_pid["origen_datos"] = ORIGEN_DATOS;
     doc_pid["timestamp"] = (int64_t)time(nullptr);
     doc_pid["variable"] = "TEMPERATURA";
     doc_pid["sp_temp"] = setpoint_temperatura;
     doc_pid["sp_hum"] = setpoint_humedad;
+    doc_pid["control_activo"] = estado.activo;
+    if (estado.activo) {
+        doc_pid["sp_temp_aplicada"] = estado.sp_temperatura;
+        doc_pid["sp_hum_aplicada"] = estado.sp_humedad;
+    }
     doc_pid["pv_temp"] = round(temp_aire_filtrada * 100.0f) / 100.0f;
     doc_pid["error"] = round(error_actual * 100.0f) / 100.0f;
     doc_pid["cv_salida"] = round(cv_salida * 10.0f) / 10.0f;
@@ -394,11 +449,14 @@ void publicar_telemetria() {
     doc_pid["termino_i"] = round(termino_i * 10.0f) / 10.0f;
     doc_pid["termino_d"] = round(termino_d * 10.0f) / 10.0f;
     doc_pid["modo"] = modo_auto ? "AUTO" : "SAFE";
-    doc_pid["pwm_calefactor"] = (cv_salida > 0.0f) ? round(cv_salida * 10.0f) / 10.0f : 0.0f;
-    doc_pid["pwm_extractor"] = (cv_salida < 0.0f) ? round(abs(cv_salida) * 10.0f) / 10.0f : 0.0f;
+    doc_pid["pwm_calefactor"] = round(estado.calefactor_pct * 10.0f) / 10.0f;
+    doc_pid["pwm_extractor"] = round(estado.extractor_pct * 10.0f) / 10.0f;
+    doc_pid["orden_calefactor"] = estado.calefactor_encendido;
+    doc_pid["orden_humidificador"] = estado.humidificador_encendido;
+    doc_pid["orden_bomba"] = estado.bomba_encendida;
     doc_pid["antiwindup_activo"] = antiwindup_activo;
 
-    char buffer_pid[512];
+    char buffer_pid[768];
     serializeJson(doc_pid, buffer_pid);
     mqttClient.publish(TOPIC_TELEMETRIA_PID, buffer_pid);
 }
@@ -432,6 +490,7 @@ void setup() {
     // Establish inactive levels before enabling active-low relay outputs.
     digitalWrite(PIN_RELE_HUMIDIF, HIGH);
     digitalWrite(PIN_RELE_BOMBA, HIGH);
+    digitalWrite(PIN_SSR_CALEFACTOR, LOW);
     // Inicialización de Pines
     pinMode(PIN_LED_ESTADO, OUTPUT);
     pinMode(PIN_SSR_CALEFACTOR, OUTPUT);
@@ -463,6 +522,7 @@ void setup() {
     Serial.print(F("[*] Conectando a WiFi: "));
     Serial.println(WIFI_SSID);
     WiFi.mode(WIFI_STA);
+    WiFi.setAutoReconnect(true);
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
     configTime(0, 0, "pool.ntp.org", "time.google.com");
 

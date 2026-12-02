@@ -7,6 +7,7 @@ import pytest
 from server.app.core.config import settings
 from server.app.worker import SupervisorWorker
 from server.app.services.mqtt_client import MQTTClientService
+from scripts import simulador_esp32_mqtt as simulator
 
 
 def climate(worker, stamp, humidity=65, valid=True):
@@ -58,6 +59,24 @@ def test_invalid_sensor_invalidates_previous_state():
     climate(worker, now - 1)
     climate(worker, now, valid=False)
     assert worker.calcular_fusion_multimodal()[1] == 'SIN_DATOS'
+
+
+def test_simulated_climate_cannot_enter_physical_supervisor():
+    worker = SupervisorWorker()
+    payload = {'timestamp': time.time(), 'temp_aire': 18, 'hum_aire': 95,
+               'vpd_kpa': 0.1, 'sensores_ok': True, 'origen_datos': 'simulado'}
+    worker._on_message(None, None, SimpleNamespace(
+        topic=settings.TOPIC_TELEMETRIA_CLIMA, payload=json.dumps(payload).encode()))
+    assert worker.last_climate is None
+    assert simulator.TOPIC_TELEMETRIA_CLIMA != settings.TOPIC_TELEMETRIA_CLIMA
+    assert simulator.TOPIC_CONTROL_SP != settings.TOPIC_CONTROL_SETPOINTS
+
+
+def test_non_object_mqtt_payload_does_not_kill_callback():
+    worker = SupervisorWorker()
+    worker._on_message(None, None, SimpleNamespace(
+        topic=settings.TOPIC_TELEMETRIA_CLIMA, payload=b'[]'))
+    assert worker.last_climate is None
 
 
 def test_stale_vision_is_ignored():

@@ -43,6 +43,8 @@ class SupervisorWorker:
     def _on_message(self, client, userdata, msg):
         try:
             payload = json.loads(msg.payload.decode('utf-8'))
+            if not isinstance(payload, dict):
+                return
             now = time.time()
             # Source time prevents replayed/retained packets from becoming fresh.
             stamp = float(payload.get('timestamp', 0))
@@ -50,6 +52,10 @@ class SupervisorWorker:
                 return
             with self.lock:
                 if msg.topic == settings.TOPIC_TELEMETRIA_CLIMA:
+                    # Legacy physical firmware has no origin field. Explicitly
+                    # simulated data must never enter the physical control loop.
+                    if payload.get('origen_datos', 'fisico') != 'fisico':
+                        return
                     if now - stamp > settings.TELEMETRY_MAX_AGE_SECONDS:
                         return
                     if self.last_climate and stamp <= self.last_climate['timestamp']:

@@ -41,7 +41,7 @@
 #define PID_CV_MIN          -100.0f // Máxima extracción / enfriamiento
 #define PID_CV_MAX           100.0f // Máxima calefacción
 
-// Calibración Sensor Capacitivo de Suelo v1.2 (ADC 12 bits: 0 a 4095)
+// Extremos provisionales para un índice relativo (ADC 12 bits); no son % VWC.
 #define ADC_SUELO_AIRE_SECO   3100
 #define ADC_SUELO_AGUA_SAT    1450
 
@@ -65,5 +65,28 @@
 #define TOPIC_CONTROL_GANANCIAS "invernadero/control/ganancias"
 #define TOPIC_CONTROL_MODO     "invernadero/control/modo"
 #define TOPIC_ALERTA           "invernadero/alerta"
+
+// La imagen Wokwi usa un espacio de tópicos separado de las instalaciones físicas.
+#ifdef WOKWI_SIMULACION
+#define ORIGEN_DATOS "simulado"
+#undef MQTT_CLIENT_ID
+#define MQTT_CLIENT_ID "wokwi_esp32_invernadero"
+#undef TOPIC_CONTROL_ESTADO
+#undef TOPIC_TELEMETRIA_CLIMA
+#undef TOPIC_TELEMETRIA_PID
+#undef TOPIC_CONTROL_SP
+#undef TOPIC_CONTROL_GANANCIAS
+#undef TOPIC_CONTROL_MODO
+#undef TOPIC_ALERTA
+#define TOPIC_CONTROL_ESTADO "simulacion/invernadero/control/estado"
+#define TOPIC_TELEMETRIA_CLIMA "simulacion/invernadero/telemetria/microclima"
+#define TOPIC_TELEMETRIA_PID "simulacion/invernadero/telemetria/pid"
+#define TOPIC_CONTROL_SP "simulacion/invernadero/control/setpoints"
+#define TOPIC_CONTROL_GANANCIAS "simulacion/invernadero/control/ganancias"
+#define TOPIC_CONTROL_MODO "simulacion/invernadero/control/modo"
+#define TOPIC_ALERTA "simulacion/invernadero/alerta"
+#else
+#define ORIGEN_DATOS "fisico"
+#endif
 
 #endif // CONFIG_INVERNADERO_H

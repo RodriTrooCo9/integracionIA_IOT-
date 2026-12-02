@@ -23,10 +23,10 @@ MQTT_PASS = os.getenv("ESP32_MQTT_PASSWORD", "Esp32MicroclimaPass2026!")
 CLIENT_ID = "simulador_esp32_la_paz"
 
 # Tópicos
-TOPIC_TELEMETRIA_CLIMA = "invernadero/telemetria/microclima"
-TOPIC_TELEMETRIA_PID = "invernadero/telemetria/pid"
-TOPIC_CONTROL_SP = "invernadero/control/setpoints"
-TOPIC_CONTROL_MODO = "invernadero/control/modo"
+TOPIC_TELEMETRIA_CLIMA = "simulacion/invernadero/telemetria/microclima"
+TOPIC_TELEMETRIA_PID = "simulacion/invernadero/telemetria/pid"
+TOPIC_CONTROL_SP = "simulacion/invernadero/control/setpoints"
+TOPIC_CONTROL_MODO = "simulacion/invernadero/control/modo"
 
 # Variables de Estado del Proceso (FOPDT Térmico)
 temperatura_actual = 14.5  # Noche fría típica en La Paz
@@ -162,7 +162,8 @@ def main():
             
             # 3. Empaquetar y Publicar Telemetría Microclimática
             payload_clima = {
-                "nodo_id": "esp32_invernadero_01",
+                "nodo_id": CLIENT_ID,
+                "origen_datos": "simulado",
                 "zona": "zona_a_central",
                 "timestamp": time.time(),
                 "timestamp_ms": ts_ms,
@@ -170,6 +171,7 @@ def main():
                 "hum_aire": round(humedad_actual, 2),
                 "temp_suelo": round(temperatura_actual - 1.8, 2),
                 "hum_suelo": 63.5,
+                "hum_suelo_relativa_pct": 63.5,
                 "luz_lux": 31500.0 if 6 <= time.localtime().tm_hour <= 18 else 0.0,
                 "co2_ppm": 415.0,
                 "vpd_kpa": vpd,
@@ -180,7 +182,8 @@ def main():
             
             # 4. Empaquetar y Publicar Telemetría PID
             payload_pid = {
-                "nodo_id": "esp32_invernadero_01",
+                "nodo_id": CLIENT_ID,
+                "origen_datos": "simulado",
                 "timestamp": time.time(),
                 "timestamp_ms": ts_ms,
                 "variable": "TEMPERATURA",

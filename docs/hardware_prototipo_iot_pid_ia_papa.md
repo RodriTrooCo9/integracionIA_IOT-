@@ -1,228 +1,54 @@
-# Hardware necesario: Prototipo de sistema integrado IoT–PID–Inteligencia Artificial para la regulación microclimática y detección temprana de plagas en el cultivo de papa bajo invernadero
+# Hardware del prototipo IoT–PID–IA
 
-> Los precios son **referenciales en USD** y varían según proveedor (Bolivia, AliExpress, Amazon, tiendas locales de electrónica).
+Documento de diseño y preparación de banco. La arquitectura se basa en el firmware del repositorio y la propuesta del borrador de tesis. La disponibilidad material, modelo exacto, número de unidades adquiridas y montaje físico están pendientes de inventario. Las cantidades siguientes son cantidades mínimas previstas para un módulo de prueba, no representan una compra o una instalación confirmada. El [esquema de señales y procedimiento de banco](../diagramas/diagrama_conexiones_hardware.md) fija la asignación de pines de la versión de firmware revisada.
 
----
+## Inventario previsto
 
-## 1. Unidad de control (cerebro del invernadero)
+| Componente y modelo previsto | Cantidad mínima | Función | Disponibilidad y estado |
+|---|---:|---|---|
+| ESP32 DevKit V1 con ESP32 clásico | 1 | Adquisición, PID térmico y conectividad WiFi 2,4 GHz | Presencia física sin confirmar; pines definidos en firmware. |
+| SHT31 | 1 | Temperatura de aire y humedad relativa por I²C | Presencia sin confirmar; medición y habilitación del control implementadas en firmware. |
+| Sensor capacitivo de sustrato v1.2 | 1 | Lectura analógica relativa del estado del sustrato | Presencia sin confirmar; rangos ADC provisionales, calibración gravimétrica pendiente. |
+| DS18B20 | 1 | Temperatura de sustrato por OneWire | Presencia sin confirmar; lectura prevista en firmware. |
+| BH1750 | 1 | Iluminancia en lux | Presencia sin confirmar; lectura prevista en firmware. |
+| Flotador de contacto normalmente cerrado al haber agua | 1 | Detectar disponibilidad de agua para humidificación | Modelo y presencia sin confirmar; GPIO35 requiere pull-up externo y ensayo de polaridad. |
+| Extractor DC, tensión y modelo por seleccionar | 1 | Extracción térmica y reducción de humedad | Pendiente tensión, corriente de arranque, compatibilidad PWM, modelo y disponibilidad. |
+| Calefactor y etapa de potencia adecuados a su tensión AC/DC | 1 | Aporte térmico a escala | Pendiente tipo de carga, modelo, potencia, tensión, protección y disponibilidad. |
+| Humidificador/nebulizador DC y etapa de accionamiento | 1 | Aporte de humedad ambiental | Pendiente modelo, alimentación, corriente y disponibilidad. Control por histéresis en firmware de partida. |
+| Bomba DC y etapa de accionamiento | 1 prevista | Posible riego del sustrato | Pendiente selección y disponibilidad; el firmware mantiene la salida apagada y no implementa control de riego. |
+| Cámara USB con óptica y resolución por seleccionar | 1 | Captura de imágenes hacia el servidor | Modelo y presencia sin confirmar; captura automática desde cámara pendiente de integración. |
+| Fuente DC regulada, convertidor a 5 V, protección de cada rama | Según cargas | Alimentar lógica y actuadores | Pendiente tensión, corriente, topología y disponibilidad de acuerdo con las cargas reales. |
+| MOSFET de nivel lógico, interfaz de relé y protección de cargas inductivas | Según ramas | Conmutación de extractor y cargas de baja tensión | Pendiente modelo, umbral a 3,3 V, corriente, disipación y comprobación de estado en reset. |
+| Termohigrómetro de referencia, multímetro y fuente de laboratorio limitada | 1 de cada | Comparación de T y HR; tensión, corriente y continuidad | Pendientes modelo, rango, certificado, disponibilidad y fecha de calibración. |
+| Balanza, recipiente de volumen conocido y estufa de secado | 1 de cada | Calibración gravimétrica del sustrato y cálculo de VWC | Pendientes disponibilidad, resolución, capacidad y procedimiento concreto. |
+| Probeta graduada o caudalímetro | 1 | Medición de volumen de agua por ensayo | Pendientes método, rango, resolución y disponibilidad; indicador complementario. |
+| Servidor, router WiFi 2,4 GHz y almacenamiento | 1 de cada | Recepción MQTT, almacenamiento, visualización e inferencia | Software versionado; equipo real, red y disponibilidad pendientes de confirmar. |
+| Cargas simuladas LED y resistencias, cables, borneras y fusibles | Según canales | Verificación inicial sin cargas finales | Por seleccionar y dimensionar; disponibilidad pendiente. |
 
-| Componente | Cant. | Detalle | Precio ref. |
+Los modelos SHT31, DS18B20, BH1750 y la denominación del sensor capacitivo proceden del código y del [documento de conexiones](../diagramas/diagrama_conexiones_hardware.md). Las cantidades mínimas establecen una propuesta para un nodo; la cantidad instalada será la que conste en la ficha de montaje. El acondicionamiento de aire, la señal analógica, el agua y la electricidad deben ubicarse y protegerse según los componentes y la instalación realmente seleccionados.
+
+## Compatibilidad y consumo
+
+El bus I²C y las señales del ESP32 se plantean a 3,3 V. Cada módulo comercial debe revisarse, pues puede incluir resistencias de pull-up o reguladores distintos. La entrada GPIO34 debe recibir una señal dentro del rango de entrada validado de la placa y su configuración ADC. El flotador conectado a GPIO35 necesita pull-up externo. La selección definitiva de sensores, módulos de relé y drivers exige comprobar sus especificaciones y medir sus niveles durante el arranque.
+
+Para cada carga se anotará tensión nominal, corriente de régimen y arranque, ciclo de uso, corriente de fuente disponible, sección de cable, protección y disipación. La corriente simultánea de referencia se obtendrá sumando las corrientes de las cargas que puedan operar a la vez y la del convertidor de la lógica, considerando los picos de arranque. La selección de fuente y fusibles queda pendiente de estos datos. No hay constancia de que una fuente de 12 V 5 A o 10 A satisfaga las cargas aún no identificadas.
+
+El relé o SSR debe corresponder a la naturaleza y tensión de su carga. Un SSR de salida AC y una carga DC requieren un tratamiento distinto. La etapa PWM del extractor necesita MOSFET de nivel lógico caracterizado a 3,3 V y ventilador compatible con la estrategia de conmutación. Las salidas activas bajas precisan un estado externo de reposo definido, ya que el firmware empieza a controlarlas después del arranque. Las cargas de ensayo se conectarán inicialmente a baja tensión, como establece el [procedimiento de banco](../diagramas/diagrama_conexiones_hardware.md#secuencia-de-montaje-y-comprobación-de-banco).
+
+## Versiones y decisiones pendientes
+
+| Tema | Borrador de tesis | Repositorio de partida | Verificación y decisión pendiente |
 |---|---|---|---|
-| **ESP32 DevKit V1 (30 o 38 pines)** | 1 (+1 de respaldo) | Recomendado. WiFi + 2 núcleos, 3.3 V, programable en Arduino IDE | $6-10 |
-| *Alternativa:* Arduino Mega 2560 + módulo ESP-01/ESP8266 | 1 | Solo si el asesor exige Arduino. Más complejo para la parte WiFi | $15-25 |
-| Placa de expansión / terminales para ESP32 (screw terminal shield) | 1 | Evita cables sueltos y falsos contactos | $4-6 |
+| Humedad ambiental | Segundo lazo PID con nebulización | Histéresis del humidificador, extracción por humedad y enclavamiento con flotador | Confirmar con autor y asesor la estrategia a evaluar; ensayar la implementación que se adopte. |
+| Humedad del sustrato | Contenido volumétrico % VWC respaldado por gravimetría | ADC mapeado con extremos fijos 3100 y 1450 | Lectura relativa hasta obtener muestras, masa seca y húmeda, volumen, curva y validación independiente. |
+| Calefacción | La delimitación enfatiza extracción y nebulización | El pinout y PID incluyen un calefactor y extracción | Confirmar carga y fuente, tensión AC o DC, interfaz y condiciones del ensayo. |
+| Bomba | La introducción considera riego automatizado | GPIO26 permanece en apagado; sin controlador de riego | Decidir si se implementa dentro del alcance y especificar enclavamientos y medición de agua. |
+| Sensores adicionales | La matriz prioriza aire y sustrato | Firmware incluye DS18B20 y BH1750 | Confirmar presencia y uso en los ensayos. |
+| Cámara | Captura para plagas y anomalías visibles | Inferencia mediante carga de imagen al servidor | Definir cámara, óptica, distancia, iluminación, frecuencia y conexión de captura automática. |
+| Sitio y escala | Contexto La Paz, prototipo a escala de laboratorio | Propuestas de miniinvernadero en documentación histórica | Confirmar dirección del montaje, dimensiones, número de plantas y fechas; ninguna cifra es aún una medición verificada. |
 
-**Nota:** el ESP32 solo trabaja en WiFi de **2.4 GHz**, no en 5 GHz.
+El esquema de conexiones original está representado también en [circuito_esp32_invernadero.json](../diagramas/circuito_esp32_invernadero.json) y [wokwi_diagram.json](../diagramas/wokwi_diagram.json). Son representaciones históricas de diseño y requieren cotejo con la tabla vigente y los componentes reales. El modelo de simulación de [firmware/wokwi/diagram.json](../firmware/wokwi/diagram.json) carece de SHT31; su presencia es necesaria para probar el control del firmware actual.
 
----
+## Ensayos físicos pendientes
 
-## 2. Sensores (microclima)
-
-| Sensor | Mide | Cant. | Notas | Precio ref. |
-|---|---|---|---|---|
-| **SHT31** (I2C) | Temperatura y humedad del aire | 2 | Más preciso que el DHT22 (±0.3 °C, ±2 % HR). Dos unidades para promediar o comparar zonas | $5-10 c/u |
-| DHT22 / AM2302 | Temperatura y humedad | 1 | Opcional, económico. Útil para comparar contra el SHT31 | $4-6 |
-| **Sensor capacitivo de humedad de suelo v1.2** | Humedad del sustrato | 3-4 | No usar los resistivos (YL-69), se corroen en semanas | $2-3 c/u |
-| **DS18B20 sumergible** | Temperatura del suelo | 2 | Influye en la tuberización de la papa | $3-4 c/u |
-| **BH1750** (I2C) | Intensidad de luz (lux) | 1 | | $2-3 |
-| **MH-Z19B** o SCD30 | CO₂ | 1 (opcional) | Útil en invernadero cerrado; el SCD30 mide además temperatura y humedad | $20-35 |
-| Sensor de nivel de agua (flotador) | Nivel del tanque | 1 | Protege la bomba de trabajar en seco | $2-4 |
-| Pantalla de radiación / caja ventilada para sensor de aire | Protección del sensor | 1 | Evita que el sol caliente el sensor y falsee la lectura | $3-5 |
-| Multiplexor I2C **TCA9548A** | Direcciones I2C | 1 (opcional) | Solo si dos SHT31 tienen la misma dirección | $3 |
-
----
-
-## 3. Actuadores (lo que ejecuta el PID)
-
-| Actuador | Función | Cant. | Notas |
-|---|---|---|---|
-| **Ventilador / extractor 12 V** (tipo PC de 120 mm o axial) | Bajar temperatura y humedad | 2 | Controlado por PWM, ideal para PID continuo |
-| **Calefactor** (resistencia cerámica PTC 12 V/24 V o calefactor pequeño) | Subir temperatura en noches frías (crítico en La Paz) | 1 | Controlado con **SSR** usando PWM lento (time-proportional) |
-| **Humidificador ultrasónico / nebulizador 24 V** | Subir humedad relativa | 1 | |
-| **Bomba de agua 12 V** (diafragma o sumergible) | Riego | 1 | |
-| **Electroválvula 12 V** (1/2") | Riego por goteo por zonas | 1-2 | |
-| Servomotor / motorreductor 12 V | Apertura de ventana cenital o cortina | 1 (opcional) | Con finales de carrera |
-| Luz LED de crecimiento | Fotoperiodo / luz suplementaria | 1 (opcional) | |
-
----
-
-## 4. Etapa de potencia y protección
-
-| Componente | Cant. | Para qué |
-|---|---|---|
-| **Módulo relé 4 u 8 canales** con optoacoplador | 1 | Encendido/apagado de bomba, válvulas, humidificador |
-| **SSR (relé de estado sólido) 25 A** con disipador | 1 | Para calefactor con PWM lento (sin desgaste mecánico) |
-| **Módulo MOSFET PWM** (IRF520 / IRLZ44N o driver de 15 A) | 2 | Control de velocidad de ventiladores DC |
-| **Fuente 12 V 10 A** (switching) | 1 | Alimenta actuadores |
-| **Convertidor buck LM2596 / XL4015** (12 V → 5 V) | 2 | Alimenta ESP32 y sensores |
-| Fusibles + portafusibles | Varios | Protección de cada línea |
-| Diodos 1N4007 (flyback) | 5-10 | Protegen contra picos de bobinas/válvulas |
-| Borneras, cable AWG 18/22, terminales | Lote | Cableado general |
-
-**Seguridad:** la red en Bolivia es de **220 V**. Todo lo que toque corriente alterna debe ir en caja cerrada, con aislamiento y, si es posible, con interruptor diferencial. Si no tienes experiencia, usa actuadores de 12 V DC y evita manipular 220 V.
-
----
-
-## 5. Cámara y visión artificial
-
-| Opción | Resolución | Pros | Contras | Precio ref. |
-|---|---|---|---|---|
-| **ESP32-CAM (AI Thinker, OV2640)** | 2 MP | Barata, WiFi integrado, encaja en la arquitectura | Calidad limitada, difícil enfocar de cerca; insectos pequeños (trips, mosca blanca) casi no se ven | $8-12 |
-| **ESP32-S3-CAM con OV5640** | 5 MP, autofocus | Mejor calidad que la anterior | Más cara, más difícil de conseguir | $15-25 |
-| **Webcam USB 1080p con autofocus** (Logitech C920 o similar) | 2 MP, buena óptica | Excelente imagen, conectada directo al servidor | Requiere cable USB hasta la PC | $30-60 |
-| **Cámara USB tipo endoscopio / microscopio** | Macro | Detalle de hojas e insectos | Campo de visión muy chico | $15-30 |
-
-**Recomendación:** usar la **webcam USB 1080p** como cámara principal para el dataset y las pruebas, y la **ESP32-CAM** como demostración de nodo inalámbrico (útil para enfermedades visibles en hojas, como el tizón). Para plagas diminutas, lo práctico es fotografiar **trampas amarillas adhesivas** con cámara fija y buena luz, y detectar los insectos atrapados.
-
-### Complementos de cámara
-
-- Programador **FTDI** o placa base **ESP32-CAM-MB** (para cargar el código)
-- Trípode flexible o soporte fijo
-- **Iluminación LED difusa** (tira LED blanca o aro de luz) para fotos consistentes
-- Trampas cromáticas amarillas/azules adhesivas
-- Lente macro clip-on (opcional, para celular o webcam)
-
----
-
-## 6. Servidor (procesamiento de imágenes e IA)
-
-| Elemento | Mínimo | Recomendado |
-|---|---|---|
-| Procesador | Intel i5 / Ryzen 5 (4 núcleos) | i7 / Ryzen 7 |
-| RAM | 8 GB | 16 GB |
-| Almacenamiento | 256 GB SSD | 512 GB SSD |
-| GPU | No necesaria para inferencia | NVIDIA GTX/RTX (acelera inferencia y entrenamiento) |
-| Sistema | Windows 10/11 o Ubuntu con Docker | Ubuntu con Docker |
-
-- **Router WiFi 2.4 GHz** dedicado (puede ser el de la casa o laboratorio) con buena cobertura hasta el invernadero. Si la señal es mala, agregar un repetidor o un **access point**.
-- **UPS pequeño** (opcional) para que el servidor no se apague en cortes de luz durante pruebas largas.
-- El entrenamiento se hace en **Google Colab** (gratis), por lo que no es necesario comprar GPU.
-
----
-
-## 7. Estructura física y prototipo
-
-| Elemento | Detalle |
-|---|---|
-| **Mini invernadero a escala** | Aprox. 1 x 1.5 x 1.5 m, estructura de PVC/madera/metal con agrofilm. Basta para validar el control |
-| Macetas o cajones de cultivo | 6-12 plantas de papa (variedad local; consultar con INIAF o un agrónomo) |
-| Sustrato y semilla certificada | |
-| Tanque de agua (20-50 L) | Con manguera y goteros |
-| **Caja estanca IP65** | Para la electrónica (con prensaestopas) |
-| Termo-higrómetro de referencia confiable | Para **calibrar y validar** los sensores (muy valioso para la tesis) |
-
----
-
-## 8. Herramientas y consumibles
-
-- Multímetro
-- Soldador y estaño
-- Protoboards
-- Placa perforada
-- Cables Dupont
-- Pinzas
-- Destornilladores
-- Termocontraíble
-- Cinta aislante
-- Bridas
-- Silicona
-- Cables USB
-- Cable de extensión de alimentación
-
----
-
-## 9. Resumen de presupuesto aproximado
-
-| Bloque | Rango estimado |
-|---|---|
-| Control + sensores | $60-120 |
-| Actuadores + potencia | $80-150 |
-| Cámara + iluminación | $40-90 |
-| Estructura e invernadero a escala | $80-200 |
-| Servidor | Laptop/PC propia ($0 si ya la tienes) |
-| **Total aproximado** | **$260-560** |
-
----
-
-## 10. Lista mínima para arrancar (versión económica)
-
-1. ESP32 DevKit x1
-2. SHT31 x1 + DS18B20 x1 + suelo capacitivo x2 + BH1750 x1
-3. Módulo relé 4 canales + 1 MOSFET + 1 ventilador 12 V + 1 bomba 12 V
-4. Fuente 12 V 5 A + buck a 5 V
-5. Webcam USB 1080p
-6. Laptop propia como servidor
-
-Con esto se prueba toda la cadena: sensar, controlar con PID y detectar. Luego se escala con calefactor, humidificador, CO₂ y ESP32-CAM.
-
----
-
-## 11. Checklist de compra
-
-### Control
-- [ ] ESP32 DevKit V1 (x2)
-- [ ] Placa de expansión con terminales
-- [ ] (Alternativa) Arduino Mega 2560 + ESP-01/ESP8266
-
-### Sensores
-- [ ] SHT31 (x2)
-- [ ] DHT22 / AM2302 (x1)
-- [ ] Sensor capacitivo de humedad de suelo v1.2 (x3-4)
-- [ ] DS18B20 sumergible (x2)
-- [ ] BH1750 (x1)
-- [ ] MH-Z19B o SCD30 (opcional)
-- [ ] Sensor de nivel de agua / flotador
-- [ ] Pantalla de radiación o caja ventilada
-- [ ] Multiplexor I2C TCA9548A (opcional)
-
-### Actuadores
-- [ ] Ventilador/extractor 12 V (x2)
-- [ ] Calefactor PTC 12/24 V
-- [ ] Humidificador ultrasónico / nebulizador 24 V
-- [ ] Bomba de agua 12 V
-- [ ] Electroválvula 12 V 1/2" (x1-2)
-- [ ] Servomotor / motorreductor 12 V (opcional)
-- [ ] LED de crecimiento (opcional)
-
-### Potencia y protección
-- [ ] Módulo relé 4 u 8 canales
-- [ ] SSR 25 A con disipador
-- [ ] Módulos MOSFET PWM (x2)
-- [ ] Fuente 12 V 10 A
-- [ ] Convertidores buck LM2596/XL4015 (x2)
-- [ ] Fusibles y portafusibles
-- [ ] Diodos 1N4007
-- [ ] Borneras, cable AWG 18/22, terminales
-
-### Cámara
-- [ ] Webcam USB 1080p con autofocus
-- [ ] ESP32-CAM (AI Thinker) o ESP32-S3-CAM OV5640
-- [ ] Programador FTDI o ESP32-CAM-MB
-- [ ] Cámara endoscopio/microscopio (opcional)
-- [ ] Trípode flexible / soporte fijo
-- [ ] Iluminación LED difusa
-- [ ] Trampas cromáticas amarillas/azules
-- [ ] Lente macro clip-on (opcional)
-
-### Servidor y red
-- [ ] Laptop/PC (i5/Ryzen 5, 8-16 GB RAM, SSD)
-- [ ] Router WiFi 2.4 GHz
-- [ ] Repetidor o access point (si hace falta)
-- [ ] UPS pequeño (opcional)
-
-### Estructura y cultivo
-- [ ] Estructura de mini invernadero + agrofilm
-- [ ] Macetas o cajones (6-12 plantas)
-- [ ] Sustrato y semilla certificada
-- [ ] Tanque de agua 20-50 L + manguera + goteros
-- [ ] Caja estanca IP65 con prensaestopas
-- [ ] Termo-higrómetro de referencia
-
-### Herramientas y consumibles
-- [ ] Multímetro
-- [ ] Soldador y estaño
-- [ ] Protoboards y placa perforada
-- [ ] Cables Dupont
-- [ ] Pinzas y destornilladores
-- [ ] Termocontraíble, cinta aislante, bridas, silicona
-- [ ] Cables USB y extensión de alimentación
+La secuencia de inspección, continuidad, alimentación limitada, indicadores LED, pruebas independientes de actuadores, pérdida de sensor/red y calibración se desarrolla en el [esquema y protocolo de banco](../diagramas/diagrama_conexiones_hardware.md). Para cada ejecución debe conservarse el registro crudo, incluyendo configuración, fecha, instrumento y calibración, variable, unidad, criterio, resultado y ubicación de la evidencia. No hay una ejecución física documentada en este inventario.

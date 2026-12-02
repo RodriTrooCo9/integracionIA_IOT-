@@ -1,0 +1,5 @@
+> telemetria,host=f42aa8219aad,nodo_id=audit,subtipo=microclima,topic=invernadero/telemetria/microclima hum_aire=75,temp_aire=18,vpd_kpa=0.5 1794500903580079448
+> telemetria,host=f42aa8219aad,nodo_id=audit,subtipo=pid,topic=invernadero/telemetria/pid cv_salida=30,pv_temp=17,sp_humedad=75,sp_temperatura=18 1794500903625182413
+> telemetria,host=f42aa8219aad,subtipo=indice,topic=invernadero/riesgo/indice horas_hoja_humeda=11,score_riesgo=0.8 1794500903661404592
+> telemetria_simulada,host=f42aa8219aad,nodo_id=simulador_audit,topic=simulacion/invernadero/telemetria/microclima hum_aire=70,hum_suelo_relativa_pct=63,temp_aire=19 1794500903697139367
+MQTT autenticado → Telegraf: correcto (3 mensajes de prueba del canal físico y 1 del canal simulado, red aislada).

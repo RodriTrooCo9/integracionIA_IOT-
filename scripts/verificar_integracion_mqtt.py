@@ -49,9 +49,10 @@ def main():
                 '--config', '/audit/telegraf.conf'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             time.sleep(2)
             samples = [
-                ('ESP32', 'invernadero/telemetria/microclima', {'nodo_id': 'audit', 'temp_aire': 18, 'hum_aire': 75, 'vpd_kpa': 0.5}),
-                ('BACKEND', 'invernadero/telemetria/pid', {'nodo_id': 'audit', 'sp_temp': 18, 'sp_hum': 75, 'pv_temp': 17, 'cv_salida': 30}),
+                ('ESP32', 'invernadero/telemetria/microclima', {'nodo_id': 'audit', 'temp_aire': 18, 'hum_aire': 75, 'vpd_kpa': 0.5, 'adc_suelo': 2000}),
+                ('BACKEND', 'invernadero/telemetria/pid', {'nodo_id': 'audit', 'sp_temp': 18, 'sp_hum': 75, 'sp_temp_aplicada': 18, 'sp_hum_aplicada': 75, 'control_activo': True, 'orden_bomba': False, 'pv_temp': 17, 'cv_salida': 30}),
                 ('BACKEND', 'invernadero/riesgo/indice', {'score_riesgo': 0.8, 'horas_hoja_humeda': 11}),
+                ('ESP32', 'simulacion/invernadero/telemetria/microclima', {'nodo_id': 'simulador_audit', 'origen_datos': 'simulado', 'temp_aire': 19, 'hum_aire': 70, 'hum_suelo_relativa_pct': 63}),
             ]
             for role, topic, payload in samples:
                 docker('exec', broker, 'mosquitto_pub', '-h', '127.0.0.1',
@@ -59,12 +60,16 @@ def main():
                        '-t', topic, '-m', json.dumps(payload), '-q', '1')
             stdout, stderr = process.communicate(timeout=20)
             metrics = [line for line in stdout.splitlines() if line.startswith('> ')]
-            if (process.returncode or len(metrics) != 3 or
-                    not all(line.startswith('> telemetria,') for line in metrics) or
-                    'score_riesgo=0.8' not in stdout or 'sp_humedad=75' not in stdout):
+            physical = [line for line in metrics if line.startswith('> telemetria,')]
+            simulated = [line for line in metrics if line.startswith('> telemetria_simulada,')]
+            if (process.returncode or len(physical) != 3 or len(simulated) != 1 or
+                    'score_riesgo=0.8' not in stdout or 'sp_humedad=75' not in stdout or
+                    'adc_suelo=2000i' not in stdout or 'sp_temp_aplicada=18' not in stdout or
+                    'control_activo=true' not in stdout or 'orden_bomba=false' not in stdout or
+                    'hum_suelo_relativa_pct=63' not in simulated[0]):
                 raise RuntimeError('MQTT/Telegraf: validación fallida\n' + stdout + stderr)
             print(stdout, end='')
-            print('MQTT autenticado → Telegraf: correcto (3 métricas, red aislada).')
+            print('MQTT autenticado → Telegraf: correcto (3 mensajes de prueba del canal físico y 1 del canal simulado, red aislada).')
         finally:
             for container in (consumer, broker):
                 subprocess.run(['docker', 'rm', '-f', container], capture_output=True)
