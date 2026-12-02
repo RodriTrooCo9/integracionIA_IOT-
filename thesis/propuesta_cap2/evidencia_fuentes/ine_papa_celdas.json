@@ -1,0 +1,74 @@
+[
+  {
+    "archivo": "ine_superficie.xlsx",
+    "sha256": "79fe8b4826dee82acd1a32fb5325a5460ddf58b20e7cefaeec579f898bdaf6ed",
+    "hoja": "Bolivia",
+    "titulo": "BOLIVIA: SUPERFICIE CULTIVADA, POR AÑO AGRÍCOLA, SEGÚN CULTIVO, 1984 - 2025",
+    "periodo": "2021-2022(p)",
+    "celda": "AO83",
+    "valor": 196067.5000808135
+  },
+  {
+    "archivo": "ine_superficie.xlsx",
+    "sha256": "79fe8b4826dee82acd1a32fb5325a5460ddf58b20e7cefaeec579f898bdaf6ed",
+    "hoja": "Bolivia",
+    "titulo": "BOLIVIA: SUPERFICIE CULTIVADA, POR AÑO AGRÍCOLA, SEGÚN CULTIVO, 1984 - 2025",
+    "periodo": "2022-2023(p)",
+    "celda": "AP83",
+    "valor": 208897.3614481683
+  },
+  {
+    "archivo": "ine_superficie.xlsx",
+    "sha256": "79fe8b4826dee82acd1a32fb5325a5460ddf58b20e7cefaeec579f898bdaf6ed",
+    "hoja": "La Paz",
+    "titulo": "LA PAZ: SUPERFICIE CULTIVADA POR AÑO AGRÍCOLA, SEGÚN CULTIVOS, 1984 - 2025",
+    "periodo": "2021-2022(p)",
+    "celda": "AO82",
+    "valor": 55788.9036907204
+  },
+  {
+    "archivo": "ine_superficie.xlsx",
+    "sha256": "79fe8b4826dee82acd1a32fb5325a5460ddf58b20e7cefaeec579f898bdaf6ed",
+    "hoja": "La Paz",
+    "titulo": "LA PAZ: SUPERFICIE CULTIVADA POR AÑO AGRÍCOLA, SEGÚN CULTIVOS, 1984 - 2025",
+    "periodo": "2022-2023(p)",
+    "celda": "AP82",
+    "valor": 61236.98021804029
+  },
+  {
+    "archivo": "ine_produccion.xlsx",
+    "sha256": "929f2b6450ca2851befe4c3d6e93ce76c6257545c8e50f29b39abc7327a2a5e1",
+    "hoja": "Bolivia",
+    "titulo": "BOLIVIA: PRODUCCIÓN POR AÑO AGRÍCOLA, SEGÚN CULTIVOS, 1984 - 2025",
+    "periodo": "2021-2022(p)",
+    "celda": "AO83",
+    "valor": 1254891.2110685252
+  },
+  {
+    "archivo": "ine_produccion.xlsx",
+    "sha256": "929f2b6450ca2851befe4c3d6e93ce76c6257545c8e50f29b39abc7327a2a5e1",
+    "hoja": "Bolivia",
+    "titulo": "BOLIVIA: PRODUCCIÓN POR AÑO AGRÍCOLA, SEGÚN CULTIVOS, 1984 - 2025",
+    "periodo": "2022-2023(p)",
+    "celda": "AP83",
+    "valor": 1167304.9773507603
+  },
+  {
+    "archivo": "ine_produccion.xlsx",
+    "sha256": "929f2b6450ca2851befe4c3d6e93ce76c6257545c8e50f29b39abc7327a2a5e1",
+    "hoja": "La Paz",
+    "titulo": "LA PAZ: PRODUCCIÓN POR AÑO AGRÍCOLA, SEGÚN CULTIVOS, 1984 - 2025",
+    "periodo": "2021-2022(p)",
+    "celda": "AO82",
+    "valor": 269671.8867259286
+  },
+  {
+    "archivo": "ine_produccion.xlsx",
+    "sha256": "929f2b6450ca2851befe4c3d6e93ce76c6257545c8e50f29b39abc7327a2a5e1",
+    "hoja": "La Paz",
+    "titulo": "LA PAZ: PRODUCCIÓN POR AÑO AGRÍCOLA, SEGÚN CULTIVOS, 1984 - 2025",
+    "periodo": "2022-2023(p)",
+    "celda": "AP82",
+    "valor": 190795.54525671704
+  }
+]

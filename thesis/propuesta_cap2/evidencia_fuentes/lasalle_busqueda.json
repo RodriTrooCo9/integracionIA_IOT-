@@ -1,0 +1,466 @@
+{
+  "id" : null,
+  "scope" : null,
+  "query" : "\"Simulación y control de la temperatura\"",
+  "appliedFilters" : null,
+  "sort" : null,
+  "configuration" : null,
+  "type" : "discover",
+  "_links" : {
+    "self" : {
+      "href" : "https://ciencia.lasalle.edu.co/server/api/discover/search/objects?query=%2522Simulaci%25C3%25B3n%2520y%2520control%2520de%2520la%2520temperatura%2522"
+    }
+  },
+  "_embedded" : {
+    "searchResult" : {
+      "_embedded" : {
+        "objects" : [ {
+          "hitHighlights" : {
+            "dc.title" : [ "<em>Simulación</em> <em>y</em> <em>control</em> <em>de</em> <em>la</em> <em>temperatura</em> dentro de un invernadero" ]
+          },
+          "type" : "discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://ciencia.lasalle.edu.co/server/api/core/items/e06d4b8c-535e-4c47-a10a-ec7be5b6f59d"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "e06d4b8c-535e-4c47-a10a-ec7be5b6f59d",
+              "uuid" : "e06d4b8c-535e-4c47-a10a-ec7be5b6f59d",
+              "name" : "Simulación y control de la temperatura dentro de un invernadero",
+              "handle" : "20.500.14625/25016",
+              "metadata" : {
+                "dc.contributor.advisor" : [ {
+                  "value" : "Tumialán Borja, José Antonio",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.contributor.author" : [ {
+                  "value" : "Perez Rojas, Hernando",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Cortes, Martín de Paul",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                } ],
+                "dc.date.accessioned" : [ {
+                  "value" : "2024-08-09T22:41:14Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.available" : [ {
+                  "value" : "2024-08-09T22:41:14Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.issued" : [ {
+                  "value" : "2007",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description.abstract" : [ {
+                  "value" : "El cambio de las condiciones atmosféricas durante los ciclos climáticos hace necesario utilizar invernaderos para proteger ciertos cultivos. Los invernaderos son estructuras cerradas en las que se mantienen microambientes que son adecuados para un buen desarrollo de las plantas. El control efectivo de algunas variables del clima dentro del invernadero es posible con la ayuda de modelos matemáticos. En este trabajo se presenta un modelo mejorado mediante una propuesta que incluye el efecto de la humedad sobre la temperatura dentro del invernadero. Esto puede considerarse como un avance en el diseño de modelos de clima de los invernaderos. Se presentan resultados de una simulación llevada a cabo en donde se muestra la eficacia del modelo propuesto.",
+                  "language" : "spa",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description.degreename" : [ {
+                  "value" : "Ingeniería en Automatización",
+                  "language" : "spa",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.instname" : [ {
+                  "value" : "instname:Universidad de La Salle",
+                  "language" : "spa",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.reponame" : [ {
+                  "value" : "reponame:Repositorio Institucional - Universidad de La Salle",
+                  "language" : "spa",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.repourl" : [ {
+                  "value" : "repourl:https://repository.lasalle.edu.co",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "https://hdl.handle.net/20.500.14625/25016",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.language.iso" : [ {
+                  "value" : "spa",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.publisher" : [ {
+                  "value" : "Universidad de La Salle. Facultad de Ingeniería. Ingeniería en Automatización",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.publisher.faculty" : [ {
+                  "value" : "Facultad de Ingeniería",
+                  "language" : "spa",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.relation.uri" : [ {
+                  "value" : "ing_automatizacion/129",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.rights" : [ {
+                  "value" : "openAccess",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.rights.creativecommons" : [ {
+                  "value" : "Atribución-NoComercial-SinDerivadas 4.0 Internacional",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.rights.uri" : [ {
+                  "value" : "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.subject" : [ {
+                  "value" : "Invernaderos",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Temperatura atmosférica",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                }, {
+                  "value" : "Efecto invernadero",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 2
+                }, {
+                  "value" : "Simulación por computadores",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 3
+                }, {
+                  "value" : "Métodos de simulación",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 4
+                } ],
+                "dc.subject.discipline" : [ {
+                  "value" : "Construction Engineering and Management",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Engineering",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                }, {
+                  "value" : "Environmental Engineering",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 2
+                }, {
+                  "value" : "Geotechnical Engineering",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 3
+                } ],
+                "dc.title" : [ {
+                  "value" : "Simulación y control de la temperatura dentro de un invernadero",
+                  "language" : "spa",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.type" : [ {
+                  "value" : "bachelor thesis",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2026-07-04T03:18:17.737+00:00",
+              "entityType" : null,
+              "type" : "item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://ciencia.lasalle.edu.co/server/api/core/items/e06d4b8c-535e-4c47-a10a-ec7be5b6f59d/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://ciencia.lasalle.edu.co/server/api/core/items/e06d4b8c-535e-4c47-a10a-ec7be5b6f59d/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://ciencia.lasalle.edu.co/server/api/core/items/e06d4b8c-535e-4c47-a10a-ec7be5b6f59d/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://ciencia.lasalle.edu.co/server/api/core/items/e06d4b8c-535e-4c47-a10a-ec7be5b6f59d/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://ciencia.lasalle.edu.co/server/api/core/items/e06d4b8c-535e-4c47-a10a-ec7be5b6f59d/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://ciencia.lasalle.edu.co/server/api/core/items/e06d4b8c-535e-4c47-a10a-ec7be5b6f59d/relationships"
+                },
+                "version" : {
+                  "href" : "https://ciencia.lasalle.edu.co/server/api/core/items/e06d4b8c-535e-4c47-a10a-ec7be5b6f59d/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://ciencia.lasalle.edu.co/server/api/core/items/e06d4b8c-535e-4c47-a10a-ec7be5b6f59d/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://ciencia.lasalle.edu.co/server/api/core/items/e06d4b8c-535e-4c47-a10a-ec7be5b6f59d/thumbnail"
+                },
+                "self" : {
+                  "href" : "https://ciencia.lasalle.edu.co/server/api/core/items/e06d4b8c-535e-4c47-a10a-ec7be5b6f59d"
+                }
+              }
+            }
+          }
+        } ]
+      },
+      "page" : {
+        "number" : 0,
+        "size" : 5,
+        "totalPages" : 1,
+        "totalElements" : 1
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://ciencia.lasalle.edu.co/server/api/discover/search/objects?query=%22Simulaci%C3%B3n%20y%20control%20de%20la%20temperatura%22&size=5"
+        }
+      }
+    },
+    "facets" : [ {
+      "name" : "author",
+      "facetType" : "text",
+      "facetLimit" : 5,
+      "minValue" : "(CLED), Centro de Liderazgo y Excelencia Docente",
+      "maxValue" : "Úsuga-Monroy, Cristina",
+      "page" : {
+        "number" : 0,
+        "size" : 5
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://ciencia.lasalle.edu.co/server/api/discover/facets/author?query=%22Simulaci%C3%B3n%20y%20control%20de%20la%20temperatura%22&size=5"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "Cortes, Martín de Paul",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://ciencia.lasalle.edu.co/server/api/discover/search/objects?query=%2522Simulaci%25C3%25B3n%2520y%2520control%2520de%2520la%2520temperatura%2522&f.author=Cortes,%20Mart%C3%ADn%20de%20Paul,equals"
+            }
+          }
+        }, {
+          "label" : "Perez Rojas, Hernando",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://ciencia.lasalle.edu.co/server/api/discover/search/objects?query=%2522Simulaci%25C3%25B3n%2520y%2520control%2520de%2520la%2520temperatura%2522&f.author=Perez%20Rojas,%20Hernando,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "subject",
+      "facetType" : "hierarchical",
+      "facetLimit" : 5,
+      "page" : {
+        "number" : 0,
+        "size" : 5
+      },
+      "_links" : {
+        "next" : {
+          "href" : "https://ciencia.lasalle.edu.co/server/api/discover/facets/subject?query=%22Simulaci%C3%B3n%20y%20control%20de%20la%20temperatura%22&page=1&size=5"
+        },
+        "self" : {
+          "href" : "https://ciencia.lasalle.edu.co/server/api/discover/facets/subject?query=%22Simulaci%C3%B3n%20y%20control%20de%20la%20temperatura%22&size=5"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "Construction Engineering and Management",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://ciencia.lasalle.edu.co/server/api/discover/search/objects?query=%2522Simulaci%25C3%25B3n%2520y%2520control%2520de%2520la%2520temperatura%2522&f.subject=Construction%20Engineering%20and%20Management,equals"
+            }
+          }
+        }, {
+          "label" : "Efecto invernadero",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://ciencia.lasalle.edu.co/server/api/discover/search/objects?query=%2522Simulaci%25C3%25B3n%2520y%2520control%2520de%2520la%2520temperatura%2522&f.subject=Efecto%20invernadero,equals"
+            }
+          }
+        }, {
+          "label" : "Engineering",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://ciencia.lasalle.edu.co/server/api/discover/search/objects?query=%2522Simulaci%25C3%25B3n%2520y%2520control%2520de%2520la%2520temperatura%2522&f.subject=Engineering,equals"
+            }
+          }
+        }, {
+          "label" : "Environmental Engineering",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://ciencia.lasalle.edu.co/server/api/discover/search/objects?query=%2522Simulaci%25C3%25B3n%2520y%2520control%2520de%2520la%2520temperatura%2522&f.subject=Environmental%20Engineering,equals"
+            }
+          }
+        }, {
+          "label" : "Geotechnical Engineering",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://ciencia.lasalle.edu.co/server/api/discover/search/objects?query=%2522Simulaci%25C3%25B3n%2520y%2520control%2520de%2520la%2520temperatura%2522&f.subject=Geotechnical%20Engineering,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "dateIssued",
+      "facetType" : "date",
+      "facetLimit" : 5,
+      "minValue" : "1919-05-01 00:00",
+      "maxValue" : "2026-11",
+      "page" : {
+        "number" : 0,
+        "size" : 5
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://ciencia.lasalle.edu.co/server/api/discover/facets/dateIssued?query=%22Simulaci%C3%B3n%20y%20control%20de%20la%20temperatura%22&size=5"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "1980 - 2009",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://ciencia.lasalle.edu.co/server/api/discover/search/objects?query=%2522Simulaci%25C3%25B3n%2520y%2520control%2520de%2520la%2520temperatura%2522&f.dateIssued=%5B1980%20TO%202009%5D,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "has_content_in_original_bundle",
+      "facetType" : "standard",
+      "facetLimit" : 2,
+      "page" : {
+        "number" : 0,
+        "size" : 2
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://ciencia.lasalle.edu.co/server/api/discover/facets/has_content_in_original_bundle?query=%22Simulaci%C3%B3n%20y%20control%20de%20la%20temperatura%22&size=2"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "true",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://ciencia.lasalle.edu.co/server/api/discover/search/objects?query=%2522Simulaci%25C3%25B3n%2520y%2520control%2520de%2520la%2520temperatura%2522&f.has_content_in_original_bundle=true,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "entityType",
+      "facetType" : "text",
+      "facetLimit" : 5,
+      "_links" : {
+        "self" : {
+          "href" : "https://ciencia.lasalle.edu.co/server/api/discover/facets/entityType?query=%22Simulaci%C3%B3n%20y%20control%20de%20la%20temperatura%22"
+        }
+      },
+      "_embedded" : {
+        "values" : [ ]
+      }
+    } ]
+  }
+}

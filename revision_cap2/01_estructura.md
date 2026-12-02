@@ -1,0 +1,157 @@
+# 01 · Dictamen de Estructura y Extensión — Capítulo II (`01_estructura.md`)
+
+**Agente:** AGENTE 1 – REVISOR DE ESTRUCTURA Y EXTENSIÓN (Nivel ESTRICTO / simulación de tribunal)  
+**Documento auditado:** [TG-I Tesis alvaro rodrigo de la barra velasco 1.2.docx](file:///home/rodrigo/Desktop/IOTtesis/thesis/borrador/TG-I%20Tesis%20alvaro%20rodrigo%20de%20la%20barra%20velasco%201.2.docx) (PDF compilado: `/tmp/TG-I Tesis alvaro rodrigo de la barra velasco 1.2.pdf`, `100` págs.)  
+**Referentes normativos y de contexto:** [00_contexto.md](file:///home/rodrigo/Desktop/IOTtesis/revision_cap2/00_contexto.md), [guia-orientadora-talleres-grado-paneles 2-26.pdf](file:///home/rodrigo/Downloads/guia-orientadora-talleres-grado-paneles%202-26.pdf) (USB, 2026) y [cap3_diseno_metodologico.md](file:///home/rodrigo/Desktop/IOTtesis/tesis/cap3_diseno_metodologico.md)  
+**Parámetros confirmados por el tesista:** Extensión objetivo **~25 páginas** (máximo absoluto **30 páginas** de cuerpo de Cap. II sin referencias); convención de rotulación tabular **`Cuadro N`** (Regla 7).  
+
+---
+
+## 1. Veredicto Global de Estructura y Extensión
+
+> **DICTAMEN EN SIMULACIÓN DE TRIBUNAL: NO CONFORME (REQUIERE REESTRUCTURACIÓN MAYOR)**  
+> El Capítulo II de `1.2.docx` (`P343`–`P722`, PDF pp. 29–97) **incumple la estructura jerárquica obligatoria de la Guía USB** (`2.1`–`2.3.2`), **duplica con exceso el tope de extensión** (`~60,2` págs. netas / `61` tocadas solo de cuerpo sin referencias, equivalentes a **`+141 %`** sobre la meta de 25 págs. y **`+101 %`** sobre el máximo absoluto de 30 págs.), **retiene los Antecedentes dentro del Capítulo I** (`P156`–`P212`, pp. 10–15), **invade los Capítulos III, IV, V y VI** en las secciones `2.4.4`, `2.9`, `2.10` y `2.12`, **carece de figuras (`0` figuras en todo el capítulo)** y **duplica referencias** en una sección anómala final (`BIOGRAFÍAS`, `P723`–`P737`, pp. 98–100).
+
+---
+
+## 2. Auditoría 1 · Conformidad con los Apartados Obligatorios de la Guía PDF USB
+
+La [Guía Orientadora para Talleres de Grado USB](file:///home/rodrigo/Downloads/guia-orientadora-talleres-grado-paneles%202-26.pdf) define en la **Sección 6.2 (*Esquema jerárquico del documento de TG I*, págs. 10–11, PDF pp. 12–13)** —y de modo concordante en la **Sección 5.1 (*Estructura orientadora del perfil*, págs. 7–8, PDF pp. 9–10)**— un esquema estricto de **tres niveles** (capítulo, apartado `2.x` y subapartado `2.x.y`). En contraste, `1.2.docx` presenta **14 apartados `Heading 2` (`2.1`–`2.14`)** y **35 subapartados `Heading 3` (`2.2.1`–`2.14.1`)**, más un título de capítulo en estilo `Title` (`P343`) y una sección adicional sin numerar (`BIOGRAFÍAS`, `P723`).
+
+| Elemento obligatorio según Guía USB (`Secc. 6.2`, pp. 10–11; `Secc. 5.1`, pp. 7–8) | Estado en `1.2.docx` (`P343`–`P746`) | Ubicación real en `1.2.docx` / PDF | Dictamen |
+| :--- | :--- | :--- | :--- |
+| **Título:** `Capítulo II: Fundamentación teórica y legal` | `CAPÍTULO II: MARCO TEÓRICO` (estilo `[Title]` en vez de `Heading 1`, sin salto de página previo) | `P343`, PDF p. 29 (línea final) | **INCUMPLIMIENTO** (título, estilo y salto) |
+| **`2.1. Antecedentes y estado del arte`** | Reemplazado por `2.1. Introducción y Arquitectura Epistemológica del Marco Teórico` (`360` pal.). Los antecedentes están retenidos en Cap. I (`2. ANTECEDENTES`) | Cap. II: `P345`–`P347`, PDF p. 30; Cap. I: `P156`–`P212`, PDF pp. 10–15 | **INCUMPLIMIENTO CRÍTICO** (reubicación errónea) |
+| **`2.1.1. Estudios previos pertinentes`** *(5.1: `Estudios previos relacionados`)* | **AUSENTE en Cap. II.** Existen 3 internacionales + 3 nacionales dentro del Cap. I (`2.1.2` y `2.1.3`) | Cap. I: `P160`–`P211`, PDF pp. 10–15 | **INCUMPLIMIENTO CRÍTICO** (fuera de capítulo) |
+| **`2.1.2. Aportes y vacíos relacionados con el proyecto`** *(5.1: `Aportes, diferencias y vacíos identificados`)* | **AUSENTE en `2.1`.** Aparece disperso y tardíamente en `2.11.4. Síntesis comparativa de expertos y vacíos de investigación (Research Gaps) atendidos` | Cap. II `2.11.4`: `P585`–`P590`, PDF pp. 81–82 | **INCUMPLIMIENTO ALTO** (orden y fragmentación) |
+| **`2.2. Bases teóricas y tecnológicas`** *(5.1: `Bases teóricas`)* | Reemplazado por `2.2. Evolución de los Sistemas de Producción Agrícola...` (`2.2.1`–`2.2.3`). La teoría se dispersa en **8 apartados distintos** (`2.2` a `2.9`) | `P348`–`P541`, PDF pp. 31–73 | **INCUMPLIMIENTO ALTO** (desorden jerárquico) |
+| **`2.2.1. Modelos y fundamentos que sustentan el estudio`** *(5.1: `Teorías y modelos relacionados con el problema`)* | Disperso en `2.2.3` (TGS), `2.3` (papa), `2.4` (termodinámica), `2.5` (fitopatología/MIP), `2.6.3` (CPS), `2.7` (control PID) y `2.8` (CNN/YOLO/SAHI), más invasión de `2.10`–`2.12` | `P359`–`P532`, PDF pp. 33–70 | **PARCIAL / FRAGMENTADO** |
+| **`2.2.2. Fundamentos tecnológicos, si corresponden`** *(5.1: `Fundamentos tecnológicos o disciplinares pertinentes`)* | Mezclado en `2.6.1`–`2.6.2` (IoT/MQTT/CoAP/HTTP) y aislado en `2.9` (`2.9.1` ESP32/Edge AI, `2.9.2` software/APIs/DBMS), con tecnologías que el proyecto no usa | `P455`–`P472`, PDF pp. 52–56; `P533`–`P541`, PDF pp. 71–73 | **PARCIAL / DISPERSO** |
+| **`2.3. Marco conceptual y contextual`** *(5.1: `Marco conceptual y marcos complementarios`)* | Ocupado por `2.3. Bases Bio-Agronómicas del Cultivo de Papa...` (`2.3.1`–`2.3.3`) | `P363`–`P383`, PDF pp. 34–40 | **INCUMPLIMIENTO ALTO** (numeración colisionada) |
+| **`2.3.1. Conceptos centrales`** *(5.1: `Conceptos clave definidos para el estudio`)* | Desplazado y ampliado como glosario redundante en `2.13. Definición de Términos Básicos` (25 ítems numerados) | `P602`–`P628`, PDF pp. 85–89 | **INCUMPLIMIENTO** (ubicación y redundancia) |
+| **`2.3.2. Contexto institucional y marco legal, cuando aplique`** *(5.1: `Contexto institucional o marco legal, si corresponde`)* | **INEXISTENTE.** Cero mención a la Universidad Salesiana de Bolivia (La Paz/Achachicala) ni a normativa boliviana (CPE, Leyes 144, 300, 1333, 2061/830, 164, DS 29611, NB 777) | No existe en `P343`–`P746` | **INCUMPLIMIENTO CRÍTICO** (omisión total) |
+| **Apartado de Referencias** *(Guía USB, p. 8 y Cuadro 9 p. 10: bloque independiente post-Cap. I–III)* | Incrustado como subapartado `2.14.1. Referencias bibliográficas complementarias...` (`76` entradas) dentro de `2.14`, seguido de sección anómala duplicada `BIOGRAFÍAS` (`14` entradas) + `repositorio` | `2.14.1`: `P631`–`P707` (pp. 90–97); `BIOGRAFÍAS`: `P723`–`P737` (pp. 98–100); `P745`–`P746` (p. 100) | **ERROR OBJETIVO + INCUMPLIMIENTO** |
+
+Adicionalmente, el **Índice general (`P080`–`P108`, PDF pp. 5–7)** está completamente desincronizado respecto al cuerpo de `1.2.docx`: en PDF p. 6 lista subapartados obsoletos y sin numeración ni paginación para el Capítulo II (*`Agricultura Tradicional vs. Moderna`*, *`Agricultura Digital`*, *`Agricultura 4.0: Concepto y Paradigmas`*, *`El Cultivo de Papa`*, *`Variedades de Papa`*, *`Fenología del Cultivo`*, *`Requerimientos Edafoclimáticos`*), ninguno de los cuales corresponde a `2.1`–`2.14.1`; y el **Índice de Tablas y Figuras (PDF p. 7)** solo registra `Tabla 1` (citada en p. 25, cuando está en PDF pp. 22–23) y `Figura 1` (citada en p. 32, cuando está en PDF p. 28), omitiendo `Tabla 2`–`Tabla 8`.
+
+---
+
+## 3. Auditoría 2 · Extensión Real por Sección y Cuantificación del Exceso
+
+Los conteos de palabras provienen de `cap2_section_stats` en [borrador_1_2_refs_and_cites.json](file:///tmp/cap2_audit_dump/borrador_1_2_refs_and_cites.json) verificados directamente sobre el XML de `1.2.docx` (separando palabras en párrafos y palabras en tablas `Table[1]`–`Table[7]`), y la extensión en páginas proviene de `/tmp/TG-I Tesis alvaro rodrigo de la barra velasco 1.2.pdf` (`100` páginas totales).
+
+| Sección en `1.2.docx` | Inicio (`P###`) | Rango PDF (`pág.`) | Págs. tocadas | Págs. netas est. | Palabras párrafos | Palabras tablas | Palabras totales | % cuerpo | Diagnóstico de extensión y alcance |
+| :--- | :---: | :---: | :---: | :---: | ---: | ---: | ---: | ---: | :--- |
+| Título Cap. II | `P343` | p. 29 (final) | 1 | `0,04` | 4 | 0 | 4 | `0,0 %` | Sin salto de página previo |
+| `2.1.` Introducción epistemológica | `P345` | p. 30 | 1 | `1,00` | 360 | 0 | 360 | `1,8 %` | Ocupa lugar de Antecedentes (`2.1` USB) |
+| `2.2.` Evolución agrícola y TGS (`2.2.1`–`2.2.3`, `Tabla 2`) | `P348` | pp. 31–34 | 4 | `3,88` | 1.101 | 215 | 1.316 | `6,6 %` | Exceso enciclopédico (`Agric. 1.0–5.0`) |
+| `2.3.` Bases bio-agronómicas papa (`2.3.1`–`2.3.3`, `Tabla 3`) | `P363` | pp. 34–40 | 7 | `5,26` | 1.602 | 210 | 1.812 | `9,0 %` | Sólida, pero extensible a `2.2.1` sintético |
+| `2.4.` Física termodinámica (`2.4.1`–`2.4.4`) | `P384` | pp. 40–46 | 7 | `6,10` | 2.132 | 0 | 2.132 | `10,6 %` | `2.4.4` invade instrumentación Cap. III |
+| `2.5.` Fitopatología y MIP (`2.5.1`–`2.5.3`, `Tabla 4`) | `P424` | pp. 46–52 | 7 | `6,22` | 1.909 | 223 | 2.132 | `10,6 %` | Muy extensa; omite plagas reales del código |
+| `2.6.` IoT, WSN y CPS (`2.6.1`–`2.6.3`, `Tabla 5`) | `P453` | pp. 52–57 | 6 | `5,17` | 1.507 | 216 | 1.723 | `8,6 %` | Repite stack no usado (`Node-RED`/`Angular`) |
+| `2.7.` Teoría de control PID (`2.7.1`–`2.7.3`, `Tabla 6`) | `P476` | pp. 57–63 | 7 | `5,71` | 1.823 | 166 | 1.989 | `9,9 %` | `2.7.3` incluye `Fuzzy-PID`/`MPC` no usados |
+| `2.8.` IA, Visión, YOLO y SAHI (`2.8.1`–`2.8.3`, `Tabla 7`) | `P504` | pp. 63–71 | 9 | `7,94` | 2.361 | 189 | 2.550 | `12,7 %` | Sección más pesada; sin `XGBoost`/`SHAP` |
+| `2.9.` Hardware y arquitectura SW (`2.9.1`–`2.9.2`) | `P533` | pp. 71–73 | 3 | `2,24` | 742 | 0 | 742 | `3,7 %` | Invade diseño Cap. III/V; stack incoherente |
+| `2.10.` Modelo en V y métricas (`2.10.1`–`2.10.3`) | `P542` | pp. 73–78 | 6 | `5,13` | 1.456 | 0 | 1.456 | `7,3 %` | **Invasión directa Cap. III** + redundancia |
+| `2.11.` Análisis crítico y debates (`2.11.1`–`2.11.4`, `Tabla 8`) | `P575` | pp. 78–82 | 5 | `4,25` | 1.138 | 406 | 1.544 | `7,7 %` | Repite `2.6`–`2.8`; vacíos fuera de `2.1.2` |
+| `2.12.` Articulación variables/instrumentos (`2.12.1`–`2.12.3`) | `P591` | pp. 82–85 | 4 | `2,76` | 950 | 0 | 950 | `4,7 %` | **Invasión directa Cap. III, IV y V/VI** |
+| `2.13.` Definición de términos básicos (25 ítems) | `P602` | pp. 85–89 | 5 | `3,82` | 1.112 | 0 | 1.112 | `5,6 %` | Glosario redundante con `2.2`–`2.10` |
+| `2.14.` Síntesis conclusiva (cuerpo antes de `2.14.1`) | `P629` | pp. 89–90 | 2 | `0,65` | 202 | 0 | 202 | `1,0 %` | Síntesis breve de cierre |
+| **SUBTOTAL CUERPO CAP. II (sin referencias)** | `P343`–`P630` | **pp. 29–90** | **61** | **`60,17`** | **18.399** | **1.625** | **20.024** | **100 %** | **Meta: ~25 págs. · Máx. absoluto: 30 págs.** |
+| `2.14.1.` Referencias bibliográficas (76 entradas) | `P631`–`P707` | pp. 90–97 | 8 | `7,88` | 1.925 | 0 | 1.925 | — | Incrustadas dentro de `2.14` |
+| **TOTAL CAP. II (`2.1`–`2.14.1`)** | `P343`–`P707` | **pp. 29–97** | **69** | **`68,05`** | **20.324** | **1.625** | **21.949** | — | **~69 págs. tocadas** |
+| `BIOGRAFÍAS` (14 duplicados) + `repositorio` | `P723`–`P746` | pp. 98–100 | 3 | `3,00` | 455 | 0 | 455 | — | Sección errónea y redundante |
+
+### Síntesis cuantitativa del exceso y desbalance
+1. **Exceso absoluto frente al límite del tesista:**
+   - Solo el **cuerpo sin referencias** (`60,17` págs. netas / `61` págs. tocadas, `20.024` palabras) **supera en `+35,17` páginas (`+141 %`) el objetivo de ~25 páginas** y **excede en `+30,17` páginas (`+101 %`, más del doble) el máximo absoluto de 30 páginas**.
+   - Si se incluye `2.14.1` (`pp. 29–97`), alcanza **`69` páginas tocadas (`68,05` netas, `21.949` palabras)**, y hasta el final del documento (`p. 100`) llega a **`72` páginas tocadas**.
+   - **Agravante tipográfico (`line="360"` vs. `line="480"`):** El Cap. II de `1.2.docx` está formateado a interlineado **`1.5`** en `356` párrafos (frente al estándar `2.0` definido en `docDefaults` de `styles.xml` y heredado por Cap. I). Si se normalizara a interlineado doble APA 7 sin recortar texto, el cuerpo superaría las **75 páginas**.
+2. **Desbalance interno y carga de secciones impropias:**
+   - Cinco secciones que o bien sobredimensionan antecedentes históricos/glosario (`2.2`: `3,88` págs.; `2.13`: `3,82` págs.) o bien invaden capítulos posteriores / repiten material (`2.10`: `5,13` págs.; `2.11`: `4,25` págs.; `2.12`: `2,76` págs.) consumen juntas **`19,84` páginas netas (`33,0 %` del cuerpo, `6.381` palabras)** —casi el presupuesto completo de todo el Capítulo II—.
+   - Entre los apartados técnicos, `2.8` (IA/YOLO/SAHI) consume `7,94` págs. (`2.550` pal., `12,7 %` del cuerpo) y `2.4` + `2.5` suman `12,32` págs. (`4.264` pal., `21,3 %`), mientras que **`2.1` tiene `0` págs. de antecedentes** (los `1.049` vocablos / `~5,5` págs. de `2. ANTECEDENTES` quedaron en Cap. I) y **`2.3.2` tiene `0` págs. de contexto institucional y marco legal**.
+
+---
+
+## 4. Auditoría 3 · Invasión de Capítulos, Adelanto de Soluciones y Cierres Conectores
+
+1. **Invasión del Capítulo I reteniendo contenido propio del Capítulo II:**
+   - En `1.2.docx`, **`2. ANTECEDENTES`** (`P156`–`P212`, PDF pp. 10–15, `1.049` palabras) permanece dentro del Capítulo I (`CAPÍTULO I: MARCO DE REFERENCIA`), incluyendo `2.1.1 Contexto institucional, social y tecnológico`, `2.1.2 Antecedentes internacionales` (3 tesis) y `2.1.3 Antecedentes nacionales` (3 tesis). Conforme a la Guía USB (pp. 7 y 10–11), estos antecedentes pertenecen al apartado **`2.1`** del Capítulo II (mientras que en Cap. I `1.1.2` solo corresponde un resumen breve de evidencias empíricas del problema). Además, en Cap. I `P159` presenta una frase inconclusa (*"reconocer los límites de transferencia al prototipo para ."*) y el Cap. I duplica la numeración `3.2` (`P217` y `P230`).
+2. **Invasión del Capítulo II sobre el Capítulo III (*Diseño metodológico*):**
+   - Contrastando con la Guía USB (pp. 8, 11) y con [cap3_diseno_metodologico.md](file:///home/rodrigo/Desktop/IOTtesis/tesis/cap3_diseno_metodologico.md), las siguientes secciones de `1.2.docx` invaden directamente el alcance metodológico del Cap. III:
+     - **`2.10` (`P542`–`P574`, pp. 73–78):** Declara el ciclo de ingeniería elegido (*"la construcción y contrastación experimental del prototipo se fundamenta en el Modelo de Desarrollo en V"*, `P543`) y define las métricas operacionales y umbrales experimentales de las tres variables de respuesta (`D_reg >= 98 %`, `L_tx <= 5 s`, `e_ss <= 5 %`, `<= 2,0 °C`, `> 60 %`, `mAP@0.5 >= 0,80`, `F1-score >= 85 %`, `t_alerta <= 30 min`, `C_hid` en `L/m²/semana`), materia propia de `3.1`, `3.3` y `3.5` del Cap. III (y ya declarada en `Cap. I` `5.2` / `Tabla 1`).
+     - **`2.12.1` y `2.12.2` (`P593`–`P599`, pp. 83–84):** Especifican la operacionalización experimental de variables y diseñan la estructura de los instrumentos de recolección de datos (`fichas de validación y entrevista con el especialista fitosanitario`, `planillas de laboratorio`, `cuestionario/lista de verificación de usabilidad ISO/IEC 25010`), invadiendo `3.3` y `3.4` (`Técnicas, instrumentos y procedimiento`) del Cap. III.
+     - **`2.4.4` (`P418`–`P423`, pp. 45–46) y `2.9` (`P533`–`P541`, pp. 71–73):** Bajan a decisiones constructivas y procedimentales del prototipo (`secado en estufa a 105 °C durante 24 horas`, selección concreta de `ESP32`, `SHT31/DHT22`, `ESP32-CAM`, `Raspberry Pi 4/5`, `Node-RED`, `PostgreSQL/TimescaleDB`), invadiendo `3.2` (*Materiales*), `3.4.5` (*Protocolos de recolección*) y el Cap. V (*Elaboración de la propuesta*).
+3. **Invasión del Capítulo II sobre los Capítulos IV, V y VI:**
+   - **`2.12.3` (`P600`–`P601`, p. 85)** prescribe explícitamente la lectura de resultados y blindaje de conclusiones: *"Durante el desarrollo de los Capítulos IV (Resultados y Discusiones) y V (Conclusiones), este marco teórico actuará como la lente interpretativa obligatoria"*. Además de invadir Cap. IV y el cierre de tesis, cita erróneamente la numeración capitular VAI de la Guía USB (`pág. 12–14`), donde Cap. IV = *Trabajo de campo*, Cap. V = *Elaboración de la propuesta* y Cap. VI = *Conclusiones y recomendaciones*.
+4. **Adelanto de soluciones tecnológicas cerradas antes del análisis metodológico:**
+   - En `2.2.2` (`P354`, p. 32) se alude al *"prototipo desarrollado en la presente investigación"* como obra ya ejecutada; `2.6`–`2.9` y `2.11.4` (`Tabla 8`) fijan soluciones de hardware/software cerradas (incluidas piezas inexistentes en el código real como `Node-RED`, `AirWet`, `Raspberry Pi 4/5`, `TimescaleDB`), contraviniendo la Guía USB (pp. 9–10 y 16).
+5. **Ausencia de cierres conectores entre secciones:**
+   - Las secciones `2.3` (termina en `P383`, `Nota.` de `Tabla 3`), `2.5` (termina en `P452`, `Nota.` de `Tabla 4`) y `2.11` (termina en `P590`, `Nota.` de `Tabla 8`) concluyen abruptamente sobre notas al pie de tabla sin párrafo de síntesis ni puente hacia el apartado siguiente. De igual modo, `2.4` (`P423`), `2.9` (`P541`), `2.10` (`P574`) y `2.13` (`P628`) terminan en la última ecuación, línea técnica o definición alfabética sin transición hacia el bloque subsiguiente.
+
+---
+
+## 5. Auditoría 4 · Figuras Ausentes, Errores de Sección 10 (Guía PDF) y Regla 7 (`Tabla` vs. `Cuadro`)
+
+1. **Cero figuras en el Capítulo II (`1.2.docx`):**
+   - La inspección de `/word/media/` en `1.2.docx` confirma únicamente **3 imágenes** en todo el archivo: `image1.png` y `image2.jpg` en la portada (`P000`, `P006`) e `image3.png` correspondiente a `Figura 1` en Cap. I (`P338`, PDF p. 28). En las **69 páginas del Capítulo II (`P343`–`P722`) hay `0` figuras** (ni balance termodinámico, ni triángulo fitopatológico, ni lazos PID, ni arquitectura IoT, ni pipeline YOLO26+SAHI). Ello incumple el criterio de *Comunicación* y presentación de evidencias visuales de la Guía USB (`Cuadro 13`, p. 16; `7.3`, p. 15).
+2. **Errores de la Sección 10 de la Guía PDF USB (*Errores frecuentes que conviene evitar*, pág. 16, PDF pp. 18–19):**
+   - *Error 1 ("Elegir una solución tecnológica antes de comprender y delimitar el problema"):* Materializado transversalmente en Cap. I (`P153`–`P154`, `P247`) y consolidado en Cap. II (`P354`, `2.6`–`2.9`, `2.11.4`), donde se presupone una arquitectura cerrada y validada antes de concluir la fundamentación y el diseño metodológico.
+   - *Error 2 ("Confundir una metodología de ingeniería o desarrollo con el diseño metodológico de la investigación"):* Materializado en `2.10` (`P542`–`P574`), que introduce el `Modelo de Desarrollo en V` dentro del Marco Teórico como eje metodológico experimental de la tesis.
+   - *Error 5 ("Proponer encuestas, entrevistas o pruebas sin explicar qué información producirán ni cómo se analizará"):* Presente en `2.12.2` (`P596`–`P599`), al proponer entrevistas a especialistas fitopatólogos y cuestionarios ISO/IEC 25010 dentro del Cap. II sin diseño muestral, instrumento ni plan analítico.
+   - *Relleno y redundancia:* Alrededor de **`19,8` páginas netas** del cuerpo corresponden a repetición de definiciones (`2.13` repite 25 términos ya explicados en `2.2`–`2.10`), duplicación de indicadores ya operacionalizados en `Cap. I` (`2.10` y `2.12`), resúmenes reiterativos (`2.11` y `Tabla 8`), teorías ajenas al prototipo (`2.2.1`–`2.2.2` desde el Neolítico hasta Agricultura 5.0; `2.7.3` `Fuzzy-PID` y `MPC`) y `3` páginas adicionales en `BIOGRAFÍAS` (`P723`–`P737`) que duplican `14` fuentes de `2.14.1`.
+3. **Convención `Tabla N` vs. `Cuadro N` (Respeto de Regla 7):**
+   - El borrador `1.2.docx` rotula `Tabla 1` (Cap. I, `P292`) y `Tabla 2`–`Tabla 8` (Cap. II: `P355`, `P380`, `P449`, `P469`, `P497`, `P525`, `P587`) siguiendo el formato APA 7 (etiqueta en negrita arriba, título en cursiva y `Nota.` al pie), mientras que la Guía PDF USB utiliza **`Cuadro 1`**–**`Cuadro 13`**. Dado que **el tesista confirmó la adopción de `Cuadro N`** según la Guía PDF USB, esta discrepancia se registra como **`DECISIÓN A CONFIRMAR` / inconsistencia normativa** a unificar en todo el documento (no como error punitivo aislado).
+
+---
+
+## 6. Catálogo de Hallazgos (Formato Tribunal Estricto)
+
+| ID | Ubicación exacta | Evidencia observada | Tipo | Severidad |
+| :--- | :--- | :--- | :--- | :--- |
+| **EST-01** | Cap. II completo (`2.1`–`2.14.1`, PDF pp. 29–97, `P343`–`P707`) | Estructura propia de `14` `Heading 2` y `35` `Heading 3` en vez de los 3 apartados y 6 subapartados (`2.1`–`2.3.2`) de la Guía USB (p. 10–11). | `(b) INCUMPLIMIENTO formato-estructura` | **CRÍTICA** |
+| **EST-02** | Cap. II cuerpo (`2.1`–`2.14`, PDF pp. 29–90, `P343`–`P630`) | El cuerpo sin referencias ocupa `~60,17` págs. netas (`61` tocadas, `20.024` pal.): excede en `+141 %` la meta de `25` págs. y en `+101 %` el máximo absoluto de `30` págs. (aun con interlineado `1.5`). | `(b) INCUMPLIMIENTO formato-estructura` | **CRÍTICA** |
+| **EST-03** | Cap. I (`2. ANTECEDENTES`, PDF pp. 10–15, `P156`–`P212`) y Cap. II (`2.1`, p. 30, `P345`) | Los `6` antecedentes (`1.049` pal.) permanecen retenidos en Cap. I (con oración trunca en `P159`: *"al prototipo para ."*), dejando `2.1` de Cap. II sin estado del arte. | `(b) INCUMPLIMIENTO formato-estructura` | **CRÍTICA** |
+| **EST-04** | Cap. II (ausencia de `2.3.2`, `P343`–`P746`) | Omisión total de `2.3.2 Contexto institucional y marco legal`: cero mención a USB La Paz ni normativa boliviana (CPE, Leyes 144, 300, 1333, 2061/830, 164, NB 777). | `(b) INCUMPLIMIENTO formato-estructura` | **CRÍTICA** |
+| **EST-05** | Cap. II (`2.10`, PDF pp. 73–78, `P542`–`P574`) | Declara *"Modelo de Desarrollo en V"* (`P543`) y operacionaliza fórmulas de variables de respuesta (`D_reg`, `L_tx`, `e_ss`, `IAE`, `mAP@0.5`, `C_hid`), invadiendo Cap. III y cometiendo el Error 2 de la Sección 10. | `(b) INCUMPLIMIENTO formato-estructura` | **CRÍTICA** |
+| **EST-06** | Cap. II (`2.12.1`–`2.12.3`, PDF pp. 82–85, `P591`–`P601`) | Diseña entrevistas/cuestionarios ISO 25010 y prescribe lectura de resultados en *"Capítulos IV (Resultados y Discusiones) y V (Conclusiones)"*, invadiendo Cap. III, IV y V/VI (con numeración VAI errónea). | `(b) INCUMPLIMIENTO formato-estructura` | **ALTA** |
+| **EST-07** | Cap. II completo (`P343`–`P722`, PDF pp. 29–97) | **`0` figuras** en todo el Cap. II (verificado en `word/media/`: las únicas `3` imágenes están en portada y Cap. I `Figura 1`). | `(b) INCUMPLIMIENTO formato-estructura` | **ALTA** |
+| **EST-08** | Cap. II (`2.14.1`, pp. 90–97, `P631`–`P707`; `BIOGRAFÍAS`, pp. 98–100, `P723`–`P737`) | Referencias incrustadas como subsección `2.14.1`, más sección errónea `BIOGRAFÍAS` (`[normal]`) que duplica `14` referencias y añade `P745` (`repositorio` en estilo `[Title]`). | `(a) ERROR objetivo` | **ALTA** |
+| **EST-09** | Índice general y de tablas/figuras (PDF pp. 5–7, `P080`–`P108`) | El TOC lista títulos obsoletos de Cap. II (*`Agricultura Digital`*, etc.) sin páginas; el Índice de Tablas/Figuras solo lista `Tabla 1` y `Figura 1`, omitiendo `Tabla 2`–`Tabla 8` y con páginas desfasadas. | `(a) ERROR objetivo` | **ALTA** |
+| **EST-10** | Cap. II (`2.2`, `2.7.3`, `2.11`, `2.13`, PDF pp. 31–34, 62–63, 78–82, 85–89) | Relleno y redundancia severa (`~19,8` págs. combinando `2.2`+`2.10`–`2.13`): glosario de `25` términos repetidos (`2.13`), reseña desde el Neolítico (`2.2`) y controladores no implementados (`Fuzzy-PID`/`MPC` en `2.7.3`). | `(b) INCUMPLIMIENTO formato-estructura` | **ALTA** |
+| **EST-11** | Cap. II (`2.2.2`, `2.6`–`2.9`, `2.11.4`, PDF pp. 32, 52–73, 81) | Adelanto de solución tecnológica cerrada y tratada como ya desarrollada (*"prototipo desarrollado en la presente investigación"*, `P354`), contraviniendo Guía USB (pp. 9–10 y Error 1 Sec. 10). | `(b) INCUMPLIMIENTO formato-estructura` | **ALTA** |
+| **EST-12** | Cap. II (`2.3`, PDF pp. 34–40, `P363`) y (`2.11.4`, p. 81, `P585`) | Desorden temático: `2.3` ocupa el código reservado por la guía para *Marco conceptual*, y los vacíos del estado del arte aparecen recién en `2.11.4` en lugar de `2.1.2`. | `(b) INCUMPLIMIENTO formato-estructura` | **ALTA** |
+| **EST-13** | Título Cap. II (`P343`, PDF p. 29) y estilos XML de Cap. II (`P343`–`P722`) | `CAPÍTULO II: MARCO TEÓRICO` usa estilo `[Title]` (no `Heading 1`), carece de salto de página previo (queda al pie de p. 29) y todo Cap. II rompe el interlineado `2.0` (`docDefaults`) usando `1.5` (`356` párr.) / `1.0` (`24` párr.) y `JUSTIFY` (`267` párr.). | `(b) INCUMPLIMIENTO formato-estructura` | **MEDIA** |
+| **EST-14** | Cap. II (`2.4.4`, `P418`–`P423`; `2.9.1`–`2.9.2`, `P535`–`P541`) | Detalles constructivos e instrumentales específicos (`estufa 105 °C / 24 h`, `ESP32`, `Raspberry Pi 4/5`, `Clean Architecture`) invaden el detalle técnico de Cap. III (`3.2`, `3.4`) y Cap. V. | `(b) INCUMPLIMIENTO formato-estructura` | **MEDIA** |
+| **EST-15** | Cierres de `2.3` (`P383`), `2.4` (`P423`), `2.5` (`P452`), `2.9` (`P541`), `2.10` (`P574`), `2.11` (`P590`), `2.13` (`P628`) | Terminación abrupta en notas al pie de tabla, ecuaciones o ítems de lista sin párrafo de síntesis ni puente conector hacia la sección siguiente. | `(c) SUGERENCIA` | **MEDIA** |
+| **EST-16** | Cap. I (`P149`, `P156`, `P217`, `P230`) | Numeración defectuosa en Cap. I que afecta la continuidad hacia Cap. II: `INTRODUCCIÓN` sin `1.`, `2. ANTECEDENTES` y `2.1` en el mismo nivel `Heading 2`, y `3.2` duplicado. | `(a) ERROR objetivo` | **MEDIA** |
+| **EST-17** | Cap. I (`P292`) y Cap. II (`P355`, `P380`, `P449`, `P469`, `P497`, `P525`, `P587`) | Uso de `Tabla 1`–`Tabla 8` (APA 7) frente a la convención **`Cuadro N`** de la Guía PDF USB confirmada por el tesista (Regla 7). | `DECISIÓN A CONFIRMAR` (inconsistencia normativa) | **MEDIA** |
+
+---
+
+## 7. Fortalezas Reales Verificadas en `1.2.docx`
+
+Pese a los problemas estructurales y de extensión, la auditoría documenta fortalezas reales que conviene rescatar al refactorizar hacia la estructura USB:
+1. **Rigor matemático y físico-biológico en el núcleo teórico:** El desarrollo de los balances de energía y masa (`2.4.1`–`2.4.2`, `Ecuaciones 1–3`, PDF pp. 40–43), la derivación psicrométrica del `DPV` por Magnus-Tetens (`2.4.3`, `Ecuaciones 4–6`, pp. 43–44), los `Criterios de Hutton` (`2.5.2`, `Ecuaciones 9a–9b`, p. 49) y la ley PID continua/discreta y FOPDT (`2.7.1`–`2.7.2`, `Ecuaciones 10–14`, pp. 58–60) presentan coherencia algebraica y unidades consistentes.
+2. **Arquitectura deductiva explícitamente formulada en la apertura:** La sección `2.1` (`P346`–`P347`, PDF p. 30) enuncia con claridad el hilo lógico de lo general a lo específico y articula las seis funciones rectoras del marco teórico respecto al problema y variables.
+3. **Síntesis comparativas tabulares estructuradas:** Las `7` tablas de Cap. II (`Tabla 2`–`Tabla 8`, `1.625` palabras) condensan umbrales fenológicos de *S. tuberosum* (`Tabla 3`, pp. 38–40), descriptores de plagas (`Tabla 4`, pp. 51–52), protocolos IoT (`Tabla 5`, pp. 55–56), reglas de sintonía PID (`Tabla 6`, pp. 61–62) y matriz de controversias (`Tabla 8`, pp. 81–82), todas acompañadas de título y `Nota.` de fuente al pie.
+4. **Cierre sintético en subsecciones clave de la primera mitad:** A diferencia de las terminaciones abruptas de `2.3`/`2.5`/`2.11`, las secciones `2.2.3` (`P362`, p. 34), `2.6.3` (`P475`, p. 57) y `2.14` (`P630`, pp. 89–90) sí incluyen párrafos integradores que justifican la convergencia IoT–PID–IA.
+
+---
+
+## 8. Nota Comparativa sobre `TG-I_Tesis_alvaro_rodrigo_PROPUESTA_UNIFICADA.docx`
+
+Se inspeccionó directamente [TG-I_Tesis_alvaro_rodrigo_PROPUESTA_UNIFICADA.docx](file:///home/rodrigo/Desktop/IOTtesis/thesis/propuesta_cap2/TG-I_Tesis_alvaro_rodrigo_PROPUESTA_UNIFICADA.docx) (`506` párrafos, `7` tablas) y su PDF (`/tmp/TG-I_Tesis_alvaro_rodrigo_PROPUESTA_UNIFICADA.pdf`, `64` páginas totales).
+
+### 8.1 Avances reales logrados frente a `1.2.docx`
+1. **Cumplimiento exacto de extensión:** El cuerpo de Cap. II (`P287`–`P412`, PDF pp. 30–51) ocupa exactamente **`22` páginas** (`4.276` palabras de prosa + `1.080` palabras en `6` tablas = `5.356` palabras totales), cumpliendo la meta de ~25 págs. y quedando `8` páginas por debajo del máximo absoluto de `30` págs. Las `REFERENCIAS` (`P413`–`P505`) ocupan `13` páginas adicionales (`pp. 52–64`, `2.401` palabras).
+2. **Adopción fiel del esquema USB (`Sección 6.2`, pp. 10–11):** Implementa los títulos exactos de los tres niveles principales (`CAPÍTULO II. FUNDAMENTACIÓN TEÓRICA Y LEGAL`, `2.1` + `2.1.1`–`2.1.2`, `2.2` + `2.2.1`–`2.2.2`, `2.3` + `2.3.1`–`2.3.2` + `Síntesis del capítulo`), reubica los antecedentes fuera del Cap. I (Cap. I renumerado `1.`–`6.`), incorpora `2.3.2 Contexto institucional y marco legal` (USB Achachicala + leyes bolivianas y NB 777), suprime las invasiones de `2.10`/`2.12` y elimina la sección duplicada `BIOGRAFÍAS`.
+3. **Incorporación de figuras técnicas:** Embebe **`4` figuras reales en Cap. II** (`Figura 2` en `P326`, `Figura 3` en `P346`, `Figura 4` en `P360` y `Figura 5` en `P367`, verificadas en `word/media/`), superando la carencia total de `1.2.docx`.
+
+### 8.2 Fallos XML y ajustes pendientes detectados en `PROPUESTA_UNIFICADA.docx`
+1. **Fallo crítico de estilos XML (`[normal]` en todo el Capítulo II y Referencias):** Los `219` párrafos de Cap. II (`P287`–`P505`) tienen aplicado exclusivamente el estilo **`normal`** (`0` `Heading 1`, `0` `Heading 2`, `0` `Heading 3`), incluyendo el título capitular `P287`, todos los encabezados `2.1`–`2.3.2`, `Síntesis del capítulo` (`P410`) y `REFERENCIAS` (`P413`).
+2. **Índice general e Índice de Tablas/Figuras obsoletos (`PU PDF pp. 4–7`):** Como consecuencia directa de usar estilo `normal` en Cap. II y no regenerar los campos TOC, el Índice de `PROPUESTA_UNIFICADA.docx` sigue mostrando la estructura vieja de `1.2.docx` (*`2. ANTECEDENTES`*, *`Capítulo II: Marco Teórico -> Agricultura Tradicional vs. Moderna...`*) y solo lista `Tabla 1` y `Figura 1`, omitiendo `Tabla 2`–`Tabla 7` y `Figura 2`–`Figura 5`.
+3. **Inconsistencia normativa `Tabla` vs. `Cuadro` (`DECISIÓN A CONFIRMAR`, Regla 7):** Al igual que `1.2.docx`, `PROPUESTA_UNIFICADA.docx` rotula `Tabla 1`–`Tabla 7` en lugar de `Cuadro 1`–`Cuadro 7` (confirmado por el tesista).
+4. **Artefactos LaTeX/Markdown sin renderizar y corrupción de símbolos:** Permanecen comandos LaTeX crudos en texto plano (`\frac{17{,}27 T}{T + 237{,}3}` en `P319`, `\frac` en `P321` y `P335`, `u_\max` en `P343`, `\big|...\big|` en `P352`), corrupción del símbolo integral `\int` convertido en `∈t` (`∈t_0^t` en `P337`, `∈t_0^T` en `P351`) y asteriscos Markdown sin convertir a cursiva (`*anti-windup...`, `Figura 3*.` en `P343`; `*Control en rango partido...*` en `P390`; `*Computación en el borde...*` en `P397`).
+5. **Subnumeración de 4.º nivel y subtítulos sin numerar:** `2.2.1.1`, `2.2.1.2` y `2.2.1.3` (`P316`, `P333`, `P354`) añaden un cuarto nivel jerárquico cuando la Guía USB (`p. 10–11`) prescribe tres niveles (`capítulo, apartado y subapartado`); asimismo coexisten incisos `a)`–`d)` en `2.1.1` y subtítulos sin número en `2.3.2` (`P401`, `P404`).
+6. **Formato físico/XML heterogéneo y referencias pendientes:** Mantiene tamaño de papel A4 (`20,99 × 29,70 cm`), ausencia de `pageBreakBefore` en `P287` (que inicia en p. 30 tras página 29 casi vacía con solo el número de página), mezcla de interlineados en Cap. II (`195` párrafos a `2.0`, `19` a `1.5`, `4` a `1.0`) y de alineaciones (`141` `LEFT` vs. `62` `JUSTIFY`), además de los ajustes bibliográficos pendientes consignados en [pendientes.md](file:///home/rodrigo/Desktop/IOTtesis/thesis/propuesta_cap2/pendientes.md) (ítems `15`–`17`).

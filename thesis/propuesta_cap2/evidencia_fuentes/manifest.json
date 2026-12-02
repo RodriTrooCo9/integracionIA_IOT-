@@ -1,0 +1,54 @@
+{
+  "fecha_consulta": "2026-12-01",
+  "archivos": [
+    {
+      "archivo": "ine_papa_celdas.json",
+      "sha256": "ea6d956034f41d172d083d8b2a1e95b3460451e7903f8945eb2c486310e131de",
+      "bytes": 2609,
+      "url": null,
+      "nota": "Extracción local de celdas, no publicación independiente"
+    },
+    {
+      "archivo": "ine_produccion.xlsx",
+      "sha256": "929f2b6450ca2851befe4c3d6e93ce76c6257545c8e50f29b39abc7327a2a5e1",
+      "bytes": 349151,
+      "url": "https://nube.ine.gob.bo/index.php/s/sDryAo3LRxEvQcr/download",
+      "nota": "Descarga de fuente institucional"
+    },
+    {
+      "archivo": "ine_superficie.xlsx",
+      "sha256": "79fe8b4826dee82acd1a32fb5325a5460ddf58b20e7cefaeec579f898bdaf6ed",
+      "bytes": 364034,
+      "url": "https://nube.ine.gob.bo/index.php/s/6kBAE1i0Ys4tF0U/download",
+      "nota": "Descarga de fuente institucional"
+    },
+    {
+      "archivo": "lasalle_busqueda.json",
+      "sha256": "a365c5cba0228cc26589be087af9442fada497f29a4c5be3d449697846da3d26",
+      "bytes": 18616,
+      "url": "https://ciencia.lasalle.edu.co/server/api/core/items/e06d4b8c-535e-4c47-a10a-ec7be5b6f59d",
+      "nota": "Respuesta de búsqueda institucional conservada; URL indicada corresponde al ítem identificado, no a una reconstrucción de la consulta."
+    },
+    {
+      "archivo": "uisek_5442.html",
+      "sha256": "9b2d4df7cc0c6b743c012c957e7186157d226c28306a2e980408e5affe84360e",
+      "bytes": 26499,
+      "url": "https://repositorio.uisek.edu.ec/handle/123456789/5442?mode=full",
+      "nota": "Descarga de fuente institucional"
+    },
+    {
+      "archivo": "umss_25048.html",
+      "sha256": "693092dc910b8518c41cd5665a2e41819af531bcc78216f9302f35dbf8355484",
+      "bytes": 14729,
+      "url": "http://ddigital.umss.edu.bo/handle/123456789/25048?mode=full",
+      "nota": "Descarga de fuente institucional"
+    },
+    {
+      "archivo": "umss_34974.html",
+      "sha256": "f8e24c09e820d1d4e1ee7171bdd611cb60b35db54391d7226444d68f97adabea",
+      "bytes": 16239,
+      "url": "http://ddigital.umss.edu.bo/handle/123456789/34974?mode=full",
+      "nota": "Descarga de fuente institucional"
+    }
+  ]
+}

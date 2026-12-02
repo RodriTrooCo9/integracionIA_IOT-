@@ -107,3 +107,6 @@ fases/
 # Respaldos comprimidos del sistema
 backups/
 *.tar.gz
+
+# Skill local de formato APA 7 USB
+/.agents/skills/aplicar-apa7-usb/

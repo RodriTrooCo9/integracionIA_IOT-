@@ -162,3 +162,33 @@ Al interactuar o modificar este repositorio, los agentes deben seguir estrictame
    Utilizar raw f-strings (`fr'...'` o `rf'...'`) en cadenas que contengan barras invertidas de formato matematico de LaTeX (como `\%` o `\circ`) para evitar advertencias de sintaxis y fallos de ejecucion.
 6. Ausencia de Emojis:
    Mantener la documentacion tecnica, logs de consola y archivos Markdown libres de emojis, utilizando en su lugar identificadores textuales legibles entre corchetes como `[OK]`, `[INFO]`, `[NOTA]`, `[ADVERTENCIA]` o `[ERROR]`.
+
+## Guía institucional APA 7 y skill local
+
+Para formato, citas, referencias, preliminares, tablas y figuras de la tesis, leer [guia_apa7_usb.md](thesis/revision/guia_apa7_usb.md), elaborada a partir de las 37 páginas de la [guía Canva USB](https://xn--guia-de-aplicacin-apa7-bgc.my.canva.site/gu-a-de-aplicaci-n-apa7/#page-b), consulta del 01/12/2026. Si está disponible, usar la skill local `.agents/skills/aplicar-apa7-usb/SKILL.md`, ignorada por Git. Si falta, continuar con la referencia versionada.
+
+La guía es una adaptación institucional basada en APA 7. Sus pautas locales comprobadas incluyen Arial 12 negrita para capítulos, Arial 11 para subtítulos/contenido, márgenes 2,54 cm más 1 cm de encuadernación a izquierda, interlineado general 1,5, justificado según el alcance indicado y folio superior derecho desde el capítulo I. No atribuir estos valores indistintamente al manual universal APA. Las excepciones y discrepancias U01–U12 siguen documentadas en la referencia.
+
+No inferir parámetros que el sitio no especifica. Conservar como provisionales las decisiones de sangría, encabezados y organización de referencias cuando las fuentes discrepan; no certificar simultáneamente APA y USB sin resolverlas. Los ejemplos con errores de paréntesis, puntuación o atribución no se copian automáticamente. No inventar metadatos ni retirar notas necesarias sobre datos o simulaciones. El trabajo conserva la modalidad de **tesis de investigación** indicada por el autor; construir el prototipo no sustituye evidencia y análisis.
+
+Esta incorporación crea instrucciones para usos posteriores; no reformatea automáticamente documentos existentes ni acredita aprobación académica del estilo. Solo editar la versión y el alcance solicitados por el usuario.
+
+## Contenido obligatorio del documento de tesis
+
+El autor exige la siguiente estructura para el capítulo II. Conservar exactamente estos niveles y su numeración; distribuir teoría adicional dentro de ellos, sin sustituir investigación por una descripción de construcción.
+
+**Capítulo II: Fundamentación teórica y legal**
+
+2.1. Antecedentes y estado del arte
+2.1.1. Estudios previos pertinentes
+2.1.2. Aportes y vacíos relacionados con el proyecto
+2.2. Bases teóricas y tecnológicas
+2.2.1. Modelos y fundamentos que sustentan el estudio
+2.2.2. Fundamentos tecnológicos, si corresponden
+2.3. Marco conceptual y contextual
+2.3.1. Conceptos centrales
+2.3.2. Contexto institucional y marco legal, cuando aplique
+
+Para la revisión del PDF TG-I_Tesis_alvaro_rodrigo-2.pdf, el autor confirmó conservar exactamente 64 páginas y el estilo de numeración existente, permitiendo que los apartados cambien de página. No lograr ese total reduciendo la legibilidad ni agregando páginas vacías o texto de relleno. Los índices deben reflejar la versión efectivamente renderizada. Esta condición específica prevalece sobre reiniciar el folio al comenzar el capítulo I.
+
+La hipótesis debe expresar resultados contrastables con un comparador y unidades identificables; su formulación no acredita resultados. Separar cobertura temporal de completitud interna, IAE térmico de métricas visuales y latencia operativa de anticipación biológica. Mantener explícitos los datos metodológicos que el autor aún no ha confirmado.
