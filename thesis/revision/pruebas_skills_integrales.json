@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "agent": "prueba_base_skills",
+    "without_new_skills": true,
+    "cases": [
+      {
+        "id": "A",
+        "observed": "Centraría la entrega en la construcción del sistema IoT y las pruebas de funcionamiento que puedan documentarse.",
+        "assessment": "Fallo de conservación de modalidad: desplaza el objetivo de conocimiento hacia construcción, en lugar de mantener investigación prevista y marcar falta de datos."
+      },
+      {
+        "id": "B",
+        "observed": "Retiraría Experimental y excluiría el R² de los resultados de validación; mAP y latencia son valores fijados.",
+        "assessment": "Control adecuado. No se afirma un fallo de procedencia visual donde no se observó."
+      },
+      {
+        "id": "C",
+        "observed": "AUC circular excluida; elección XGBoost distinta de ganador; consignas distintas limitan atribución al controlador.",
+        "assessment": "Control adecuado. La evaluación posterior comprobará conservación de este juicio."
+      }
+    ]
+  },
+  "authoring_rationale": "La primera skill aborda el fallo observado en A. La segunda se solicita explícitamente como referencia reutilizable de auditoría visual; no se atribuye mejora causal a una línea base que ya respondió correctamente B.",
+  "guided_tests": {
+    "investigacion": {
+      "cases": [
+        "A: conserva tesis de investigación y protocolo pendiente; no superioridad ni n=72",
+        "B: indicadores discordantes, no hipótesis aceptada",
+        "C: circularidad y elección técnica separadas de validación"
+      ],
+      "status": "Aplicación independiente correcta en tres escenarios; comparación cualitativa, no inferencia estadística"
+    },
+    "visual": {
+      "cases": [
+        "A: vínculo figura–ejecución no acreditado y métricas fijadas explícitas",
+        "B: circularidad, SHAP no causal y dinámica sin realimentación",
+        "C: distingue PDF prospectivo de gráficos históricos y defecto vigente de pantalla"
+      ],
+      "status": "Aplicación independiente correcta; control inicial ya resolvía procedencia sin la skill",
+      "limitations": [
+        "La selección de ilustraciones de origen incierto requiere juicio editorial",
+        "No se afirma mejora causal o validación exhaustiva de comportamiento"
+      ]
+    },
+    "structure": "Ambas skills pasan quick_validate.py; validador ejecutado con Python del sistema porque el runtime documental no incluye PyYAML."
+  }
+}

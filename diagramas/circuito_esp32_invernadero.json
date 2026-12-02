@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "proyecto": "Prototipo IoT-PID-IA Papa bajo Invernadero (La Paz)",
+  "proyecto": "Tesis de investigación IoT–PID–IA en papa Waycha: especificación propuesta de un nodo",
   "fase": "Fase 1: Hardware y Firmware del ESP32",
   "version": "1.0.0",
   "microcontrolador": {
@@ -15,21 +15,31 @@
       "bus_id": "BUS_220VAC",
       "voltaje": "220 V AC 50 Hz",
       "descripcion": "Red eléctrica domiciliaria / industrial de La Paz para el calefactor",
-      "protecciones": ["Disyuntor termomagnético 10A", "Interruptor diferencial 30mA", "Fusible cerámico 5A"]
+      "protecciones": [
+        "Disyuntor termomagnético 10A",
+        "Interruptor diferencial 30mA",
+        "Fusible cerámico 5A"
+      ]
     },
     {
       "bus_id": "BUS_12VDC",
       "voltaje": "12 V DC",
       "origen": "Fuente conmutada switching 12V 10A",
       "descripcion": "Alimentación de ventiladores, electroválvula y bomba de agua",
-      "protecciones": ["Fusible 8A", "Diodos flyback 1N4007 en bobinas inductivas"]
+      "protecciones": [
+        "Fusible 8A",
+        "Diodos flyback 1N4007 en bobinas inductivas"
+      ]
     },
     {
       "bus_id": "BUS_5VDC",
       "voltaje": "5 V DC",
       "origen": "Convertidor reductor buck DC-DC (LM2596) desde el BUS_12VDC",
       "descripcion": "Alimentación del pin VIN del ESP32 y bobinas de módulos de relé",
-      "protecciones": ["Condensador electrolítico 470uF", "Condensador cerámico 100nF"]
+      "protecciones": [
+        "Condensador electrolítico 470uF",
+        "Condensador cerámico 100nF"
+      ]
     },
     {
       "bus_id": "BUS_3V3DC",
@@ -43,7 +53,10 @@
     {
       "sensor_id": "SHT31_AIRE",
       "modelo": "Sensirion SHT31-D",
-      "magnitudes": ["Temperatura del aire (°C)", "Humedad relativa (% HR)"],
+      "magnitudes": [
+        "Temperatura del aire (°C)",
+        "Humedad relativa (% HR)"
+      ],
       "interfaz": "I2C",
       "direccion_i2c": "0x44",
       "conexiones": {
@@ -58,7 +71,9 @@
     {
       "sensor_id": "DS18B20_SUELO",
       "modelo": "Maxim Integrated DS18B20 Sumergible",
-      "magnitudes": ["Temperatura edáfica (°C)"],
+      "magnitudes": [
+        "Temperatura edáfica (°C)"
+      ],
       "interfaz": "1-Wire",
       "conexiones": {
         "VCC": "BUS_3V3DC (Cable Rojo)",
@@ -71,7 +86,9 @@
     {
       "sensor_id": "SUELO_CAPACITIVO",
       "modelo": "Capacitive Soil Moisture Sensor v1.2",
-      "magnitudes": ["Humedad volumétrica de sustrato (%)"],
+      "magnitudes": [
+        "Señal analógica e índice relativo de humedad del sustrato"
+      ],
       "interfaz": "Analógica (ADC)",
       "conexiones": {
         "VCC": "BUS_3V3DC",
@@ -82,12 +99,15 @@
       "calibracion_mv": {
         "aire_seco": 2900,
         "agua_saturada": 1350
-      }
+      },
+      "nota_calibracion": "Los extremos indicados son ejemplos de diseño, no calibraciones acreditadas ni conversión a contenido volumétrico."
     },
     {
       "sensor_id": "BH1750_LUZ",
       "modelo": "Rohm BH1750FVI",
-      "magnitudes": ["Iluminancia fotosintética (Lux)"],
+      "magnitudes": [
+        "Iluminancia (lux)"
+      ],
       "interfaz": "I2C",
       "direccion_i2c": "0x23 (ADDR conectado a GND)",
       "conexiones": {
@@ -96,12 +116,15 @@
         "SDA": "GPIO_21",
         "SCL": "GPIO_22",
         "ADDR": "GND_COMUN"
-      }
+      },
+      "nota_medicion": "No mide directamente PAR ni PPFD."
     },
     {
       "sensor_id": "NIVEL_AGUA",
       "modelo": "Sensor de boya / flotador magnético reed switch",
-      "magnitudes": ["Nivel crítico de reserva de agua (Booleano)"],
+      "magnitudes": [
+        "Nivel crítico de reserva de agua (Booleano)"
+      ],
       "interfaz": "Digital Input",
       "conexiones": {
         "TERMINAL_1": "GND_COMUN",
@@ -161,7 +184,8 @@
         "VCC_RELE": "BUS_5VDC",
         "GND_RELE": "GND_COMUN",
         "FLYBACK": "Diodo 1N4007 colocado en paralelo con la bomba (cátodo a +12V, ánodo a GND de retorno)"
-      }
+      },
+      "estado_control": "Salida apagada en el firmware auditado; no hay controlador de riego implementado."
     },
     {
       "actuador_id": "LED_ESTADO_SISTEMA",
@@ -173,21 +197,72 @@
     }
   ],
   "tabla_mapeo_pines_esp32": [
-    {"pin": "GPIO_21", "funcion": "I2C SDA", "dispositivos": "SHT31 (0x44), BH1750 (0x23)", "pullup": "4.7kΩ externo a 3.3V"},
-    {"pin": "GPIO_22", "funcion": "I2C SCL", "dispositivos": "SHT31 (0x44), BH1750 (0x23)", "pullup": "4.7kΩ externo a 3.3V"},
-    {"pin": "GPIO_4",  "funcion": "1-Wire Bus", "dispositivos": "DS18B20 Temp Suelo", "pullup": "4.7kΩ externo a 3.3V"},
-    {"pin": "GPIO_34", "funcion": "ADC1_CH6 Entrada", "dispositivos": "Sensor Capacitivo de Suelo v1.2", "rango": "0 - 3.3V"},
-    {"pin": "GPIO_35", "funcion": "Digital IN (Solo Entrada)", "dispositivos": "Flotador Nivel Tanque", "pullup": "10kΩ externo a 3.3V"},
-    {"pin": "GPIO_23", "funcion": "Digital OUT (Time-PWM)", "dispositivos": "Control SSR Calefactor 220V", "aislamiento": "Optoacoplador SSR"},
-    {"pin": "GPIO_19", "funcion": "PWM 25 kHz (LEDC)", "dispositivos": "Driver MOSFET Extractor 12V", "circuito": "Gate R=100Ω + Pulldown 10kΩ"},
-    {"pin": "GPIO_18", "funcion": "Digital OUT (Active LOW)", "dispositivos": "Canal 1 Módulo Relé (Humidificador)", "aislamiento": "Optoacoplador relé"},
-    {"pin": "GPIO_26", "funcion": "Digital OUT (Active LOW)", "dispositivos": "Canal 2 Módulo Relé (Bomba Riego)", "aislamiento": "Optoacoplador relé"},
-    {"pin": "GPIO_2",  "funcion": "Digital OUT", "dispositivos": "LED de Diagnóstico Onboard", "frecuencia": "Heartbeat"}
+    {
+      "pin": "GPIO_21",
+      "funcion": "I2C SDA",
+      "dispositivos": "SHT31 (0x44), BH1750 (0x23)",
+      "pullup": "4.7kΩ externo a 3.3V"
+    },
+    {
+      "pin": "GPIO_22",
+      "funcion": "I2C SCL",
+      "dispositivos": "SHT31 (0x44), BH1750 (0x23)",
+      "pullup": "4.7kΩ externo a 3.3V"
+    },
+    {
+      "pin": "GPIO_4",
+      "funcion": "1-Wire Bus",
+      "dispositivos": "DS18B20 Temp Suelo",
+      "pullup": "4.7kΩ externo a 3.3V"
+    },
+    {
+      "pin": "GPIO_34",
+      "funcion": "ADC1_CH6 Entrada",
+      "dispositivos": "Sensor Capacitivo de Suelo v1.2",
+      "rango": "0 - 3.3V"
+    },
+    {
+      "pin": "GPIO_35",
+      "funcion": "Digital IN (Solo Entrada)",
+      "dispositivos": "Flotador Nivel Tanque",
+      "pullup": "10kΩ externo a 3.3V"
+    },
+    {
+      "pin": "GPIO_23",
+      "funcion": "Digital OUT (Time-PWM)",
+      "dispositivos": "Control SSR Calefactor 220V",
+      "aislamiento": "Optoacoplador SSR"
+    },
+    {
+      "pin": "GPIO_19",
+      "funcion": "PWM 25 kHz (LEDC)",
+      "dispositivos": "Driver MOSFET Extractor 12V",
+      "circuito": "Gate R=100Ω + Pulldown 10kΩ"
+    },
+    {
+      "pin": "GPIO_18",
+      "funcion": "Digital OUT (Active LOW)",
+      "dispositivos": "Canal 1 Módulo Relé (Humidificador)",
+      "aislamiento": "Optoacoplador relé"
+    },
+    {
+      "pin": "GPIO_26",
+      "funcion": "Digital OUT (Active LOW)",
+      "dispositivos": "Canal 2 Módulo Relé (Bomba Riego)",
+      "aislamiento": "Optoacoplador relé"
+    },
+    {
+      "pin": "GPIO_2",
+      "funcion": "Digital OUT",
+      "dispositivos": "LED de Diagnóstico Onboard",
+      "frecuencia": "Heartbeat"
+    }
   ],
   "advertencias_de_seguridad_electrica": [
     "SEPARACIÓN FÍSICA: Mantener al menos 5 cm de distancia en el cuadro eléctrico entre los cables de 220V AC y los cables de baja tensión (3.3V / 12V DC).",
     "PUESTA A TIERRA: La carcasa metálica y chasis del invernadero deben estar sólidamente conectados a la toma de tierra física de la instalación eléctrica.",
     "TIERRAS COMUNES DC: La tierra (GND) de la fuente de 12V, del convertidor buck de 5V y del ESP32 deben unirse en un único punto estrella para evitar bucles de masa.",
     "BARRERA DE VOLTAJE: Bajo ninguna circunstancia introducir 5V o 12V en los pines GPIO del ESP32, ya que causará la destrucción irreversible del microcontrolador (máximo tolerado: 3.6 V)."
-  ]
+  ],
+  "estado_documental": "Diseño previsto; montaje, inventario y calibraciones no acreditados. Véase diagramas/README.md."
 }

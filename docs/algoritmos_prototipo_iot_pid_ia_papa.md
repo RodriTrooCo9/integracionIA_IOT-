@@ -1,5 +1,7 @@
 # Algoritmos posibles del prototipo IoT–PID–IA para papa bajo invernadero
 
+> Catálogo técnico histórico. Las alternativas, umbrales, modelos y experimentos E1–E8 de este documento constituyen propuestas de diseño. Para el estudio vigente se prevé comparar manejo manual y PID térmico con referencia común, usar IA observacional sin órdenes y mantener el supervisor adaptativo como extensión. El firmware auditado usa PID térmico, histéresis para humedad y mantiene apagada la bomba. La cobertura de cajas de visión es un indicador geométrico y las figuras derivadas de simulaciones o valores fijos carecen de validación de campo. [Estado vigente](estado_investigacion_y_evidencia.md).
+
 > Documento de apoyo para la tesis. Cada algoritmo indica **qué hace, dónde se usa en el sistema, ventajas/límites y métricas para evaluarlo**. Las opciones marcadas con ⭐ son las recomendadas para el alcance de un prototipo de tesis.
 
 ---

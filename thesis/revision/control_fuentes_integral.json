@@ -1,0 +1,319 @@
+{
+  "alcance": "Referencias citadas en el Capítulo II y verificadas en publicaciones originales, actas, especificaciones o documentación del fabricante y de la institución responsable.",
+  "fecha_revision": "2026-11-27",
+  "total_referencias": 21,
+  "fuentes": [
+    {
+      "id": "FAO2009",
+      "referencia": "Organización de las Naciones Unidas para la Agricultura y la Alimentación. (2009). Año internacional de la papa 2008: Nueva luz sobre un tesoro enterrado. Reseña de fin de año. FAO.",
+      "enlace_primario": "https://www.fao.org/4/i0500s/i0500s00.htm",
+      "fuentes_primarias_complementarias": [
+        "https://www.fao.org/4/i0500s/i0500s02.pdf"
+      ],
+      "metadatos_confirmados": "FAO, Roma, 2009. ISBN 978-92-5-306142-6. Reseña de fin de año del Año Internacional de la Papa 2008.",
+      "doi": null,
+      "afirmacion_sustentada": "Importancia alimentaria y relación general de la papa con sus condiciones de cultivo.",
+      "ubicacion_en_capitulo": [
+        "2.2.1.1"
+      ],
+      "observacion": "Índice, portada y capítulo «La papa». Publicación institucional para contexto agronómico. Las referencias de operación de Waycha requieren respaldo específico."
+    },
+    {
+      "id": "CHANCHI2022",
+      "referencia": "Chanchí-Golondrino, G. E., Ospina-Alarcón, M. A., & Saba, M. (2022). Sistema IoT para el monitoreo de variables climatológicas en cultivos de agricultura urbana. Revista Científica, 44(2), 257–271. https://doi.org/10.14483/23448350.18470",
+      "enlace_primario": "https://revistas.udistrital.edu.co/index.php/revcie/article/view/18470",
+      "fuentes_primarias_complementarias": [],
+      "metadatos_confirmados": "Gabriel-Elias Chanchí-Golondrino, Manuel-Alejandro Ospina-Alarcón y Manuel Saba, 2022. Revista Científica, 44(2), 257–271.",
+      "doi": "10.14483/23448350.18470",
+      "afirmacion_sustentada": "El estudio de una hora en lechuga casera de Popayán usa capturas periódicas, identificadores de sesión y K-means para describir distribuciones respecto de rangos de referencia.",
+      "ubicacion_en_capitulo": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "observacion": "Metadatos de la revista, metodología y estudio de caso contrastados mediante el HTML editorial. El objetivo es describir el registro y el agrupamiento. La concordancia instrumental y la calidad del enlace en Waycha son preguntas de la tesis."
+    },
+    {
+      "id": "WARD2024",
+      "referencia": "Wardihani, E. D., Sari, E. U., Helmy, Nugroho, A. S., Badruzzaman, Y., Nursyahid, A., Setyawan, T. A., & Nugraha, M. F. I. (2024). Monitoring and controlling of IoT-based greenhouse parameters with the MQTT protocol. Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 13(1), 38–43. https://doi.org/10.22146/jnteti.v13i1.8564",
+      "enlace_primario": "https://journal.ugm.ac.id/v3/JNTETI/article/view/8564",
+      "fuentes_primarias_complementarias": [],
+      "metadatos_confirmados": "Eni Dwi Wardihani, Eka Ulia Sari, Helmy, Ari Sriyanto Nugroho, Yusnan Badruzzaman, Arif Nursyahid, Thomas Agung Setyawan y Media Fitri Isma Nugraha, 2024. Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 13(1), 38–43.",
+      "doi": "10.22146/jnteti.v13i1.8564",
+      "afirmacion_sustentada": "El resumen editorial informa 10,6 % de pérdida media y 1,9 s de demora media entre pasarela y servidor para monitoreo, y 7,1 s de demora media entre servidor y pasarela para control por umbrales.",
+      "ubicacion_en_capitulo": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "observacion": "La ficha y el resumen distinguen los trayectos. La interpretación usa los retardos reportados y evita trasladar valores o reproducir la dirección ambigua de un umbral."
+    },
+    {
+      "id": "HUANG2024",
+      "referencia": "Huang, S., Xiang, H., Leng, C., Dai, T., & He, G. (2024). Intelligent regulation of temperature and humidity in vegetable greenhouses based on Single Neuron PID algorithm. Electronics, 13(11), 2083. https://doi.org/10.3390/electronics13112083",
+      "enlace_primario": "https://www.mdpi.com/2079-9292/13/11/2083",
+      "fuentes_primarias_complementarias": [],
+      "metadatos_confirmados": "Song Huang, Huiyu Xiang, Chongjie Leng, Tongyang Dai y Guanghui He, 27 de mayo de 2024. Electronics, 13(11), 2083.",
+      "doi": "10.3390/electronics13112083",
+      "afirmacion_sustentada": "El artículo estudia el acoplamiento térmico y de humedad con un PID de neurona única. Incluye simulación, despliegue embebido y comparación en recintos. La tabla 13 informa 90,2 % y 40 % de lecturas dentro de 25 ± 1 °C en los dos invernaderos, con aperturas máximas de 67 cm y 55 cm.",
+      "ubicacion_en_capitulo": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "observacion": "Secciones de simulación y pruebas, y tabla 13. La comparación motiva medir permanencia en banda. Las aperturas, la plataforma y el algoritmo limitan la transferencia del efecto a los módulos de Waycha."
+    },
+    {
+      "id": "VALLE2025",
+      "referencia": "Valle-Medina, F. D., Castillo-Heredia, L. J., Correa-Peralta, M. A., & Guzmán Seraquive, J. E. (2025). Clasificación de enfermedades en hojas de papa utilizando Transformadores de Visión. Novasinergia, 8(1), 142–156. https://doi.org/10.37135/ns.01.15.06",
+      "enlace_primario": "https://novasinergia.unach.edu.ec/index.php/novasinergia/article/download/562/438/3936?inline=1",
+      "fuentes_primarias_complementarias": [
+        "https://novasinergia.unach.edu.ec/index.php/novasinergia/article/view/562"
+      ],
+      "metadatos_confirmados": "Fernando David Valle-Medina, Luis Javier Castillo-Heredia, Mirella Azucena Correa-Peralta y Jomar Elizabeth Guzmán Seraquive, 8 de enero de 2025. Novasinergia, 8(1), 142–156.",
+      "doi": "10.37135/ns.01.15.06",
+      "afirmacion_sustentada": "El artículo estudia clasificación con transformadores de visión de imágenes PlantVillage en tres clases. Reporta 99,18 % de exactitud y 98,7 % de F1.",
+      "ubicacion_en_capitulo": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "observacion": "Nombres y fecha tomados del PDF editorial. Resumen, metodología y tablas 1–2. El artículo usa aumento de datos y distribuye imágenes aumentadas entre entrenamiento y prueba. Sus métricas describen ese banco y su procedimiento. La independencia por fotografía original requeriría documentar la asignación de todas las versiones de cada imagen. La unidad de salida es una clase por imagen."
+    },
+    {
+      "id": "MOHANTY2016",
+      "referencia": "Mohanty, S. P., Hughes, D. P., & Salathé, M. (2016). Using deep learning for image-based plant disease detection. Frontiers in Plant Science, 7, 1419. https://doi.org/10.3389/fpls.2016.01419",
+      "enlace_primario": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.01419/full",
+      "fuentes_primarias_complementarias": [],
+      "metadatos_confirmados": "S. P. Mohanty, D. P. Hughes y M. Salathé, 2016. Frontiers in Plant Science, 7, artículo 1419.",
+      "doi": "10.3389/fpls.2016.01419",
+      "afirmacion_sustentada": "La exactitud máxima es 99,35 % en PlantVillage y cae a poco más de 31 % con imágenes de otras condiciones. Los autores agrupan las vistas conocidas de la misma hoja cuando separan conjuntos.",
+      "ubicacion_en_capitulo": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "observacion": "Metodología y discusión del artículo original. Es una clasificación de 38 combinaciones cultivo–clase, por lo que las cifras ilustran el cambio de dominio y no cuantifican el del detector de Waycha."
+    },
+    {
+      "id": "LI2024",
+      "referencia": "Li, J., Wu, J., Liu, R., Shu, G., Liu, X., Zhu, K., Wang, C., & Zhu, T. (2024). Potato late blight leaf detection in complex environments. Scientific Reports, 14, 31046. https://doi.org/10.1038/s41598-024-82272-3",
+      "enlace_primario": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11681068/",
+      "fuentes_primarias_complementarias": [
+        "https://www.nature.com/articles/s41598-024-82272-3",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11681068/fullTextXML"
+      ],
+      "metadatos_confirmados": "Jingtao Li, Jiawei Wu, Rui Liu, Guofeng Shu, Xia Liu, Kun Zhu, Changyi Wang y Tong Zhu, 28 de diciembre de 2024. Scientific Reports, 14, artículo 31046. PMCID PMC11681068.",
+      "doi": "10.1038/s41598-024-82272-3",
+      "afirmacion_sustentada": "Detecta hojas de papa afectadas por tizón tardío en escenas complejas mediante YOLOv5 con ShuffleNetV2, atención por coordenadas y BiFPN. En la tabla 3, la AP a IoU 0,50 pasa de 72,87 % a 77,65 % entre la base ligera y el modelo con ambos módulos.",
+      "ubicacion_en_capitulo": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "observacion": "Artículo editorial y XML íntegro del artículo en Europe PMC. La prueba es de cajas de hojas afectadas por un tizón. El desempeño de YOLO26n, las lesiones por separado y el tizón temprano quedan fuera de ese contraste."
+    },
+    {
+      "id": "AKYON2022",
+      "referencia": "Akyon, F. C., Altinuc, S. O., & Temizel, A. (2022). Slicing aided hyper inference and fine-tuning for small object detection. En 2022 IEEE International Conference on Image Processing (ICIP) (pp. 966–970). IEEE. https://doi.org/10.1109/ICIP46576.2022.9897990",
+      "enlace_primario": "https://arxiv.org/html/2202.06934v5",
+      "fuentes_primarias_complementarias": [
+        "https://ieeexplore.ieee.org/document/9897990",
+        "https://github.com/obss/SAHI"
+      ],
+      "metadatos_confirmados": "Fatih Cagatay Akyon, Sinan Onur Altinuc y Alptekin Temizel, 2022. IEEE ICIP, pp. 966–970. Preprint de autores arXiv:2202.06934v5.",
+      "doi": "10.1109/ICIP46576.2022.9897990",
+      "afirmacion_sustentada": "SAHI aplica inferencia en regiones superpuestas, devuelve cajas a coordenadas de la imagen y combina predicciones. Los ensayos originales usan VisDrone y xView.",
+      "ubicacion_en_capitulo": [
+        "2.1.1",
+        "2.1.2",
+        "2.2.1.3"
+      ],
+      "observacion": "Secciones 3 y 4 del preprint contrastadas con ficha IEEE. Los objetos y el dominio de captura originales difieren de las lesiones de papa. La comparación con pesos e imágenes iguales es el contraste previsto para esta tesis."
+    },
+    {
+      "id": "ALLEN1998",
+      "referencia": "Allen, R. G., Pereira, L. S., Raes, D., & Smith, M. (1998). Crop evapotranspiration: Guidelines for computing crop water requirements (FAO Irrigation and Drainage Paper No. 56). FAO.",
+      "enlace_primario": "https://www.fao.org/4/x0490e/x0490e07.htm",
+      "fuentes_primarias_complementarias": [
+        "https://www.fao.org/4/x0490e/x0490e00.htm"
+      ],
+      "metadatos_confirmados": "Richard G. Allen, Luis S. Pereira, Dirk Raes y Martin Smith, 1998. FAO Irrigation and Drainage Paper 56. ISBN 92-5-104219-5.",
+      "doi": null,
+      "afirmacion_sustentada": "Relaciones entre temperatura del aire, humedad relativa, presión real, presión de saturación y déficit de presión de vapor, con presiones en kPa.",
+      "ubicacion_en_capitulo": [
+        "2.2.1.1"
+      ],
+      "observacion": "Portada y capítulo 3, «Air humidity». Las ecuaciones respaldan estimaciones del aire medido. Los límites del cultivo o el estado hídrico foliar requerirían otras fuentes y mediciones."
+    },
+    {
+      "id": "AHDB2020",
+      "referencia": "Agriculture and Horticulture Development Board. (s. f.). Development and implementation of a new national warning system for potato late blight in Great Britain (Hutton Criteria).",
+      "enlace_primario": "https://potatoes.ahdb.org.uk/development-and-implementation-of-a-new-national-warning-system-for-potato-late-blight-in-great-britain-hutton-criteria",
+      "fuentes_primarias_complementarias": [
+        "https://potatoes.ahdb.org.uk/knowledge-library/research-reports-on-late-blight-disease-in-potatoes"
+      ],
+      "metadatos_confirmados": "Agriculture and Horticulture Development Board, página sin fecha de publicación indicada. Proyecto 11120018, mayo de 2014 a abril de 2017, dirigido por el James Hutton Institute. Lanzamiento del aviso en 2017.",
+      "doi": null,
+      "afirmacion_sustentada": "La alerta británica considera dos días consecutivos con temperatura mínima de 10 °C y al menos 6 h diarias con humedad relativa de 90 % o más.",
+      "ubicacion_en_capitulo": [
+        "2.2.1.1"
+      ],
+      "observacion": "Resumen oficial del proyecto. Se distingue el lanzamiento de los criterios y la fecha de publicación de la página. El ID AHDB2020 se conserva para enlazar las citas del Capítulo I. El criterio aporta contexto de exposición y requiere verificación local para interpretar riesgo en Waycha."
+    },
+    {
+      "id": "CIP2011",
+      "referencia": "Pérez, W., & Forbes, G. (2011). Guía de identificación de plagas que afectan a la papa en la zona andina. Centro Internacional de la Papa.",
+      "enlace_primario": "https://cipotato.org/wp-content/uploads/2014/05/005754.pdf",
+      "fuentes_primarias_complementarias": [
+        "https://cipotato.org/publication/guia-de-identificacion-de-plagas-que-afectan-a-la-papa-en-la-zona-andina-2/"
+      ],
+      "metadatos_confirmados": "W. Pérez y G. Forbes, julio de 2011. Centro Internacional de la Papa, 48 pp. ISBN 978-92-9060-402-0.",
+      "doi": null,
+      "afirmacion_sustentada": "La guía andina describe por separado el tizón tardío y la alternariosis o tizón temprano.",
+      "ubicacion_en_capitulo": [
+        "2.2.1.1"
+      ],
+      "observacion": "Créditos y fichas 01–02 del PDF institucional. Sirve para orientar la definición de clases y su revisión por especialistas. La distinción entre área de caja y severidad es una delimitación metodológica de la tesis."
+    },
+    {
+      "id": "SKOGESTAD2003",
+      "referencia": "Skogestad, S. (2003). Simple analytic rules for model reduction and PID controller tuning. Journal of Process Control, 13(4), 291–309. https://doi.org/10.1016/S0959-1524(02)00062-8",
+      "enlace_primario": "https://skoge.folk.ntnu.no/publications/2003/tuningPID/finalpaper.pdf",
+      "fuentes_primarias_complementarias": [
+        "https://skoge.folk.ntnu.no/publications/2003/tuningPID/correction.pdf"
+      ],
+      "metadatos_confirmados": "Sigurd Skogestad, 2003. Journal of Process Control, 13(4), 291–309.",
+      "doi": "10.1016/S0959-1524(02)00062-8",
+      "afirmacion_sustentada": "Formulación de modelos de primer o segundo orden con retardo y reglas de reducción y sintonización a partir de la dinámica.",
+      "ubicacion_en_capitulo": [
+        "2.2.1.2"
+      ],
+      "observacion": "PDF del autor y corrección editorial alojados en NTNU. La parametrización separada de calefacción y extracción es una decisión de diseño que depende de la identificación local."
+    },
+    {
+      "id": "YOLO2026",
+      "referencia": "Ultralytics. (s. f.). Ultralytics YOLO26 [Documentación técnica].",
+      "enlace_primario": "https://docs.ultralytics.com/models/yolo26",
+      "fuentes_primarias_complementarias": [
+        "https://www.ultralytics.com/blog/ultralytics-yolo26-the-new-standard-for-edge-first-vision-ai",
+        "https://docs.ultralytics.com/guides/sahi-tiled-inference"
+      ],
+      "metadatos_confirmados": "Ultralytics, documentación en actualización continua, sin fecha de publicación bibliográfica indicada. Lanzamiento de la familia YOLO26 confirmado el 14 de enero de 2026 en el anuncio del fabricante.",
+      "doi": null,
+      "afirmacion_sustentada": "Existencia de YOLO26n y modalidad de inferencia de extremo a extremo sin supresión no máxima. Ultralytics publica una guía de inferencia con SAHI para YOLO26.",
+      "ubicacion_en_capitulo": [
+        "2.2.1.3"
+      ],
+      "observacion": "Documentación y anuncio primarios. La fecha del producto se distingue de la fecha de la página. La etiqueta de modelo previsto y el estado de los pesos se contrastan con el repositorio. Los resultados en bancos del proveedor no responden al ensayo de Waycha."
+    },
+    {
+      "id": "XGBOOST2016",
+      "referencia": "Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. En Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 785–794). ACM. https://doi.org/10.1145/2939672.2939785",
+      "enlace_primario": "https://www.kdd.org/kdd2016/papers/files/rfp0697-chenAemb.pdf",
+      "fuentes_primarias_complementarias": [
+        "https://doi.org/10.1145/2939672.2939785"
+      ],
+      "metadatos_confirmados": "Tianqi Chen y Carlos Guestrin, 13 de agosto de 2016. Actas de ACM KDD 2016, pp. 785–794.",
+      "doi": "10.1145/2939672.2939785",
+      "afirmacion_sustentada": "XGBoost implementa potenciación de árboles con una función objetivo de aprendizaje regularizada.",
+      "ubicacion_en_capitulo": [
+        "2.2.1.4"
+      ],
+      "observacion": "PDF de las actas, sección 2.1, y ficha editorial. El uso de ventanas ambientales y observaciones visuales para una estimación exploratoria corresponde al diseño del estudio."
+    },
+    {
+      "id": "SHAP2017",
+      "referencia": "Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. En I. Guyon, U. von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, & R. Garnett (Eds.), Advances in Neural Information Processing Systems (Vol. 30). Curran Associates.",
+      "enlace_primario": "https://proceedings.neurips.cc/paper/2017/file/8a20a8621978632d76c43dfd28b67767-Paper.pdf",
+      "fuentes_primarias_complementarias": [
+        "https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html"
+      ],
+      "metadatos_confirmados": "Scott M. Lundberg y Su-In Lee, 2017. Advances in Neural Information Processing Systems, vol. 30, Curran Associates. Editores I. Guyon, U. von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan y R. Garnett.",
+      "doi": null,
+      "afirmacion_sustentada": "SHAP atribuye a cada característica una contribución a una predicción particular respecto de una referencia.",
+      "ubicacion_en_capitulo": [
+        "2.2.1.4"
+      ],
+      "observacion": "Actas oficiales, resumen y secciones 2–4. La ficha BibTeX oficial omite paginación. La explicación se interpreta en la escala de salida elegida y la causalidad requeriría evidencia independiente."
+    },
+    {
+      "id": "ESP32",
+      "referencia": "Espressif Systems. (2026). ESP32 series datasheet (Versión 5.3) [Hoja de datos].",
+      "enlace_primario": "https://documentation.espressif.com/esp32_datasheet_en.pdf",
+      "fuentes_primarias_complementarias": [],
+      "metadatos_confirmados": "Espressif Systems, julio de 2026, versión 5.3, de acuerdo con el historial de revisiones de la hoja de datos.",
+      "doi": null,
+      "afirmacion_sustentada": "La hoja de datos de la familia ESP32 documenta Wi-Fi y periféricos de comunicación, conversión y temporización.",
+      "ubicacion_en_capitulo": [
+        "2.2.2"
+      ],
+      "observacion": "Portada, resumen, sección 4 e historial de versiones. La placa concreta y el desempeño del lazo local deberán identificarse en el montaje."
+    },
+    {
+      "id": "SHT2022",
+      "referencia": "Sensirion. (2022). Datasheet SHT3x-DIS: Humidity and temperature sensor (Versión 7) [Hoja de datos].",
+      "enlace_primario": "https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf",
+      "fuentes_primarias_complementarias": [],
+      "metadatos_confirmados": "Sensirion, diciembre de 2022, Datasheet SHT3x-DIS, versión 7.",
+      "doi": null,
+      "afirmacion_sustentada": "La variante SHT31 mide temperatura y humedad relativa por I²C. La hoja distingue tolerancia, repetibilidad, resolución y tiempos de respuesta.",
+      "ubicacion_en_capitulo": [
+        "2.2.2"
+      ],
+      "observacion": "Portada y sección 1, tablas 1–2. Se verifica la variante SHT31 y se reserva la concordancia del montaje para el ensayo."
+    },
+    {
+      "id": "ROHM2011",
+      "referencia": "ROHM Co., Ltd. (2011). BH1750FVI: Digital 16bit serial output type ambient light sensor IC (Rev. D) [Nota técnica].",
+      "enlace_primario": "https://www1.futureelectronics.com/doc/ROHM/11bh1750fvi-e.pdf",
+      "fuentes_primarias_complementarias": [
+        "https://fscdn.rohm.com/en/products/databook/reliability/ic/sensor/light/quabh1750fvi.pdf"
+      ],
+      "metadatos_confirmados": "ROHM Co., Ltd., noviembre de 2011, BH1750FVI, revisión D.",
+      "doi": null,
+      "afirmacion_sustentada": "El BH1750FVI es un sensor I²C de iluminancia en lux con respuesta espectral aproximadamente equivalente a la sensibilidad del ojo humano.",
+      "ubicacion_en_capitulo": [
+        "2.2.2"
+      ],
+      "observacion": "Primera página de la nota técnica original del fabricante, conservada en el sitio de un distribuidor. La conversión a flujo de fotones requeriría conocer el espectro de la fuente."
+    },
+    {
+      "id": "DS2019",
+      "referencia": "Maxim Integrated Products, Inc. (2019). DS18B20: Programmable resolution 1-Wire digital thermometer (Rev. 6) [Hoja de datos].",
+      "enlace_primario": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf",
+      "fuentes_primarias_complementarias": [
+        "https://www.analog.com/en/products/ds18b20.html"
+      ],
+      "metadatos_confirmados": "Maxim Integrated Products, Inc., julio de 2019. Hoja de datos DS18B20, revisión 6, alojada por Analog Devices.",
+      "doi": null,
+      "afirmacion_sustentada": "El DS18B20 es un termómetro digital con interfaz 1-Wire y resolución programable.",
+      "ubicacion_en_capitulo": [
+        "2.2.2"
+      ],
+      "observacion": "Portada e historial de revisión del PDF completo. La aplicación al sustrato es una decisión del proyecto. Queda pendiente identificar el montaje y el encapsulado."
+    },
+    {
+      "id": "MQTT2014",
+      "referencia": "Banks, A., & Gupta, R. (Eds.). (2014). MQTT version 3.1.1 (OASIS Standard). OASIS.",
+      "enlace_primario": "https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html",
+      "fuentes_primarias_complementarias": [],
+      "metadatos_confirmados": "Andrew Banks y Rahul Gupta (eds.), OASIS, 29 de octubre de 2014. MQTT versión 3.1.1.",
+      "doi": null,
+      "afirmacion_sustentada": "Publicación y suscripción con intermediario. El QoS 0 permite pérdida y en el QoS 1 pueden producirse duplicados.",
+      "ubicacion_en_capitulo": [
+        "2.2.2",
+        "2.3.2"
+      ],
+      "observacion": "Ficha de la especificación y secciones 4.3.1–4.3.2 del estándar. La ejecución física de órdenes se verifica con registros de aplicación y actuación."
+    },
+    {
+      "id": "ISO2024",
+      "referencia": "International Organization for Standardization & International Electrotechnical Commission. (2024). Internet of Things (IoT)—Reference architecture (ISO/IEC 30141:2024, 2.ª ed.). ISO.",
+      "enlace_primario": "https://www.iso.org/standard/88800.html",
+      "fuentes_primarias_complementarias": [],
+      "metadatos_confirmados": "ISO/IEC 30141:2024, agosto de 2024, segunda edición.",
+      "doi": null,
+      "afirmacion_sustentada": "Arquitectura de referencia de IoT con vocabulario y vistas para describir sistemas.",
+      "ubicacion_en_capitulo": [
+        "2.2.2",
+        "2.3.2"
+      ],
+      "observacion": "Ficha oficial y alcance público. La segunda edición consta como publicada. Solo se utilizó el resumen público y la mención bibliográfica no constituye evaluación de conformidad o de obligatoriedad en Bolivia."
+    }
+  ]
+}

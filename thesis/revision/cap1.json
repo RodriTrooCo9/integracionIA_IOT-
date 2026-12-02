@@ -1,0 +1,200 @@
+{
+  "title": "CAPÍTULO I INTRODUCCIÓN",
+  "sections": [
+    {
+      "level": 2,
+      "heading": "1.1 Contexto y antecedentes",
+      "paragraphs": []
+    },
+    {
+      "level": 3,
+      "heading": "1.1.1 Contexto institucional, social y tecnológico",
+      "paragraphs": [
+        "La papa forma parte de la alimentación y de los sistemas productivos andinos [[FAO2009]]. En un cultivo bajo cubierta, el seguimiento de la temperatura del aire y la inspección del follaje aportan información distinta. La primera medición permite cuantificar cuánto tiempo se mantiene una referencia térmica. La segunda permite reconocer cambios visibles en las hojas y decidir cuáles merecen revisión especializada.",
+        "La investigación de la carrera de Ingeniería de Sistemas se desarrollará en la Universidad Salesiana de Bolivia (USB), campus Achachicala, avenida Chacaltaya N.º 1258, La Paz. Se ha delimitado una población accesible de doce plantas de papa de variedad Waycha, distribuidas en dos módulos de seis plantas. Los seis meses previstos comprenden desde la preparación del estudio hasta el análisis y la redacción.",
+        "Desde Ingeniería de Sistemas interesa determinar si es posible reconstruir lo sucedido en cada módulo. Para ello se vincularán las mediciones con su hora de adquisición, las intervenciones con la respuesta térmica posterior y cada alerta con la imagen que la originó. Una interrupción en esos registros limita lo que puede concluirse, incluso cuando el equipo continúa funcionando."
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "1.1.2 Evidencias y antecedentes de la situación",
+      "paragraphs": [
+        "Valle-Medina y colaboradores estudiaron la clasificación de enfermedades en hojas de papa a partir de fotografías de PlantVillage [[VALLE2025]]. La tarea del presente estudio difiere en dos aspectos. Una captura del módulo puede contener varias hojas que deben localizarse y una sucesión de capturas debe poder atribuirse a la misma planta para comparar el momento de una alerta con el de una inspección.",
+        "Los criterios Hutton constituyen un antecedente de avisos de riesgo de tizón tardío basados en condiciones meteorológicas [[AHDB2020]]. Este antecedente distingue dos tipos de evidencia relevantes para el estudio. Un periodo ambientalmente favorable aporta información sobre riesgo, mientras que una observación foliar permite describir síntomas en una planta identificada. El desempeño de una herramienta de aviso depende de cuál de esas dos preguntas se evalúe.",
+        "El prototipo está en desarrollo. Los datos sintéticos, las simulaciones y las métricas demostrativas disponibles servirán para comprobar el flujo de información durante la preparación. El diagnóstico de Achachicala requerirá registros del recinto, exposición de los módulos, estado inicial del cultivo, ubicación de sensores y rutina del operador [DATO FALTANTE]. Sin esas observaciones, la frecuencia de desviaciones térmicas y de signos visibles en el sitio permanece indeterminada."
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "1.2 Descripción y formulación del problema",
+      "paragraphs": []
+    },
+    {
+      "level": 3,
+      "heading": "1.2.1 Síntomas, causas y efectos respaldados",
+      "paragraphs": [
+        "En un módulo de cultivo, dos periodos con la misma temperatura media pueden diferir en la duración y magnitud de sus desviaciones respecto de una consigna. De forma análoga, una secuencia de alertas puede corresponder a observaciones repetidas de una sola hoja. Al evaluar la supervisión del cultivo interesa establecer qué condiciones describen realmente los registros y con qué incertidumbre lo hacen.",
+        "En los dos módulos previstos, la exposición, la respuesta de los actuadores y el intervalo entre intervenciones manuales podrían alterar el seguimiento térmico. La iluminación y la oclusión del follaje podrían, a su vez, producir omisiones o falsas alertas. Se investigarán estos mecanismos como posibles explicaciones de las observaciones. Su presencia y magnitud en Achachicala requieren mediciones independientes y una bitácora de las condiciones de ensayo.",
+        "La incertidumbre empírica del caso consiste en cuánto cambiarán el error térmico y el tiempo fuera de banda al pasar del manejo manual a la regulación automática con una meta común, y con qué fidelidad el monitoreo y las alertas permitirán describir el estado observado de esas mismas plantas. La respuesta puede variar entre bloques, clases visuales y condiciones de captura. Para interpretarla habrá que distinguir un cambio físico de una pérdida de datos, y una detección correcta de una coincidencia aparente."
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "1.2.2 Pregunta general y preguntas específicas",
+      "paragraphs": [
+        "Pregunta general. ¿Qué desempeño tendrá la supervisión ambiental y visual del cultivo de papa Waycha en los dos módulos del campus Achachicala de la USB, considerando la calidad de sus registros, la diferencia térmica entre regulación automática y manejo manual, y la detección de síntomas frente a evaluación experta independiente?",
+        "1. ¿Qué completitud y latencia presentarán los registros ambientales y qué concordancia tendrán las mediciones con instrumentos independientes?",
+        "2. ¿Cuánto diferirán el error absoluto integrado de temperatura y el porcentaje de tiempo fuera de banda entre regulación automática y manejo manual frente a una referencia común y fija en cada bloque?",
+        "3. ¿Con qué desempeño se localizarán hojas con síntomas de las clases propuestas, con qué frecuencia se emitirán falsas alertas y qué latencia técnica y oportunidad tendrán los avisos respecto de la captura y de la inspección experta, respectivamente?"
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "1.3 Objetivos de la investigación",
+      "paragraphs": []
+    },
+    {
+      "level": 3,
+      "heading": "1.3.1 Objetivo general",
+      "paragraphs": [
+        "Evaluar el desempeño de la supervisión ambiental y visual en doce plantas de papa Waycha distribuidas en dos módulos del campus Achachicala de la USB, mediante la caracterización de los registros, la comparación térmica de la regulación automática con el manejo manual y la evaluación de las alertas frente a observaciones expertas independientes."
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "1.3.2 Objetivos específicos",
+      "paragraphs": [
+        "1. Caracterizar la calidad del monitoreo ambiental mediante la completitud y latencia de los registros y la concordancia de las mediciones con instrumentos independientes.",
+        "2. Comparar la regulación automática de temperatura con el manejo manual mediante diferencias por bloque en el error absoluto integrado y el porcentaje de tiempo fuera de una banda común.",
+        "3. Evaluar la detección de hojas sintomáticas frente a anotaciones independientes y caracterizar sus alertas mediante la proporción de capturas negativas con aviso, la latencia desde la captura y la diferencia temporal entre la primera alerta correcta y la primera inspección experta positiva."
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "1.4 Justificación, delimitación y alcance",
+      "paragraphs": []
+    },
+    {
+      "level": 3,
+      "heading": "1.4.1 Relevancia y aportes esperados",
+      "paragraphs": [
+        "Justificación técnica. Los registros de cada módulo permitirán distinguir discrepancias de medición, pérdidas en la transmisión y desviaciones físicas de temperatura. La completitud se calculará como el porcentaje de registros únicos válidos respecto de los esperados. La latencia se medirá desde el muestreo hasta el almacenamiento con relojes sincronizados. Frente a un instrumento independiente se calcularán el sesgo medio y la raíz del error cuadrático medio, en las unidades de cada magnitud que cuente con referencia adecuada.",
+        "Justificación social. Para el operador y los participantes académicos, una alerta podrá revisarse junto con la imagen original, la planta y la fecha de captura. Esa trazabilidad permitirá identificar avisos que ameriten inspección y documentar errores. La interpretación fitosanitaria corresponderá al especialista. La utilidad para productores en otras condiciones requeriría una evaluación propia.",
+        "Justificación económica. El inventario, las horas de operación y los insumos permitirán describir los recursos que requeriría reproducir el ensayo. Se registrará el volumen de agua aplicado por módulo y periodo, junto con su forma de medición, como antecedente del manejo. Este diseño carece de un contraste específico para estimar ahorro hídrico o rentabilidad.",
+        "Justificación científica. La comparación simultánea de dos formas de regulación permitirá describir cuánto difieren bajo la exposición de cada jornada. La evaluación experta del follaje permitirá distinguir las clases y condiciones en las que las alertas coincidan con las observaciones. Una cobertura insuficiente o pocos casos positivos también delimitarán las preguntas que efectivamente podrán responderse.",
+        "Hipótesis de trabajo. En la comparación exploratoria se espera que tanto la mediana de las diferencias de error absoluto integrado como la mediana de las diferencias de porcentaje de tiempo fuera de banda sean negativas, al restar el valor manual del automatizado en cada bloque evaluable. La condición de operación será la variable independiente. Ambos indicadores térmicos serán respuestas primarias. La calidad de los registros y el desempeño visual se describirán por separado.",
+        "En cada módulo se calculará el error absoluto integrado (IAE, en °C·s) como la integral temporal de |T(t) − r|, con temperatura del aire T(t) medida por un instrumento independiente y una referencia r común a ambos módulos, fija dentro del bloque. El tiempo fuera de banda será cien veces la duración en que T(t) quede fuera de los límites acordados, dividida por la duración válida. Para los dos cálculos se utilizarán exclusivamente los intervalos en que ambos registros sean válidos. Se informarán la duración efectiva, la cobertura y las exclusiones por bloque.",
+        "Se obtendrán dos diferencias por bloque, ambas en el sentido automatizado menos manual. La diferencia de IAE se expresará en °C·s y la de tiempo fuera de banda en puntos porcentuales. Para cada indicador se presentarán los valores por bloque, la mediana, el rango mínimo–máximo y los recuentos de signos negativos, nulos y positivos. El patrón será descriptivamente concordante con la hipótesis si ambas medianas son negativas y discordante en los demás casos con ambas medianas estimables. Si alguna no es estimable se informará esa limitación. La interpretación se restringirá a los bloques observados, sin prueba de aceptación estadística ni intervalos de confianza que supongan independencia."
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "1.4.2 Delimitación y alcance del trabajo",
+      "paragraphs": [
+        "La unidad que recibirá el modo de regulación será el módulo. Cada planta será una unidad de observación visual y las lecturas y capturas serán mediciones repetidas. La comparación térmica dispondrá de dos unidades físicas. Se comprobarán las características de ambos módulos y se documentarán orientación, separación, dimensiones, exposición y etapa de crecimiento [DATO FALTANTE]. Quedan por fechar la preparación, los ensayos y el cierre dentro de los seis meses de trabajo.",
+        "Se proponen seis bloques exploratorios de 24 horas. En cada bloque ambos modos operarán simultáneamente, uno por módulo. Antes del inicio se registrarán el procedimiento de asignación inicial y el módulo que empezará en modo automático [DATO FALTANTE]. Se alternarán las condiciones para que cada módulo complete tres bloques por modo. Se registrarán el orden, el estado inicial y la evolución por módulo, pues las diferencias apareadas de los seis bloques comparten instalaciones, plantas e historia de manejo.",
+        "El operador seguirá una rutina manual de observación y actuación documentada. Tendrá la misma referencia térmica y la misma banda objetivo que el PID del módulo automático, ambas fijas dentro de cada bloque. La inteligencia artificial (IA) operará únicamente en observación. Sus alertas y puntuaciones quedarán registradas sin modificar consignas, accionar equipos ni orientar al operador durante la comparación. El registro independiente para evaluar la temperatura estará sujeto al mismo procedimiento en ambos módulos y se reservará para el análisis.",
+        "Se mantendrán iguales los criterios de riego, humidificación y demás intervenciones ajenas al modo de regulación, y se registrarán horarios, dosis y excepciones en ambos módulos. Antes del primer bloque y después de cada intercambio se documentarán las condiciones iniciales y la estabilización. La regla de estabilización, las ventanas excluidas, la cobertura mínima y el tratamiento de lagunas y bloques incompletos se fijarán antes del ensayo [DATO FALTANTE]. La estabilización térmica puede dejar diferencias de humedad o efectos del manejo previo. Se revisarán con la bitácora al interpretar cada par, junto con los posibles efectos del módulo y del orden.",
+        "Se proponen dos clases visuales, hojas con síntomas compatibles con tizón temprano y hojas con síntomas compatibles con tizón tardío [SUPUESTO]. La unidad de detección propuesta será la hoja visible, con una caja por hoja afectada. Las capturas con hojas revisadas como sanas servirán de negativos. La correspondencia con la clase experta expresará concordancia visual. La severidad que registre un especialista mediante una escala documentada tendrá valor contextual. Estimar automáticamente la severidad queda fuera de los objetivos.",
+        "La prueba del detector utilizará imágenes con anotaciones expertas independientes. Se evaluarán la precisión, sensibilidad y F1 por clase, así como la precisión promedio media (mAP) a una intersección sobre unión de 0,50 y en el intervalo 0,50–0,95. Se informarán los denominadores y las métricas estimables. Como medida de falsas alertas se propone el porcentaje de capturas negativas evaluables en que el sistema emita al menos un aviso, con el número de capturas con aviso y el total de negativas revisadas. Las capturas sucesivas de una planta constituyen observaciones repetidas.",
+        "La oportunidad de la alerta se analizará en el seguimiento local por planta y clase. Se calculará Δt = instante de la primera inspección experta positiva − instante de la primera alerta correcta para ese mismo caso. Un valor positivo expresará adelanto respecto de la inspección programada. La inspección se realizará sin acceso a las predicciones y la alerta se adjudicará contrastando su clase y localización con la revisión independiente de la imagen. Se documentarán los intervalos entre visitas y capturas, cuya frecuencia condicionará el adelanto observable. La latencia técnica entre captura y emisión del aviso se medirá por separado.",
+        "La primera observación de cada planta y clase establecerá su estado al entrar en seguimiento. Un caso ya positivo al inicio se identificará como tal, con inicio previo desconocido, y se describirá por separado del adelanto en casos incidentes. Se reportarán los casos con ambos tiempos, los positivos sin alerta correcta y los seguimientos interrumpidos o finalizados sin observar uno de los eventos. En estos últimos se indicarán el último instante observado y el motivo de censura, sin asignarles un Δt artificial. Sin positivos de una clase en la prueba, su sensibilidad será no estimable. Sin casos positivos locales con seguimiento temporal pareado, la oportunidad será no estimable, incluso si existen fotografías positivas externas. Las falsas alertas seguirán siendo evaluables cuando haya capturas negativas revisadas."
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "1.5 Idea preliminar de solución o intervención sistémica",
+      "paragraphs": []
+    },
+    {
+      "level": 3,
+      "heading": "1.5.1 Concepto, beneficiarios y relación con el problema",
+      "paragraphs": [
+        "El prototipo enlazará el registro ambiental y el control térmico con una rama visual que conservará cada alerta y su imagen de origen. Para revisar un bloque se podrá relacionar la meta fijada con la temperatura medida, las órdenes de actuación y las incidencias de ambos módulos. Para revisar un aviso se podrá recuperar la planta, la clase propuesta y la evidencia que contrastará el especialista.",
+        "Los participantes académicos podrán analizar los registros y reconstruir los fallos de medición, actuación o identificación. El operador podrá consultar las salidas de IA únicamente después del último bloque de la comparación. La inspección experta permanecerá ciega a las predicciones durante todo el seguimiento. Durante las comparaciones dispondrá únicamente de la información prevista en la rutina manual. Cualquier acceso excepcional o intervención extraordinaria quedará asentada en la bitácora."
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "1.5.2 Sistema, componentes e interacciones principales",
+      "paragraphs": [
+        "La capa de adquisición prevista utilizará un ESP32 con SHT31 para temperatura y humedad relativa del aire, BH1750 para iluminancia, DS18B20 para temperatura del sustrato y un sensor capacitivo para humedad del sustrato. La iluminancia se registrará en lux. La conversión de la lectura capacitiva a contenido volumétrico dependerá de una calibración específica para el sustrato utilizado. Se documentarán la instalación y los instrumentos disponibles para verificar cada magnitud.",
+        "En el módulo automático, un controlador proporcional, integral y derivativo (PID) local en el ESP32 regulará la temperatura. El rango partido (split-range) distribuirá su salida entre calefacción y extracción. Se registrarán la consigna fija, la medición del controlador, las órdenes y la actuación observada. El supervisor que podría ajustar consignas según el riesgo estimado se contempla como una extensión de la arquitectura, fuera de la comparación térmica.",
+        "El software previsto distribuirá adquisición, almacenamiento y consulta mediante servicios orquestados con Docker. MQTT, Mosquitto y Telegraf conducirán la telemetría a InfluxDB, mientras que SQLite conservará los eventos vinculados. Grafana, FastAPI y Django apoyarán la consulta y coordinación. Marcas temporales, identificadores de módulo y de captura y versiones de configuración permitirán reconstruir interrupciones, duplicados y cambios.",
+        "La rama visual empleará YOLO26n y SAHI para localizar hojas sintomáticas de las clases propuestas. Los conjuntos de entrenamiento, validación y prueba se separarán por origen, planta y sesión. Las imágenes derivadas, los recortes y los fotogramas vinculados permanecerán con su grupo de origen. Antes de abrir el conjunto de prueba se fijarán los umbrales de decisión, el emparejamiento de cajas y la regla para casos ambiguos [DATO FALTANTE]. Se distinguirán las capturas locales de las externas y se informará el origen de las métricas.",
+        "El componente exploratorio XGBoost combinará atributos ambientales y visuales para emitir una puntuación de riesgo. SHAP permitirá describir cómo contribuyeron los atributos a esa salida. La evaluación de una predicción fitosanitaria requeriría desenlaces independientes, un horizonte definido y datos de prueba adecuados. Mientras falten, las salidas solo permitirán examinar el funcionamiento del componente. Su registro durante los bloques será observacional."
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "1.5.3 Resultado esperado, restricciones y supuestos",
+      "paragraphs": [
+        "Los productos previstos son registros ambientales trazables, diferencias térmicas por bloque e imágenes con detecciones y revisiones independientes. Cada resultado se acompañará de la cobertura que lo sustente. Las limitaciones de seguimiento o de representación de una clase se indicarán junto con su métrica.",
+        "La ejecución dependerá de acreditar acceso al recinto, plantas, equipos de referencia, actuadores y apoyo especializado. Antes de adquirir los datos de evaluación se documentarán el diagnóstico inicial, la comparabilidad de los módulos, la rutina manual, las calibraciones, los criterios de validez temporal y el protocolo de anotación e inspección. Las modificaciones posteriores se identificarán por fecha y motivo.",
+        "La población y el emplazamiento delimitan las conclusiones a las plantas y condiciones observadas. Los seis bloques, la unidad de anotación y las clases visuales son propuestas de diseño que deberán formalizarse. La arquitectura permitirá estudiar la regulación térmica y la vigilancia de síntomas. El trabajo no contempla medir rendimiento comercial, prevención de enfermedades ni efectos de un supervisor adaptativo."
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "eje": "Relación general",
+      "problema": "Incertidumbre sobre la diferencia térmica entre modos de regulación y la fidelidad con que mediciones y alertas describen las condiciones observables de las plantas Waycha de Achachicala.",
+      "pregunta": "¿Qué desempeño tendrá la supervisión ambiental y visual del cultivo de papa Waycha en los dos módulos del campus Achachicala de la USB, considerando la calidad de sus registros, la diferencia térmica entre regulación automática y manejo manual, y la detección de síntomas frente a evaluación experta independiente?",
+      "objetivo": "Evaluar el desempeño de la supervisión ambiental y visual en doce plantas de papa Waycha distribuidas en dos módulos del campus Achachicala de la USB, mediante la caracterización de los registros, la comparación térmica de la regulación automática con el manejo manual y la evaluación de las alertas frente a observaciones expertas independientes.",
+      "hipotesis": "Se esperan medianas negativas para las dos diferencias térmicas (automatizado menos manual). Monitoreo y visión tendrán evaluación descriptiva.",
+      "variables": "Modo de regulación, IAE y tiempo fuera de banda. Como dimensiones descriptivas, calidad de registros y desempeño visual.",
+      "indicadores": "Diferencias pareadas de IAE (°C·s) y de tiempo fuera de banda (puntos porcentuales), completitud, latencia, sesgo, raíz del error cuadrático medio, métricas de detección y Δt.",
+      "metodo": "Dos módulos de seis plantas. Seis bloques simultáneos propuestos de 24 h, con modos contrabalanceados, referencia común fija e IA observacional. Registros independientes y seguimiento experto."
+    },
+    {
+      "problema": "Se desconoce la continuidad y concordancia de las mediciones en el montaje previsto.",
+      "pregunta": "¿Qué completitud y latencia presentarán los registros ambientales y qué concordancia tendrán las mediciones con instrumentos independientes?",
+      "objetivo": "Caracterizar la calidad del monitoreo ambiental mediante la completitud y latencia de los registros y la concordancia de las mediciones con instrumentos independientes.",
+      "hipotesis": "Evaluación descriptiva de la calidad de los registros.",
+      "variables": "Disponibilidad, demora de registro y discrepancia de cada magnitud con su referencia.",
+      "indicadores": "Registros únicos válidos/esperados (%), latencia muestreo–almacenamiento (s), sesgo y raíz del error cuadrático medio en unidades de cada magnitud.",
+      "metodo": "Comparación con instrumentos independientes, muestreo y sincronización documentados. Informar calibraciones, registros ausentes, duplicados e intervalos válidos.",
+      "eje": "Calidad del monitoreo"
+    },
+    {
+      "problema": "Se desconoce cuánto cambia el seguimiento térmico al usar control automático con la misma meta fijada para el manejo manual.",
+      "pregunta": "¿Cuánto diferirán el error absoluto integrado de temperatura y el porcentaje de tiempo fuera de banda entre regulación automática y manejo manual frente a una referencia común y fija en cada bloque?",
+      "objetivo": "Comparar la regulación automática de temperatura con el manejo manual mediante diferencias por bloque en el error absoluto integrado y el porcentaje de tiempo fuera de una banda común.",
+      "hipotesis": "Se esperan medianas negativas para ΔIAE y Δtiempo fuera de banda en los bloques evaluables.",
+      "variables": "Modo de regulación manual o automático. Respuestas primarias de IAE y porcentaje de tiempo fuera de banda.",
+      "indicadores": "Automatizado menos manual por bloque para IAE (°C·s) y tiempo fuera de banda (puntos porcentuales). Valores por bloque, mediana, rango y recuentos de signos para cada indicador.",
+      "metodo": "Alternancia entre módulos, tres bloques por modo en cada uno. Medición independiente en intervalos válidos comunes. Concordancia descriptiva si ambas medianas son negativas, discordancia en los demás casos estimables. Dependencia entre bloques y posible arrastre.",
+      "eje": "Regulación térmica"
+    },
+    {
+      "problema": "Se desconoce con qué fidelidad y oportunidad las alertas localizarán hojas sintomáticas en las condiciones de captura previstas.",
+      "pregunta": "¿Con qué desempeño se localizarán hojas con síntomas de las clases propuestas, con qué frecuencia se emitirán falsas alertas y qué latencia técnica y oportunidad tendrán los avisos respecto de la captura y de la inspección experta, respectivamente?",
+      "objetivo": "Evaluar la detección de hojas sintomáticas frente a anotaciones independientes y caracterizar sus alertas mediante la proporción de capturas negativas con aviso, la latencia desde la captura y la diferencia temporal entre la primera alerta correcta y la primera inspección experta positiva.",
+      "hipotesis": "Evaluación descriptiva de detección y oportunidad.",
+      "variables": "Correspondencia entre cajas y clases, falsas alertas, latencia técnica y oportunidad respecto de la inspección.",
+      "indicadores": "Precisión, sensibilidad y F1 por clase, mAP, capturas negativas con aviso/negativas revisadas (%), latencia captura–aviso y Δt = primera inspección positiva − primera alerta correcta.",
+      "metodo": "Caja por hoja sintomática, dos clases propuestas y capturas sanas negativas. Partición por origen, planta y sesión. Seguimiento independiente por planta y clase, estado al ingreso y censuras explícitas. Sin positivos, sensibilidad u oportunidad no estimables en su ámbito. Falsas alertas evaluables con negativos.",
+      "eje": "Vigilancia visual"
+    }
+  ],
+  "pending": [
+    "Identificar y medir el recinto, las dimensiones, la separación, la orientación y la exposición de los dos módulos en el campus confirmado. Documentar condiciones iniciales y comparabilidad.",
+    "Acreditar acceso al recinto, disponibilidad de las doce plantas Waycha y de los actuadores, instrumentos independientes y especialista. Registrar etapa del cultivo, sustrato y antecedentes de manejo.",
+    "Fechar el inicio, el cierre y el calendario de preparación, estabilización, captura, ensayos y análisis dentro de los seis meses.",
+    "Formalizar el calendario de los seis bloques de 24 h y registrar antes del primero el método de asignación inicial, la asignación obtenida y la secuencia contrabalanceada por módulo.",
+    "Fijar y justificar la consigna y los límites de banda comunes de cada bloque para la etapa observada. Precisar operador, observaciones permitidas, frecuencia de inspección manual, reglas de actuación y bitácora.",
+    "Establecer la estabilización previa y tras intercambios, el registro de arrastre y los criterios comunes para riego, humidificación y otras intervenciones. Documentar dosis, horarios y método de medición del volumen de agua.",
+    "Especificar instrumentos de referencia por magnitud, ubicación, calibraciones, sincronización, periodos de muestreo y manejo de duplicados. Fijar antes del ensayo reglas para validez, lagunas, cobertura mínima, ventanas pareadas, exclusiones y bloques incompletos.",
+    "Ratificar con el especialista las dos clases, la caja por hoja, la identificación de plantas, la regla para hojas ambiguas y los negativos. Documentar origen y tamaño del material y la separación efectiva por origen, planta y sesión.",
+    "Fijar en validación el umbral de decisión del detector y las reglas de emparejamiento y evaluación de cajas. Definir cuándo una detección origina un aviso y documentar las capturas negativas evaluables que formarán el denominador de falsas alertas.",
+    "Precisar el calendario de cámara e inspección, el estado en la primera observación, la adjudicación independiente de la primera alerta correcta, los límites del seguimiento y cómo registrar censura. Documentar la escala utilizada si el experto registra severidad contextual.",
+    "Definir desenlaces independientes, horizonte y prueba separada si se pretendiera evaluar predicción de riesgo. En su ausencia, mantener la evaluación de XGBoost y SHAP en el plano funcional o exploratorio."
+  ],
+  "assumptions": [
+    "Los dos módulos de seis plantas Waycha, el campus Achachicala y los seis meses para el trabajo completo constituyen decisiones de diseño. La disponibilidad material se acreditará antes de los ensayos.",
+    "Se proponen seis bloques exploratorios simultáneos de 24 h con alternancia contrabalanceada. Los bloques comparten módulos, plantas e historia de manejo.",
+    "La comparación utilizará una referencia y banda comunes, fijas dentro de cada bloque, registro independiente y condiciones equivalentes para las demás intervenciones. La IA será observacional. El supervisor adaptativo quedará como extensión fuera de esa comparación.",
+    "Se proponen cajas por hoja con síntomas compatibles con tizón temprano o tardío y capturas sanas como negativos. La definición final requiere revisión experta.",
+    "La presencia de positivos locales, pares temporales completos y desenlaces independientes permanece abierta. La severidad experta y el volumen de agua tendrán valor contextual."
+  ]
+}

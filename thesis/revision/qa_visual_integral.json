@@ -1,0 +1,18 @@
+{
+  "tesis": {
+    "pages": 39,
+    "review": "Inspección completa de la versión renderizada y comprobación de la página de referencias modificada en cierre; sin defectos de maquetación detectados."
+  },
+  "informe": {
+    "pages": 35,
+    "reviewer": "qa_visual_informe_integral",
+    "review": "35 páginas inspeccionadas; cierre de las correcciones con páginas 14, 20 y 24–35: valores completos, enlaces identificados, metadatos propios y sin bloqueos de maquetación."
+  },
+  "sha256": {
+    "Tesis_capitulos_I_II_revision_integral.pdf": "f5e74a71262f1bbf42308cdc0e0efb71c9e9e32632398c61327314bb4eab130e",
+    "Tesis_capitulos_I_II_revision_integral.docx": "6a2a6ae670705caf19a423058d1a56b18470f7d34ee77a623faeb2d8dfe6c82f",
+    "Informe_revision_integral.docx": "474598390a279ce17d6a27ca6abca9caca8cc51a50e619d940f551cd29d5c569",
+    "Informe_revision_integral.pdf": "8a07f4aceacf0648f21d26ad38fa21a5e2053750176f8810ce43692f525b6e3f"
+  },
+  "scope": "Control documental y visual; no acredita instalación ni resultados experimentales."
+}

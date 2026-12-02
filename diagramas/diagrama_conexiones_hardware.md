@@ -1,5 +1,7 @@
 # Diagrama de Conexiones Físicas y Esquema de Hardware del ESP32
 
+> Esquema propuesto de un nodo, sin montaje acreditado. No representa por sí solo los dos módulos del estudio. La salida de bomba está apagada en el firmware y el ensayo usa IA observacional. Véase el [alcance de los diagramas](README.md) antes de interpretar las funciones dibujadas como disponibles.
+
 > **Proyecto:** Tesis IoT-PID-IA Papa bajo Invernadero (La Paz, Bolivia)  
 > **Fase:** 1 – Hardware y Firmware del ESP32
 

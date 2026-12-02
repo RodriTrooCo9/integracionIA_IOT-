@@ -1,5 +1,7 @@
 # Prompt maestro: Tesis IoT–PID–IA para papa bajo invernadero
 
+> Archivo histórico de planificación. Los enunciados imperativos, la cascada con IA y los diseños E1–E8 del prompt original no describen el compromiso experimental vigente. Este prevé dos módulos de seis plantas Waycha, comparación manual frente a PID con una referencia térmica común y visión observacional. La adaptación automática de consignas se reserva para una extensión. [Estado vigente](estado_investigacion_y_evidencia.md).
+
 > **Cómo usarlo:** copia el bloque **"PROMPT MAESTRO"** (sección 1) al inicio de una conversación nueva. Luego ve pidiendo fase por fase con los **prompts de fase** (sección 2). Adjunta los archivos `.md` de hardware y algoritmos que ya generaste para que el asistente tenga todo el contexto.
 
 ---

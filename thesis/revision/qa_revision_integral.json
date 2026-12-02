@@ -1,0 +1,238 @@
+{
+  "references": 21,
+  "citation_reference_match": true,
+  "documents": {
+    "Tesis_capitulos_I_II_revision_integral": {
+      "toc_fields": 3,
+      "tables": 6,
+      "pending_markers": 7,
+      "assumption_markers": 1,
+      "pdf_pages": 39,
+      "body_pages": 30,
+      "body_start_physical": 10,
+      "toc_entries_checked": 48,
+      "toc_mismatches": 0,
+      "toc_entries": [
+        {
+          "label": "CAPÍTULO I INTRODUCCIÓN",
+          "page": 1
+        },
+        {
+          "label": "1.1 Contexto y antecedentes",
+          "page": 1
+        },
+        {
+          "label": "1.1.1 Contexto institucional, social y tecnológico",
+          "page": 1
+        },
+        {
+          "label": "1.1.2 Evidencias y antecedentes de la situación",
+          "page": 1
+        },
+        {
+          "label": "1.2 Descripción y formulación del problema",
+          "page": 2
+        },
+        {
+          "label": "1.2.1 Síntomas, causas y efectos respaldados",
+          "page": 2
+        },
+        {
+          "label": "1.2.2 Pregunta general y preguntas específicas",
+          "page": 2
+        },
+        {
+          "label": "1.3 Objetivos de la investigación",
+          "page": 3
+        },
+        {
+          "label": "1.3.1 Objetivo general",
+          "page": 3
+        },
+        {
+          "label": "1.3.2 Objetivos específicos",
+          "page": 3
+        },
+        {
+          "label": "1.4 Justificación, delimitación y alcance",
+          "page": 3
+        },
+        {
+          "label": "1.4.1 Relevancia y aportes esperados",
+          "page": 3
+        },
+        {
+          "label": "1.4.2 Delimitación y alcance del trabajo",
+          "page": 5
+        },
+        {
+          "label": "1.5 Idea preliminar de solución o intervención sistémica",
+          "page": 7
+        },
+        {
+          "label": "1.5.1 Concepto, beneficiarios y relación con el problema",
+          "page": 7
+        },
+        {
+          "label": "1.5.2 Sistema, componentes e interacciones principales",
+          "page": 7
+        },
+        {
+          "label": "1.5.3 Resultado esperado, restricciones y supuestos",
+          "page": 8
+        },
+        {
+          "label": "CAPÍTULO II FUNDAMENTACIÓN TEÓRICA Y LEGAL",
+          "page": 10
+        },
+        {
+          "label": "2.1 Antecedentes y estado del arte",
+          "page": 10
+        },
+        {
+          "label": "2.1.1 Estudios previos pertinentes",
+          "page": 10
+        },
+        {
+          "label": "2.1.2 Aportes y vacíos relacionados con la investigación",
+          "page": 12
+        },
+        {
+          "label": "2.2 Bases teóricas y tecnológicas",
+          "page": 13
+        },
+        {
+          "label": "2.2.1 Modelos y fundamentos que sustentan el estudio",
+          "page": 13
+        },
+        {
+          "label": "2.2.1.1 Cultivo de papa, ambiente protegido y observación fitosanitaria",
+          "page": 14
+        },
+        {
+          "label": "2.2.1.2 Dinámica térmica y control PID en rango partido",
+          "page": 15
+        },
+        {
+          "label": "2.2.1.3 Visión artificial, SAHI y evaluación de detecciones",
+          "page": 17
+        },
+        {
+          "label": "2.2.1.4 Estimación de riesgo con XGBoost y explicación mediante SHAP",
+          "page": 19
+        },
+        {
+          "label": "2.2.2 Fundamentos tecnológicos",
+          "page": 19
+        },
+        {
+          "label": "2.3 Marco conceptual y contextual",
+          "page": 21
+        },
+        {
+          "label": "2.3.1 Conceptos centrales",
+          "page": 21
+        },
+        {
+          "label": "2.3.2 Contexto institucional y disposiciones aplicables",
+          "page": 21
+        },
+        {
+          "label": "REFERENCIAS",
+          "page": 23
+        },
+        {
+          "label": "Publicaciones académicas y libros",
+          "page": 23
+        },
+        {
+          "label": "Documentación técnica e institucional",
+          "page": 24
+        },
+        {
+          "label": "ANEXO A MATRIZ DE CONSISTENCIA",
+          "page": 26
+        },
+        {
+          "label": "A.1 Relación general",
+          "page": 26
+        },
+        {
+          "label": "A.2 Calidad del monitoreo",
+          "page": 27
+        },
+        {
+          "label": "A.3 Regulación térmica",
+          "page": 28
+        },
+        {
+          "label": "A.4 Vigilancia visual",
+          "page": 29
+        },
+        {
+          "label": "ANEXO B PLAN DE TRABAJO DE SEIS MESES",
+          "page": 30
+        },
+        {
+          "label": "Tabla 1 Aportes de los antecedentes y preguntas de la evaluación",
+          "page": 13
+        },
+        {
+          "label": "Tabla 2 Relación de consistencia 1",
+          "page": 26
+        },
+        {
+          "label": "Tabla 3 Relación de consistencia 2",
+          "page": 27
+        },
+        {
+          "label": "Tabla 4 Relación de consistencia 3",
+          "page": 28
+        },
+        {
+          "label": "Tabla 5 Relación de consistencia 4",
+          "page": 29
+        },
+        {
+          "label": "Tabla 6 Secuencia prevista sin fechas calendario confirmadas",
+          "page": 30
+        },
+        {
+          "label": "Figura 1 Arquitectura funcional prevista del prototipo",
+          "page": 8
+        },
+        {
+          "label": "Figura 2 Lazo térmico previsto con actuación en rango partido",
+          "page": 17
+        }
+      ]
+    },
+    "Informe_revision_integral": {
+      "toc_fields": 0,
+      "tables": 4,
+      "pending_markers": 14,
+      "assumption_markers": 4,
+      "pdf_pages": 35
+    }
+  },
+  "traced_observations": 59,
+  "critical_review_fixes": 6,
+  "visual_review": {
+    "tesis": {
+      "pages": 39,
+      "review": "Inspección completa de la versión renderizada y comprobación de la página de referencias modificada en cierre; sin defectos de maquetación detectados."
+    },
+    "informe": {
+      "pages": 35,
+      "reviewer": "qa_visual_informe_integral",
+      "review": "35 páginas inspeccionadas; cierre de las correcciones con páginas 14, 20 y 24–35: valores completos, enlaces identificados, metadatos propios y sin bloqueos de maquetación."
+    },
+    "sha256": {
+      "Tesis_capitulos_I_II_revision_integral.pdf": "f5e74a71262f1bbf42308cdc0e0efb71c9e9e32632398c61327314bb4eab130e",
+      "Tesis_capitulos_I_II_revision_integral.docx": "6a2a6ae670705caf19a423058d1a56b18470f7d34ee77a623faeb2d8dfe6c82f",
+      "Informe_revision_integral.docx": "474598390a279ce17d6a27ca6abca9caca8cc51a50e619d940f551cd29d5c569",
+      "Informe_revision_integral.pdf": "8a07f4aceacf0648f21d26ad38fa21a5e2053750176f8810ce43692f525b6e3f"
+    },
+    "scope": "Control documental y visual; no acredita instalación ni resultados experimentales."
+  }
+}

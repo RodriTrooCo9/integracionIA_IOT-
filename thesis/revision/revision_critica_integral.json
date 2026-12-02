@@ -1,0 +1,43 @@
+{
+  "reviewer": "revision_cientifica_final",
+  "verdict": "Apto como borrador de investigación, con datos empíricos pendientes explícitos",
+  "findings": [
+    {
+      "id": "RC1",
+      "finding": "Equivalencia de módulos y latencia imprecisas en resumen",
+      "fix": "Comparabilidad por documentar; sampling-to-storage latency en abstract",
+      "status": "Corregido"
+    },
+    {
+      "id": "RC2",
+      "finding": "IAE usaba variable del sensor de control",
+      "fix": "Identificar la temperatura del instrumento independiente y los intervalos válidos comunes, con referencia térmica común",
+      "status": "Corregido"
+    },
+    {
+      "id": "RC3",
+      "finding": "Capítulo II dejaba unidad de detección ambigua",
+      "fix": "Hoja sintomática y caja por hoja propuesta; separar visibilidad de síntomas de localización de lesiones",
+      "status": "Corregido"
+    },
+    {
+      "id": "RC4",
+      "finding": "Acceso a IA tras cada bloque podía contaminar bloques posteriores",
+      "fix": "Salidas ocultas al operador hasta terminar el último bloque y ceguera experta durante seguimiento",
+      "status": "Corregido"
+    },
+    {
+      "id": "RC5",
+      "finding": "Resultados de Valle-Medina sin cautela sobre imágenes aumentadas en prueba",
+      "fix": "Declarar independencia por original no establecida sin afirmar fuga demostrada",
+      "status": "Corregido"
+    },
+    {
+      "id": "RC6",
+      "finding": "Editores de la referencia SHAP abreviados",
+      "fix": "Incluir los siete editores identificados de las actas de 2017",
+      "status": "Corregido"
+    }
+  ],
+  "scope": "Revisión científica, sin atribuir autoría a IA ni declarar resultados experimentales. Cierre de texto no equivale a autorización o preparación material del ensayo."
+}

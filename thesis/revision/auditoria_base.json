@@ -1,0 +1,562 @@
+{
+  "observations": [
+    {
+      "id": "PRE-01",
+      "criterion": "Pretextuales: portada",
+      "location": "PDF p1; relator p1",
+      "evidence": "Portada con institución, modalidad, título, autor, guía, lugar y año; el relator la reconoce completa. Modalidad TESIS/TESIS DE GRADO duplicada.",
+      "action": "Cotejar portada con guía institucional y aplicar logos, fuentes y jerarquía; no registrar ausencia.",
+      "status": "Resuelto en maquetación: logos recuperados, jerarquía y datos de portada aplicados. Tamaño de papel y título quedan identificados como formato no confirmado.",
+      "final_location": "Portada final prevista",
+      "final_status": "Resuelto en maquetación: logos recuperados, jerarquía y datos de portada aplicados. Tamaño de papel y título quedan identificados como formato no confirmado.",
+      "final_evidence": "No se ha inspeccionado aún la portada de la entrega final."
+    },
+    {
+      "id": "PRE-02",
+      "criterion": "Pretextuales: textos personales",
+      "location": "PDF p2–3; relator p1",
+      "evidence": "Dedicatoria y agradecimientos contienen solo títulos.",
+      "action": "Completar únicamente con texto del autor o marcador explícito; no inventar textos personales.",
+      "status": "Borradores incluidos; pendiente de personalización y confirmación de apoyos por el autor.",
+      "final_location": "Dedicatoria y agradecimientos finales previstos",
+      "final_status": "Borradores incluidos; pendiente de personalización y confirmación de apoyos por el autor.",
+      "final_evidence": "No se han acreditado textos personales del autor; no deben inventarse."
+    },
+    {
+      "id": "PRE-03",
+      "criterion": "Pretextuales: resumen",
+      "location": "PDF p4; relator p1",
+      "evidence": "Resumen ocupa página propia, posterior a Agradecimientos p3; la observación de ubicación inmediata no se confirma. Afirma desarrolla/atenúa/aporta sin resultados acreditados.",
+      "action": "Mantener página propia y adaptar resumen al estado prospectivo; registrar discrepancia con relator.",
+      "status": "Resuelto: resumen y abstract prospectivos, cada uno en página independiente.",
+      "final_location": "Resumen final previsto",
+      "final_status": "Resuelto: resumen y abstract prospectivos, cada uno en página independiente.",
+      "final_evidence": "Discrepancia del diagnóstico original documentada; resumen final aún no inspeccionado."
+    },
+    {
+      "id": "PRE-04",
+      "criterion": "Índice general y sincronización",
+      "location": "PDF p5–6 versus p9–51; relator p1–2,4–5",
+      "evidence": "Índice anuncia antecedentes p10 ausentes en CapI y numeración distinta; CapII y apartados Agricultura Digital/Tradicional no corresponden al cuerpo.",
+      "action": "Regenerar índice automático de los encabezados finales y comprobar páginas renderizadas.",
+      "status": "Resuelto: índice general automático actualizado con los cuatro niveles utilizados y páginas contrastadas.",
+      "final_location": "Índice general final previsto",
+      "final_status": "Resuelto: índice general automático actualizado con los cuatro niveles utilizados y páginas contrastadas.",
+      "final_evidence": "Capítulos fuente tienen encabezados consistentes; todavía no se ha verificado el índice material ni páginas finales."
+    },
+    {
+      "id": "PRE-05",
+      "criterion": "Índices de tablas y figuras",
+      "location": "PDF p7 versus p21–51; relator p2,4–5",
+      "evidence": "Índice lista solo Tabla1 y Figura1 con páginas erróneas; cuerpo incluye Tablas1–7 y Figuras1–5.",
+      "action": "Generar índices separados y completos, con títulos y páginas finales.",
+      "status": "Resuelto: índices separados actualizados; las seis tablas y dos figuras conservadas están indexadas.",
+      "final_location": "Índices de tablas y figuras finales previstos",
+      "final_status": "Resuelto: índices separados actualizados; las seis tablas y dos figuras conservadas están indexadas.",
+      "final_evidence": "No se han verificado campos, entradas, títulos ni páginas de índices renderizados."
+    },
+    {
+      "id": "PRE-06",
+      "criterion": "Formato, extensión y páginas vacías",
+      "location": "PDF completo, p8 y p52; relator p1–2,4–5",
+      "evidence": "Hay páginas sin contenido, quiebres y tablas fragmentadas. La extracción no certifica fuente o márgenes.",
+      "action": "Aplicar guía y verificar visualmente DOCX/PDF; retirar blancos involuntarios y comprobar extensión sin inventar límites.",
+      "status": "Resuelto en los requisitos comprobables: Arial, márgenes, interlineado y revisión de páginas. No se inventan límites de extensión; decisiones ausentes se señalan como formato no confirmado.",
+      "final_location": "Documento final completo",
+      "final_status": "Resuelto en los requisitos comprobables: Arial, márgenes, interlineado y revisión de páginas. No se inventan límites de extensión; decisiones ausentes se señalan como formato no confirmado.",
+      "final_evidence": "La inspección de JSON no acredita fuente, márgenes, extensión, blancos ni cortes de tablas."
+    },
+    {
+      "id": "I-01",
+      "criterion": "1.1 Contexto y antecedentes",
+      "location": "PDF p9–11,30–36; relator p2",
+      "evidence": "No existe en CapI la sección ANTECEDENTES prometida por índice. Hay introducción general y antecedentes en CapII.",
+      "action": "Incorporar 1.1 con contexto local y evidencia; no afirmar ausencia total de antecedentes.",
+      "status": "atendida en redacción",
+      "final_location": "CapI 1.1.1–1.1.2; CapII 2.1.1–2.1.2",
+      "final_status": "atendida en redacción",
+      "final_evidence": "Contexto y antecedentes explícitos, diferenciados de evidencia local todavía pendiente."
+    },
+    {
+      "id": "I-02",
+      "criterion": "1.1 Evidencia local",
+      "location": "PDF p11,49",
+      "evidence": "P11 admite que antecedentes no constituyen diagnóstico empírico del recinto; p49 aporta cifras generales sin evidencia local suficiente.",
+      "action": "Formular incertidumbre local; no atribuir pérdidas, prevalencias ni fallas al campus sin registros; mantener diagnóstico pendiente explícito.",
+      "status": "atendida en redacción; diagnóstico empírico pendiente",
+      "final_location": "CapI 1.1.2 y 1.2.1",
+      "final_status": "atendida en redacción; diagnóstico empírico pendiente",
+      "final_evidence": "Se reconoce ausencia de evidencia local y se propone producir diagnóstico sin atribuir pérdidas ni prevalencias ficticias."
+    },
+    {
+      "id": "I-03",
+      "criterion": "1.2 Identificación del problema",
+      "location": "PDF p11–13; relator p2",
+      "evidence": "Sí existe rótulo 2.2 Problema principal y pregunta general; combina monitoreo, riego, microclima y plagas sin población definida.",
+      "action": "Concentrar desempeño verificable en dos módulos de seis plantas Waycha cada uno; separar evaluación térmica y visual y corregir diagnóstico de ausencia absoluta.",
+      "status": "atendida en redacción",
+      "final_location": "CapI 1.2.1–1.2.2 y 1.4.2",
+      "final_status": "atendida en redacción",
+      "final_evidence": "Problema único de desempeño con tres dimensiones y población accesible de dos módulos de seis Waycha."
+    },
+    {
+      "id": "I-04",
+      "criterion": "1.2 Modalidad tesis y formulación",
+      "location": "PDF p11–16; relator p2–3",
+      "evidence": "Cómo mejorar mediante implementación y objetivos desarrollar/implementar priorizan construcción. Incluye PID/Edge AI como diagnóstico.",
+      "action": "Preguntar por desempeño y diferencias frente a manejo manual; construcción será medio investigativo, separar causas, efectos y solución.",
+      "status": "atendida en redacción",
+      "final_location": "CapI 1.2.1–1.3.2",
+      "final_status": "atendida en redacción",
+      "final_evidence": "Pregunta/objetivos de evaluación y comparación; construcción como medio, sin atribuir aporte aislado por falta de factorial."
+    },
+    {
+      "id": "I-05",
+      "criterion": "1.2 Reiteración conceptual",
+      "location": "PDF p12,2.2.1; relator p2",
+      "evidence": "Tras pregunta se repiten conceptos de monitoreo/control/detección y solución. No se verificó duplicación literal de párrafo entero.",
+      "action": "Eliminar reiteración y describirla como conceptual, sin imputar copia literal.",
+      "status": "atendida en redacción",
+      "final_location": "CapI 1.2.2",
+      "final_status": "atendida en redacción",
+      "final_evidence": "Una pregunta general y tres específicas, sin segundo párrafo que repita el problema."
+    },
+    {
+      "id": "I-06",
+      "criterion": "1.2 Causas y recorrido general–específico",
+      "location": "PDF p9–13; relator p2",
+      "evidence": "Introducción general seguida de causas hipotéticas mezcladas con modelo en V y decisiones tecnológicas.",
+      "action": "Vincular contexto, recinto, incertidumbre y pregunta; diferenciar evidencia publicada de causas por contrastar y trasladar modelo en V a ingeniería.",
+      "status": "atendida en redacción",
+      "final_location": "CapI 1.1–1.2; 1.5.3",
+      "final_status": "atendida en redacción",
+      "final_evidence": "Contexto delimitado, mecanismos plausibles separados de causas comprobadas e ingeniería distinguida del método."
+    },
+    {
+      "id": "I-07",
+      "criterion": "1.3 Consistencia título–problema–objetivo–hipótesis",
+      "location": "PDF p1,12,15–16; relator p3",
+      "evidence": "Título promete detección temprana de plagas; objetivo desarrolla y la hipótesis implementación mejorará tres ámbitos sin comparación completa.",
+      "action": "Unificar eje de evaluación, restringir clases propuestas y establecer hipótesis térmica y matriz de consistencia; no prometer prevención biológica.",
+      "status": "Resuelto: título reformulado hacia evaluación del desempeño; problema, objetivos, hipótesis térmica y matriz contrastados en los capítulos y anexo A. Las clases y recursos reales permanecen sujetos a confirmación.",
+      "final_location": "CapI 1.2.2,1.3,1.4.1 y matriz de consistencia; título final previsto",
+      "final_status": "Resuelto: título reformulado hacia evaluación del desempeño; problema, objetivos, hipótesis térmica y matriz contrastados en los capítulos y anexo A. Las clases y recursos reales permanecen sujetos a confirmación.",
+      "final_evidence": "Problema, objetivos e hipótesis térmica están articulados en fuente; no se ha inspeccionado título final de portada."
+    },
+    {
+      "id": "I-08",
+      "criterion": "1.3 Objetivos específicos",
+      "location": "PDF p15–16; relator p3",
+      "evidence": "Tres objetivos como párrafos corridos, centrados en implementación e inventario de componentes.",
+      "action": "Numerar resultados: caracterizar monitoreo, comparar regulación térmica, evaluar detección y oportunidad visual.",
+      "status": "atendida en redacción",
+      "final_location": "CapI 1.3.2",
+      "final_status": "atendida en redacción",
+      "final_evidence": "Tres objetivos numerados: caracterizar, comparar y evaluar, con resultados verificables."
+    },
+    {
+      "id": "I-09",
+      "criterion": "Hipótesis, variables y método existentes",
+      "location": "PDF p16–23; relator p3",
+      "evidence": "Hay hipótesis, variable independiente manual/automático, respuestas y tabla de operacionalización. No están ausentes.",
+      "action": "Rearticular elementos existentes con comparación térmica contrastable; tratar visión como desempeño salvo comparación causal explícita.",
+      "status": "atendida en redacción; contraste empírico pendiente",
+      "final_location": "CapI 1.4.1,1.4.2 y matriz",
+      "final_status": "atendida en redacción; contraste empírico pendiente",
+      "final_evidence": "Hipótesis térmica con VI y respuestas; monitoreo/visión se tratan descriptivamente; no se declaran resultados."
+    },
+    {
+      "id": "I-10",
+      "criterion": "Población y unidades",
+      "location": "PDF p17–18,25–27; relator p2–3,4",
+      "evidence": "Original usa un módulo y periodos equivalentes, sin variedad ni cantidades.",
+      "action": "Incorporar dos módulos y seis plantas Waycha por módulo; distinguir módulo-periodo, bloque, planta, imagen y lectura; no contar doce plantas como réplicas térmicas independientes.",
+      "status": "atendida en redacción; disponibilidad material pendiente",
+      "final_location": "CapI 1.1.1 y 1.4.2; CapII 2.3.2",
+      "final_status": "atendida en redacción; disponibilidad material pendiente",
+      "final_evidence": "Distingue módulo, plantas y mediciones repetidas; doce plantas no equivalen a doce réplicas térmicas."
+    },
+    {
+      "id": "I-11",
+      "criterion": "1.4 Justificaciones",
+      "location": "PDF p23–25; relator p3",
+      "evidence": "Existen las cuatro justificaciones y relator reconoce su desarrollo. Aportes afirma mejoras y ahorro implícito no medidos.",
+      "action": "Conservar dimensiones técnica/social/económica/científica; fortalecer procedimiento y condicionar beneficios no demostrados.",
+      "status": "atendida en redacción",
+      "final_location": "CapI 1.4.1",
+      "final_status": "atendida en redacción",
+      "final_evidence": "Cuatro justificaciones conservadas y beneficios generales condicionados a evidencia."
+    },
+    {
+      "id": "I-12",
+      "criterion": "1.4 Delimitación espacial y temporal",
+      "location": "PDF p25–27,49; relator p3",
+      "evidence": "Delimitación no precisa lugar/calendario; contexto p49 menciona USB Achachicala Av.Chacaltaya1258.",
+      "action": "Explicitar campus Achachicala, Av.Chacaltaya N.º1258 y seis meses totales de proyecto; fechas exactas pendientes. No confundir seis meses con duración experimental.",
+      "status": "atendida en redacción; recinto específico y fechas pendientes",
+      "final_location": "CapI 1.1.1 y 1.4.2",
+      "final_status": "atendida en redacción; recinto específico y fechas pendientes",
+      "final_evidence": "Campus/dirección y seis meses totales explícitos; fechas e instalación no inventadas."
+    },
+    {
+      "id": "I-13",
+      "criterion": "1.4 Numeración",
+      "location": "PDF p15–16,23–27; relator p3",
+      "evidence": "Objetivos específicos bajo objetivo general 3.1.1; justificaciones y alcances sin jerarquía consistente.",
+      "action": "Aplicar encabezados 1.1–1.5 y niveles coherentes con guía y planilla.",
+      "status": "atendida en estructura fuente; comprobado en revisión renderizada, con datos empíricos pendientes cuando se indican",
+      "final_location": "CapI 1.1–1.5; encabezados finales previstos",
+      "final_status": "atendida en estructura fuente; comprobado en revisión renderizada, con datos empíricos pendientes cuando se indican",
+      "final_evidence": "Jerarquía JSON coherente; falta observar estilos y numeración en entrega."
+    },
+    {
+      "id": "I-14",
+      "criterion": "1.5 Idea preliminar y figura",
+      "location": "PDF p14–15,27–29; relator p3",
+      "evidence": "Sí existe idea preliminar, beneficiarios e interacciones. Figura1 corresponde a p28 y nota a p29; extracción no muestra el contenido gráfico.",
+      "action": "Reorganizar idea razonada y mantener figura legible, título y nota próximos; no registrar figura inexistente.",
+      "status": "Resuelto: sección 1.5 y figura conceptual junto a componentes previstos, sin presentarlos como implementados.",
+      "final_location": "CapI 1.5.1–1.5.2; figura de arquitectura final prevista",
+      "final_status": "Resuelto: sección 1.5 y figura conceptual junto a componentes previstos, sin presentarlos como implementados.",
+      "final_evidence": "Idea e interacciones claras; aún no se inspecciona nueva figura ni su integración con título/nota."
+    },
+    {
+      "id": "I-15",
+      "criterion": "1.5 Resultados, restricciones y supuestos",
+      "location": "PDF p25–29; relator p3",
+      "evidence": "Existen límites de laboratorio y alerta sin tratamiento, pero falta subsección explícita de resultados/restricciones/supuestos.",
+      "action": "Añadir 1.5.3 con entregables y condicionantes de instrumentos, experto, datos y permisos sin inventarlos.",
+      "status": "atendida en redacción; recursos pendientes explícitos",
+      "final_location": "CapI 1.5.3",
+      "final_status": "atendida en redacción; recursos pendientes explícitos",
+      "final_evidence": "Resultados esperados, límites y condicionantes sin inventar disponibilidad o pruebas."
+    },
+    {
+      "id": "II-01",
+      "criterion": "2.1 Estado del arte",
+      "location": "PDF p30–36; relator p4",
+      "evidence": "Hay antecedentes y Tablas2–3. Se generaliza ausencia en literatura boliviana desde pocos trabajos y se mezclan métricas distintas.",
+      "action": "Conservar fuentes pertinentes; analizar límites de cada estudio y acotar vacíos a búsqueda documentada; no comparar directamente accuracy,mAP,ahorro y estabilidad.",
+      "status": "atendida en redacción",
+      "final_location": "CapII 2.1.1–2.1.2 y Tabla2",
+      "final_status": "atendida en redacción",
+      "final_evidence": "Antecedentes analizados por aporte/límite; vacío local acotado sin novedad mundial o inexistencia universal."
+    },
+    {
+      "id": "II-02",
+      "criterion": "2.2 Pertinencia teórica",
+      "location": "PDF p36–46; relator p4",
+      "evidence": "Incluye hipsometría, DPV, PAR, epidemiología, Optuna y varias especies más allá de evaluación delimitada.",
+      "action": "Vincular fundamento con variable/objetivo/decisión; presentar como extensión lo no medido y evitar complejidad como prueba de aporte.",
+      "status": "atendida en redacción",
+      "final_location": "CapII 2.2.1–2.2.2",
+      "final_status": "atendida en redacción",
+      "final_evidence": "Fundamentos ligados a funciones; sin umbrales universales ni rendimiento prestado de literatura."
+    },
+    {
+      "id": "II-03",
+      "criterion": "2.3 Conceptos y contexto",
+      "location": "PDF p46–51; relator p4",
+      "evidence": "Hay dieciséis conceptos, contexto y marco legal. El relator atribuye estilo a IA sin evidencia verificable de autoría o plagio.",
+      "action": "Revisar precisión, síntesis y trazabilidad; no convertir juicio de estilo en acusación.",
+      "status": "atendida en redacción",
+      "final_location": "CapII 2.3.1–2.3.2",
+      "final_status": "atendida en redacción",
+      "final_evidence": "Conceptos precisos y disposiciones acotadas a evidencia; sin acusaciones de IA/plagio."
+    },
+    {
+      "id": "TR-01",
+      "criterion": "T1 Título de capítulo y redacción",
+      "location": "PDF p9–29; relator p4",
+      "evidence": "CapI MARCO DE REFERENCIA, no INTRODUCCIÓN; erratas como puestos de partida, hidrolítica, 24/7Nivel y símbolos pegados.",
+      "action": "Renombrar y corregir sintaxis, tildes, símbolos y tiempos verbales sin inferir procedencia del texto.",
+      "status": "atendida en fuente; comprobado en revisión renderizada, con datos empíricos pendientes cuando se indican",
+      "final_location": "Título CapI y redacción de ambos capítulos",
+      "final_status": "atendida en fuente; comprobado en revisión renderizada, con datos empíricos pendientes cuando se indican",
+      "final_evidence": "CapI se titula INTRODUCCIÓN; no se identificaron las erratas originales en nuevos textos revisados."
+    },
+    {
+      "id": "TR-02",
+      "criterion": "T1 Ecuaciones, tablas y unidades",
+      "location": "PDF p18–23,36–45",
+      "evidence": "LaTeX literal, símbolos deformados, IAE adimensional, error porcentual sin denominador y BH1750 listado como referencia térmica.",
+      "action": "Renderizar ecuaciones; IAE en °C·s o °C·h; tiempo fuera de banda en%; referencias por magnitud; evitar error relativo a °C sin fundamento.",
+      "status": "Resuelto: cinco ecuaciones renderizadas sin LaTeX literal, unidades corregidas y rótulos actualizados. Las ecuaciones son imágenes, no objetos editables.",
+      "final_location": "CapI 1.4.1; CapII 2.2.1.1–2.2.1.2 y ecuaciones",
+      "final_status": "Resuelto: cinco ecuaciones renderizadas sin LaTeX literal, unidades corregidas y rótulos actualizados. Las ecuaciones son imágenes, no objetos editables.",
+      "final_evidence": "IAE en °C·s, variables y referencias aclaradas; ecuaciones/cortes tipográficos finales no observados."
+    },
+    {
+      "id": "TR-03",
+      "criterion": "T2 Bibliografía y correspondencia",
+      "location": "PDF p11,53–64; relator p4",
+      "evidence": "Bibliografía sí existe. Citas Romero Molano/Orduz Perez2026, Mejía Ugalde2019, Tangarife2020 y Roa Delgado2022 no aparecen en entradas.",
+      "action": "Cotejar citas y referencias, completar o retirar las no trazables; no registrar bibliografía ausente.",
+      "status": "Resuelto: correspondencia de las 21 fuentes usadas con citas y referencias finales comprobada. Se retiraron las citas originales sin registro identificable; el control conserva las exclusiones y los límites de acceso.",
+      "final_location": "Referencias de cap2.json y marcadores de ambos capítulos",
+      "final_status": "Resuelto: correspondencia de las 21 fuentes usadas con citas y referencias finales comprobada. Se retiraron las citas originales sin registro identificable; el control conserva las exclusiones y los límites de acceso.",
+      "final_evidence": "Se retiran citas originales no trazables; deben comprobarse reemplazo de marcadores, entradas y correspondencia en entrega final."
+    },
+    {
+      "id": "TR-04",
+      "criterion": "T2 Calidad y trazabilidad",
+      "location": "PDF p30–51,53–64; relator p4",
+      "evidence": "Hay DOI y fuentes primarias, también enlaces a portadas genéricas y fuentes verificadas sin registro de comprobación. Fecha/idioma no acreditan copia.",
+      "action": "Verificar cada dato con fuente, página/sección y enlace persistente; conservar clásicos pertinentes e internacionales y marcar pendientes no verificadas.",
+      "status": "atendida en control documental; alcance de acceso declarado",
+      "final_location": "CapII referencias/claims/limitations/excluded",
+      "final_status": "atendida en control documental; alcance de acceso declarado",
+      "final_evidence": "21 referencias registran claims y límites; se verificaron independientemente AHDB, ficha ISO y editorial Valle. Otras comprobaciones corresponden al registro de autoría del capítulo, no a nueva auditoría externa integral."
+    },
+    {
+      "id": "TR-05",
+      "criterion": "T2 Anexos",
+      "location": "PDF completo; relator p4",
+      "evidence": "No se observan anexos procedimentales; captura, calibración y anotación incompletas.",
+      "action": "Vincular protocolos/anexos disponibles o previstos sin presentar registros inexistentes.",
+      "status": "Matriz y cronograma incorporados como anexos; procedimientos experimentales completos dependerán de recursos y criterios todavía pendientes.",
+      "final_location": "Anexos/protocolos finales previstos; CapI pendientes",
+      "final_status": "Matriz y cronograma incorporados como anexos; procedimientos experimentales completos dependerán de recursos y criterios todavía pendientes.",
+      "final_evidence": "Capítulos delimitan protocolos por formalizar; todavía no se han inspeccionado anexos materiales ni sus vínculos."
+    },
+    {
+      "id": "TR-06",
+      "criterion": "T3 Viabilidad y coherencia",
+      "location": "PDF p17–29; relator p4–5",
+      "evidence": "Instrumentos, acceso, experto y programación no especificados; promete operación autónoma ininterrumpida sin pruebas.",
+      "action": "Separar confirmado/propuesto/pendiente; acotar recursos reales, proyecto de seis meses y ensayo de seis bloques exploratorio.",
+      "status": "atendida en redacción; viabilidad material pendiente",
+      "final_location": "CapI 1.4.2 y 1.5.3; pendientes de cap1/cap2",
+      "final_status": "atendida en redacción; viabilidad material pendiente",
+      "final_evidence": "Disponibilidad, acceso e instrumentos se declaran pendientes; seis bloques exploratorios no equivalen a potencia ni representatividad."
+    },
+    {
+      "id": "TR-07",
+      "criterion": "T4 Ingeniería y método",
+      "location": "PDF p11,44–46; relator p5",
+      "evidence": "Modelo en V mezclado con problema y arquitectura. T4 no tiene estado ni observaciones en planilla.",
+      "action": "Distinguir ingeniería del método comparativo. Registrar estado del relator no consignado, sin inventar Completo/Parcial/Corregir.",
+      "status": "atendida en redacción; estado original del relator no consignado",
+      "final_location": "CapI 1.5.3; CapII 2.2.1.2 y 2.2.2",
+      "final_status": "atendida en redacción; estado original del relator no consignado",
+      "final_evidence": "Ingeniería organiza construcción/verificación; investigación establece comparación. No se asigna nota ficticia a T4."
+    },
+    {
+      "id": "MET-01",
+      "criterion": "Comparación manual–automática acordada",
+      "location": "PDF p17–18; diseño nuevo acordado",
+      "evidence": "Original un módulo; actualización propone dos módulos de seis Waycha y seis bloques de24h contrabalanceados.",
+      "action": "Documentar regímenes simultáneos por bloque, asignación previa, intercambio entre módulos, estabilización y condiciones iniciales; exploratorio sin potencia ni generalización.",
+      "status": "atendida como propuesta; protocolo y ejecución pendientes",
+      "final_location": "CapI 1.4.2 y matriz térmica",
+      "final_status": "atendida como propuesta; protocolo y ejecución pendientes",
+      "final_evidence": "Dos módulos, seis bloques24h simultáneos y alternancia3/3; estabilización y asignación final pendientes explícitos."
+    },
+    {
+      "id": "MET-02",
+      "criterion": "Observación equivalente",
+      "location": "PDF p17–18,22",
+      "evidence": "Manual con lecturas dos veces/día frente a telemetría continua impide IAE equivalente.",
+      "action": "Registro observacional continuo en ambos módulos, separado de información/intervención manual; fijar horarios y reglas manuales.",
+      "status": "atendida en redacción; rutina/ejecución pendientes",
+      "final_location": "CapI 1.4.2, párrafos de rutina y registro continuo",
+      "final_status": "atendida en redacción; rutina/ejecución pendientes",
+      "final_evidence": "Registro equivalente en ambos módulos; el registro de investigación no se mostrará para alterar rutina manual y accesos excepcionales se documentarán."
+    },
+    {
+      "id": "MET-03",
+      "criterion": "Arrastre y causalidad biológica",
+      "location": "PDF p18–20; diseño nuevo",
+      "evidence": "Temperatura puede estabilizarse; enfermedad, crecimiento y sustrato no se reinician al cambiar régimen.",
+      "action": "Precisar estabilización térmica; no inferir prevención de enfermedad o productividad ni independencia biológica desde alternancia.",
+      "status": "atendida en redacción",
+      "final_location": "CapI 1.4.2",
+      "final_status": "atendida en redacción",
+      "final_evidence": "Distingue estabilización térmica de arrastre hídrico/biológico y excluye inferir prevención por cambios de régimen."
+    },
+    {
+      "id": "MET-04",
+      "criterion": "Precocidad frente a latencia",
+      "location": "PDF p20,22,48",
+      "evidence": "Captura–alerta≤30min mide demora técnica, no ventaja sobre inspección ni aparición de síntomas.",
+      "action": "Separar latencia y diferencia primera inspección positiva–primera alerta; referencia temporal independiente, casos omitidos y frecuencia de cámara/inspección explícitas.",
+      "status": "atendida en redacción; cronología empírica pendiente",
+      "final_location": "CapI 1.4.2; CapII 2.2.1.3",
+      "final_status": "atendida en redacción; cronología empírica pendiente",
+      "final_evidence": "Δt frente a calendario de inspección, frecuencias documentadas, no inicio exacto ni presintomático; incluye nunca detectados/falsas alertas/seguimiento incompleto."
+    },
+    {
+      "id": "MET-05",
+      "criterion": "Experto independiente y ciego",
+      "location": "PDF p20",
+      "evidence": "Experto valida cajas, sin separación desarrollo/prueba ni cegamiento descritos.",
+      "action": "Referencia independiente ciega a predicción y régimen cuando proceda; resolver desacuerdos, registrar incertidumbre y separar experto de inspección rutinaria; nombre/protocolo pendientes.",
+      "status": "atendida en redacción; experto/protocolo pendientes",
+      "final_location": "CapI 1.4.2 y 1.5.2; matriz visual",
+      "final_status": "atendida en redacción; experto/protocolo pendientes",
+      "final_evidence": "Referencia sin predicciones y adjudicación independiente de primera alerta correcta; no se acredita experto disponible."
+    },
+    {
+      "id": "MET-06",
+      "criterion": "Clases y semántica visual",
+      "location": "PDF p20,26–27,31–35,42–43",
+      "evidence": "Tizones e insectos mezclados con hoja/lesión/vector; nuevo alcance propone tizón temprano/tardío y sano negativo.",
+      "action": "Definir clases propuestas y unidad de caja; sano como negativo; no convertir clasificación en localización de lesiones; insectos como extensión.",
+      "status": "atendida como propuesta; taxonomía/anotación pendientes",
+      "final_location": "CapI 1.4.2 y 1.5.2; CapII 2.2.1.3",
+      "final_status": "atendida como propuesta; taxonomía/anotación pendientes",
+      "final_evidence": "Tizones propuestos, sano negativo; etiología no inferida; unidad hoja/lesión pendiente explícita."
+    },
+    {
+      "id": "MET-07",
+      "criterion": "Prueba visual independiente",
+      "location": "PDF p20,22,31,42–43",
+      "evidence": "Sin partición explícita por planta/sesión/fuente; F1/mAP de aceptación sin fundamento local.",
+      "action": "Particionar por grupos antes de entrenar; test independiente, soporte por clase y falsos positivos sanos; no alegar validación local sin casos reales.",
+      "status": "atendida en redacción; conjunto real pendiente",
+      "final_location": "CapI 1.5.2–1.5.3; CapII 2.2.1.3",
+      "final_status": "atendida en redacción; conjunto real pendiente",
+      "final_evidence": "Particiones por origen/planta/sesión y aumentos dentro de partición; sin positivos locales no se alegarán sensibilidad/precocidad locales."
+    },
+    {
+      "id": "MET-08",
+      "criterion": "Severidad y daño económico",
+      "location": "PDF p20,22,38–39,48",
+      "evidence": "≤5% se equipara a UDE sin método de área afectada ni fundamento económico específico.",
+      "action": "Retirar equivalencia automática; si se conserva, declarar umbral operativo propuesto con protocolo experto; cajas no estiman severidad por sí solas.",
+      "status": "atendida en redacción; escala de severidad pendiente",
+      "final_location": "CapI 1.4.2; CapII 2.2.1.1",
+      "final_status": "atendida en redacción; escala de severidad pendiente",
+      "final_evidence": "Elimina equivalencia5%–daño económico; severidad experta con escala pendiente y cajas no equivalen a porcentaje de tejido."
+    },
+    {
+      "id": "MET-09",
+      "criterion": "Riesgo XGBoost/SHAP",
+      "location": "PDF p17,26,35–36,43",
+      "evidence": "Promete anticipar brotes y supervisor con riesgo calibrado sin desenlace, horizonte o etiquetas independientes.",
+      "action": "Conservar previsto y exploratorio/funcional si etiquetas sintéticas; SHAP no acredita causalidad; no prometer pronóstico epidemiológico ni prevención.",
+      "status": "atendida en redacción; desenlaces/horizonte pendientes",
+      "final_location": "CapI 1.5.2; CapII 2.2.1.4",
+      "final_status": "atendida en redacción; desenlaces/horizonte pendientes",
+      "final_evidence": "Riesgo funcional/exploratorio sin etiquetas reales; SHAP explica modelo sin causalidad; información futura excluida."
+    },
+    {
+      "id": "MET-10",
+      "criterion": "Agua dosificada",
+      "location": "PDF p21–23,45",
+      "evidence": "Tabla reconoce caudalímetro no implementado; otra sección propone extensión caudalimétrica y registro continuo.",
+      "action": "Usar volumen dosificado documentado complementario, separar riego/humidificación y periodo/área; no declarar caudalímetro ni ahorro; no llamar semana a24h sin normalización.",
+      "status": "atendida en redacción; dosificación medida pendiente",
+      "final_location": "CapI 1.4.1; pendientes",
+      "final_status": "atendida en redacción; dosificación medida pendiente",
+      "final_evidence": "Agua complementaria por dosis documentada y área efectiva; no se afirma caudalímetro ni ahorro."
+    },
+    {
+      "id": "MET-11",
+      "criterion": "Calibración gravimétrica y VWC",
+      "location": "PDF p18,22–23,45",
+      "evidence": "Secado gravimétrico no equivale directamente a VWC sin volumen conocido o densidad aparente.",
+      "action": "Documentar curva, volumen/densidad y procedimiento; si solo hay índice relativo, llamarlo así y no publicar VWC certificado.",
+      "status": "atendida en redacción; calibración pendiente",
+      "final_location": "CapI 1.5.2; CapII 2.2.2",
+      "final_status": "atendida en redacción; calibración pendiente",
+      "final_evidence": "Conserva índice relativo hasta calibración; conversión gravimétrica requiere datos físicos de masa/volumen."
+    },
+    {
+      "id": "MET-12",
+      "criterion": "Magnitudes y capacidad de actuación",
+      "location": "PDF p19,37–39,45",
+      "evidence": "BH1750 mide lux, no PAR; supervisión de relés se llama cascada; extracción no garantiza enfriar por debajo del exterior.",
+      "action": "Separar lux/PAR, PID térmico/supervisión y cascada real de consignas; documentar límites y saturación.",
+      "status": "atendida en redacción; capacidad/configuración pendiente",
+      "final_location": "CapI 1.5.2; CapII 2.2.1.2 y 2.2.2",
+      "final_status": "atendida en redacción; capacidad/configuración pendiente",
+      "final_evidence": "Separa lux/PAR, PID/supervisión y cascada funcional/estricta; advierte capacidad limitada de extracción y saturación."
+    },
+    {
+      "id": "INT-01",
+      "criterion": "Integridad de evidencia del repositorio",
+      "location": "PDF p4,22,25; scripts/ejecutar_fase4_evaluacion_vision.py",
+      "evidence": "El guion asigna mAP50 = 0,884; F1 = 0,871; latencia = 78,4 ms para YOLO11n. La matriz de confusión también es constante. Exporta a data/synthetic y no evalúa etiquetas frente a predicciones reales.",
+      "action": "Excluir cifras/gráficos de evidencia empírica; conservar solo como demostración explícita. Resultados reales requieren datos, etiquetas, ejecución y configuración trazables.",
+      "status": "Resuelto en la entrega documental: no se incluyen métricas demostrativas del repositorio como resultados reales. Los capítulos y el resumen conservan el estado de desarrollo y separan simulación de evidencia empírica.",
+      "final_location": "CapI 1.1.2 y 1.5.3; CapII 2.1–2.3",
+      "final_status": "Resuelto en la entrega documental: no se incluyen métricas demostrativas del repositorio como resultados reales. Los capítulos y el resumen conservan el estado de desarrollo y separan simulación de evidencia empírica.",
+      "final_evidence": "Datos sintéticos no se presentan como resultados; sin casos positivos no se sustituye hallazgo biológico por simulación. El script no se modificó ni se ejecutó."
+    }
+  ],
+  "risks": [
+    {
+      "priority": "alta",
+      "title": "Documento prospectivo frente a resultados",
+      "detail": "Un documento final puede conservar datos faltantes explícitos; no puede afirmar eficacia o validación empírica sin observaciones reales."
+    },
+    {
+      "priority": "alta",
+      "title": "Pseudorreplicación",
+      "detail": "Dos módulos, seis bloques y doce plantas no demuestran potencia ni muestra independiente; lecturas autocorrelacionadas no multiplican n experimental."
+    },
+    {
+      "priority": "alta",
+      "title": "Circularidad y sesgo temporal visual",
+      "detail": "Referencia guiada por predicciones o cámara frecuente frente a experto esporádico puede aparentar precocidad sin demostrarla."
+    },
+    {
+      "priority": "alta",
+      "title": "Datos sintéticos presentados como resultados",
+      "detail": "Constantes y gráficos del repositorio no son ensayos. Riesgo entrenado con etiquetas de reglas tampoco valida infección real."
+    },
+    {
+      "priority": "alta",
+      "title": "Causalidad biológica no identificada",
+      "detail": "Alternar régimen térmico no reinicia enfermedad y no demuestra prevención, rendimiento ni etiología."
+    },
+    {
+      "priority": "media",
+      "title": "Fuentes declaradas verificadas",
+      "detail": "Bibliografía existente no garantiza cada cifra ni vigencia normativa; cotejar fuente concreta sin descartar idioma o antigüedad por sí mismos."
+    },
+    {
+      "priority": "media",
+      "title": "Calibración y unidades",
+      "detail": "IAE adimensional, gravimetría como VWC o lux como PAR pueden invalidar interpretación incluso con muchos registros."
+    }
+  ],
+  "pending": [
+    {
+      "item": "Calendario/montaje",
+      "detail": "[DATO FALTANTE: fechas dentro de seis meses, recinto exacto y dimensiones/separación de módulos]. No impide redacción final prospectiva."
+    },
+    {
+      "item": "Protocolo térmico",
+      "detail": "[DATO FALTANTE: secuencia final contrabalanceada, horarios/reglas manuales, consignas/bandas, estabilización, fallos e instrumentos]. Debe fijarse antes del ensayo."
+    },
+    {
+      "item": "Referencia visual",
+      "detail": "[DATO FALTANTE: experto, disponibilidad, protocolo ciego, casos reales y conjunto de prueba]. Sin ello no hay validación local acreditada."
+    },
+    {
+      "item": "Precocidad",
+      "detail": "[DATO FALTANTE: frecuencias de captura e inspección, cronología por caso y reglas para no detección]. No equivale a latencia técnica."
+    },
+    {
+      "item": "Riesgo",
+      "detail": "[DATO FALTANTE: desenlace real, horizonte y etiquetas]. Sin ello alcance funcional/exploratorio."
+    },
+    {
+      "item": "Agua",
+      "detail": "[DATO FALTANTE: instrumento de dosis/volumen, área y separación riego/humidificación]. No inventar caudalímetro."
+    },
+    {
+      "item": "Textos personales/fuentes",
+      "detail": "[DATO FALTANTE: dedicatoria/agradecimientos autorizados y fuentes no corroboradas]. Conservar marcador o retirar afirmación sin soporte."
+    }
+  ],
+  "qa": {
+    "main_pdf_pages": 41,
+    "automatic_indices": 3,
+    "index_entries_checked": 48,
+    "index_page_mismatches": 0,
+    "method_review": "correcciones incorporadas; datos empíricos explícitamente pendientes"
+  }
+}

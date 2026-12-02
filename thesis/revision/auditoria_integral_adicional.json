@@ -1,0 +1,124 @@
+{
+  "observations": [
+    {
+      "id": "N01",
+      "issue": "Brecha formulada solo como falta de evidencia propia",
+      "evidence": "Capítulo II anterior, 2.1.2",
+      "action": "Definir incertidumbre empírica sobre desempeño térmico, calidad de registros y concordancia visual en el caso estudiado; retirar promesas de interacciones no aisladas.",
+      "location": "1.2; objetivos; 2.1.2; matriz",
+      "status": "Resuelto documentalmente"
+    },
+    {
+      "id": "N02",
+      "issue": "Tratamiento integrado sin congelar y supervisor que cambia referencias",
+      "evidence": "Capítulo I anterior, 1.4.2 y 1.5.2",
+      "action": "Aplicar decisión del usuario: referencia común fija por bloque, PID automático e IA observacional sin órdenes ni orientación al operador. Supervisor adaptativo fuera de la comparación.",
+      "location": "Resumen; 1.4.2; 1.5.2; 2.2; figuras 1 y 2; matriz",
+      "status": "Resuelto documentalmente; falta configurar y acreditar el ensayo"
+    },
+    {
+      "id": "N03",
+      "issue": "Arrastre, orden y dependencia del diseño cruzado",
+      "evidence": "Dos módulos; seis bloques compartiendo plantas e historia",
+      "action": "Documentar asignación inicial, alternancia, estabilización e historia; igualar otras intervenciones; analizar diferencias pareadas exploratorias sin seis réplicas físicas independientes.",
+      "location": "1.4.2; matriz; pendientes",
+      "status": "Resuelto en el diseño previsto; criterios materiales pendientes"
+    },
+    {
+      "id": "N04",
+      "issue": "Comparador manual y referencias no reproducibles todavía",
+      "evidence": "Rutinas, instrumentos y bandas sin acreditar",
+      "action": "Exigir misma meta térmica y actuadores comparables; registrar reglas, información visible, intervención manual y medición independiente. Conservar marcadores específicos.",
+      "location": "1.4.2; pendientes",
+      "status": "Pendiente de datos del ensayo; razón identificada"
+    },
+    {
+      "id": "N05",
+      "issue": "Población visual, clases y disponibilidad de positivos indefinidas",
+      "evidence": "Clases propuestas y conjunto local sin acreditar",
+      "action": "Proponer caja por hoja sintomática y dos clases sujetas a especialista; negativos sanos; separar por planta, sesión y origen; declarar métricas no estimables cuando falten casos.",
+      "location": "1.4.2; 1.5.2; 2.2; protocolo de captura",
+      "status": "Resuelto como protocolo propuesto; datos y ratificación pendientes"
+    },
+    {
+      "id": "N06",
+      "issue": "Sin regla de lectura para indicadores discordantes",
+      "evidence": "Hipótesis exige menor IAE y menor tiempo fuera de banda",
+      "action": "Definir diferencias automatizado−manual por bloque; mediana, rango y signos. Concordancia descriptiva solo si ambas medianas son negativas; informar discordancia o insuficiencia sin aceptación estadística.",
+      "location": "1.4; matriz",
+      "status": "Resuelto documentalmente"
+    },
+    {
+      "id": "N07",
+      "issue": "Oportunidad de alerta, censura y severidad sin función cerrada",
+      "evidence": "Primera alerta e inspección sin identidad y seguimiento completos",
+      "action": "Caso planta–clase, inspección independiente, primera alerta correcta adjudicada, positivos al ingreso y censura separados. Severidad experta contextual; no estimación automática por cajas.",
+      "location": "1.4.2; objetivo 3; matriz; 2.2",
+      "status": "Resuelto en definiciones; especialista y calendario pendientes"
+    },
+    {
+      "id": "N08",
+      "issue": "Panel muestra 472 h, 99,8 % y éxito formal como constantes",
+      "evidence": "web/dashboard/templates/dashboard/experimentos.html; scripts/seed_experiments.py",
+      "action": "Documentar origen ficticio y excluir pantallas y exportaciones de evidencia empírica. Registrar corrección de software pendiente fuera del alcance autorizado.",
+      "location": "Estado de investigación y evidencia; revisión técnica",
+      "status": "Contención documental aplicada; defecto de software pendiente"
+    },
+    {
+      "id": "N09",
+      "issue": "Benchmarks y matriz de visión proceden de constantes",
+      "evidence": "scripts/ejecutar_fase4_evaluacion_vision.py:38–75,100–184; experiments/e1–e3",
+      "action": "Retirar conclusiones de superioridad, identificar valores fijados y rotular figuras ilustrativas. No equiparar accuracy y mAP ni tareas diferentes.",
+      "location": "Figuras y documentación de experimentos",
+      "status": "Resuelto documental y visualmente; evaluación real pendiente"
+    },
+    {
+      "id": "N10",
+      "issue": "YOLO26n previsto frente a configuración YOLO11n y seis clases heredadas",
+      "evidence": "server/app/core/config.py; vision_service.py; data/models",
+      "action": "Separar selección prevista, configuración inspeccionada y ausencia de pesos acreditados. Documentar necesidad futura de adaptar modelo y taxonomía.",
+      "location": "Estado de investigación y evidencia; protocolo; capítulo II",
+      "status": "Resuelto documentalmente; implementación pendiente"
+    },
+    {
+      "id": "N11",
+      "issue": "Supervisor heurístico presentado como XGBoost–SHAP operativo",
+      "evidence": "server/app/worker.py; scripts de fase 5 y generación sintética",
+      "action": "Distinguir reglas implementadas, exploración sintética y modelo previsto. Explicar circularidad de etiquetas, ausencia de desenlaces y elección técnica frente a ganador empírico.",
+      "location": "README; algoritmos; estado de evidencia; capítulo II",
+      "status": "Resuelto documentalmente; validación predictiva no acreditada"
+    },
+    {
+      "id": "N12",
+      "issue": "Contrato MQTT documental incompatible con el código",
+      "evidence": "docs/especificacion_iot_protocolos.md frente a firmware/configuración",
+      "action": "Actualizar tópicos, campos, caducidad, segundos, modos, retención y garantías de entrega observadas; separar mejoras futuras.",
+      "location": "Especificación IoT y README",
+      "status": "Resuelto documentalmente"
+    },
+    {
+      "id": "N13",
+      "issue": "Sensores, unidades y controles sobredeclarados",
+      "evidence": "Documentación presenta CO₂, VWC, iluminancia fotosintética y PID de humedad",
+      "action": "Precisar lux, índice relativo del sustrato, CO₂ no implementado, PID térmico, humedad por histéresis y riego automático pendiente; no presuponer caudalímetro.",
+      "location": "README; hardware; protocolos; algoritmos",
+      "status": "Resuelto documentalmente"
+    },
+    {
+      "id": "N14",
+      "issue": "Cobertura de cajas rotulada como severidad foliar en interfaz",
+      "evidence": "vision_service.py:111–126; templates/dashboard/vision.html",
+      "action": "Documentar que representa cobertura geométrica sobre imagen y excluirla como severidad fitopatológica. Registrar etiquetas de interfaz pendientes de corrección de código.",
+      "location": "Estado de investigación y evidencia; algoritmos; protocolo",
+      "status": "Contención documental aplicada; interfaz pendiente"
+    },
+    {
+      "id": "N15",
+      "issue": "Figuras sintéticas aparentan experimentos y esquemas omiten realimentación",
+      "evidence": "14 PNG inspeccionados; figuras 1 y 2 del PDF previo",
+      "action": "Inventariar origen de cada PNG, conservar originales, rotular procedencia y reconstruir gráficos ilustrativos. Redibujar esquemas del ensayo con retorno térmico e IA observacional. Se inspeccionaron las fuentes de diagramas JSON y Wokwi; se identificó el diseño histórico y se corrigieron las magnitudes documentales del circuito.",
+      "location": "Inventario visual; PNG revisados; figuras 1 y 2; diagramas/README.md y especificación propuesta del circuito",
+      "status": "Resuelto documental y visualmente; evidencia física pendiente"
+    }
+  ]
+}

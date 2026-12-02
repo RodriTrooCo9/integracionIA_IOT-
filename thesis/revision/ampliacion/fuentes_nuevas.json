@@ -1,0 +1,207 @@
+{
+  "verified_at": "2026-11-27",
+  "scope": "Fuentes nuevas para ampliación de capítulos I y II. Las afirmaciones son límites de uso de la evidencia consultada, no resultados del prototipo.",
+  "references": [
+    {
+      "id": "METODO_SAMPIERI2018",
+      "citation": "Hernández Sampieri, R., & Mendoza Torres, C. P. (2018). Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta (1.ª ed.). McGraw-Hill Education.",
+      "url": "https://biblio.umad.edu.mx/cgi-bin/koha/opac-detail.pl?biblionumber=11769",
+      "verified": true,
+      "claims": "El índice editorial distingue planteamiento del problema, alcance, hipótesis, diseño, muestra, recolección y análisis de datos como componentes de la ruta cuantitativa.",
+      "limitations": "Consulta de catálogo e índice, sin acceso a capítulos íntegros. Atribuir la organización temática; no adjudicar definiciones, recomendaciones específicas ni páginas no leídas. No confundir esta primera edición con la sexta edición de la obra anterior.",
+      "intext": "(Hernández Sampieri & Mendoza Torres, 2018)",
+      "group": "Publicaciones académicas y libros",
+      "access_level": "catalogue_and_publisher_contents",
+      "metadata_control": {
+        "edition": "1",
+        "year": 2018,
+        "isbn_print": "9781456260965",
+        "publisher_url": "https://www.mheducation.com.mx/metodologia-de-la-investigacion-ebook-9781456262020-latam",
+        "ebook_isbn": "9781456262020",
+        "note": "UMAD confirma ambos autores y edición impresa; editorial confirma primera edición y fecha 18-06-2018 de la versión electrónica."
+      },
+      "italic_title": "Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta"
+    },
+    {
+      "id": "METODO_BERNAL2016",
+      "citation": "Bernal Torres, C. A. (2016). Metodología de la investigación: Administración, economía, humanidades y ciencias sociales (4.ª ed.). Pearson Educación de Colombia.",
+      "url": "https://biblioteca.unap.edu.pe/opac_css/index.php?lvl=notice_display&id=105370",
+      "verified": true,
+      "claims": "La ficha de la cuarta edición organiza el contenido en investigación científica, fundamentos epistemológicos, proceso metodológico y redacción de resultados.",
+      "limitations": "Uso catalográfico. No atribuir definiciones o páginas no leídas. El registro institucional de La Sabana confirma autor, año y Pearson, pero muestra un ISBN incompleto o discordante y no explicita edición; se controla edición e ISBN con UNAP y UTN.",
+      "intext": "(Bernal Torres, 2016)",
+      "group": "Publicaciones académicas y libros",
+      "access_level": "institutional_catalogue_and_author_record",
+      "metadata_control": {
+        "edition": "4",
+        "year": 2016,
+        "isbn_print": "9789586993098",
+        "author_institution_url": "https://pure.unisabana.edu.co/es/publications/metodolog%C3%ADa-de-la-investigaci%C3%B3n/",
+        "second_catalogue_url": "https://bibliotecadigital.utn.edu.ec/s/silabo/item/13683",
+        "note": "La Sabana accesible mediante resultado indexado; apertura directa devuelve timeout. UNAP abierto íntegramente y UTN indexado confirman cuarta edición de 2016."
+      },
+      "italic_title": "Metodología de la investigación: Administración, economía, humanidades y ciencias sociales"
+    },
+    {
+      "id": "METODO_ARIAS2012",
+      "citation": "Arias, F. G. (2012). El proyecto de investigación: Introducción a la metodología científica (6.ª ed.). Episteme.",
+      "url": "https://biblio.umc.cl/cgi-bin/koha/opac-detail.pl?biblionumber=9605",
+      "verified": true,
+      "claims": "El índice separa problema y objetivos, hipótesis, variables e indicadores, técnicas e instrumentos y muestreo; incluye un apartado sobre operacionalización de variables.",
+      "limitations": "Catálogo e índice verificados. No presentar el índice como acceso a definiciones completas ni asignar páginas a paráfrasis conceptuales. La dirección funcional es biblio.umc.cl, no catalogobiblio.umc.cl.",
+      "intext": "(Arias, 2012)",
+      "group": "Publicaciones académicas y libros",
+      "access_level": "institutional_catalogue_and_contents",
+      "metadata_control": {
+        "edition": "6",
+        "year": 2012,
+        "isbn_as_catalogued": "980-07-8529-9",
+        "note": "Ficha UMC identifica autor, Episteme, Caracas, 2012 y sexta edición; índice completo visible en HTML."
+      },
+      "italic_title": "El proyecto de investigación: Introducción a la metodología científica"
+    },
+    {
+      "id": "METODO_CRESWELL2022",
+      "citation": "Creswell, J. W., & Creswell, J. D. (2022). Research design: Qualitative, quantitative, and mixed methods approaches (6th ed.). SAGE. [Ficha editorial de lanzamiento].",
+      "url": "https://www.sagepub.com/shop/buy-a-book/research-design-6-270550?page=1",
+      "verified": true,
+      "claims": "La página editorial identifica la sexta edición, ambos autores y lanzamiento en octubre de 2022; publica índice y enlaces de capítulos muestra.",
+      "limitations": "Esta entrada documenta la fecha de lanzamiento comercial. La muestra oficial enlazada porta copyright 2023: para citar su contenido usar METODO_CRESWELL2023 y la fecha del ejemplar. No duplicar ambas entradas como libros distintos en la bibliografía final.",
+      "intext": "(Creswell & Creswell, 2022)",
+      "group": "Publicaciones académicas y libros",
+      "access_level": "publisher_product_record",
+      "metadata_control": {
+        "edition": "6",
+        "release_date": "2022-10",
+        "sample_copyright_year": 2023,
+        "preferred_content_reference": "METODO_CRESWELL2023",
+        "include_in_final_bibliography": false
+      },
+      "italic_title": "Research design: Qualitative, quantitative, and mixed methods approaches"
+    },
+    {
+      "id": "METODO_CRESWELL2023",
+      "citation": "Creswell, J. W., & Creswell, J. D. (2023). Research design: Qualitative, quantitative, and mixed methods approaches (6th ed.). SAGE.",
+      "url": "https://cmn-cdn-001.sagepub.com/books/titles/270550/att_sb1_126756.pdf",
+      "verified": true,
+      "claims": "El capítulo 1 distingue enfoque, diseño y métodos. Describe el enfoque cuantitativo mediante variables medibles y análisis estadístico, y el mixto mediante recolección e integración de datos cualitativos y cuantitativos.",
+      "limitations": "Acceso al capítulo 1 oficial, no al libro completo. Las páginas impresas 4–5 sustentan estas distinciones. Aplicar esas categorías al prototipo es una decisión de la tesis: combinar sensores y software por sí solo no constituye métodos mixtos.",
+      "intext": "(Creswell & Creswell, 2023)",
+      "group": "Publicaciones académicas y libros",
+      "access_level": "publisher_sample_chapter_full_text",
+      "metadata_control": {
+        "edition": "6",
+        "copyright_year": 2023,
+        "printed_pages_consulted": "3–24; contenido utilizado en 4–5",
+        "publisher_record_url": "https://www.sagepub.com/shop/buy-a-book/research-design-6-270550?page=1",
+        "note": "Enlace directo desde el registro editorial de sexta edición. No se mezcla con la muestra de cuarta edición de 2014."
+      },
+      "italic_title": "Research design: Qualitative, quantitative, and mixed methods approaches"
+    },
+    {
+      "id": "LAKENS2021",
+      "citation": "Lakens, D., & DeBruine, L. M. (2021). Improving transparency, falsifiability, and rigor by making hypothesis tests machine-readable. Advances in Methods and Practices in Psychological Science, 4(2). https://doi.org/10.1177/2515245920970949",
+      "url": "https://journals.sagepub.com/doi/10.1177/2515245920970949",
+      "verified": true,
+      "claims": "Propone vincular hipótesis, predicciones operacionalizadas, análisis y criterios explícitos de corroboración, falsación estadística o resultado inconcluso, para reducir ambigüedad y facilitar revisión y reutilización.",
+      "limitations": "Artículo metodológico; no fija tamaños muestrales, umbrales agronómicos ni demuestra resultados del prototipo. El DOI corresponde a ambos autores, no al artículo Sample Size Justification. La falsación se refiere a predicciones estadísticas, no a teorías completas.",
+      "intext": "(Lakens & DeBruine, 2021)",
+      "group": "Publicaciones académicas y libros",
+      "access_level": "publisher_full_text_open_access",
+      "metadata_control": {
+        "doi": "10.1177/2515245920970949",
+        "first_online": "2021-04-28",
+        "authors_checked": [
+          "Daniël Lakens",
+          "Lisa M. DeBruine"
+        ]
+      },
+      "italic_title": "Advances in Methods and Practices in Psychological Science"
+    },
+    {
+      "id": "IPPC2021",
+      "citation": "Secretariat of the International Plant Protection Convention. (2021). ISPM 5: Glossary of phytosanitary terms. FAO.",
+      "url": "https://assets.ippc.int/static/media/files/publication/en/2021/05/ISPM_05_2021_En_Glossary_2021-05-27_PostCPM-15_Fixed.pdf",
+      "verified": true,
+      "claims": "En la acepción fitosanitaria de pest se incluyen agentes patógenos, además de especies, cepas o biotipos de plantas y animales perjudiciales para plantas o productos vegetales. La acepción permite aclarar el término plagas del título.",
+      "limitations": "Se usa la versión identificada de 2021 como referencia terminológica, no como afirmación de legislación aplicable ni de versión actualmente vigente. No amplía las clases estudiadas ni demuestra identificación etiológica a partir de imágenes.",
+      "intext": "(Secretariat of the International Plant Protection Convention, 2021)",
+      "group": "Documentación técnica e institucional",
+      "access_level": "official_standard_full_text",
+      "metadata_control": {
+        "standard": "ISPM 5",
+        "version": 2021,
+        "section": "pest; pest diagnosis",
+        "official_crosscheck_url": "https://www.ippc.int/en/qa/5/answers/"
+      },
+      "italic_title": "ISPM 5: Glossary of phytosanitary terms"
+    },
+    {
+      "id": "EPPO_PHYTOPHTHORA",
+      "citation": "European and Mediterranean Plant Protection Organization. (s. f.). Phytophthora infestans (PHYTIN). EPPO Global Database. Recuperado el 27 de noviembre de 2026.",
+      "url": "https://gd.eppo.int/taxon/PHYTIN",
+      "verified": true,
+      "claims": "El registro identifica Phytophthora infestans con tizón tardío y lo clasifica en Chromista, Oomycota y Oomycetes.",
+      "limitations": "Taxonomía y nomenclatura, no diagnóstico del material de la tesis. Evitar llamar hongo a P. infestans; la salida visual es una predicción de clase o síntomas compatibles, sin confirmación etiológica.",
+      "intext": "(EPPO, s. f.)",
+      "group": "Documentación técnica e institucional",
+      "access_level": "official_taxonomic_database",
+      "metadata_control": {
+        "eppo_code": "PHYTIN",
+        "accessed": "2026-11-27",
+        "taxonomy": [
+          "Chromista",
+          "Oomycota",
+          "Oomycetes"
+        ]
+      },
+      "italic_title": "Phytophthora infestans (PHYTIN)"
+    },
+    {
+      "id": "EPPO_ALTERNARIA",
+      "citation": "European and Mediterranean Plant Protection Organization. (s. f.). Alternaria solani (ALTESO). EPPO Global Database. Recuperado el 27 de noviembre de 2026.",
+      "url": "https://gd.eppo.int/taxon/ALTESO",
+      "verified": true,
+      "claims": "El registro relaciona Alternaria solani con tizón temprano y lo clasifica en Fungi y Ascomycota.",
+      "limitations": "Respaldo taxonómico general; no demuestra que todas las imágenes de tizón temprano correspondan a esa especie ni que el detector identifique el agente causal.",
+      "intext": "(EPPO, s. f.)",
+      "group": "Documentación técnica e institucional",
+      "access_level": "official_taxonomic_database",
+      "metadata_control": {
+        "eppo_code": "ALTESO",
+        "accessed": "2026-11-27",
+        "taxonomy": [
+          "Fungi",
+          "Ascomycota"
+        ]
+      },
+      "italic_title": "Alternaria solani (ALTESO)"
+    },
+    {
+      "id": "VIM2012",
+      "citation": "Joint Committee for Guides in Metrology. (2012). International vocabulary of metrology—Basic and general concepts and associated terms (VIM) (3rd ed., 2008 version with minor corrections; JCGM 200:2012). BIPM.",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "verified": true,
+      "claims": "Distingue error de medida, sesgo e incertidumbre; define calibración mediante relaciones con valores e incertidumbres de referencia y trazabilidad mediante una cadena documentada de calibraciones.",
+      "limitations": "Fundamento terminológico, sin caracterizar sensores concretos. Una comparación instrumental no basta para declarar trazabilidad; el error observado y la incertidumbre no son intercambiables. MAE o RMSE por sí solos no constituyen un presupuesto de incertidumbre.",
+      "intext": "(JCGM, 2012)",
+      "group": "Documentación técnica e institucional",
+      "access_level": "official_vocabulary_full_text",
+      "metadata_control": {
+        "document": "JCGM 200:2012",
+        "edition": "3; versión 2008 con correcciones menores de 2012",
+        "entries": [
+          "2.16 error",
+          "2.18 sesgo",
+          "2.26 incertidumbre",
+          "2.28 evaluación tipo A",
+          "2.29 evaluación tipo B",
+          "2.33 presupuesto",
+          "2.39 calibración",
+          "2.41 trazabilidad"
+        ]
+      },
+      "italic_title": "International vocabulary of metrology—Basic and general concepts and associated terms (VIM)"
+    }
+  ]
+}

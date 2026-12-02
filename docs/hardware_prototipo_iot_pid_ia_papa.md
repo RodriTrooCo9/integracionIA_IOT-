@@ -1,5 +1,7 @@
 # Hardware necesario: Prototipo de sistema integrado IoT–PID–Inteligencia Artificial para la regulación microclimática y detección temprana de plagas en el cultivo de papa bajo invernadero
 
+> Lista técnica histórica de opciones, cantidades y presupuestos de referencia. El diseño de investigación prevé dos módulos de seis plantas Waycha cada uno. Su montaje, inventario y calibraciones deben acreditarse. El BH1750 mide iluminancia en lux y el sensor capacitivo entrega un índice relativo. El CO₂ es opcional y carece de adquisición en el firmware auditado. Este implementa PID térmico y humidificación por histéresis con flotador, con la bomba desactivada. [Estado vigente](estado_investigacion_y_evidencia.md).
+
 > Los precios son **referenciales en USD** y varían según proveedor (Bolivia, AliExpress, Amazon, tiendas locales de electrónica).
 
 ---

@@ -1,0 +1,60 @@
+{
+  "additional_observations": 15,
+  "critical_review_fixes": 6,
+  "citations_used": [
+    "AHDB2020",
+    "AKYON2022",
+    "ALLEN1998",
+    "CHANCHI2022",
+    "CIP2011",
+    "DS2019",
+    "ESP32",
+    "FAO2009",
+    "HUANG2024",
+    "ISO2024",
+    "LI2024",
+    "MOHANTY2016",
+    "MQTT2014",
+    "ROHM2011",
+    "SHAP2017",
+    "SHT2022",
+    "SKOGESTAD2003",
+    "VALLE2025",
+    "WARD2024",
+    "XGBOOST2016",
+    "YOLO2026"
+  ],
+  "reference_count": 21,
+  "pending": [
+    "Identificar y medir el recinto, las dimensiones, la separación, la orientación y la exposición de los dos módulos en el campus confirmado. Documentar condiciones iniciales y comparabilidad.",
+    "Acreditar acceso al recinto, disponibilidad de las doce plantas Waycha y de los actuadores, instrumentos independientes y especialista. Registrar etapa del cultivo, sustrato y antecedentes de manejo.",
+    "Fechar el inicio, el cierre y el calendario de preparación, estabilización, captura, ensayos y análisis dentro de los seis meses.",
+    "Formalizar el calendario de los seis bloques de 24 h y registrar antes del primero el método de asignación inicial, la asignación obtenida y la secuencia contrabalanceada por módulo.",
+    "Fijar y justificar la consigna y los límites de banda comunes de cada bloque para la etapa observada. Precisar operador, observaciones permitidas, frecuencia de inspección manual, reglas de actuación y bitácora.",
+    "Establecer la estabilización previa y tras intercambios, el registro de arrastre y los criterios comunes para riego, humidificación y otras intervenciones. Documentar dosis, horarios y método de medición del volumen de agua.",
+    "Especificar instrumentos de referencia por magnitud, ubicación, calibraciones, sincronización, periodos de muestreo y manejo de duplicados. Fijar antes del ensayo reglas para validez, lagunas, cobertura mínima, ventanas pareadas, exclusiones y bloques incompletos.",
+    "Ratificar con el especialista las dos clases, la caja por hoja, la identificación de plantas, la regla para hojas ambiguas y los negativos. Documentar origen y tamaño del material y la separación efectiva por origen, planta y sesión.",
+    "Fijar en validación el umbral de decisión del detector y las reglas de emparejamiento y evaluación de cajas. Definir cuándo una detección origina un aviso y documentar las capturas negativas evaluables que formarán el denominador de falsas alertas.",
+    "Precisar el calendario de cámara e inspección, el estado en la primera observación, la adjudicación independiente de la primera alerta correcta, los límites del seguimiento y cómo registrar censura. Documentar la escala utilizada si el experto registra severidad contextual.",
+    "Definir desenlaces independientes, horizonte y prueba separada si se pretendiera evaluar predicción de riesgo. En su ausencia, mantener la evaluación de XGBoost y SHAP en el plano funcional o exploratorio.",
+    "Confirmar permisos y disposiciones técnicas o sanitarias aplicables al montaje; no declarar cumplimiento no acreditado.",
+    "Personalizar dedicatoria y agradecimientos y confirmar personas e instituciones que colaboraron.",
+    "Registrar versiones de software, pesos, datos y configuración del ensayo; confirmar las decisiones de formato señaladas."
+  ],
+  "assumptions": [
+    "Se proponen seis bloques exploratorios simultáneos de 24 h con alternancia contrabalanceada. Los bloques comparten módulos, plantas e historia de manejo.",
+    "La comparación utilizará una referencia y banda comunes, fijas dentro de cada bloque, registro independiente y condiciones equivalentes para las demás intervenciones. La IA será observacional. El supervisor adaptativo quedará como extensión fuera de esa comparación.",
+    "Se proponen cajas por hoja con síntomas compatibles con tizón temprano o tardío y capturas sanas como negativos. La definición final requiere revisión experta.",
+    "La presencia de positivos locales, pares temporales completos y desenlaces independientes permanece abierta. La severidad experta y el volumen de agua tendrán valor contextual."
+  ],
+  "main_tables": null,
+  "state": "verified_documentary_and_visual",
+  "visual_review_file": "qa_visual_integral.json",
+  "structural_validation_file": "qa_revision_integral.json",
+  "sha256": {
+    "Tesis_capitulos_I_II_revision_integral.pdf": "f5e74a71262f1bbf42308cdc0e0efb71c9e9e32632398c61327314bb4eab130e",
+    "Tesis_capitulos_I_II_revision_integral.docx": "6a2a6ae670705caf19a423058d1a56b18470f7d34ee77a623faeb2d8dfe6c82f",
+    "Informe_revision_integral.docx": "474598390a279ce17d6a27ca6abca9caca8cc51a50e619d940f551cd29d5c569",
+    "Informe_revision_integral.pdf": "8a07f4aceacf0648f21d26ad38fa21a5e2053750176f8810ce43692f525b6e3f"
+  }
+}

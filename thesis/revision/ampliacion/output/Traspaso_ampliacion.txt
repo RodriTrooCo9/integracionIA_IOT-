@@ -1,0 +1,24 @@
+CONTEXTO DEL PROYECTO
+Tesis de investigación de Ingeniería de Sistemas de la Universidad Salesiana de Bolivia, La Paz; prototipo en desarrollo y sin resultados experimentales acreditados.
+Título original inmutable: PROTOTIPO DE SISTEMA INTEGRADO IOT–PID–INTELIGENCIA ARTIFICIAL PARA LA REGULACIÓN MICROCLIMÁTICA Y DETECCIÓN TEMPRANA DE PLAGAS EN EL CULTIVO DE PAPA BAJO INVERNADERO.
+Población prevista: doce plantas Waycha en dos módulos del campus Achachicala; seis meses de trabajo, con comparabilidad e instalación pendientes de acreditación.
+Comparación propuesta: seis bloques sucesivos de 24 h, manual y PID simultáneos dentro de cada bloque, referencia común fija e IA observacional.
+Vigilancia: hojas con síntomas compatibles con tizón temprano y tardío, negativos revisados y seguimiento por planta–clase; diagnóstico etiológico fuera de la capacidad de la imagen.
+
+DECISIONES TOMADAS
+Capítulo I de 25 páginas y capítulo II de 32 páginas, contados sin pretextuales, referencias ni anexos. Formato institucional conservado.
+Hipótesis: medianas negativas de diferencias PID menos manual para IAE y tiempo fuera de banda; mediana positiva de adelanto experto menos alerta correcta en casos incidentes con marcas pareadas. Concordancia descriptiva, sin inferencia que suponga independencia de bloques o fotografías.
+Mantener ocultas las salidas de IA hasta finalizar tanto los bloques térmicos como el seguimiento visual evaluable. Mantener la captura tras inspección positiva para admitir alertas tardías y registrar censuras.
+El supervisor adaptativo queda fuera de la comparación. No se prometen ahorro hídrico, prevención, rendimiento ni detección anterior a síntomas.
+Repositorio consultado sin modificar software, documentos técnicos o PNG originales durante esta ampliación. Las gráficas de constantes y simulaciones no son resultados de campo.
+
+AGENTES Y ROLES
+Coordinador integra; auditor verifica relatoría; arquitecto alinea matriz e hipótesis; redactores desarrollan I y II; verificador contrasta fuentes; especialista maqueta; revisores independientes examinan coherencia y páginas.
+
+PASOS PENDIENTES
+Completar los datos y ratificaciones del archivo Datos_faltantes_y_supuestos.txt. No tratar el documento como protocolo ya ejecutado.
+Solicitar revisión del docente sobre hipótesis, delimitación y viabilidad antes del ensayo. Conservar registros originales y versiones cuando se obtengan datos.
+
+QUÉ HACER AL RECIBIR ESTE TRASPASO
+Leer los capítulos y los JSON de thesis/revision/ampliacion, la validación y la trazabilidad. No cambiar el título ni volver a modificar el repositorio operativo.
+Incorporar únicamente datos confirmados o correcciones nuevas; reconstruir Word, actualizar campos, renderizar y comprobar 25/32 páginas e índices. No reutilizar una validación anterior si cambian los archivos.

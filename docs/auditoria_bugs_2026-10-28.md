@@ -1,5 +1,7 @@
 # Auditoría de bugs — 28 de octubre de 2026
 
+> Informe histórico de incidencias de software de la rama auditada en octubre de 2026. Sus hallazgos se leen junto con el registro de correcciones. Las pruebas técnicas de aquella fecha, los conteos de SQLite y los ejemplos del panel tienen el alcance indicado en el registro. [Correcciones históricas](correcciones_auditoria_2026-10-28.md) y [estado vigente](estado_investigacion_y_evidencia.md).
+
 ## Resultado y alcance
 
 Se identificaron **22 hallazgos**: 13 de prioridad P1 (corregir antes de operar con actuadores o exponer el sistema) y 9 de prioridad P2 (corregir para asegurar resultados, trazabilidad y portabilidad). No se asigna P0 porque no se observó un incidente activo ni se probó hardware real.

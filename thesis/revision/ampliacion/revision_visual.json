@@ -1,0 +1,20 @@
+{
+  "state": "revisado",
+  "pages": 71,
+  "capitulo_I": {
+    "paginas": 25,
+    "fisicas": "10–34",
+    "revision": "25 páginas inspeccionadas y cierre visual de cambios en 20–34. Matriz legible y última página con varios párrafos; sin defectos pendientes."
+  },
+  "capitulo_II": {
+    "paginas": 32,
+    "fisicas": "35–66",
+    "revision": "Dos revisores inspeccionaron 16 páginas cada uno. Revisión de cierre de subíndices en 45,49,50; restantes páginas sin cambios o revisadas."
+  },
+  "otros": "Portada, pretextuales, índices, referencias y anexo inspeccionados por coordinador; cierre de índices 6–9 y referencias68–70.",
+  "method": "Render DOCX mediante render_docx.py, inspección de PNG y comprobación textual entre PDF de render y entregable.",
+  "sha256": {
+    "Tesis_titulo_original_capitulos_I_II.docx": "9b17425b1091fc9198080211d80c0e83f935a34232abf449b1bb4b5e4af30dfd",
+    "Tesis_titulo_original_capitulos_I_II.pdf": "8589c6f872425461ff4502200ace1617187a45b086226f59ff51b15c52fcc363"
+  }
+}

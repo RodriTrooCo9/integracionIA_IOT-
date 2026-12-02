@@ -1,0 +1,419 @@
+{
+  "documentos": [
+    {
+      "ruta": "README.md",
+      "revision": "Alcance de investigación, arquitectura verificada por inspección y arranque explícito sin worker escritor.",
+      "sha256_revisado": "9ad551e7a38a3aa60caf9b40797bad2d69d574cf5e3ccb54c58ef0fdbb95483a"
+    },
+    {
+      "ruta": "agents.md",
+      "revision": "Alineación del resumen de alcance con diseño acordado y estado del repositorio.",
+      "sha256_revisado": "09d5d6fb5e1f3eaf591701dd2a63c8905effa89879ac9781387df6d3dc8c489f"
+    },
+    {
+      "ruta": "docs/estado_investigacion_y_evidencia.md",
+      "revision": "Matriz de previsto, implementado, disponible y evaluado, con inventario de las 14 figuras.",
+      "sha256_revisado": "e50f25afc0b51962d6b5d1b3ea8a90ed5e69d475a0a519d5b8eda8289be1047e"
+    },
+    {
+      "ruta": "docs/especificacion_iot_protocolos.md",
+      "revision": "Contrato MQTT, almacenamiento InfluxDB/SQLite y diferencias entre control, observación y simulación.",
+      "sha256_revisado": "078bf7afced08f048ce2f49449e99396f5d3b2f7f3204e9c9578b4146e085090"
+    },
+    {
+      "ruta": "docs/protocolo_captura_y_etiquetado.md",
+      "revision": "Clases propuestas, referencia experta, cajas por hoja y partición por grupo.",
+      "sha256_revisado": "41ca0c9b8d58b98cdcc70f1f75031ce181ddcac3836489e9fe754279bb6b1db9"
+    },
+    {
+      "ruta": "docs/algoritmos_prototipo_iot_pid_ia_papa.md",
+      "revision": "Nota de catálogo histórico y referencia al alcance vigente.",
+      "sha256_revisado": "4fef08d6b08dc08c2bad3fc93694849b9cde86c9632f94d43b9fc297bd470259"
+    },
+    {
+      "ruta": "docs/hardware_prototipo_iot_pid_ia_papa.md",
+      "revision": "Nota de inventario ilustrativo y distinción entre sensores y actuadores previstos e implementados.",
+      "sha256_revisado": "b8b63ddb71fe884561acae3d9d7fbadea75e9badae25bdb5fc192f46e9cac997"
+    },
+    {
+      "ruta": "docs/prompt_maestro_tesis_iot_pid_ia_papa.md",
+      "revision": "Nota de archivo de planificación histórica.",
+      "sha256_revisado": "0cbb45746ace18449c27caef84cb01ec383c858d71249bf392d450d0d9c51fa1"
+    },
+    {
+      "ruta": "docs/auditoria_bugs_2026-10-28.md",
+      "revision": "Nota de auditoría histórica y referencia al registro complementario.",
+      "sha256_revisado": "8434d3ad6a2e7c21b744db57111bf844b6a97d44a4d35e19de4607387c9db7ce"
+    },
+    {
+      "ruta": "docs/correcciones_auditoria_2026-10-28.md",
+      "revision": "Nota de verificación de software histórica con límites de campo.",
+      "sha256_revisado": "9c26dcd4d28f053fb254d46f3368790ed6470f89005a7480a39001bb02e43fea"
+    },
+    {
+      "ruta": "experiments/e1_deteccion/README.md",
+      "revision": "Sustitución de resultados por procedencia de constantes y protocolo pendiente.",
+      "sha256_revisado": "2b72085b1c1766948359a44a553719d066c491792fff0a7b727ff06df4772552"
+    },
+    {
+      "ruta": "experiments/e2_trampas/README.md",
+      "revision": "Clasificación demostrativa, parámetros SAHI que fija el servicio y alcance futuro.",
+      "sha256_revisado": "8fbe074e7129f0fbec3858dc1dc3f93e25c397d498f355ffa15fcf8d0d3c7a54"
+    },
+    {
+      "ruta": "experiments/e3_clasificacion/README.md",
+      "revision": "Identificación de exactitud fija y separación de clasificación y detección.",
+      "sha256_revisado": "6f9f316107e1db0e47fa6bc9ebb28514c88e405cbe15e856a6c4c0d7de778198"
+    },
+    {
+      "ruta": "diagramas/README.md",
+      "revision": "Alcance de cinco archivos de diagramas, alternativas históricas y simulación parcial.",
+      "sha256_revisado": "4ddbd86adc31c545ee71aee06ee74a9ba0bc20165256c09ce97867a8392b00f5"
+    },
+    {
+      "ruta": "diagramas/diagrama_conexiones_hardware.md",
+      "revision": "Montaje propuesto y riego pendiente explícitos.",
+      "sha256_revisado": "9c2fe42e8d8b322d7e588e31ae24f78f568518462d1c51f5f95011e46639e868"
+    },
+    {
+      "ruta": "diagramas/circuito_esp32_invernadero.json",
+      "revision": "Magnitudes correctas, calibración no acreditada y bomba sin controlador.",
+      "sha256_revisado": "766695b88aef8d2d395f1a9f4abc8726b66e52e2a714ddc1cb745507ba4784f7"
+    },
+    {
+      "ruta": "diagramas/DIAisoflow.json",
+      "revision": "Título identifica arquitectura conceptual histórica y exclusión del supervisor.",
+      "sha256_revisado": "c5e4a4c573e9caf7694cb72c4af96dcbfa644b89684acaea4806d3076d4513cd"
+    }
+  ],
+  "figuras": [
+    {
+      "ruta": "fig_comparativa_onoff_vs_pid.png",
+      "original": "thesis/revision/baseline/figuras/fig_comparativa_onoff_vs_pid.png",
+      "sha256_original": "ff213bd5076b7c6e8d4f4e8fe8cd846adb413d094aa989278221b27504a0cfd8",
+      "procedencia": "Simulación térmica",
+      "tratamiento_editorial": "Reencuadre y rotulación del gráfico histórico con sus trazas originales.",
+      "fuentes": [
+        "notebooks/01_identificacion_pid_fopdt.ipynb"
+      ],
+      "observaciones": "Exportación histórica de raíz compatible con el notebook de fase 2. Sin trazas de campo acreditadas.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "38d0e5a883ef8a20967b34e6aca7d93d1d5036a08dfafe310dc0e1ab86651676"
+    },
+    {
+      "ruta": "fig_fopdt_ajuste_escalon.png",
+      "original": "thesis/revision/baseline/figuras/fig_fopdt_ajuste_escalon.png",
+      "sha256_original": "ad2c576ac79e14aec4f07be89da505274a6ec49983e19ec96e93ade2f1e02ceb",
+      "procedencia": "Datos sintéticos",
+      "tratamiento_editorial": "Reencuadre y rotulación del gráfico histórico con sus trazas originales.",
+      "fuentes": [
+        "notebooks/01_identificacion_pid_fopdt.ipynb"
+      ],
+      "observaciones": "Exportación histórica de raíz compatible con el notebook de fase 2. Su procedencia sintética se infiere del generador. El registro exacto de ejecución y la serie fuente están ausentes.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "7c8f0eb85d6e9a706ad03c62918e3d477823f1104e7a1922e89e2630e181bea0"
+    },
+    {
+      "ruta": "thesis/figuras/fig_comparativa_onoff_vs_pid.png",
+      "original": "thesis/revision/baseline/figuras/thesis/figuras/fig_comparativa_onoff_vs_pid.png",
+      "sha256_original": "15f707d5fa1de40f04db5163c03641183adcd49c4b7522ab1688fd00e8649a38",
+      "procedencia": "Simulación térmica",
+      "tratamiento_editorial": "Reencuadre y rotulación del gráfico histórico con sus trazas originales.",
+      "fuentes": [
+        "scripts/ejecutar_fase2_identificacion_pid.py",
+        "notebooks/01_identificacion_pid_fopdt.ipynb"
+      ],
+      "observaciones": "Lazo cerrado simulado con un modelo FOPDT. Sin trazas de campo acreditadas.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "247e2be52bd89ec1959b9b7bfa4be436406f1677a2332af0b9ad623ad8007c52"
+    },
+    {
+      "ruta": "thesis/figuras/fig_fopdt_ajuste_escalon.png",
+      "original": "thesis/revision/baseline/figuras/thesis/figuras/fig_fopdt_ajuste_escalon.png",
+      "sha256_original": "33926aa03d3c6995cf922e3976cb035c5c5e1f78b9d6a382ab16c97a343064d4",
+      "procedencia": "Datos sintéticos",
+      "tratamiento_editorial": "Reencuadre y rotulación del gráfico histórico con sus trazas originales.",
+      "fuentes": [
+        "scripts/ejecutar_fase2_identificacion_pid.py",
+        "notebooks/01_identificacion_pid_fopdt.ipynb"
+      ],
+      "observaciones": "Ajuste a un CSV local de data/synthetic según el código. El registro exacto de ejecución y la serie fuente están ausentes.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "3e49f94c0aad500df4e4f9586a13bc86818d6d3c552c89048aada7764af27f8a"
+    },
+    {
+      "ruta": "thesis/figuras/fig_comparativa_sintonias_pid.png",
+      "original": "thesis/revision/baseline/figuras/thesis/figuras/fig_comparativa_sintonias_pid.png",
+      "sha256_original": "a7d4c922d9a45d443ea0712d27a335f863bf0ce9bbb10020b1d5b10e198240e3",
+      "procedencia": "Simulación térmica",
+      "tratamiento_editorial": "Reencuadre y rotulación del gráfico histórico con sus trazas originales.",
+      "fuentes": [
+        "scripts/ejecutar_fase2_identificacion_pid.py"
+      ],
+      "observaciones": "Los trazados proceden de simulación. Las ganancias no se validaron en banco.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "8a45dbce4f1e012dfd29df2540b9e9deb4209f1ebf23d6066101b403c5d573d1"
+    },
+    {
+      "ruta": "thesis/figuras/fig_optuna_convergencia.png",
+      "original": "thesis/revision/baseline/figuras/thesis/figuras/fig_optuna_convergencia.png",
+      "sha256_original": "9e0cc7ed34fe8a25f4f5245b35b72644295d4367e7f2e315e50568cae8411b36",
+      "procedencia": "Simulación térmica",
+      "tratamiento_editorial": "Reencuadre y rotulación del gráfico histórico con sus trazas originales.",
+      "fuentes": [
+        "scripts/ejecutar_fase2_identificacion_pid.py"
+      ],
+      "observaciones": "Iteraciones del optimizador sobre el modelo simulado. Su mínimo no acredita ganancias óptimas en campo.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "7d75298c5188bff05a918bd9fe74c4ea89530c962b7eb2f2db306a4a23aadb5a"
+    },
+    {
+      "ruta": "thesis/figuras/fig_blightmanager_vs_ml_roc.png",
+      "original": "thesis/revision/baseline/figuras/thesis/figuras/fig_blightmanager_vs_ml_roc.png",
+      "sha256_original": "cdbda2743d94bd5d6ae56fdd88b4f0ddf88ae312f22d28d5af08804127059a82",
+      "procedencia": "Datos sintéticos · comparación circular",
+      "tratamiento_editorial": "Reencuadre y rotulación del gráfico histórico con sus trazas originales.",
+      "fuentes": [
+        "scripts/ejecutar_fase5_riesgo_fusion.py",
+        "scripts/generar_dataset_agroclimatico.py"
+      ],
+      "observaciones": "La comparación deriva de un umbral de blight_units_7d y de una puntuación monótona de esa misma variable. La selección de XGBoost está fijada.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "497ce91c699225f3e35ac3b48a2681bb5882f1d1955c0cca3f4d6f6c147ca50d"
+    },
+    {
+      "ruta": "thesis/figuras/fig_curvas_calibracion_probabilidad.png",
+      "original": "thesis/revision/baseline/figuras/thesis/figuras/fig_curvas_calibracion_probabilidad.png",
+      "sha256_original": "6846d8e787171f2a36ea7066fd3470985574248b6cf3b3eac143267fedab058b",
+      "procedencia": "Datos sintéticos · comparación circular",
+      "tratamiento_editorial": "Reencuadre y rotulación del gráfico histórico con sus trazas originales.",
+      "fuentes": [
+        "scripts/ejecutar_fase5_riesgo_fusion.py",
+        "scripts/generar_dataset_agroclimatico.py"
+      ],
+      "observaciones": "Probabilidades de modelos ajustados y de una regla circular sobre etiquetas generadas.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "361e25ef47b4fd8809cdea019c91a642523be3291d1b9e47b9bcc0af5a86b25b"
+    },
+    {
+      "ruta": "thesis/figuras/fig_shap_importancia_bioclimatica.png",
+      "original": "thesis/revision/baseline/figuras/thesis/figuras/fig_shap_importancia_bioclimatica.png",
+      "sha256_original": "70bbf2b4e71d779d02222a7014dc4791d78ec74f7ae56bec643294eb4dd5129d",
+      "procedencia": "Datos sintéticos",
+      "tratamiento_editorial": "Reencuadre y rotulación del gráfico histórico con sus trazas originales.",
+      "fuentes": [
+        "scripts/ejecutar_fase5_riesgo_fusion.py",
+        "scripts/generar_dataset_agroclimatico.py"
+      ],
+      "observaciones": "Magnitudes de contribución sobre el modelo entrenado para la etiqueta sintética.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "b66bd16edc7ebb8e1045eae32c1f4d768c5e09f7f924117b1005a5234a8465f2"
+    },
+    {
+      "ruta": "thesis/figuras/fig_simulacion_fusion_lazo_externo.png",
+      "original": "thesis/revision/baseline/figuras/thesis/figuras/fig_simulacion_fusion_lazo_externo.png",
+      "sha256_original": "6c8e740e2294c45630d26669c9ad16da9c40fe8f96719ebbc71ba624f3ff5c72",
+      "procedencia": "Simulación de una extensión",
+      "tratamiento_editorial": "Reencuadre y rotulación del gráfico histórico con sus trazas originales.",
+      "fuentes": [
+        "scripts/ejecutar_fase5_riesgo_fusion.py",
+        "scripts/generar_dataset_agroclimatico.py"
+      ],
+      "observaciones": "VPD, aproximación de mojado, severidad generada, conteos, riesgo y consignas del escenario sintético.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "498f78e90ab07c10e2516c418ec74692146240aad219f983bf3acc256fc0777b"
+    },
+    {
+      "ruta": "thesis/figuras/fig_comparativa_map_modelos.png",
+      "original": "thesis/revision/baseline/figuras/thesis/figuras/fig_comparativa_map_modelos.png",
+      "sha256_original": "fc11bfb904feab1b99fc88d45c42e9f23d28841d837ff8e386f710d16e773254",
+      "procedencia": "Constantes demostrativas",
+      "tratamiento_editorial": "Reconstrucción del gráfico con Matplotlib a partir de las constantes de fase 4.",
+      "fuentes": [
+        "scripts/ejecutar_fase4_evaluacion_vision.py"
+      ],
+      "observaciones": "Se mantienen las constantes E1 de mAP. Se elimina el juicio de desempeño experimental.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "a68604e3ff5d8c336230790abf53a6bfde36e6864f32bed1cf0b0276e74d4d69"
+    },
+    {
+      "ruta": "thesis/figuras/fig_latencia_vs_map_cpu.png",
+      "original": "thesis/revision/baseline/figuras/thesis/figuras/fig_latencia_vs_map_cpu.png",
+      "sha256_original": "947035e36d17d278430acb73ae400629900fa307e9d036918de7e057e97fc635",
+      "procedencia": "Constantes demostrativas",
+      "tratamiento_editorial": "Reconstrucción del gráfico con Matplotlib a partir de las constantes de fase 4.",
+      "fuentes": [
+        "scripts/ejecutar_fase4_evaluacion_vision.py"
+      ],
+      "observaciones": "Comparación limitada a los modelos E1. Se omite el punto E2 con SAHI, que proviene de otra tarea, y el umbral práctico de tiempo real, que no fue evaluado.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "de7d476cfa1060d83197d9ea29522676a7cf9991ae6a56b1a2ef6da75a137412"
+    },
+    {
+      "ruta": "thesis/figuras/fig_sahi_mejora_objetos_pequenos.png",
+      "original": "thesis/revision/baseline/figuras/thesis/figuras/fig_sahi_mejora_objetos_pequenos.png",
+      "sha256_original": "09e03b08625e027ed3a305bc402e891d9184a886f6cde02264adcf744c77d97f",
+      "procedencia": "Constantes demostrativas",
+      "tratamiento_editorial": "Reconstrucción del gráfico con Matplotlib a partir de las constantes de fase 4.",
+      "fuentes": [
+        "scripts/ejecutar_fase4_evaluacion_vision.py"
+      ],
+      "observaciones": "Se mantienen las tres clases legadas y las constantes por clase. Se omiten el agregado no documentado y su mejora relativa.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "a4b04ccde3fa2515116a4f3c520557101a6d710efc3947f08de653f2a912fe0b"
+    },
+    {
+      "ruta": "thesis/figuras/fig_matriz_confusion_vision.png",
+      "original": "thesis/revision/baseline/figuras/thesis/figuras/fig_matriz_confusion_vision.png",
+      "sha256_original": "7a198c182ef9a6127c6d7d2955fde8129176f4e3ad84098942423a3f8ce68e3f",
+      "procedencia": "Constantes demostrativas",
+      "tratamiento_editorial": "Reconstrucción del gráfico con Matplotlib a partir de las constantes de fase 4.",
+      "fuentes": [
+        "scripts/ejecutar_fase4_evaluacion_vision.py"
+      ],
+      "observaciones": "Se conserva la matriz fija de seis clases. Los rótulos de filas y columnas indican roles ilustrados.",
+      "evidencia_experimental": false,
+      "sha256_revisado": "aa243bd4d11dbf6b0be0e5567c99c5cef875e629bd7b99133463a1941eef4950"
+    }
+  ],
+  "alcance": {
+    "modalidad": "Auditoría estática de documentación, contrato, simulaciones y artefactos en el checkout.",
+    "revision_base": "17b35c6",
+    "datos_experimentales_acreditados": false,
+    "ejecucion_software_proyecto": false,
+    "cambios_en_implementacion": false,
+    "ensayo": {
+      "sitio": "Universidad Salesiana de Bolivia, campus Achachicala, La Paz",
+      "meses_investigacion": 6,
+      "variedad": "Waycha",
+      "modulos_previstos": 2,
+      "plantas_por_modulo": 6,
+      "comparacion": "Manejo manual frente a PID con referencia térmica común",
+      "ia": "Observacional, sin intervenir en consignas o actuaciones ni orientar al operador durante los bloques",
+      "supervisor_adaptativo": "Extensión fuera del ensayo",
+      "clases_foliares_propuestas": [
+        "tizon_tardio",
+        "tizon_temprano"
+      ],
+      "imagenes_sanas": "Negativos sin cajas de las clases de interés"
+    }
+  },
+  "hallazgos": [
+    {
+      "tema": "Supervisor observacional frente a worker escritor",
+      "evidencia": [
+        "docker-compose.yml",
+        "config/systemd/iot-invernadero.service",
+        "server/app/worker.py",
+        "server/app/services/operations.py"
+      ],
+      "hallazgo": "Compose y el servicio de sistema arrancan por defecto un supervisor capaz de emitir consignas. FastAPI y Django pueden registrar detecciones independientemente de ese proceso y pueden emitir avisos por Telegram si está configurado.",
+      "estado": "Separación operativa documentada. Mantener detenido el worker, desactivar avisos al operador y reservar la observación para valoración posterior."
+    },
+    {
+      "tema": "Sensado y control local",
+      "evidencia": [
+        "firmware/esp32_control/src/main.cpp",
+        "firmware/esp32_control/include/config_invernadero.h",
+        "firmware/esp32_control/include/control_safety.h"
+      ],
+      "hallazgo": "El firmware aplica PID de temperatura, histéresis de humedad e interbloqueos, y mantiene la bomba apagada. El BH1750 da lux, la sonda capacitiva entrega un índice relativo y el firmware carece de telemetría CO₂.",
+      "estado": "Alcance de la implementación documentado. Calibración y pruebas físicas pendientes."
+    },
+    {
+      "tema": "Contrato MQTT",
+      "evidencia": [
+        "firmware/esp32_control/src/main.cpp",
+        "server/app/services/operations.py",
+        "scripts/simulador_esp32_mqtt.py",
+        "server/app/core/config.py",
+        "config/telegraf/telegraf.conf"
+      ],
+      "hallazgo": "Tópicos plurales control/setpoints y vision/detecciones. Los comandos llevan sp_temperatura y sp_humedad, timestamp y expires_at en segundos Unix, QoS 1 y retain falso. El firmware publica y se suscribe con QoS 0 y admite AUTO/SAFE. El acuse de broker no acredita aplicación. Telegraf unifica telemetría y usa su tiempo de ingesta.",
+      "estado": "Contrato y necesidades de trazabilidad de campo documentados."
+    },
+    {
+      "tema": "Identidad y sincronización por módulo",
+      "evidencia": [
+        "firmware/esp32_control/src/main.cpp",
+        "firmware/esp32_control/include/config_invernadero.h",
+        "server/app/worker.py",
+        "config/telegraf/telegraf.conf"
+      ],
+      "hallazgo": "La configuración de ejemplo identifica un solo nodo y una zona fija. El worker conserva una última muestra global de clima y visión. Telegraf no configura timestamp de origen.",
+      "estado": "La adquisición por módulo y la preservación de tiempos de origen requieren verificación antes de campo."
+    },
+    {
+      "tema": "Taxonomía, cajas y partición",
+      "evidencia": [
+        "data/data.yaml",
+        "scripts/preparar_dataset_vision.py",
+        "scripts/descargar_filtrar_datasets_abiertos.py",
+        "server/app/services/vision_service.py"
+      ],
+      "hallazgo": "El backend espera seis clases y produce área de unión de cajas dividida por el área de imagen. La propuesta es de dos clases con imágenes sanas negativas. El generador sintético y los reemplazos de descarga carecen de aptitud para verificar la separación real de datos.",
+      "estado": "Protocolo propuesto documentado. Dataset, pesos, anotaciones, validación experta e integración de dos clases pendientes."
+    },
+    {
+      "tema": "Fase 2 y tabla térmica",
+      "evidencia": [
+        "scripts/ejecutar_fase2_identificacion_pid.py",
+        "notebooks/01_identificacion_pid_fopdt.ipynb",
+        "tabla_comparativa_controladores.csv"
+      ],
+      "hallazgo": "La identificación consume un CSV en data/synthetic. El notebook puede generar su curva con ruido. Las comparativas y la optimización son numéricas. No se encontró el CSV de origen ni registro que acredite cada ejecución histórica.",
+      "estado": "Figuras rotuladas por procedencia, con trazas conservadas. On/Off simulado queda separado de manejo manual."
+    },
+    {
+      "tema": "Fase 4 y E1–E3",
+      "evidencia": [
+        "scripts/ejecutar_fase4_evaluacion_vision.py",
+        "experiments/e1_deteccion/README.md",
+        "experiments/e2_trampas/README.md",
+        "experiments/e3_clasificacion/README.md"
+      ],
+      "hallazgo": "Todos los benchmarks, recall por clase y matriz de confusión se asignan en el código. E3 guarda exactitud en mAP50. La marca de selección de YOLO11n carece de procedencia experimental.",
+      "estado": "Cuatro figuras reconstruidas con constantes identificadas. READMEs reformulados como protocolos pendientes."
+    },
+    {
+      "tema": "Fase 5, circularidad y selección fija",
+      "evidencia": [
+        "scripts/generar_dataset_agroclimatico.py",
+        "scripts/ejecutar_fase5_riesgo_fusion.py"
+      ],
+      "hallazgo": "El objetivo sintético equivale a blight_units_7d >= 14 y la línea base puntúa esa misma variable con una función monótona. XGBoost queda marcado como ganador de forma fija, no a partir de una regla de selección. SHAP refleja el modelo ajustado al escenario generado. Las consignas simuladas no representan el ensayo.",
+      "estado": "Figuras corregidas y alcance sintético explícito. Evaluación de campo con una referencia independiente pendiente."
+    },
+    {
+      "tema": "Ensayos SQLite de demostración",
+      "evidencia": [
+        "scripts/seed_experiments.py",
+        "server/app/models/schemas.sql",
+        "web/dashboard/services.py"
+      ],
+      "hallazgo": "Códigos E1–E8, fechas y métricas del seed son filas fijas etiquetadas por el ledger. El gemelo de Django simula su estado por proceso.",
+      "estado": "Procedencia de fixtures y panel incluida. Disponibilidad de resultados de campo sin acreditar."
+    }
+  ],
+  "reconstruccion_editorial": {
+    "ruta": "thesis/revision/revisar_figuras.py",
+    "sha256": "d6fa2369e528b5ed43b26c68acca4fa76ff5256b01faa59d0a746a0bf112bab3",
+    "ejecucion": "python thesis/revision/revisar_figuras.py",
+    "dependencias_de_verificacion": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "Pillow": "13.0.0"
+    }
+  },
+  "revision_diagramas": {
+    "archivos_json_leidos": [
+      "diagramas/DIAisoflow.json",
+      "diagramas/DIAisoflow.isoflow",
+      "diagramas/circuito_esp32_invernadero.json",
+      "diagramas/wokwi_diagram.json",
+      "firmware/wokwi/diagram.json"
+    ],
+    "copias_wokwi_iguales": true,
+    "limite": "Inspección estructural de fuentes; no se acredita simulación ejecutada ni render visual de esas aplicaciones."
+  }
+}

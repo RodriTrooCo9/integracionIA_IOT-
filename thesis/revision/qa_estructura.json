@@ -1,0 +1,22 @@
+{
+  "Tesis_capitulos_I_II_corregidos": {
+    "paragraphs": 368,
+    "tables": 6,
+    "fields": " TOC \\f \\o \"1-4\" \\h  TOC \\c \"Tabla\" \\h   TOC \\c \"Figura\" \\h   SEQ Figura \\* ARABIC   SEQ Tabla \\* ARABIC   SEQ Figura \\* ARABIC   SEQ Tabla \\* ARABIC   SEQ Tabla \\* ARABIC   SEQ Tabla \\* ARABIC   SEQ Tabla \\* ARABIC   SEQ Tabla \\* ARABIC ",
+    "fonts": [
+      "Arial"
+    ],
+    "pending_markers": 11,
+    "supposed_markers": 2,
+    "pdf_pages": 41
+  },
+  "Informe_auditoria_y_fuentes": {
+    "paragraphs": 456,
+    "tables": 4,
+    "fields": " SEQ Tabla \\* ARABIC   SEQ Tabla \\* ARABIC   SEQ Tabla \\* ARABIC   SEQ Tabla \\* ARABIC ",
+    "fonts": [],
+    "pending_markers": 14,
+    "supposed_markers": 4,
+    "pdf_pages": 29
+  }
+}

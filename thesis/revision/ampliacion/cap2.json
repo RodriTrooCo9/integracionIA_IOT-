@@ -1,0 +1,602 @@
+{
+  "title": "CAPÍTULO II. FUNDAMENTACIÓN TEÓRICA Y LEGAL",
+  "sections": [
+    {
+      "level": 2,
+      "heading": "2.1 Antecedentes y estado del arte",
+      "paragraphs": [
+        "La vigilancia de papa Waycha bajo cubierta plantea tres preguntas: si las mediciones ambientales representan el recinto con la calidad requerida, cuánto puede reducir el PID las desviaciones térmicas frente al manejo manual y con qué precisión y oportunidad pueden señalarse síntomas foliares visibles. Los antecedentes se examinan a partir de lo que miden y de las condiciones en que obtienen sus resultados. Un registro recibido sirve para reconstruir una serie temporal, una respuesta térmica sirve para evaluar regulación y una detección visual requiere su propia referencia.",
+        "El estado del arte se organiza por problemas de conocimiento y no por una sucesión de plataformas. Para la adquisición interesa distinguir disponibilidad informática y validez de la medición; para el control importa la diferencia entre seguir una referencia y mantener una condición agronómicamente conveniente; para visión se separan reconocimiento de una fotografía, localización de hojas e identificación oportuna de un caso. Estos niveles pueden coexistir en una arquitectura, pero requieren referencias diferentes. Una interfaz que reúne las tres funciones acredita integración de información cuando sus registros son verificables; la eficacia conjunta exige que cada resultado conserve su significado y sus condiciones de comparación.",
+        "El criterio de pertinencia es la relación entre la pregunta de cada trabajo y las decisiones del estudio propuesto. Se consideran el cultivo, el recinto, la unidad analizada, la procedencia de los datos, la intervención y el indicador publicado. Esta lectura permite aprovechar conocimientos producidos en otras condiciones sin tratar sus cifras como metas garantizadas. La brecha relevante para Achachicala no consiste en la ausencia universal de tecnología agrícola. Consiste en la falta de evidencia propia sobre la combinación delimitada de dos módulos de Waycha, regulación térmica con referencia común y vigilancia de dos tizones mediante imágenes locales. Tal formulación vincula los antecedentes con preguntas contestables dentro del alcance y evita atribuir novedad científica a la mera selección de componentes."
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "2.1.1 Estudios previos pertinentes",
+      "paragraphs": [
+        "Chanchí-Golondrino y colaboradores ensayaron durante una hora, en un cultivo doméstico de lechuga de Popayán, la captura periódica, el almacenamiento y la consulta por sesión. Aplicaron K-means para describir la distribución de las lecturas respecto de rangos de referencia. Su aporte permite reconocer la sesión como unidad para organizar y recuperar información. El agrupamiento describe proximidades entre valores, pero no demuestra concordancia instrumental ni convierte pertenecer a un grupo en una condición fisiológica favorable. La duración de la experiencia tampoco contiene por sí misma las variaciones nocturnas o los reinicios posibles durante un bloque de 24 h. En Waycha se recupera la identificación de sesiones y se agrega una pregunta distinta: qué parte de cada trayectoria puede reconstruirse con registros válidos y comparables. La continuidad informática y la representatividad de la medición deberán evaluarse por separado. [[CHANCHI2022]]",
+        "Wardihani y colaboradores caracterizaron dos trayectos MQTT en un invernadero con actuación por umbrales. Informaron una pérdida media de datos de 10,6 % y una demora media de 1,9 s entre pasarela y servidor para monitoreo, y 7,1 s entre servidor y pasarela para control. Estas cifras corresponden a su instalación. Su contribución distingue el transporte de información de la organización de una base: almacenar mensajes ordenadamente no elimina pérdidas previas ni retrasos. Un registro recibido tarde puede corresponder a una adquisición regular; si se conserva solo la hora de llegada, esa demora puede confundirse con una variación ambiental. Para Waycha se distinguirán origen, recepción y validez de cada dato. Además, el lazo PID previsto opera localmente en el ESP32, por lo que una demora de red no describe directamente su respuesta térmica. El contraste transferible es entre etapas de información, no entre sus cifras y una red local todavía sin evaluar. [[WARD2024]]",
+        "Huang y colaboradores estudiaron el acoplamiento entre temperatura y humedad mediante un PID de neurona única, con simulación, desarrollo embebido y contraste en invernaderos. Su tabla 13 informa 90,2 % de lecturas dentro de 25 ± 1 °C en el recinto experimental y 40 % en el de comparación, con aperturas máximas de ventilación diferentes. La permanencia en banda aporta un indicador interpretable; las diferencias de actuación limitan atribuir todo el contraste al algoritmo. La denominación PID tampoco hace equivalentes implementaciones con distintos ajustes y restricciones. En Waycha se examinará un PID discreto de calefacción y extracción frente a manejo manual con referencia y banda comunes y fijas dentro del bloque. Los instrumentos independientes, las aperturas y la saturación permitirán contextualizar los indicadores, sin adoptar los porcentajes publicados como efecto esperado. Así se conserva el problema de seguimiento térmico y se redefine una comparación acorde con los recursos y el alcance del prototipo. [[HUANG2024]]",
+        "Valle-Medina y colaboradores evaluaron en Ecuador un transformador de visión para clasificar imágenes PlantVillage de hojas sanas, con tizón temprano y con tizón tardío. Informaron 99,18 % de exactitud y F1 de 98,7 %. La tabla 2 incluye imágenes aumentadas en la prueba; establecer independencia por fotografía original requiere documentar la ubicación de todas sus versiones. El estudio aporta una formulación regional reciente de categorías próximas al proyecto, pero su unidad es la imagen clasificada. En follaje con varias hojas, asignar una categoría a toda la escena puede ocultar coexistencia de estados y no identifica cuál hoja explica la decisión. Pasar a detección requiere cajas de referencia, emparejamiento espacial y denominadores por objeto. La tesis recupera las dos clases sintomáticas y emplea capturas negativas evaluables para examinar avisos espurios. Ni la exactitud publicada ni el cambio de algoritmo resuelven por sí mismos la localización o la oportunidad del aviso en plantas observadas repetidamente. [[VALLE2025]]",
+        "Mohanty y colaboradores mostraron el efecto del dominio de captura: su mejor clasificador alcanzó 99,35 % en PlantVillage y descendió a poco más de 31 % en imágenes obtenidas en otras condiciones. Cuando conocían la correspondencia, mantuvieron juntas las vistas de una misma hoja al separar conjuntos. Los resultados pertenecen a una clasificación de 38 combinaciones cultivo–clase y no estiman la caída del detector propuesto. Su aporte es mostrar que compartir categorías no asegura compartir distribución visual. Fondo, iluminación, dispositivo y disposición foliar pueden aportar señales útiles durante el ajuste y poco estables en otro entorno. En doce plantas fotografiadas repetidamente, muchas imágenes pueden contener poca diversidad biológica y compartir rasgos identificables. Por ello, Waycha requiere prueba local reservada y agrupación de originales, derivados y secuencias relacionadas. El número de imágenes se interpretará junto con los grupos de procedencia, sin confundir aumentos o vistas próximas con observaciones independientes. [[MOHANTY2016]]",
+        "Li y colaboradores detectaron hojas de papa afectadas por tizón tardío en escenas complejas y compararon modificaciones de YOLOv5. En su ablación, la AP a IoU 0,50 pasó de 72,87 % a 77,65 % al incorporar atención por coordenadas y fusión multiescala a una misma base ligera. La comparación interna ofrece evidencia específica sobre esos cambios bajo su diseño; no establece superioridad general entre artículos con conjuntos diferentes. Frente a clasificación, agrega localización mediante cajas de hojas afectadas, una unidad próxima a la propuesta para Waycha. No cubre tizón temprano ni convierte área de caja en severidad. La cercanía de tarea conserva diferencias de cultivar, escala, cámara y oclusión que deberán describirse localmente. El aporte metodológico es mantener homogénea la unidad anotada: hojas completas visibles según criterios pendientes de ratificación especializada, sin alternar cajas de manchas, hojas y plantas. La correspondencia espacial tendrá que evaluarse con el mismo criterio para todas las predicciones. [[LI2024]]",
+        "Akyon y colaboradores desarrollaron SAHI para procesar regiones superpuestas y combinar predicciones, con ensayos en VisDrone y xView. Su mecanismo atiende la pérdida de detalle de objetos pequeños al reducir una escena completa; esos bancos aéreos no constituyen evidencia fitosanitaria. Para Waycha, la cuestión transferible es si hojas pequeñas en píxeles conservan señales útiles al procesarse en recortes. También aparecen costos: mayor trabajo computacional, fragmentación por bordes y cajas repetidas sobre una misma hoja. La comparación propuesta mantendrá iguales imágenes y pesos y examinará sensibilidad, duplicados y latencia con reglas de combinación explícitas. Cambiar además el entrenamiento impediría atribuir las diferencias a la inferencia por particiones. Así, SAHI se incorpora como una configuración que requiere contraste local y no como una mejora garantizada por su denominación o por los resultados de otra aplicación. [[AKYON2022]]",
+        "Estos antecedentes tampoco pueden ordenarse como una tabla de superioridad general. La exactitud de un clasificador por imagen, la AP de un detector y la proporción de tiempo en una banda térmica son magnitudes de tareas distintas. Incluso dos valores llamados precisión pueden tener denominadores diferentes. La evaluación crítica exige preguntar qué observaciones se contaron, qué referencia se utilizó y qué decisiones se fijaron antes de medir. Esta lectura evita que una cifra elevada en una tarea reducida legitime afirmaciones más amplias sobre diagnóstico o prevención. En el proyecto, el lenguaje de cada indicador se conservará asociado a su unidad: intervalos de tiempo para regulación, hojas para localización y casos planta–clase para oportunidad de aviso."
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "2.1.2 Aportes y vacíos relacionados con la investigación",
+      "paragraphs": [
+        "La incertidumbre empírica se refiere a cuánto difieren el manejo manual y el PID en el seguimiento de una misma referencia térmica y en qué condiciones persisten las desviaciones, así como a qué clases foliares puede reconocer el detector y con qué oportunidad y frecuencia de errores en imágenes independientes. La comparabilidad depende de conocer la completitud, la demora y la concordancia de las mediciones. Los antecedentes sustentan estos criterios de evaluación, pero sus resultados provienen de otros cultivos, configuraciones de control o condiciones de captura. Sigue abierta la magnitud y el sentido de las diferencias en los módulos previstos con papa Waycha.",
+        "El ensayo comparará manejo manual y regulación automatizada por PID con una referencia y una banda comunes, fijas dentro de cada bloque. La IA tendrá una función observacional de vigilancia y generación de alertas, sin ajustar consignas durante los bloques. La correspondencia temporal entre mediciones, actuación e imágenes permitirá reconstruir lo ocurrido. Con dos módulos y este diseño, las asociaciones entre ambiente y observaciones visuales serán descriptivas. El efecto causal de regular la temperatura sobre la sanidad del cultivo y el efecto de la adaptación de consignas requerirían contrastes específicos.",
+        "El vacío térmico se concreta en dos indicadores complementarios bajo condiciones comunes. Un régimen puede permanecer cerca del borde de la banda durante muchas horas y otro presentar una desviación grande pero breve. La duración fuera de banda y el IAE responden de manera distinta a esos perfiles. Interpretarlos juntos evita definir mejora a partir de un único rasgo favorable escogido después de observar los datos. El vacío visual se concreta en reconocer hojas de dos clases, limitar falsas alertas y establecer si un aviso validado precede a una inspección programada. Ninguno de estos resultados está acreditado por el desarrollo informático disponible. Su formulación como preguntas conserva la diferencia entre capacidad implementada y desempeño experimental.",
+        "La comparación local tendrá un alcance exploratorio porque los seis bloques propuestos de 24 h compartirán recintos, plantas y sucesión temporal. Alternar regímenes puede ayudar a examinar la influencia del módulo, pero no crea seis instalaciones independientes ni elimina el efecto de las condiciones precedentes. Del mismo modo, aumentar la frecuencia de fotografía no aumenta proporcionalmente el número de casos fitosanitarios. El conocimiento esperado será una caracterización contextualizada de diferencias y limitaciones, útil para diseñar pruebas posteriores. No se sostendrá representatividad para todo el cultivo de papa en Bolivia ni superioridad general de una familia de modelos a partir de un prototipo con dos módulos.",
+        "La síntesis transversal muestra que una evaluación necesita fijar asignación, unidad y denominador antes de interpretar una cifra. En el eje térmico, la asignación del régimen corresponde al módulo durante cada bloque, mientras que el contraste se resume como diferencia pareada entre regímenes dentro de ese bloque. En el eje visual, una hoja proporciona una oportunidad de localización y un caso incidente planta–clase proporciona una oportunidad de aviso. La publicación de numerosos registros o predicciones no sustituye esta estructura. Los antecedentes aportan mecanismos específicos, pero su integración exige decidir qué información comparten observaciones próximas y qué comparación permanece válida cuando falta una parte de la trayectoria.",
+        "La independencia tiene además una dimensión que no se resuelve con un reparto porcentual de archivos. Una prueba puede contener muchas imágenes y pocos grupos biológicos; una serie puede contener muchas muestras y solo dos módulos intervenidos. En ambos casos, el procedimiento de análisis deberá conservar la dependencia del origen. La alternancia propuesta tampoco equivale a aleatorización acreditada: el orden, las transiciones y la condición inicial requieren formalización. Esta lectura conjunta orienta un aporte limitado pero comprobable: producir indicadores con denominadores reconstruibles y declarar qué fuentes de variación no pueden separarse. El valor del prototipo no depende de que todos los contrastes sean favorables, sino de que las diferencias y los límites puedan examinarse."
+      ],
+      "table": {
+        "caption": "Tabla 2. Aportes de los antecedentes y preguntas de la evaluación",
+        "headers": [
+          "Objetivo",
+          "Aporte de la literatura",
+          "Pregunta del estudio"
+        ],
+        "rows": [
+          [
+            "Monitoreo ambiental",
+            "Registro por sesión y evaluación del trayecto de comunicación. [[CHANCHI2022]] [[WARD2024]]",
+            "¿Qué completitud y latencia presentan los registros y qué concordancia guardan con instrumentos independientes?"
+          ],
+          [
+            "Regulación térmica",
+            "Comparación de respuestas y permanencia dentro de una banda. [[HUANG2024]]",
+            "¿Cómo difieren el IAE y el porcentaje de tiempo fuera de banda entre manejo manual y PID con una referencia común y fija por bloque?"
+          ],
+          [
+            "Vigilancia visual",
+            "Clasificación foliar, localización de hojas afectadas e inferencia por particiones, con evidencia del efecto del dominio de captura. [[VALLE2025]] [[LI2024]] [[AKYON2022]] [[MOHANTY2016]]",
+            "¿Qué errores y demoras presentan las detecciones y alertas de los dos tizones frente a anotaciones e inspecciones expertas independientes?"
+          ]
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "heading": "2.2 Bases teóricas y tecnológicas",
+      "paragraphs": [
+        "El análisis parte de las propiedades de las mediciones, la respuesta física del recinto a la actuación y la dependencia de las estimaciones visuales respecto de sus datos. Los modelos y las definiciones permiten especificar variables e indicadores antes de evaluar el prototipo. Sus parámetros térmicos, la calidad de las medidas y el desempeño del detector deberán establecerse en los ensayos."
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "2.2.1 Modelos y fundamentos que sustentan el estudio",
+      "paragraphs": [
+        "Las hipótesis generales contienen dos proposiciones distinguibles. La primera se refiere a una menor desviación térmica del PID respecto del manejo manual bajo una referencia común. La segunda se refiere al adelanto de avisos visuales validados respecto de la inspección programada, considerando errores y oportunidades de observación. El marco teórico respalda la forma de medirlas, pero no anticipa su confirmación. Un resultado térmico favorable no verifica automáticamente la proposición visual y una alerta rápida no demuestra regulación adecuada. La evaluación conjunta deberá conservar el estado de cada proposición, incluidos resultados inconclusos por falta de cobertura, insuficiencia de casos o ausencia de referencias independientes.",
+        "El estudio se plantea como una investigación cuantitativa aplicada de evaluación de un prototipo. La comparación es exploratoria y contempla alternancia de regímenes entre dos módulos; la asignación y la equivalencia inicial deberán formalizarse y no se presumen demostradas. La organización de la ruta cuantitativa expuesta en el índice de Hernández Sampieri y Mendoza Torres distingue hipótesis, diseño, muestra, recolección y análisis. En esta tesis, esa separación orienta la correspondencia entre cada proposición y sus observaciones: módulo–bloque para el contraste térmico y caso planta–clase para el adelanto. La elección concreta de bloques, instrumentos y reglas pertenece al diseño propuesto y no se atribuye como recomendación textual de los autores. [[METODO_SAMPIERI2018]]"
+      ]
+    },
+    {
+      "level": 4,
+      "heading": "2.2.1.1 Cultivo de papa, ambiente protegido y observación fitosanitaria",
+      "paragraphs": [
+        "El ambiente protegido es una modificación de los intercambios entre cultivo y exterior. La cubierta, las aperturas y el volumen de aire cambian la entrada de radiación, la renovación y la acumulación de calor y vapor. Proteger el cultivo no equivale a mantener todas sus variables en condiciones constantes. Durante el día pueden coexistir radiación incidente y calentamiento del aire; durante la noche cambian los gradientes y las pérdidas. Las plantas y el sustrato incorporan almacenamiento térmico y liberación de humedad. En un módulo pequeño, la cercanía de paredes y actuadores puede acentuar diferencias espaciales respecto de un recinto mayor. El marco físico justifica registrar ubicación y condiciones de operación para interpretar cada serie.",
+        "Waycha identifica el material vegetal delimitado por la investigación. Su empleo evita mezclar cultivares durante la comparación, pero no autoriza a atribuirle parámetros térmicos no documentados. La fase de desarrollo, el tamaño del follaje, el estado inicial del sustrato y el manejo recibido forman parte de las condiciones del estudio. Una referencia adecuada para un periodo puede requerir revisión en otro; esa revisión deberá ocurrir antes del bloque y aplicarse por igual a ambos regímenes. Durante las 24 h de cada bloque, la referencia de comparación permanece fija. El propósito es examinar el seguimiento de una condición previamente justificada, sin convertir la variación posterior de la consigna en una explicación del mejor desempeño de un régimen. [[FAO2009]]",
+        "La temperatura del aire es una variable operacional del microclima térmico; la temperatura foliar y la del sustrato son magnitudes distintas. Las hojas intercambian radiación y calor y pueden tener una temperatura diferente del aire medido. El termómetro del sustrato observa el entorno de su sonda a una profundidad concreta. Por tanto, mantener el aire cerca de una referencia no demuestra uniformidad en todo el volumen ni control directo de la temperatura de cada órgano. Esta limitación es central para interpretar el título del trabajo: el microclima regulado es su componente térmico, mientras que la humedad relativa, la iluminancia y las condiciones del sustrato se observan como variables complementarias.",
+        "El balance térmico concentrado supone que una temperatura representativa resume el estado del aire del recinto. Es una aproximación útil para razonar sobre entrada y pérdida de energía, no una afirmación de mezcla perfecta. La capacidad térmica equivalente recoge efectos del aire, las superficies y otros elementos que participan en la respuesta observada. Los términos de radiación y pérdidas cambian con el tiempo y no son constantes universales del módulo. Cuando una apertura modifica la renovación, puede alterar simultáneamente el intercambio térmico y el contenido de vapor. El modelo permite reconocer esas perturbaciones y sus signos; estimar por separado cada término exigiría mediciones que exceden las variables previstas.",
+        "La humedad relativa expresa una relación entre el vapor presente y la saturación a la temperatura del aire. Una reducción de humedad relativa tras calefacción no demuestra que se haya retirado agua del recinto. El DPV calculado con temperatura y humedad es una transformación de las mismas mediciones y hereda sus errores y desajustes temporales. Su uso como contexto requiere pares de lecturas compatibles en el tiempo. Cuando se obtenga a partir de lecturas filtradas, deberá conservarse ese tratamiento para interpretar duración y extremos. La ecuación de Allen y colaboradores proporciona la relación empleada; no suministra por sí misma un intervalo óptimo específico para Waycha en Achachicala. [[ALLEN1998]]",
+        "La condensación y la humectación foliar tampoco quedan determinadas de manera completa por la humedad relativa de un punto del aire. Superficies con temperaturas diferentes pueden alcanzar condiciones distintas, y una lectura ambiental no prueba la presencia de una película de agua en una hoja. Las ventanas de humedad elevada se tratarán como descriptores de exposición ambiental. Esta distinción impide convertir un sensor de aire en una observación directa de infección. Una eventual relación con casos visuales necesitará la secuencia temporal, la referencia sanitaria y la descripción de otras condiciones del manejo. La incertidumbre biológica no desaparece por aumentar la frecuencia de adquisición del sensor.",
+        "Los criterios Hutton fueron desarrollados para la alerta de tizón tardío en Gran Bretaña y se adoptaron en 2017. La regla considera dos días consecutivos con temperatura mínima de al menos 10 °C y seis horas o más por día con humedad relativa de al menos 90 %. El antecedente muestra la importancia de la duración de la exposición. Su aplicación original fue una advertencia regional de condiciones favorables. Para Waycha orienta la definición de ventanas ambientales exploratorias y la interpretación requiere observaciones fitosanitarias locales. [[AHDB2020]]",
+        "Los criterios Hutton son pertinentes como ejemplo de duración acumulada bajo condiciones conjuntas, pero su procedencia británica limita la interpretación local. Trasladar una regla requiere considerar cómo se obtuvieron sus observaciones, qué enfermedad predice y en qué entorno opera la advertencia. En este trabajo no se adoptarán sus horas o umbrales como una regla validada para Waycha. Si se calculan ventanas inspiradas en ella, se identificarán como exploratorias y se informará la cobertura de datos necesaria para completarlas. Una ventana interrumpida por faltantes no se clasificará automáticamente como ausencia de exposición favorable, porque se desconoce lo ocurrido durante el intervalo sin observación. [[AHDB2020]]",
+        "Pérez y Forbes describen por separado los síntomas del tizón tardío y de la alternariosis o tizón temprano en papa de la zona andina. La guía orientará la definición de las dos clases y la revisión especializada de las anotaciones. Cuando la imagen haga insuficiente la identificación, esa incertidumbre se conservará en la referencia. La severidad registrada por el especialista describirá la afectación observada y servirá como contexto para interpretar las detecciones. Las cajas localizan regiones y abarcan tejido sano y fondo, de modo que su área resulta insuficiente para estimar la severidad foliar. [[CIP2011]]",
+        "El tizón temprano y el tizón tardío se mantendrán como categorías fitosanitarias separadas. La guía del Centro Internacional de la Papa proporciona descripciones de síntomas que orientan la revisión especializada, pero reconocer compatibilidad en una fotografía no equivale a confirmar etiología por laboratorio. El proyecto observa manifestaciones foliares dentro de esas dos clases y conservará los casos inciertos. Las imágenes de hojas sanas revisadas aportan una referencia negativa para ambas, mientras que signos de otra causa deberán identificarse como fuera del conjunto o ambiguos según el protocolo. Forzar toda alteración foliar a una de las dos clases inflaría los positivos y ocultaría la limitación del detector frente a problemas no incluidos. [[CIP2011]]",
+        "La distinción de agentes ayuda a precisar el lenguaje sin convertir la imagen en identificación etiológica. EPPO clasifica Phytophthora infestans entre los oomicetos y relaciona Alternaria solani con el tizón temprano dentro de los hongos. Por ello, no se agruparán ambos agentes bajo la denominación de hongos. Las clases del detector corresponden a síntomas compatibles con los dos tizones; no prueban que una fotografía contenga una especie identificada. La revisión sanitaria conserva su propio grado de certeza y, cuando corresponda, la necesidad de procedimientos confirmatorios ajenos a la salida visual. Esta precaución permite utilizar descripciones fitopatológicas generales sin atribuir confirmación al material observado en el prototipo. [[EPPO_PHYTOPHTHORA]] [[EPPO_ALTERNARIA]]",
+        "El término plagas del título se utiliza en su acepción fitosanitaria de agentes perjudiciales para las plantas, que incluye agentes patógenos; no designa cualquier trastorno del cultivo. El agente, la enfermedad y el síntoma observado son conceptos distintos: la cámara registra manifestaciones visibles y la salida del detector expresa compatibilidad con una clase, sin confirmar etiología. La evaluación visual se concentra en los dos tizones y no comprende detección o conteo de insectos. Esta precisión evita que la taxonomía histórica del desarrollo informático amplíe el alcance empírico. La observación temprana, a su vez, se refiere a la oportunidad de advertir síntomas visibles antes de la inspección programada. No se plantea identificar infección latente ni reconocer el patógeno antes de que existan señales observables por la cámara. La especificidad de estas definiciones mantiene el vínculo entre la pregunta de investigación, las imágenes disponibles y la evidencia que podrá producirse. El glosario fitosanitario de la Convención Internacional de Protección Fitosanitaria, en su versión identificada de 2021, incluye agentes patógenos dentro de esa acepción. Se utiliza como respaldo terminológico y no como disposición jurídica atribuida al ensayo. [[IPPC2021]]"
+      ],
+      "equations": [
+        {
+          "latex": "C_{eq}\\frac{dT_a}{dt}=Q_{cal}+Q_{sol}-Q_{perd}-Q_{vent}",
+          "description": "Balance térmico conceptual del recinto. El tiempo t se expresa en s, la temperatura del aire T_a en °C, la capacidad térmica equivalente C_eq en J/°C y los términos de calor Q en W. Q_cal y Q_sol son aportes de calefacción y radiación. Q_perd representa pérdidas térmicas del recinto y Q_vent es positivo cuando la ventilación retira calor neto y negativo cuando lo aporta."
+        },
+        {
+          "latex": "\\begin{aligned}e_s(T)&=0.6108\\exp\\left(\\frac{17.27T}{T+237.3}\\right)\\\\ e_a&=e_s(T)\\frac{HR}{100},\\qquad DPV=e_s(T)-e_a\\end{aligned}",
+          "description": "T es la temperatura del aire en °C y HR se expresa en %. La presión de saturación e_s, la presión real e_a y el déficit de presión de vapor del aire DPV se expresan en kPa. Las constantes de la expresión empírica corresponden a estas unidades. [[ALLEN1998]]"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "heading": "2.2.1.2 Dinámica térmica y control PID en rango partido",
+      "paragraphs": [
+        "El modelo de primer orden con retardo describe una relación entrada–salida alrededor de condiciones identificables. La ganancia resume cuánto cambia la temperatura ante un cambio sostenido de actuación; la constante de tiempo caracteriza la aproximación y el retardo representa el lapso inicial en que la salida no responde de manera apreciable. No todos los retrasos provienen del proceso térmico: también intervienen la ubicación del sensor, su respuesta y el filtrado. Por eso, la identificación exige conservar la secuencia de órdenes y mediciones con tiempos coherentes. Ajustar una curva a datos generados verifica un procedimiento numérico, mientras que interpretar sus parámetros como propiedades del recinto requiere registros físicos trazables. [[SKOGESTAD2003]]",
+        "La extracción y la calefacción no constituyen acciones simétricas. Un calefactor añade energía, mientras que renovar aire produce un efecto que depende de la diferencia entre interior y exterior. La ganancia asociada al extractor puede variar a lo largo del día y su capacidad para reducir temperatura disminuye cuando esa diferencia se reduce. Identificar ambas ramas separadamente permite examinar esta asimetría y seleccionar una sintonía compatible con las restricciones. Un único modelo lineal puede aproximar una región de operación, pero no debe extenderse sin contraste a condiciones muy diferentes. La comparación entre ajuste y registros distintos de los usados para estimar parámetros aporta una comprobación del alcance predictivo del modelo.",
+        "La acción proporcional convierte el error presente en una demanda inmediata. Aumentar su ganancia puede acelerar la corrección dentro de la capacidad disponible y también incrementar oscilaciones o actividad de los actuadores. La acción integral puede corregir errores persistentes, pero acumula historia y tarda en deshacerse cuando cambia el signo de la desviación. La derivada de la medición aporta respuesta a su tendencia; también amplifica variaciones rápidas del ruido si no se trata adecuadamente. La utilidad de cada término depende del proceso y del ruido observado. Denominar PID al controlador no obliga a mantener una ganancia derivativa distinta de cero cuando la caracterización local no la justifique.",
+        "El periodo discreto relaciona las ganancias con el tiempo real de actualización. Si el algoritmo integra usando un periodo nominal y las lecturas llegan a intervalos muy distintos, la acumulación puede representar mal la duración del error. Reutilizar una lectura antigua como si fuera nueva también puede producir una apariencia engañosa de adquisición continua. Se requiere distinguir periodo programado, periodo efectivo y antigüedad del dato utilizado por el lazo. El filtrado ayuda a reducir fluctuaciones rápidas, pero introduce memoria y puede retrasar la percepción de un cambio real. Su configuración deberá quedar fijada y documentada junto con las ganancias antes de comparar regímenes, para que el análisis pueda interpretar la respuesta observada.",
+        "El rango partido utiliza una demanda firmada para distribuir la actuación entre mecanismos opuestos. La zona central de inactividad y los interbloqueos impiden que pequeñas oscilaciones del error alternen continuamente calefacción y extracción. Esa zona también admite cierta desviación sin actuar, lo que debe relacionarse con la banda de evaluación. Una señal porcentual indica una orden relativa dentro de límites configurados; no es una medición de potencia térmica ni de caudal de aire. Una misma orden puede producir efectos distintos si cambia la alimentación, la resistencia del flujo o el ambiente exterior. La trazabilidad conservará demanda calculada y estado de actuación disponible, evitando equiparar orden publicada con efecto físico comprobado.",
+        "La saturación introduce una no linealidad central. Cuando la demanda supera la capacidad del actuador, aumentar el término integral no produce una corrección adicional inmediata. Si esa acumulación continúa, puede sostener una actuación excesiva cuando el error comienza a disminuir. La integración condicionada limita este comportamiento al detener la acumulación que empuja hacia el límite ya alcanzado. No aumenta la capacidad del equipo y, por tanto, no elimina desviaciones causadas por perturbaciones superiores a esa capacidad. Registrar cuánto tiempo se opera en saturación permitirá distinguir problemas de sintonía, insuficiencia de actuación y referencias físicamente difíciles de alcanzar bajo las condiciones del bloque.",
+        "La evaluación térmica usa una medición independiente porque el controlador puede parecer preciso respecto del mismo dato con el que calcula su error. Un sesgo del sensor del lazo desplazaría la temperatura efectiva mientras su registro indicaría un seguimiento aceptable. La referencia independiente aporta otra observación del proceso y requiere ubicación comparable y contraste previo. Independencia significa aquí que la serie evaluadora no se reutiliza como realimentación del PID. No implica ausencia de incertidumbre ni garantiza equivalencia espacial. El análisis documentará tanto el instrumento como la posición de observación y la concordancia entre canales, para que las diferencias no se atribuyan al régimen cuando podrían proceder del lugar de medición.",
+        "El IAE integra magnitud absoluta y duración de la desviación respecto de la referencia común. Su cálculo con intervalos efectivos permite representar series que no llegan exactamente a la cadencia nominal, siempre que esos intervalos sean válidos. Integrar a través de una ausencia prolongada supondría una trayectoria no observada. Por eso se utilizarán reglas de continuidad definidas y el conjunto común de intervalos para los dos módulos. El resultado en °C·s aumenta con el tiempo observado; al contrastar bloques deberán informarse sus duraciones válidas. Si se presenta una versión dividida por duración, se nombrará por separado como error absoluto medio temporal, en °C, sin confundirla con el IAE.",
+        "El porcentaje de tiempo fuera de banda contabiliza duración y no cantidad de mensajes. Con intervalos desiguales, contar lecturas puede dar más peso a periodos donde se transmitió con mayor frecuencia. La ponderación por tiempo mantiene la interpretación temporal del indicador. La banda se fijará antes del bloque y tendrá los mismos límites para ambos regímenes. Definirla después de observar la trayectoria permitiría favorecer una condición de manera arbitraria. El IAE y el tiempo fuera de banda se acompañarán de cobertura, saturación y bitácora de perturbaciones. Esa combinación ayuda a explicar si una diferencia procede de desviaciones sostenidas, episodios breves o limitaciones de observación.",
+        "Los seis bloques sucesivos propuestos de 24 h, con comparación simultánea de ambos módulos dentro de cada bloque, ofrecen una estructura de observación pareada, porque ambos módulos comparten parte del entorno exterior durante el mismo periodo. La alternancia manual–PID ayuda a examinar diferencias persistentes entre recintos, pero las condiciones iniciales y la memoria térmica de cada bloque pueden influir en el siguiente. Las transiciones y la estabilización deberán distinguirse de la ventana evaluada. El IAE y el porcentaje de tiempo fuera de banda se obtendrán por módulo–bloque. Después se calculará una diferencia PID menos manual por bloque; el cambio del porcentaje fuera de banda se expresará en puntos porcentuales, conservando la dependencia temporal entre bloques. Las miles de lecturas aportan resolución para reconstruir la trayectoria; no convierten el ensayo en miles de repeticiones independientes de la intervención.",
+        "El régimen manual debe describirse como una intervención reproducible. La disponibilidad del operador, los criterios de decisión y los momentos en que actúa forman parte de la condición comparada. No se supondrá que equivale a un controlador automático por umbrales ni se reemplazará por una simulación de encendido y apagado. Para mantener la comparación definida, las salidas de IA permanecerán ocultas al operador durante todos los bloques y hasta el momento posterior entre la conclusión del último bloque térmico y el cierre común del seguimiento visual evaluable. Si orientaran sus decisiones, el manejo manual incluiría una ayuda adicional y cambiaría el contraste. El supervisor adaptativo también queda excluido del ensayo, dado que modificar la referencia según riesgo introduciría otra intervención además del régimen térmico.",
+        "El arrastre entre bloques no se limita al calor acumulado en el aire. Las superficies y el sustrato pueden conservar parte de la historia previa y las condiciones exteriores pueden mantener tendencias durante varios periodos. Por ello, alternar regímenes no restablece automáticamente una condición inicial idéntica. La ventana de estabilización y la regla para iniciar el intervalo evaluado deberán fijarse antes de observar los contrastes. Su aplicación será simétrica: excluir una transición únicamente cuando perjudique a un régimen seleccionaría la evidencia. La bitácora permitirá distinguir el contraste dentro del bloque de la dependencia entre bloques, sin pretender que los seis pares constituyan seis ensayos realizados en instalaciones nuevas.",
+        "La cobertura común protege la comparabilidad temporal, pero no garantiza ausencia de sesgo. Si el registro se interrumpe durante una perturbación intensa, los intervalos conservados pueden representar una parte más estable del día. El indicador describirá esa parte observada y deberá informarse junto con las exclusiones. Una menor duración común puede reducir el IAE solo porque se integró durante menos tiempo; de ahí la necesidad de conservar duración válida y, si se justifica, un resumen temporal normalizado identificado por separado. No se rellenarán vacíos largos mediante interpolación para aparentar cobertura completa. Las reglas de continuidad deberán preceder al cálculo y ser iguales para los dos regímenes.",
+        "El valor absoluto del IAE evita que errores de signos opuestos se cancelen, pero no distingue por sí solo sobretemperatura y temperatura inferior a la referencia. Dos trayectorias hipotéticas podrían acumular igual error absoluto y presentar consecuencias operativas diferentes. La lectura de perfiles y del signo del error contextualiza el indicador sin cambiar retrospectivamente la variable principal. La diferencia PID menos manual se calculará después de obtener cada IAE sobre los mismos intervalos; un valor negativo indica menor error acumulado del PID en ese bloque. Para el porcentaje fuera de banda se usará también PID menos manual y la unidad será puntos porcentuales, evitando confundir el cambio absoluto de proporciones con una reducción relativa."
+      ],
+      "equations": [
+        {
+          "latex": "G(s)=\\frac{K e^{-\\theta s}}{\\tau s+1}",
+          "description": "Aproximación de la dinámica lineal de la temperatura alrededor de un punto de operación. Para una entrada de actuación normalizada sin unidades, G y la ganancia K se expresan en °C. La constante de tiempo τ y el retardo θ se expresan en s, y la variable de Laplace s, en s⁻¹. El ajuste se contrastará con registros distintos de los utilizados para identificarlo. [[SKOGESTAD2003]]"
+        },
+        {
+          "latex": "\\begin{aligned} e_k&=r_k-y_k,\\qquad I_k=I_{k-1}+K_iT_se_k\\\\ u_k^*&=K_pe_k+I_k-K_d\\frac{y_{f,k}-y_{f,k-1}}{T_s}\\end{aligned}",
+          "description": "Ley discreta antes de aplicar los límites de salida. La referencia r_k, la medición del lazo y_k, su versión filtrada y_f,k y el error e_k se expresan en °C. El periodo T_s se expresa en s. Con salida u* y contribución integral I normalizadas y adimensionales, K_p se expresa en °C⁻¹, K_i en (°C·s)⁻¹ y K_d en s/°C. La actualización de I está condicionada por la saturación."
+        },
+        {
+          "latex": "\\mathrm{IAE}_b\\approx\\sum_{k\\in\\mathcal{V}_b}|r_b-T^{\\mathrm{ind}}_k|\\,\\Delta t_k",
+          "description": "El error absoluto integrado IAE_b se expresa en °C·s. La referencia r_b y la temperatura Tᶦⁿᵈ_k del instrumento independiente se expresan en °C. Los intervalos Δt_k, en s, pertenecen al conjunto de intervalos válidos comunes a ambos módulos dentro del bloque b. El cálculo se realiza en cada módulo con su propia serie independiente. El porcentaje de tiempo fuera de banda usa la duración válida común como denominador."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "heading": "2.2.1.3 Visión artificial, SAHI y evaluación de detecciones",
+      "paragraphs": [
+        "La detección localizará hojas visibles con síntomas compatibles con tizón temprano o tizón tardío, las dos clases positivas propuestas. Cada hoja sintomática tendrá una caja de referencia, conforme al criterio pendiente de ratificación con el especialista. El tamaño aparente de la hoja y la visibilidad de sus síntomas se documentarán porque pueden afectar la detección. Las capturas evaluables con todas las hojas visibles revisadas y sin positivos de ninguna de las dos clases servirán como negativos para ambos tizones y permitirán estimar la proporción de capturas negativas que generan un aviso. Los insectos y la identificación de otras afecciones quedan fuera del alcance de la evaluación.",
+        "YOLO26n es el detector previsto. Ultralytics publicó la familia YOLO26 en enero de 2026 y documenta una opción de inferencia de extremo a extremo sin supresión no máxima. Los resultados del proveedor sobre bancos de referencia describen sus condiciones de prueba. La configuración del servicio apunta a pesos de YOLO11n. El directorio de modelos revisado contiene únicamente un archivo marcador, por lo que se desconoce la disponibilidad de pesos entrenados fuera del repositorio. Se registrarán la versión ejecutada, la procedencia de los pesos, las clases y los parámetros antes de reportar resultados de visión. [[YOLO2026]]",
+        "Clasificar, detectar y segmentar responden a preguntas diferentes. La clasificación asigna una categoría a la imagen o al recorte recibido; la detección agrega la localización de objetos mediante cajas; la segmentación delimita regiones a nivel de píxel. Para una escena con varias hojas, la detección permite distinguir dónde se encuentra cada hoja compatible con una clase. La segmentación sería necesaria si se quisiera cuantificar área lesionada con una referencia espacial adecuada. El presente alcance selecciona cajas por hoja sintomática y evalúa esa decisión. Un indicador calculado sobre cajas no se reinterpretará como proporción real de tejido enfermo ni como porcentaje de severidad agronómica.",
+        "Una caja por hoja exige una convención de anotación coherente. Los bordes deben representar la hoja visible definida por el protocolo, y no alternar entre manchas, grupos de hojas y toda la planta. La oclusión, el recorte por el borde de la imagen y la superposición pueden impedir definir esa unidad con suficiente confianza. Tales condiciones deberán registrarse y resolverse mediante criterios previos o revisión especializada. La anotación constituye una referencia humana susceptible de desacuerdo; conservar versiones y decisiones permite revisar el origen de los errores. El especialista preparará o revisará la referencia sin conocer la predicción que se evalúa, para reducir el riesgo de que el modelo influya en la etiqueta considerada correcta.",
+        "Las imágenes negativas son necesarias porque un detector puede acertar en hojas sintomáticas y producir demasiados avisos en el follaje revisado como sano. Una captura será negativa evaluable solo si todas sus hojas visibles fueron revisadas y no contienen positivos de ninguna de las dos clases; la mera ausencia de cajas en un archivo no acredita esa revisión. Si una parte del follaje no puede revisarse, la captura conservará esa limitación y no ingresará automáticamente al denominador de negativos evaluables. Estas capturas permiten observar errores sin inventar una tercera clase de detección. El número de hojas sanas que aparece en cada fotografía puede variar; por ello, la proporción de imágenes negativas que generan alerta debe conservar su propio denominador y no confundirse con una tasa por hoja. También conviene distinguir un fondo sin hojas evaluables de una captura con hojas inspeccionadas como sanas. Ambos carecen de cajas positivas, pero aportan información diferente sobre la oportunidad de vigilancia.",
+        "La intersección sobre unión compara la región compartida entre una caja predicha y una de referencia con la unión de ambas. El umbral de IoU define el grado de coincidencia espacial exigido. Una caja puede identificar correctamente la clase y aun no alcanzar ese umbral por una localización imprecisa. Asimismo, varias cajas de la misma clase sobre una sola hoja no deben contarse como varios aciertos. El emparejamiento será de uno a uno según el criterio evaluador fijado, de modo que los duplicados restantes se reflejen como errores. La especificación del umbral y del procedimiento de asignación es necesaria para que la precisión y la sensibilidad resulten reproducibles.",
+        "La precisión relaciona aciertos con predicciones emitidas y la sensibilidad relaciona aciertos con objetos de referencia. Elevar el umbral de confianza puede reducir avisos espurios y también omitir hojas con señales débiles. La curva precisión–sensibilidad examina esa variación y su área resume el comportamiento para una clase bajo un criterio de IoU. La AP debe indicar dicho criterio y la mAP debe identificar las clases y umbrales promediados. Promediar dos clases puede ocultar un desempeño desigual, por lo que se informarán sus resultados por separado. El puntaje de confianza del detector es una salida del modelo; no se interpretará directamente como probabilidad clínica de que el patógeno esté presente.",
+        "La evaluación de alertas agrega una transformación de las detecciones. Si varias fotografías consecutivas de una misma planta producen avisos por la misma clase, hay que distinguir número de predicciones, número de alertas y número de casos. Una regla de persistencia o agrupación temporal puede reducir duplicados, pero también retrasar el primer aviso. Esa regla deberá definirse antes de la prueba final y conservarse en las comparaciones. Se informarán por separado la proporción de capturas negativas evaluables con al menos un aviso y la proporción de avisos incorrectos entre todos los avisos adjudicables, incluidos los de clase o localización incorrecta en capturas positivas. Una tasa por tiempo, si se calcula, será complementaria y conservará su propio denominador. Mezclar denominadores o suprimir avisos repetidos sin informar la regla dificultaría evaluar la carga de revisión que produciría el sistema.",
+        "SAHI cambia la escala efectiva de los objetos que recibe el detector. Al procesar recortes, una hoja pequeña en la escena puede ocupar una fracción mayor de la entrada y conservar detalles que se perderían al reducir toda la imagen. El solapamiento ayuda a observar objetos cerca de los bordes, aunque aumenta la cantidad de procesamiento. La combinación posterior debe devolver las cajas a coordenadas originales y resolver predicciones repetidas. Estos pasos son parte de la configuración evaluada, incluso si el detector base dispone de inferencia sin supresión no máxima. La forma de combinar resultados de diferentes recortes sigue necesitando una definición explícita y consistente. [[AKYON2022]] [[YOLO2026]]",
+        "La comparación con y sin SAHI utilizará el mismo conjunto de imágenes, los mismos pesos y criterios equivalentes de evaluación. Se conservarán tamaño de entrada, tamaño y solapamiento de recortes, umbrales y procedimiento de combinación. Las diferencias se examinarán junto con el tamaño aparente de las hojas y su grado de oclusión. Si se reentrena un modelo para una condición y se conserva otro para la alternativa, el contraste dejaría de aislar el procesamiento por particiones. Tampoco corresponde seleccionar imágenes distintas para favorecer cada método. Una mejora posible en sensibilidad deberá interpretarse junto con falsos positivos, duplicados, latencia y recursos usados durante el procesamiento.",
+        "La transferencia de aprendizaje aprovecha representaciones obtenidas previamente y requiere adaptar la salida a las dos clases de interés. La existencia de pesos preentrenados no garantiza que distingan los dos tizones en Waycha. Su utilidad depende de qué datos observaron y de la adaptación posterior. Para establecer procedencia se conservarán origen de pesos, configuración, versión y conjunto utilizado para ajustar. Los datos abiertos pueden aportar diversidad y ejemplos auxiliares, pero una evaluación local independiente sigue siendo necesaria por el cambio de dominio. El modelo previsto es YOLO26n; la selección final deberá corresponder a los pesos realmente disponibles y evaluados, sin atribuir resultados a una versión solo por figurar en la propuesta. [[MOHANTY2016]] [[YOLO2026]]",
+        "La fuga de información puede aparecer antes de entrenar. Si una foto y sus aumentos se reparten entre entrenamiento y prueba, el modelo recibe durante el ajuste información muy próxima a la que después se presenta como nueva. Lo mismo ocurre con recortes de una misma imagen o fotogramas casi idénticos de una secuencia. En un cultivo con pocas plantas, el fondo y la disposición pueden identificar individuos o sesiones. La separación por grupos conservará juntos originales y derivados, hojas repetidas y secuencias relacionadas. El número efectivo de grupos, además del número de imágenes, permitirá describir cuánta independencia posee la prueba.",
+        "También existe fuga cuando la prueba participa repetidamente en la elección de pesos, umbrales, recortes o reglas de alerta. El resultado final deja entonces de representar una comprobación reservada. La validación se utilizará para decidir configuraciones y la prueba se conservará hasta congelarlas. Cuando la cantidad de grupos locales sea pequeña, se informará esa limitación en vez de compensarla con aumentos sobre la prueba. Aumentar imágenes de entrenamiento puede ser útil para el ajuste; no produce nuevos casos biológicos independientes. Los resultados externos publicados permiten fundamentar estas precauciones, pero las particiones reales del proyecto deberán documentarse con identificadores y procedencia verificables. [[MOHANTY2016]]",
+        "La latencia de inferencia es el tiempo de ejecutar una parte del procesamiento. La latencia de extremo a extremo incluye, según el límite declarado, captura, transferencia, espera, preprocesamiento, inferencia, combinación y registro del aviso. Una ejecución rápida del detector no garantiza un aviso rápido si la captura es esporádica o existe cola de trabajo. La medición conservará los límites temporales y las condiciones de ejecución, como calentamiento del modelo y cantidad de recortes. La oportunidad fitosanitaria es otra magnitud: compara la hora de una alerta validada con la hora de la inspección programada del mismo caso planta–clase. El adelanto positivo significa que el aviso precedió a esa inspección; no indica detección anterior a los síntomas.",
+        "La inspección observa en momentos discretos. Si un caso aparece entre dos revisiones, su inicio visible exacto puede desconocerse; una alerta anterior a la primera revisión positiva puede encontrarse dentro de ese intervalo. Se conservarán la última inspección negativa, la primera positiva y la hora de alerta cuando existan. Los casos presentes al iniciar la observación, los detectados solo al final o las secuencias incompletas requieren identificar su situación temporal. No se imputará una hora precisa de aparición sin observación que la respalde. Este tratamiento permite describir adelanto respecto del calendario real y las censuras, manteniendo separada esa comparación de una afirmación sobre incubación o latencia del patógeno.",
+        "Sin hojas positivas de referencia no podrá estimarse sensibilidad de localización; sin casos incidentes locales evaluables no podrán estimarse sensibilidad de aviso por caso ni adelanto de H2. Las hojas positivas basales pueden participar en localización aunque se excluyan del adelanto incidente. El sistema podrá haber registrado imágenes y se podrán describir disponibilidad, latencia y falsas alertas en observaciones negativas, pero la ausencia de enfermedad no acredita una detección perfecta. Si hay casos incidentes positivos sin alerta, deberán contarse como omisiones de aviso bajo las oportunidades de captura definidas. Si existe una alerta sin referencia evaluable, se conservará como indeterminada según el protocolo y no se convertirá automáticamente en acierto. Estas posibilidades forman parte del resultado admisible del estudio y deben figurar en la interpretación de la proposición de detección temprana.",
+        "La evaluación temporal requiere un cierre común definido con independencia del orden alerta–inspección. Si se dejara de observar el sistema al realizar la primera inspección positiva, solo podrían registrarse avisos anteriores y se perderían alertas tardías, favoreciendo artificialmente el adelanto. El seguimiento evaluable deberá permitir conservar ambas direcciones temporales dentro de la regla de cierre previamente fijada. Por ese mismo motivo, la IA permanecerá oculta al operador hasta el momento posterior entre el último bloque térmico y el cierre visual evaluable. Una alerta posterior a la primera inspección positiva podrá aportar una diferencia negativa cuando corresponda al mismo caso y sus marcas sean trazables.",
+        "La diferencia temporal de H2 será la hora de primera inspección positiva menos la hora de primera alerta correcta, en una unidad común. Solo se resumirá entre incidentes locales planta–clase con ambas marcas; los positivos presentes al inicio se describirán por separado. Excluir de esa diferencia los casos sin alerta no elimina su importancia: se registrarán como omisiones y, cuando corresponda, como observaciones censuradas por el cierre. La mediana de los casos con ambas marcas puede resultar positiva y coexistir con numerosos casos no avisados. Por ello, deberá leerse junto con sensibilidad de aviso por caso, falsas alertas, cobertura y censuras, sin convertirla en una medida autosuficiente de vigilancia.",
+        "La sensibilidad de localización responde a otra pregunta. Una hoja positiva basal puede aportar una caja de referencia para evaluar detección por clase, aunque no permita estudiar aparición incidente ni adelanto en H2. A su vez, varias hojas positivas de una misma planta pueden corresponder a un único caso temporal. Conservar ambos niveles evita que numerosas localizaciones de un episodio dominen el análisis de oportunidad. Los umbrales y criterios de correspondencia con el especialista permanecen pendientes de ratificación; deberán fijar cómo resolver incertidumbre, coexistencia de clases y visibilidad insuficiente sin reinterpretar las etiquetas después de conocer la predicción.",
+        "El calendario de inspección condiciona el significado del adelanto. Una revisión poco frecuente ofrece una mayor separación posible entre aviso e inspección, aun cuando el detector reconozca el síntoma en el mismo momento visual que una persona. Por ello, el resultado se atribuirá al calendario utilizado y no a una capacidad biológica anterior al síntoma. Las inspecciones fuera de calendario y los cambios de captura requieren registro para interpretar sus oportunidades. La combinación de una mediana favorable con falsas alertas frecuentes también puede suponer una carga de revisión elevada. Informar ambos aspectos permite valorar la utilidad operativa sin afirmar diagnóstico, prevención o reducción de enfermedad.",
+        "Los errores deben interpretarse también entre niveles de agregación. Una caja puede localizar correctamente una hoja y asignarle la otra clase; ese resultado no constituye un acierto para la clase solicitada, aunque la planta presente alguna afección. A su vez, una captura puede contener una hoja correctamente localizada y un aviso adicional sin correspondencia. Reducir toda la escena a un único valor de acierto ocultaría ese segundo error. Para Waycha será necesario conservar la relación entre caja, imagen, clase y planta, de modo que el análisis pueda reconstruir qué predicción originó cada aviso. Esta organización permite distinguir una confusión entre los dos tizones de una alarma sobre una planta sin evidencia revisada.",
+        "La interpretación por caso requiere, además, reconocer qué información se conserva cuando una predicción cambia. Si una primera alerta se adjudica como incorrecta y otra posterior resulta correcta, el tiempo de interés será el de la primera alerta correcta, mientras que la anterior seguirá formando parte del recuento de avisos incorrectos. No se corregirá retrospectivamente la clase del primer aviso para adelantar el instante de detección. Si el experto mantiene indeterminada la referencia, el aviso quedará pendiente de adjudicación y se informará cuántos registros permanecen en esa situación. Así se evita que la disponibilidad de una etiqueta tardía se confunda con conocimiento que el sistema ya poseía al emitirla."
+      ]
+    },
+    {
+      "level": 4,
+      "heading": "2.2.1.4 Estimación de riesgo con XGBoost y explicación mediante SHAP",
+      "paragraphs": [
+        "Una estimación de riesgo requiere definir qué evento se intenta anticipar y en qué horizonte. Un puntaje elevado puede representar semejanza con patrones del conjunto de entrenamiento, sin ser todavía una probabilidad epidemiológica. La etiqueta debe provenir de observaciones sanitarias independientes y fechadas. Si se genera aplicando una regla a la misma temperatura y humedad que recibe el modelo, el aprendizaje evalúa reproducción de esa regla, no predicción de enfermedad. La distinción es especialmente importante en un prototipo donde los ejemplos sintéticos permiten demostrar el flujo de datos. Su coherencia informática no reemplaza la observación biológica necesaria para evaluar riesgo local.",
+        "Las ventanas ambientales pueden resumir duración, extremos o tendencias, siempre que se calculen exclusivamente con información disponible antes del instante de estimación. Incluir una observación posterior al evento introduciría información del futuro y produciría un desempeño aparente que no podría reproducirse durante la operación. Las ventanas superpuestas comparten muchas lecturas y tampoco son casos independientes. Con dos módulos y pocos episodios sanitarios, aumentar el número de ventanas no garantiza datos suficientes para ajustar un modelo complejo. La pertinencia de XGBoost dependerá de cobertura, diversidad y cantidad efectiva de eventos, y puede concluirse que el conjunto solo permite una descripción sin entrenamiento defendible. [[XGBOOST2016]]",
+        "La combinación de señales ambientales y visuales debe conservar el significado de la ausencia. Una captura sin detección puede corresponder a una hoja sana o a un síntoma omitido; una captura faltante significa que no se observó; una región ocluida limita qué podía observarse. Codificar todas estas situaciones como cero haría indistinguibles estados diferentes. Los indicadores de disponibilidad y certeza permiten examinar si el modelo depende de condiciones de captura más que de información sanitaria. La comparación con una regla simple, cuando existan etiquetas adecuadas, aportaría contexto para valorar el beneficio de una mayor complejidad. Tal contraste no está realizado y no se anticipa una superioridad del modelo.",
+        "Las contribuciones SHAP describen cómo las características participan en una predicción respecto de una referencia elegida. Variables correlacionadas, como temperatura, humedad relativa y DPV derivado, pueden repartir o intercambiar contribuciones según el modelo y la explicación. Una atribución alta no demuestra que intervenir esa variable cambie el evento sanitario en la cantidad indicada. La escala también importa: una contribución expresada en la salida interna del modelo no debe presentarse como un cambio porcentual directo de riesgo. Se documentarán la referencia y la escala si la exploración llega a realizarse. Su función será inspeccionar asociaciones y posibles dependencias del modelo, sin convertir la explicación en validación causal. [[SHAP2017]]",
+        "La rama exploratoria no condiciona la ejecución del contraste térmico. Durante los bloques, las detecciones, puntajes y avisos permanecerán como registros observacionales sin emitir órdenes y sin exposición al operador hasta el momento posterior entre la conclusión del último bloque térmico y el cierre común del seguimiento visual evaluable. Esta condición conserva el régimen manual como intervención definida y evita que una reacción humana al aviso altere la comparación. La adaptación de consignas a un puntaje de riesgo requeriría evaluar una política diferente, incluida la validez del puntaje y las consecuencias térmicas de modificar referencias. La presencia de esa capacidad en una versión del software no la incorpora automáticamente al experimento autorizado."
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "2.2.2 Fundamentos tecnológicos",
+      "paragraphs": [
+        "El ESP32 servirá como nodo de adquisición y control. La documentación del fabricante describe Wi-Fi y periféricos de comunicación, conversión y temporización. La serie incluye distintas variantes, por lo que se especificará la placa antes de atribuirle memoria, conexiones o capacidades concretas. El lazo se ejecutará localmente y se verificará su respuesta ante desconexiones del servidor, reinicios y lecturas inválidas. [[ESP32]]",
+        "El SHT31 medirá temperatura del aire en °C y humedad relativa del aire en % mediante I²C. Su hoja de datos distingue tolerancia, repetibilidad, resolución y tiempo de respuesta. Se contrastarán las lecturas instaladas con instrumentos de referencia y se documentarán altura, ubicación y exposición. Colocar los sensores siguiendo un criterio equivalente en ambos módulos facilitará la interpretación de diferencias térmicas. [[SHT2022]]",
+        "El BH1750 medirá iluminancia en lux (lx) como contexto de las condiciones de iluminación. Su respuesta espectral se aproxima a la sensibilidad visual humana. Una estimación del flujo de fotones fotosintéticos requeriría conocer el espectro de la fuente y respaldar la conversión. El DS18B20 es un termómetro digital 1-Wire de resolución programable y se destinará a medir temperatura del sustrato en °C. Se documentarán su encapsulado y profundidad. La humedad del sustrato se observará mediante la sonda capacitiva. [[ROHM2011]] [[DS2019]]",
+        "La segunda edición de ISO/IEC 30141, publicada en 2024, ofrece una arquitectura de referencia con vocabulario y vistas de IoT. El alcance público servirá para describir responsabilidades e interfaces, como el intercambio entre el nodo de control y el servidor. La evaluación prevista se centrará en los flujos y restricciones del prototipo. [[ISO2024]]",
+        "El fundamento tecnológico se expresa como una distribución de responsabilidades. El nodo próximo al proceso adquiere mediciones y ejecuta el lazo térmico; la comunicación transporta registros; el servidor conserva información y procesa imágenes; la interfaz permite consultar. Esta separación ayuda a razonar sobre fallas: una interrupción de la consulta no debería confundirse con una interrupción del lazo local, y la continuidad del lazo no garantiza que existan registros completos en la base. La autonomía propuesta deberá comprobarse bajo condiciones declaradas. El diseño arquitectónico permite especificar qué se espera observar ante desconexiones o reinicios; no constituye evidencia de que esas respuestas ya se hayan verificado físicamente.",
+        "La calidad metrológica comienza por identificar el mensurando, esto es, qué magnitud se pretende observar y bajo qué condiciones. La temperatura de aire a una altura y posición determinadas no equivale a una temperatura media del recinto sin un procedimiento que la represente. Resolución es la separación de valores que puede discriminar el sistema de lectura; repetibilidad describe dispersión en condiciones repetidas; la tolerancia declarada por el fabricante no reemplaza el contraste instalado. El sensor, su protección, ubicación y tratamiento digital forman parte de la cadena de medición. Conservar lecturas originales junto con valores filtrados permite revisar si un cambio procede del fenómeno o del procesamiento. [[SHT2022]]",
+        "El Vocabulario Internacional de Metrología distingue error de medida, sesgo e incertidumbre. También define calibración y trazabilidad mediante condiciones que incluyen referencias, incertidumbres y una cadena documentada. Para este montaje, comparar dos termómetros permitirá describir sus diferencias bajo las condiciones contrastadas; no bastará para declarar trazabilidad metrológica. Un error medio pequeño puede coexistir con variación entre lecturas o con incertidumbre del instrumento independiente. Del mismo modo, un RMSE resume diferencias observadas, pero no constituye por sí solo un presupuesto de incertidumbre. Se distinguirá la trazabilidad documental de archivos y decisiones de la trazabilidad metrológica, cuya acreditación requeriría esa cadena de calibraciones. [[VIM2012]]",
+        "Un contraste instrumental requiere pares de mediciones comparables en tiempo y ubicación. La diferencia entre el sensor del sistema y el instrumento independiente permite examinar sesgo y dispersión en el intervalo observado. Si los dispositivos tienen respuestas temporales distintas, una variación rápida puede producir desacuerdo aunque en condiciones estables sus lecturas sean próximas. La caracterización debe reconocer esa posibilidad y documentar estabilidad, duración y condiciones del contraste. Corregir una diferencia exige conservar el procedimiento y su versión, sin sobrescribir los originales. La concordancia obtenida en una condición no se extrapolará automáticamente a todos los niveles de temperatura, humedad o exposición posibles durante los bloques.",
+        "La calidad temporal requiere diferenciar adquisición, recepción y almacenamiento. El tiempo de origen indica cuándo se observó el proceso; el de recepción caracteriza transporte y espera; el de persistencia permite comprobar disponibilidad posterior. Los relojes deben tener una referencia temporal y una precisión compatibles con el indicador. Si se desconoce su desfase, restar marcas de dispositivos distintos no produce una latencia defendible. Los reinicios y tiempos desde arranque ayudan a reconocer secuencias discontinuas. La cadencia nominal establece cuántas observaciones se esperaban, pero la completitud debe calcularse sobre registros válidos y únicos, distinguiendo faltantes, duplicados y mensajes tardíos.",
+        "Interoperar significa conservar el significado de los datos además de su formato. Dos mensajes numéricos pueden ser legibles y representar magnitudes diferentes: lux frente a flujo de fotones, índice capacitivo frente a contenido volumétrico o tiempo de recepción frente a tiempo de medición. El contrato de intercambio debe identificar variable, unidad, origen, versión y estado de calidad. Los valores ausentes y las lecturas fuera de rango necesitan una representación que no se confunda con una observación válida. De este modo, el almacenamiento y el análisis pueden reconocer qué datos pertenecen al mismo módulo y al mismo bloque sin depender de nombres informales o de la posición de una fila. [[ISO2024]]",
+        "La entrega de mensajes tiene un alcance distinto de la aplicación física. QoS 1 puede producir duplicados y requiere conservar identidad para evitar que una repetición se interprete como una acción nueva. QoS 0 puede perder mensajes y exige describir la cobertura realmente recibida. Un acuse del intermediario demuestra una etapa del transporte; un acuse del nodo puede demostrar recepción de una orden, mientras que constatar actuación necesita su propio registro. La investigación distinguirá estos niveles al reconstruir consignas y modos. Los cambios autorizados deberán relacionarse con el bloque y su referencia fija, de manera que una orden tardía o repetida no quede oculta en la interpretación térmica. [[MQTT2014]]",
+        "Las variables complementarias requieren límites de interpretación coherentes con sus instrumentos. La iluminancia pondera la luz según sensibilidad visual y no representa directamente radiación fotosintética. La sonda capacitiva depende de propiedades del sustrato, colocación y relación de calibración; una escala relativa puede servir para observar cambios sin afirmar contenido volumétrico. La temperatura del sustrato corresponde al entorno de la sonda. No se inferirán concentración de dióxido de carbono, caudal de riego o humectación foliar a partir de sensores que no los miden. La información disponible permite contextualizar el bloque dentro de sus posibilidades, sin rellenar variables ausentes con conversiones no verificadas. [[ROHM2011]] [[DS2019]]",
+        "La trazabilidad une registros primarios, configuraciones y productos derivados. Una imagen deberá vincularse con módulo, planta, sesión y hora de captura; una predicción, con esa imagen y la versión de pesos; una alerta, con las reglas que la originaron; un indicador térmico, con la serie independiente y sus intervalos válidos. Estas relaciones permiten reproducir un cálculo y revisar una discrepancia. Las bases de series temporales y de eventos cumplen funciones complementarias, pero sus nombres comerciales no aseguran trazabilidad. La conservación de originales, identificadores y criterios de exclusión es lo que permite distinguir un resultado reconstruible de una cifra visible únicamente en una pantalla.",
+        "La seguridad operativa y la continuidad informativa también condicionan el conocimiento producido. Ante una lectura inválida o una desconexión, el comportamiento del lazo debe identificarse en los registros; un periodo de protección puede explicar una desviación y no debe borrarse por ser desfavorable. Las credenciales, permisos y separación de canales ayudan a limitar cambios no previstos en referencias o modos. El ensayo deberá preservar la restricción observacional de IA en todas las rutas capaces de publicar órdenes. La revisión de esas rutas es un requisito para mantener la intervención definida, mientras que evaluar desempeño físico, disponibilidad y recuperación requiere pruebas y bitácoras propias.",
+        "Un mensaje retardado permite distinguir disponibilidad en línea y recuperación histórica. En un ejemplo hipotético, una lectura adquirida correctamente puede almacenarse después de una interrupción; conservar su hora de origen permite ubicarla en la trayectoria térmica correspondiente, pero no demuestra que estuviera disponible para una alerta en ese instante. Para reconstrucción retrospectiva podría ser aprovechable si supera las reglas de validez; para evaluar oportunidad operativa deberá conservarse el retraso. Asignarle la hora de recepción desplazaría artificialmente el episodio ambiental. Por tanto, la clasificación de un registro como tardío no implica descartarlo siempre ni tratarlo siempre como equivalente a uno oportuno: su uso depende del indicador y del flujo que se evalúa.",
+        "La sincronización debe entenderse como una propiedad a documentar y no como una casilla de configuración. Un reloj puede tener desfase constante, deriva o discontinuidades después de un reinicio. Un cambio de hora puede invertir el orden aparente de una captura y un aviso si se mezclan fuentes sin control. La hora de referencia y la secuencia interna desde el arranque aportan información complementaria para reconocer esas situaciones. Cuando no sea posible reconstruir una correspondencia temporal con certeza suficiente, el registro conservará su estado de indeterminación. Inventar una latencia a partir de marcas incompatibles ocultaría una limitación de los datos. El cierre de la base deberá mantener esa información incluso si reduce el número de pares utilizables.",
+        "Pérdida y falta de validez son problemas diferentes. La primera señala que una observación esperada no está disponible; la segunda, que un valor recibido no satisface los criterios de uso. Una serie puede parecer completa si conserva lecturas repetidas, valores de error o mensajes duplicados, sin contener la información ambiental requerida. El análisis deberá reconstruir la secuencia esperada, reconocer originales únicos y declarar los motivos de invalidez. También distinguirá un fallo del sensor de un fallo de transporte cuando existan registros que lo permitan. Si no existen, se describirá el faltante sin atribuirle una causa no observada. Esta distinción evita que una cifra de completitud elevada sustituya una evaluación de calidad.",
+        "Los filtros plantean otra separación entre disponibilidad y contenido. Una lectura filtrada puede suavizar un episodio breve y seguir siendo numéricamente plausible; conservar el original permite revisar ese efecto. La corrección retrospectiva de un reloj o de una lectura también necesita identidad y versión, para que los indicadores puedan reconstruirse con el tratamiento declarado. El archivo primario no debe convertirse silenciosamente en una serie corregida. Para el estudio, estas decisiones relacionan metrología y gestión de datos: un indicador térmico depende de qué magnitud se observó y de cuándo se observó, mientras que una evaluación de alertas requiere además saber cuándo esa información pudo utilizarse realmente.",
+        "La proximidad de una medición a los límites de la banda merece un análisis separado. Un pequeño cambio de lectura puede modificar su clasificación como dentro o fuera de banda sin representar un cambio físico igualmente brusco. Esa sensibilidad de la clasificación exige documentar resolución, comparación instrumental y reglas de validez; no autoriza a ensanchar después la banda para favorecer al PID. Tampoco corresponde restar automáticamente una tolerancia nominal al IAE ni llamar incertidumbre a cualquier diferencia entre sensores. Se conservarán los valores observados y la banda acordada. La interpretación podrá describir si muchas observaciones se concentran cerca de los límites y qué limitaciones instrumentales condicionan esa lectura, manteniendo separado el indicador calculado de las reservas sobre su significado."
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "2.3 Marco conceptual y contextual",
+      "paragraphs": [
+        "El monitoreo caracteriza los registros ambientales, la regulación térmica evalúa la respuesta frente a una referencia y la vigilancia visual contrasta detecciones y alertas con observaciones independientes. Las definiciones siguientes permiten identificar en cada caso qué observación respalda el indicador."
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "2.3.1 Conceptos centrales",
+      "paragraphs": [
+        "La unidad de intervención térmica es el módulo durante el bloque, porque el régimen actúa sobre el recinto compartido. Las seis plantas de cada módulo no reciben seis asignaciones térmicas independientes y las lecturas de un mismo periodo son observaciones repetidas de ese proceso. Esta distinción determina qué significa una comparación y evita usar la frecuencia de muestreo como tamaño de muestra experimental. En visión, la hoja es la unidad de localización y la imagen es el soporte donde se buscan esas unidades. Para oportunidad temporal se utiliza el caso planta–clase, que permite vincular avisos e inspecciones sobre el mismo problema sin multiplicarlo por cada fotografía.",
+        "La referencia térmica y la referencia de evaluación tienen funciones diferentes. La primera es el valor común que los dos regímenes intentan mantener dentro del bloque; la segunda corresponde a la medición independiente usada para juzgar las trayectorias. La banda establece los límites del indicador de duración fuera de rango y se conserva común y fija. La referencia visual es la anotación o inspección experta fechada, incluida su incertidumbre. Una salida del modelo no puede reemplazarla sin volver circular la evaluación. Cuando una observación carezca de referencia suficiente, se identificará como tal y se conservará su efecto sobre la cobertura y los denominadores.",
+        "La detección temprana se define operativamente como adelanto de un aviso validado frente a una inspección programada del mismo caso incidente local planta–clase. Para H2 se incluirán únicamente casos con marcas de primera inspección positiva y primera alerta correcta, incluidas las alertas tardías que produzcan diferencias negativas. Los positivos basales se describirán por separado. La sensibilidad de localización por hoja y clase no se confundirá con sensibilidad de aviso por caso. La diferencia temporal puede ser positiva, nula o negativa y solo se calcula cuando ambas marcas son trazables. La frecuencia de captura y el calendario de inspección condicionan las oportunidades de observar ese adelanto. El concepto no implica reconocer una infección previa a sus manifestaciones visibles. Las falsas alertas describen avisos sin correspondencia con la referencia bajo los criterios establecidos; las omisiones describen casos observables no avisados. Informar ambos errores evita equiparar mayor cantidad de notificaciones con mejor vigilancia. La mediana del adelanto entre casos evaluables aportará el resumen direccional de la segunda proposición, junto con el número de casos, las falsas alertas, las omisiones y las censuras; no se interpretará como eficacia fitosanitaria.",
+        "La censura temporal indica que el proceso de observación no permite fijar completamente el tiempo de un evento. Un caso ya visible al comenzar el seguimiento no ofrece la misma información de aparición que uno precedido por inspecciones negativas. Una secuencia que termina sin inspección confirmatoria tampoco permite resolver todos sus avisos. Estas condiciones se registrarán junto con casos inciertos y periodos sin imágenes evaluables. Si no se observan incidentes locales revisados, el adelanto y la sensibilidad de aviso por caso quedarán como no estimables, aunque las hojas positivas basales permitan evaluar localización; esta conclusión conserva significado científico porque describe el límite del conjunto recogido. No se reemplazará por cero ni por un porcentaje perfecto.",
+        "El riesgo exploratorio designa una estimación condicionada a datos y horizonte, mientras que diagnóstico implica una atribución sanitaria con un respaldo diferente. La explicación SHAP pertenece al modelo y a su referencia; no transforma el puntaje en una causa. La severidad agronómica corresponde al grado de afectación según una medida o escala independiente. La cobertura geométrica de cajas corresponde a la imagen y puede incluir fondo y tejido sano. Mantener estos conceptos separados permite que la plataforma reúna información sin fundir magnitudes distintas bajo una misma etiqueta y ayuda a que las conclusiones respondan exactamente a las variables observadas."
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "2.3.2 Contexto institucional y disposiciones aplicables",
+      "paragraphs": [
+        "La investigación se desarrollará en Ingeniería de Sistemas de la Universidad Salesiana de Bolivia, en La Paz. Se consideran dos módulos con seis plantas Waycha en cada uno y seis meses para el conjunto del trabajo. La exposición y las condiciones iniciales se caracterizarán antes de comparar los módulos. La unidad que recibe cada régimen es el módulo durante el bloque. Las plantas de un mismo recinto comparten esa intervención y sus observaciones conservan esa dependencia.",
+        "Los registros, imágenes y configuraciones se identificarán por su procedencia. Las imágenes se orientarán al cultivo. Cualquier participación de personas requerirá precisar el procedimiento institucional correspondiente. El montaje eléctrico, el uso del recinto y las condiciones de manejo sanitario deberán documentarse antes de las pruebas.",
+        "La especificación MQTT respalda los criterios de intercambio de mensajes y la ficha de ISO/IEC 30141:2024 orienta la descripción de la arquitectura. La verificación de obligaciones legales para el ensayo requiere identificar la actividad y consultar las disposiciones oficiales aplicables al montaje y al uso del recinto. La comprobación de requisitos eléctricos y administrativos queda pendiente en el control documental. [[MQTT2014]] [[ISO2024]]",
+        "El prototipo está en desarrollo. La evaluación caracterizará la calidad de los registros ambientales, comparará la respuesta térmica del manejo manual y del PID y contrastará las alertas visuales con referencias independientes. Los resultados se interpretarán en función de la exposición de los módulos, la cobertura temporal y la disponibilidad de casos foliares revisados.",
+        "Achachicala es el sitio previsto del ensayo y el contexto inmediato de su interpretación. La exposición exterior y las características de la instalación deberán caracterizarse con registros disponibles, sin sustituir observación local por una descripción climática general de La Paz. Los seis meses corresponden al conjunto de preparación, desarrollo, adquisición y análisis; no se interpretarán como seis meses continuos de comparación térmica. La propuesta de seis bloques de 24 h requiere fijar calendario, asignación de regímenes, estabilización y manejo antes de medir. Las diferencias entre módulos se describirán para examinar cuánto pueden explicar de las trayectorias, aun cuando se busque equivalencia en su preparación.",
+        "El contexto institucional determina el acceso al recinto, la supervisión del montaje y la participación del especialista. Estas condiciones deberán registrarse en las autorizaciones y protocolos correspondientes, sin convertir la mención de una institución en acreditación de recursos físicos todavía no documentados. La observación sanitaria deberá ser compatible con las condiciones autorizadas del cultivo. No se presupone inoculación, propagación deliberada de agentes ni disponibilidad garantizada de plantas enfermas. La presencia eventual de casos condicionará la evaluación visual y la exploración de riesgo. La posibilidad de no observarlos se integra al diseño y no se resolverá mediante ejemplos sintéticos presentados como evidencia local.",
+        "El marco legal se delimita a disposiciones cuya actividad y aplicabilidad puedan identificarse. Un estándar técnico de arquitectura y una especificación de mensajería orientan diseño y documentación, pero no constituyen por sí mismos obligaciones jurídicas nacionales ni certificación del montaje. La instalación eléctrica y las condiciones de uso del espacio requieren comprobación documental específica antes de la puesta en operación. Las normas o leyes citadas en versiones anteriores sin texto y relación verificables permanecerán fuera de la fundamentación afirmativa. Esta selección evita acumular disposiciones generales que no expliquen una decisión del estudio y conserva en el control de fuentes aquello que requiere verificación posterior.",
+        "El alcance de las conclusiones quedará ligado a las dos proposiciones generales y a sus condiciones de observación. Se podrá examinar si el PID reduce desviaciones térmicas respecto del manejo manual dentro de los bloques definidos y si avisos validados preceden a inspecciones bajo el calendario utilizado. Para ello se necesitarán datos independientes, cobertura común y casos evaluables. Las variables ambientales complementarias aportarán contexto y las asociaciones sanitarias tendrán carácter descriptivo. No se derivarán de esta estructura afirmaciones de rendimiento productivo, ahorro económico, reducción de agroquímicos o prevención de enfermedad. Tales preguntas requieren variables de respuesta y contrastes que este ensayo no incorpora."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "FAO2009",
+      "citation": "Organización de las Naciones Unidas para la Agricultura y la Alimentación. (2009). Año internacional de la papa 2008: Nueva luz sobre un tesoro enterrado. Reseña de fin de año. FAO.",
+      "url": "https://www.fao.org/4/i0500s/i0500s00.htm",
+      "verified": true,
+      "claims": "Importancia alimentaria y relación general de la papa con sus condiciones de cultivo.",
+      "limitations": "Índice, portada y capítulo «La papa». Publicación institucional para contexto agronómico. Las referencias de operación de Waycha requieren respaldo específico.",
+      "intext": "(FAO, 2009)",
+      "group": "Documentación técnica e institucional"
+    },
+    {
+      "id": "CHANCHI2022",
+      "citation": "Chanchí-Golondrino, G. E., Ospina-Alarcón, M. A., & Saba, M. (2022). Sistema IoT para el monitoreo de variables climatológicas en cultivos de agricultura urbana. Revista Científica, 44(2), 257–271. https://doi.org/10.14483/23448350.18470",
+      "url": "https://revistas.udistrital.edu.co/index.php/revcie/article/view/18470",
+      "verified": true,
+      "claims": "El estudio de una hora en lechuga casera de Popayán usa capturas periódicas, identificadores de sesión y K-means para describir distribuciones respecto de rangos de referencia.",
+      "limitations": "Metadatos de la revista, metodología y estudio de caso contrastados mediante el HTML editorial. El objetivo es describir el registro y el agrupamiento. La concordancia instrumental y la calidad del enlace en Waycha son preguntas de la tesis.",
+      "intext": "(Chanchí-Golondrino et al., 2022)",
+      "group": "Publicaciones académicas y libros"
+    },
+    {
+      "id": "WARD2024",
+      "citation": "Wardihani, E. D., Sari, E. U., Helmy, Nugroho, A. S., Badruzzaman, Y., Nursyahid, A., Setyawan, T. A., & Nugraha, M. F. I. (2024). Monitoring and controlling of IoT-based greenhouse parameters with the MQTT protocol. Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 13(1), 38–43. https://doi.org/10.22146/jnteti.v13i1.8564",
+      "url": "https://journal.ugm.ac.id/v3/JNTETI/article/view/8564",
+      "verified": true,
+      "claims": "El resumen editorial informa 10,6 % de pérdida media y 1,9 s de demora media entre pasarela y servidor para monitoreo, y 7,1 s de demora media entre servidor y pasarela para control por umbrales.",
+      "limitations": "La ficha y el resumen distinguen los trayectos. La interpretación usa los retardos reportados y evita trasladar valores o reproducir la dirección ambigua de un umbral.",
+      "intext": "(Wardihani et al., 2024)",
+      "group": "Publicaciones académicas y libros"
+    },
+    {
+      "id": "HUANG2024",
+      "citation": "Huang, S., Xiang, H., Leng, C., Dai, T., & He, G. (2024). Intelligent regulation of temperature and humidity in vegetable greenhouses based on Single Neuron PID algorithm. Electronics, 13(11), 2083. https://doi.org/10.3390/electronics13112083",
+      "url": "https://www.mdpi.com/2079-9292/13/11/2083",
+      "verified": true,
+      "claims": "El artículo estudia el acoplamiento térmico y de humedad con un PID de neurona única. Incluye simulación, despliegue embebido y comparación en recintos. La tabla 13 informa 90,2 % y 40 % de lecturas dentro de 25 ± 1 °C en los dos invernaderos, con aperturas máximas de 67 cm y 55 cm.",
+      "limitations": "Secciones de simulación y pruebas, y tabla 13. La comparación motiva medir permanencia en banda. Las aperturas, la plataforma y el algoritmo limitan la transferencia del efecto a los módulos de Waycha.",
+      "intext": "(Huang et al., 2024)",
+      "group": "Publicaciones académicas y libros"
+    },
+    {
+      "id": "VALLE2025",
+      "citation": "Valle-Medina, F. D., Castillo-Heredia, L. J., Correa-Peralta, M. A., & Guzmán Seraquive, J. E. (2025). Clasificación de enfermedades en hojas de papa utilizando Transformadores de Visión. Novasinergia, 8(1), 142–156. https://doi.org/10.37135/ns.01.15.06",
+      "url": "https://novasinergia.unach.edu.ec/index.php/novasinergia/article/download/562/438/3936?inline=1",
+      "verified": true,
+      "claims": "El artículo estudia clasificación con transformadores de visión de imágenes PlantVillage en tres clases. Reporta 99,18 % de exactitud y 98,7 % de F1.",
+      "limitations": "Nombres y fecha tomados del PDF editorial. Resumen, metodología y tablas 1–2. El artículo usa aumento de datos y distribuye imágenes aumentadas entre entrenamiento y prueba. Sus métricas describen ese banco y su procedimiento. La independencia por fotografía original requeriría documentar la asignación de todas las versiones de cada imagen. La unidad de salida es una clase por imagen.",
+      "intext": "(Valle-Medina et al., 2025)",
+      "group": "Publicaciones académicas y libros"
+    },
+    {
+      "id": "MOHANTY2016",
+      "citation": "Mohanty, S. P., Hughes, D. P., & Salathé, M. (2016). Using deep learning for image-based plant disease detection. Frontiers in Plant Science, 7, 1419. https://doi.org/10.3389/fpls.2016.01419",
+      "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.01419/full",
+      "verified": true,
+      "claims": "La exactitud máxima es 99,35 % en PlantVillage y cae a poco más de 31 % con imágenes de otras condiciones. Los autores agrupan las vistas conocidas de la misma hoja cuando separan conjuntos.",
+      "limitations": "Metodología y discusión del artículo original. Es una clasificación de 38 combinaciones cultivo–clase, por lo que las cifras ilustran el cambio de dominio y no cuantifican el del detector de Waycha.",
+      "intext": "(Mohanty et al., 2016)",
+      "group": "Publicaciones académicas y libros"
+    },
+    {
+      "id": "LI2024",
+      "citation": "Li, J., Wu, J., Liu, R., Shu, G., Liu, X., Zhu, K., Wang, C., & Zhu, T. (2024). Potato late blight leaf detection in complex environments. Scientific Reports, 14, 31046. https://doi.org/10.1038/s41598-024-82272-3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11681068/",
+      "verified": true,
+      "claims": "Detecta hojas de papa afectadas por tizón tardío en escenas complejas mediante YOLOv5 con ShuffleNetV2, atención por coordenadas y BiFPN. En la tabla 3, la AP a IoU 0,50 pasa de 72,87 % a 77,65 % entre la base ligera y el modelo con ambos módulos.",
+      "limitations": "Artículo editorial y XML íntegro del artículo en Europe PMC. La prueba es de cajas de hojas afectadas por un tizón. El desempeño de YOLO26n, las lesiones por separado y el tizón temprano quedan fuera de ese contraste.",
+      "intext": "(Li et al., 2024)",
+      "group": "Publicaciones académicas y libros"
+    },
+    {
+      "id": "AKYON2022",
+      "citation": "Akyon, F. C., Altinuc, S. O., & Temizel, A. (2022). Slicing aided hyper inference and fine-tuning for small object detection. En 2022 IEEE International Conference on Image Processing (ICIP) (pp. 966–970). IEEE. https://doi.org/10.1109/ICIP46576.2022.9897990",
+      "url": "https://arxiv.org/html/2202.06934v5",
+      "verified": true,
+      "claims": "SAHI aplica inferencia en regiones superpuestas, devuelve cajas a coordenadas de la imagen y combina predicciones. Los ensayos originales usan VisDrone y xView.",
+      "limitations": "Secciones 3 y 4 del preprint contrastadas con ficha IEEE. Los objetos y el dominio de captura originales difieren de las lesiones de papa. La comparación con pesos e imágenes iguales es el contraste previsto para esta tesis.",
+      "intext": "(Akyon et al., 2022)",
+      "group": "Publicaciones académicas y libros"
+    },
+    {
+      "id": "ALLEN1998",
+      "citation": "Allen, R. G., Pereira, L. S., Raes, D., & Smith, M. (1998). Crop evapotranspiration: Guidelines for computing crop water requirements (FAO Irrigation and Drainage Paper No. 56). FAO.",
+      "url": "https://www.fao.org/4/x0490e/x0490e07.htm",
+      "verified": true,
+      "claims": "Relaciones entre temperatura del aire, humedad relativa, presión real, presión de saturación y déficit de presión de vapor, con presiones en kPa.",
+      "limitations": "Portada y capítulo 3, «Air humidity». Las ecuaciones respaldan estimaciones del aire medido. Los límites del cultivo o el estado hídrico foliar requerirían otras fuentes y mediciones.",
+      "intext": "(Allen et al., 1998)",
+      "group": "Publicaciones académicas y libros"
+    },
+    {
+      "id": "AHDB2020",
+      "citation": "Agriculture and Horticulture Development Board. (s. f.). Development and implementation of a new national warning system for potato late blight in Great Britain (Hutton Criteria).",
+      "url": "https://potatoes.ahdb.org.uk/development-and-implementation-of-a-new-national-warning-system-for-potato-late-blight-in-great-britain-hutton-criteria",
+      "verified": true,
+      "claims": "La alerta británica considera dos días consecutivos con temperatura mínima de 10 °C y al menos 6 h diarias con humedad relativa de 90 % o más.",
+      "limitations": "Resumen oficial del proyecto. Se distingue el lanzamiento de los criterios y la fecha de publicación de la página. El ID AHDB2020 se conserva para enlazar las citas del Capítulo I. El criterio aporta contexto de exposición y requiere verificación local para interpretar riesgo en Waycha.",
+      "intext": "(AHDB, s. f.)",
+      "group": "Documentación técnica e institucional"
+    },
+    {
+      "id": "CIP2011",
+      "citation": "Pérez, W., & Forbes, G. (2011). Guía de identificación de plagas que afectan a la papa en la zona andina. Centro Internacional de la Papa.",
+      "url": "https://cipotato.org/wp-content/uploads/2014/05/005754.pdf",
+      "verified": true,
+      "claims": "La guía andina describe por separado el tizón tardío y la alternariosis o tizón temprano.",
+      "limitations": "Créditos y fichas 01–02 del PDF institucional. Sirve para orientar la definición de clases y su revisión por especialistas. La distinción entre área de caja y severidad es una delimitación metodológica de la tesis.",
+      "intext": "(Pérez & Forbes, 2011)",
+      "group": "Publicaciones académicas y libros"
+    },
+    {
+      "id": "SKOGESTAD2003",
+      "citation": "Skogestad, S. (2003). Simple analytic rules for model reduction and PID controller tuning. Journal of Process Control, 13(4), 291–309. https://doi.org/10.1016/S0959-1524(02)00062-8",
+      "url": "https://skoge.folk.ntnu.no/publications/2003/tuningPID/finalpaper.pdf",
+      "verified": true,
+      "claims": "Formulación de modelos de primer o segundo orden con retardo y reglas de reducción y sintonización a partir de la dinámica.",
+      "limitations": "PDF del autor y corrección editorial alojados en NTNU. La parametrización separada de calefacción y extracción es una decisión de diseño que depende de la identificación local.",
+      "intext": "(Skogestad, 2003)",
+      "group": "Publicaciones académicas y libros"
+    },
+    {
+      "id": "YOLO2026",
+      "citation": "Ultralytics. (s. f.). Ultralytics YOLO26 [Documentación técnica].",
+      "url": "https://docs.ultralytics.com/models/yolo26",
+      "verified": true,
+      "claims": "Existencia de YOLO26n y modalidad de inferencia de extremo a extremo sin supresión no máxima. Ultralytics publica una guía de inferencia con SAHI para YOLO26.",
+      "limitations": "Documentación y anuncio primarios. La fecha del producto se distingue de la fecha de la página. La etiqueta de modelo previsto y el estado de los pesos se contrastan con el repositorio. Los resultados en bancos del proveedor no responden al ensayo de Waycha.",
+      "intext": "(Ultralytics, s. f.)",
+      "group": "Documentación técnica e institucional"
+    },
+    {
+      "id": "XGBOOST2016",
+      "citation": "Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. En Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 785–794). ACM. https://doi.org/10.1145/2939672.2939785",
+      "url": "https://www.kdd.org/kdd2016/papers/files/rfp0697-chenAemb.pdf",
+      "verified": true,
+      "claims": "XGBoost implementa potenciación de árboles con una función objetivo de aprendizaje regularizada.",
+      "limitations": "PDF de las actas, sección 2.1, y ficha editorial. El uso de ventanas ambientales y observaciones visuales para una estimación exploratoria corresponde al diseño del estudio.",
+      "intext": "(Chen & Guestrin, 2016)",
+      "group": "Publicaciones académicas y libros"
+    },
+    {
+      "id": "SHAP2017",
+      "citation": "Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. En I. Guyon, U. von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, & R. Garnett (Eds.), Advances in Neural Information Processing Systems (Vol. 30). Curran Associates.",
+      "url": "https://proceedings.neurips.cc/paper/2017/file/8a20a8621978632d76c43dfd28b67767-Paper.pdf",
+      "verified": true,
+      "claims": "SHAP atribuye a cada característica una contribución a una predicción particular respecto de una referencia.",
+      "limitations": "Actas oficiales, resumen y secciones 2–4. La ficha BibTeX oficial omite paginación. La explicación se interpreta en la escala de salida elegida y la causalidad requeriría evidencia independiente.",
+      "intext": "(Lundberg & Lee, 2017)",
+      "group": "Publicaciones académicas y libros"
+    },
+    {
+      "id": "ESP32",
+      "citation": "Espressif Systems. (2026). ESP32 series datasheet (Versión 5.3) [Hoja de datos].",
+      "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf",
+      "verified": true,
+      "claims": "La hoja de datos de la familia ESP32 documenta Wi-Fi y periféricos de comunicación, conversión y temporización.",
+      "limitations": "Portada, resumen, sección 4 e historial de versiones. La placa concreta y el desempeño del lazo local deberán identificarse en el montaje.",
+      "intext": "(Espressif Systems, 2026)",
+      "group": "Documentación técnica e institucional"
+    },
+    {
+      "id": "SHT2022",
+      "citation": "Sensirion. (2022). Datasheet SHT3x-DIS: Humidity and temperature sensor (Versión 7) [Hoja de datos].",
+      "url": "https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf",
+      "verified": true,
+      "claims": "La variante SHT31 mide temperatura y humedad relativa por I²C. La hoja distingue tolerancia, repetibilidad, resolución y tiempos de respuesta.",
+      "limitations": "Portada y sección 1, tablas 1–2. Se verifica la variante SHT31 y se reserva la concordancia del montaje para el ensayo.",
+      "intext": "(Sensirion, 2022)",
+      "group": "Documentación técnica e institucional"
+    },
+    {
+      "id": "ROHM2011",
+      "citation": "ROHM Co., Ltd. (2011). BH1750FVI: Digital 16bit serial output type ambient light sensor IC (Rev. D) [Nota técnica].",
+      "url": "https://www1.futureelectronics.com/doc/ROHM/11bh1750fvi-e.pdf",
+      "verified": true,
+      "claims": "El BH1750FVI es un sensor I²C de iluminancia en lux con respuesta espectral aproximadamente equivalente a la sensibilidad del ojo humano.",
+      "limitations": "Primera página de la nota técnica original del fabricante, conservada en el sitio de un distribuidor. La conversión a flujo de fotones requeriría conocer el espectro de la fuente.",
+      "intext": "(ROHM Co., Ltd., 2011)",
+      "group": "Documentación técnica e institucional"
+    },
+    {
+      "id": "DS2019",
+      "citation": "Maxim Integrated Products, Inc. (2019). DS18B20: Programmable resolution 1-Wire digital thermometer (Rev. 6) [Hoja de datos].",
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf",
+      "verified": true,
+      "claims": "El DS18B20 es un termómetro digital con interfaz 1-Wire y resolución programable.",
+      "limitations": "Portada e historial de revisión del PDF completo. La aplicación al sustrato es una decisión del proyecto. Queda pendiente identificar el montaje y el encapsulado.",
+      "intext": "(Maxim Integrated Products, Inc., 2019)",
+      "group": "Documentación técnica e institucional"
+    },
+    {
+      "id": "MQTT2014",
+      "citation": "Banks, A., & Gupta, R. (Eds.). (2014). MQTT version 3.1.1 (OASIS Standard). OASIS.",
+      "url": "https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html",
+      "verified": true,
+      "claims": "Publicación y suscripción con intermediario. El QoS 0 permite pérdida y en el QoS 1 pueden producirse duplicados.",
+      "limitations": "Ficha de la especificación y secciones 4.3.1–4.3.2 del estándar. La ejecución física de órdenes se verifica con registros de aplicación y actuación.",
+      "intext": "(Banks & Gupta, 2014)",
+      "group": "Documentación técnica e institucional"
+    },
+    {
+      "id": "ISO2024",
+      "citation": "International Organization for Standardization & International Electrotechnical Commission. (2024). Internet of Things (IoT)—Reference architecture (ISO/IEC 30141:2024, 2.ª ed.). ISO.",
+      "url": "https://www.iso.org/standard/88800.html",
+      "verified": true,
+      "claims": "Arquitectura de referencia de IoT con vocabulario y vistas para describir sistemas.",
+      "limitations": "Ficha oficial y alcance público. La segunda edición consta como publicada. Solo se utilizó el resumen público y la mención bibliográfica no constituye evaluación de conformidad o de obligatoriedad en Bolivia.",
+      "intext": "(ISO/IEC, 2024)",
+      "group": "Documentación técnica e institucional"
+    },
+    {
+      "id": "METODO_SAMPIERI2018",
+      "citation": "Hernández Sampieri, R., & Mendoza Torres, C. P. (2018). Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta (1.ª ed.). McGraw-Hill Education.",
+      "url": "https://biblio.umad.edu.mx/cgi-bin/koha/opac-detail.pl?biblionumber=11769",
+      "verified": true,
+      "claims": "El índice editorial distingue planteamiento del problema, alcance, hipótesis, diseño, muestra, recolección y análisis de datos como componentes de la ruta cuantitativa.",
+      "limitations": "Consulta de catálogo e índice, sin acceso a capítulos íntegros. Atribuir la organización temática; no adjudicar definiciones, recomendaciones específicas ni páginas no leídas. No confundir esta primera edición con la sexta edición de la obra anterior.",
+      "intext": "(Hernández Sampieri & Mendoza Torres, 2018)",
+      "group": "Publicaciones académicas y libros",
+      "access_level": "catalogue_and_publisher_contents",
+      "metadata_control": {
+        "edition": "1",
+        "year": 2018,
+        "isbn_print": "9781456260965",
+        "publisher_url": "https://www.mheducation.com.mx/metodologia-de-la-investigacion-ebook-9781456262020-latam",
+        "ebook_isbn": "9781456262020",
+        "note": "UMAD confirma ambos autores y edición impresa; editorial confirma primera edición y fecha 18-06-2018 de la versión electrónica."
+      },
+      "italic_title": "Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta"
+    },
+    {
+      "id": "IPPC2021",
+      "citation": "Secretariat of the International Plant Protection Convention. (2021). ISPM 5: Glossary of phytosanitary terms. FAO.",
+      "url": "https://assets.ippc.int/static/media/files/publication/en/2021/05/ISPM_05_2021_En_Glossary_2021-05-27_PostCPM-15_Fixed.pdf",
+      "verified": true,
+      "claims": "En la acepción fitosanitaria de pest se incluyen agentes patógenos, además de especies, cepas o biotipos de plantas y animales perjudiciales para plantas o productos vegetales. La acepción permite aclarar el término plagas del título.",
+      "limitations": "Se usa la versión identificada de 2021 como referencia terminológica, no como afirmación de legislación aplicable ni de versión actualmente vigente. No amplía las clases estudiadas ni demuestra identificación etiológica a partir de imágenes.",
+      "intext": "(Secretariat of the International Plant Protection Convention, 2021)",
+      "group": "Documentación técnica e institucional",
+      "access_level": "official_standard_full_text",
+      "metadata_control": {
+        "standard": "ISPM 5",
+        "version": 2021,
+        "section": "pest; pest diagnosis",
+        "official_crosscheck_url": "https://www.ippc.int/en/qa/5/answers/"
+      },
+      "italic_title": "ISPM 5: Glossary of phytosanitary terms"
+    },
+    {
+      "id": "EPPO_PHYTOPHTHORA",
+      "citation": "European and Mediterranean Plant Protection Organization. (s. f.). Phytophthora infestans (PHYTIN). EPPO Global Database. Recuperado el 27 de noviembre de 2026.",
+      "url": "https://gd.eppo.int/taxon/PHYTIN",
+      "verified": true,
+      "claims": "El registro identifica Phytophthora infestans con tizón tardío y lo clasifica en Chromista, Oomycota y Oomycetes.",
+      "limitations": "Taxonomía y nomenclatura, no diagnóstico del material de la tesis. Evitar llamar hongo a P. infestans; la salida visual es una predicción de clase o síntomas compatibles, sin confirmación etiológica.",
+      "intext": "(EPPO, s. f.)",
+      "group": "Documentación técnica e institucional",
+      "access_level": "official_taxonomic_database",
+      "metadata_control": {
+        "eppo_code": "PHYTIN",
+        "accessed": "2026-11-27",
+        "taxonomy": [
+          "Chromista",
+          "Oomycota",
+          "Oomycetes"
+        ]
+      },
+      "italic_title": "Phytophthora infestans (PHYTIN)"
+    },
+    {
+      "id": "EPPO_ALTERNARIA",
+      "citation": "European and Mediterranean Plant Protection Organization. (s. f.). Alternaria solani (ALTESO). EPPO Global Database. Recuperado el 27 de noviembre de 2026.",
+      "url": "https://gd.eppo.int/taxon/ALTESO",
+      "verified": true,
+      "claims": "El registro relaciona Alternaria solani con tizón temprano y lo clasifica en Fungi y Ascomycota.",
+      "limitations": "Respaldo taxonómico general; no demuestra que todas las imágenes de tizón temprano correspondan a esa especie ni que el detector identifique el agente causal.",
+      "intext": "(EPPO, s. f.)",
+      "group": "Documentación técnica e institucional",
+      "access_level": "official_taxonomic_database",
+      "metadata_control": {
+        "eppo_code": "ALTESO",
+        "accessed": "2026-11-27",
+        "taxonomy": [
+          "Fungi",
+          "Ascomycota"
+        ]
+      },
+      "italic_title": "Alternaria solani (ALTESO)"
+    },
+    {
+      "id": "VIM2012",
+      "citation": "Joint Committee for Guides in Metrology. (2012). International vocabulary of metrology—Basic and general concepts and associated terms (VIM) (3rd ed., 2008 version with minor corrections; JCGM 200:2012). BIPM.",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "verified": true,
+      "claims": "Distingue error de medida, sesgo e incertidumbre; define calibración mediante relaciones con valores e incertidumbres de referencia y trazabilidad mediante una cadena documentada de calibraciones.",
+      "limitations": "Fundamento terminológico, sin caracterizar sensores concretos. Una comparación instrumental no basta para declarar trazabilidad; el error observado y la incertidumbre no son intercambiables. MAE o RMSE por sí solos no constituyen un presupuesto de incertidumbre.",
+      "intext": "(JCGM, 2012)",
+      "group": "Documentación técnica e institucional",
+      "access_level": "official_vocabulary_full_text",
+      "metadata_control": {
+        "document": "JCGM 200:2012",
+        "edition": "3; versión 2008 con correcciones menores de 2012",
+        "entries": [
+          "2.16 error",
+          "2.18 sesgo",
+          "2.26 incertidumbre",
+          "2.28 evaluación tipo A",
+          "2.29 evaluación tipo B",
+          "2.33 presupuesto",
+          "2.39 calibración",
+          "2.41 trazabilidad"
+        ]
+      },
+      "italic_title": "International vocabulary of metrology—Basic and general concepts and associated terms (VIM)"
+    }
+  ],
+  "excluded": [
+    {
+      "citation": "Norma Boliviana NB 777:2024, revisión y partes indicadas en el original",
+      "url": "https://www.ibnorca.org/",
+      "reason": "No se verificó un texto específico ni edición, partes y aplicabilidad al montaje. Un enlace general no acredita requisitos ni vigencia. Se registra como referencia no verificada, fuera del capítulo y su bibliografía."
+    },
+    {
+      "citation": "Constitución y leyes N.º 144, 300, 1333, 830 y 164; Ley N.º 2061 y Decreto Supremo N.º 29611 del bloque normativo original",
+      "url": "https://www.gacetaoficialdebolivia.gob.bo/",
+      "reason": "Se requiere verificar el texto y la relación de cada disposición con una actividad concreta del ensayo antes de incorporarla."
+    },
+    {
+      "citation": "INIAF (2023), SENASAG (2022), CIPCA (2022) y estadísticas de INE/MDRyT citadas sin documento identificable",
+      "url": "",
+      "reason": "No se verificaron los documentos, títulos y tablas exactos. Se omiten cifras productivas y umbrales derivados para evitar falsa trazabilidad."
+    },
+    {
+      "citation": "Mamani Rivas (2021), Cruz Huanca (2022) y Pérez Rojas y Cortés (2018)",
+      "url": "",
+      "reason": "Las referencias originales remitían a portales generales sin registro exacto consultado. Se omiten afirmaciones sobre predominio de PLC costosos o carencia general de integración en Bolivia."
+    },
+    {
+      "citation": "Umbrales universales de DPV, VWC, PAR y 5 % como umbral económico del original",
+      "url": "",
+      "reason": "No cuentan con respaldo verificado específico para Waycha y las condiciones del ensayo. No se convierten en consignas ni criterios de eficacia."
+    },
+    {
+      "citation": "Romero Molano y Orduz Perez (2026); Mejía Ugalde (2019); Tangarife et al. (2020); Roa Delgado (2022)",
+      "url": "",
+      "reason": "Citas del planteamiento original sin entradas finales identificables. No se admiten en la versión corregida; no se inventan títulos, enlaces ni respaldo."
+    }
+  ],
+  "pending": [
+    "Justificar con la revisión especializada las referencias y bandas térmicas de Waycha y fijarlas antes de los bloques de comparación.",
+    "Identificar placa, sonda capacitiva, encapsulado del DS18B20 e instrumentos de referencia. Documentar calibración, ubicación y contraste.",
+    "Verificar el texto y los requisitos eléctricos y administrativos aplicables a la instalación antes del montaje energizado.",
+    "Identificar los pesos y el motor de visión efectivamente utilizados, su procedencia y la correspondencia con las dos clases de detección previstas.",
+    "Ratificar con el especialista el criterio de caja por hoja y los casos ambiguos, fijar las cadencias de captura e inspección y documentar la separación por origen, planta y sesión. Registrar si ocurren casos positivos revisados. Fijar el cierre común del seguimiento visual con independencia del orden alerta–inspección, la revisión completa de capturas negativas y los criterios de incidente local planta–clase.",
+    "Condicionar cualquier evaluación exploratoria de XGBoost–SHAP a etiquetas de referencia, cobertura temporal y suficientes eventos observados."
+  ],
+  "assumptions": [
+    "Universidad Salesiana de Bolivia, campus Achachicala, La Paz; dos módulos con seis plantas Waycha por módulo y seis meses de trabajo total. Se proponen seis bloques sucesivos de 24 h con comparación simultánea dentro de cada bloque, dependientes por compartir módulos, plantas y sucesión temporal. Prototipo en desarrollo sin resultados experimentales acreditados.",
+    "Comparación de manejo manual y regulación térmica automatizada por PID con referencia y banda comunes, fijas dentro de cada bloque. La IA es observacional, sin órdenes y sin exposición del operador a sus salidas hasta el momento posterior entre la conclusión del último bloque térmico y el cierre común del seguimiento visual evaluable. El supervisor adaptativo es una extensión fuera del ensayo.",
+    "Se prevé evaluar YOLO26n con y sin SAHI para dos clases positivas de tizón. El repositorio consultado configura una ruta para YOLO11n y su directorio de modelos carece de pesos.",
+    "AHDB2020 se conserva como identificador compartido con el Capítulo I. La publicación web se cita sin fecha y se distingue del lanzamiento de los criterios en 2017.",
+    "La verificación de cada referencia se limita a la afirmación y al alcance de acceso documentados en el control de fuentes."
+  ]
+}

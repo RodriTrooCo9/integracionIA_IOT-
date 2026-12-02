@@ -1,0 +1,200 @@
+REVISIÓN DE TESIS — ETAPA 2 — BORRADOR PROVISIONAL
+Fecha: 26 de noviembre de 2026
+Estado: propuesta para revisión; no constituye versión final para entregar.
+
+BASE CONFIRMADA
+Modalidad: tesis de investigación. Prototipo en desarrollo.
+Decisiones técnicas previstas: ESP32, PID split-range, YOLO26n + SAHI y XGBoost + SHAP.
+Las métricas demostrativas y los datos sintéticos del repositorio no son resultados experimentales acreditados.
+
+1. REQUISITOS EXTRAÍDOS DE LA GUÍA INSTITUCIONAL
+Fuente: Guía para aplicación de formato, Universidad Salesiana de Bolivia.
+https://xn--guia-de-aplicacin-apa7-bgc.my.canva.site/gu-a-de-aplicaci-n-apa7
+Se recorrieron las 37 diapositivas en el navegador; se comprobaron visualmente los ejemplos de fuente de la diapositiva 19 y la contradicción de encabezados de la 21.
+
+- Diapositiva 12: la tesis exige investigación, fundamentación pertinente y resultados verificables; el proyecto de grado enfatiza aplicación y solución práctica.
+- Diapositivas 15–16: carátula con universidad, carrera, modalidad, grado, título, postulante, guía, lugar y año. Logo IUS arriba a la derecha y logo USB al centro. Universidad Arial 22, carrera Arial 18, modalidad Arial 20, grado Arial 14; postulante/guía y lugar/año Arial 12. Título en mayúsculas, centrado y sin comillas ni paréntesis. No se identificó en el texto un tamaño inequívoco para el título de investigación.
+- Diapositiva 16: índice general Arial 11, con títulos y páginas correspondientes al cuerpo.
+- Diapositiva 17: índices de tablas, figuras, gráficos y anexos separados, en hojas distintas. Márgenes 2,54 cm en los cuatro lados; encuadernación adicional de 1 cm para empastado.
+- Diapositiva 18: sangría de primera línea de 1,25 cm; interlineado general de 1,5. La redacción de la regla de sangría menciona inicio de capítulo; no inventar excepciones adicionales.
+- Diapositiva 19: los ejemplos muestran Arial 12 en negrita para títulos de capítulo y Arial 11 para subtítulos y contenido; el ejemplo de alineación indica texto justificado.
+- Diapositiva 20: número de página arriba a la derecha, visible a partir del capítulo I. No establece inequívocamente si debe reiniciarse en 1 ni el sistema de numeración de pretextuales.
+- Diapositivas 20–21: jerarquía consecutiva; nivel de capítulo centrado/negrita, siguiente nivel a la izquierda/negrita y tercero a la izquierda/cursiva. La guía recomienda interlineado doble en encabezados y no insertar líneas vacías adicionales.
+- Diapositivas 21–22: tablas sobrias, sin colores ni líneas verticales; contenido con espaciado sencillo, número, título y encabezados claros. Citar fuentes ajenas; evitar la nota redundante de elaboración propia.
+- Diapositiva 23: figuras pertinentes y legibles, con número, título, imagen y leyenda/nota cuando corresponda; identificar material de otros autores.
+- Diapositivas 26–31: privilegiar fuentes primarias recuperables; recomendar publicaciones de los últimos cinco años con excepción para obras sin actualizaciones; citas directas cortas hasta 39 palabras y en bloque desde 40; parafrasear exige atribución. La guía indica agrupar referencias por tipo de fuente.
+- Diapositivas 8–9 y 33: redacción objetiva, impersonal, precisa y sin reiteraciones.
+
+CONTRADICCIONES Y LÍMITES
+A) Las diapositivas 20–21 muestran títulos numerados, pero la 21 recomienda no numerarlos. Para este borrador se conserva numeración decimal porque la planilla específica del relator la exige. Se deja constancia para confirmación con el guía.
+B) El interlineado general 1,5 tiene reglas específicas para encabezados (doble) y cuerpo de tablas (sencillo).
+C) La presentación no proporciona una estructura detallada de capítulos I y II de Ingeniería de Sistemas ni límites de páginas por apartado. La estructura de este borrador se toma de la planilla del relator, no se atribuye a la guía APA.
+D) Estas son reglas institucionales; no se presentan todas como reglas universales de APA 7.
+
+2. MATRIZ DE CONSISTENCIA PROVISIONAL
+
+Problema central propuesto:
+No se dispone todavía de evidencia experimental del prototipo que permita establecer su desempeño de regulación térmica y vigilancia visual fitosanitaria bajo condiciones de ensayo delimitadas. Esta brecha de evaluación debe conectarse con evidencia de la situación local; no sustituye el diagnóstico del recinto.
+
+Pregunta general:
+¿Qué desempeño presenta el sistema integrado IoT–PID–IA en la regulación térmica y la vigilancia visual fitosanitaria del cultivo de papa en un prototipo de invernadero, y qué diferencias presenta su regulación respecto a una condición de referencia reproducible?
+
+Objetivo general:
+Evaluar el desempeño del sistema integrado IoT–PID–IA en la regulación térmica y la vigilancia visual fitosanitaria del cultivo de papa en un prototipo de invernadero, mediante ensayos comparativos de regulación y pruebas visuales con referencia independiente.
+
+Hipótesis principal propuesta [SUPUESTO POR CONFIRMAR]:
+En condiciones comparables de ensayo, la regulación automatizada mediante el sistema integrado presentará menor error térmico acumulado y menor proporción de tiempo fuera de la banda de referencia que la condición de comparación definida.
+La hipótesis no afirma reducción de enfermedad, incremento productivo ni superioridad de cada componente por separado. La evaluación visual se formula como objetivo de desempeño; no se fuerza una hipótesis causal sin comparación visual definida.
+
+EJE 1 — CALIDAD DEL MONITOREO
+Problema específico: calidad de adquisición y conservación de mediciones no verificada en el prototipo.
+Pregunta: ¿Qué completitud, latencia y concordancia presentan sus registros frente a referencias independientes?
+Objetivo específico 1: Caracterizar la calidad del monitoreo ambiental mediante completitud, latencia y concordancia de medición frente a instrumentos de referencia.
+Variables/indicadores: completitud (% de registros únicos válidos/esperados); latencia muestreo–almacenamiento (s); sesgo y RMSE por magnitud, con unidades propias.
+Método: pruebas metrológicas y de registro, con reloj y periodo de muestreo documentados. No comparar sensores contra instrumentos no disponibles o no aptos.
+Resultado verificable: conjunto de registros trazables y estimaciones de calidad con sus limitaciones.
+
+EJE 2 — REGULACIÓN TÉRMICA
+Problema específico: diferencia de desempeño entre la condición automatizada y la referencia no cuantificada.
+Pregunta: ¿Cómo difieren el error térmico y el tiempo fuera de banda entre condiciones comparables?
+Objetivo específico 2: Comparar el desempeño de la regulación térmica automatizada y la condición de referencia mediante indicadores de seguimiento y respuesta a perturbaciones.
+Variable independiente: condición de operación, referencia frente a sistema integrado.
+Variables dependientes: IAE térmico (°C·s si se integra en segundos); tiempo fuera de banda (%); sobreimpulso (°C) cuando sea pertinente.
+Método: [SUPUESTO] ensayos repetidos en bloques comparables; cantidad, secuencia, duración, reinicio de condiciones y análisis estadístico se fijarán según recursos reales. Registro independiente equivalente en ambos tratamientos.
+Hipótesis: la hipótesis principal se contrasta en este eje.
+Resultado verificable: diferencias entre condiciones, incertidumbre y límites del diseño. No asumir independencia de lecturas consecutivas.
+
+EJE 3 — VIGILANCIA VISUAL
+Problema específico: desempeño visual no validado para las clases y condiciones reales seleccionadas.
+Pregunta: ¿Qué capacidad de detección y oportunidad de alerta alcanza el módulo visual frente a etiquetas independientes?
+Objetivo específico 3: Evaluar el desempeño de la detección visual y la oportunidad de sus alertas mediante imágenes de prueba independientes y etiquetas validadas.
+Indicadores: precisión, sensibilidad y F1 por clase; mAP@0.50 y mAP@0.50:0.95 para detección; latencia captura–alerta. La severidad y la precocidad biológica requieren protocolos adicionales.
+Método: partición por procedencia/planta/sesión para evitar fuga entre entrenamiento y prueba; anotación independiente; registro del hardware y configuración de inferencia. Tamaño del conjunto y validador: [DATO FALTANTE].
+Resultado verificable: errores por clase y condiciones de captura, sin confundir clasificación, detección y diagnóstico etiológico.
+
+FUNCIÓN DEL RIESGO EXPLICABLE
+Se conservan XGBoost + SHAP como componentes previstos. [SUPUESTO] Su evaluación permanecerá funcional o exploratoria si no hay desenlaces fitosanitarios reales y un horizonte predictivo definido. Ajustarse a etiquetas sintéticas demuestra comportamiento ante esas reglas; no valida predicción de infección real.
+
+3. CAPÍTULO I: INTRODUCCIÓN
+
+1.1 Contexto y antecedentes
+
+1.1.1 Contexto institucional, social y tecnológico
+
+La investigación se desarrolla como trabajo de grado de Ingeniería de Sistemas de la Universidad Salesiana de Bolivia y se orienta a evaluar un prototipo de invernadero para el cultivo de papa. Su ámbito experimental será [DATO FALTANTE: recinto, municipio y condiciones de instalación], durante [DATO FALTANTE: fechas y duración]. La población accesible y las unidades observadas deberán precisarse a partir de los módulos, plantas e imágenes efectivamente disponibles.
+
+El estudio aborda la adquisición de información ambiental, la regulación de temperatura y la vigilancia visual del follaje. Estas funciones se relacionan dentro de un sistema ciberfísico, pero requieren evaluaciones diferenciadas: disponer de mediciones no demuestra que la regulación sea adecuada, y producir una alerta no acredita que una enfermedad esté correctamente identificada.
+
+1.1.2 Evidencias y antecedentes de la situación
+
+Valle-Medina et al. (2025) estudiaron la clasificación de enfermedades foliares de papa mediante transformadores de visión utilizando PlantVillage. El antecedente aporta una referencia para el reconocimiento visual de tizones, pero su evaluación sobre ese conjunto no demuestra el desempeño de una cámara instalada en este prototipo ni la eficacia de su interacción con un controlador ambiental. La investigación propuesta deberá evaluar esas condiciones por separado y documentar sus límites.
+
+El prototipo se encuentra en desarrollo. La revisión de sus artefactos identificó simulaciones, datos sintéticos y métricas demostrativas; estos materiales permiten preparar procedimientos, pero no reemplazan la toma de datos real. Se requiere completar el diagnóstico del recinto mediante [DATO FALTANTE: registros ambientales, prácticas actuales y condiciones observables que justifican el estudio]. No se atribuirán al sitio pérdidas, prevalencias ni deficiencias de manejo que todavía no se hayan documentado.
+
+1.2 Descripción y formulación del problema
+
+1.2.1 Síntomas, causas y efectos respaldados
+
+La situación investigada se refiere a la capacidad de mantener condiciones térmicas de referencia y obtener alertas visuales confiables en un prototipo de cultivo protegido de papa. Para delimitar el problema local se documentarán [DATO FALTANTE: fluctuaciones observadas, frecuencia de supervisión e incidencias visuales registradas]. Hasta contar con esa evidencia, las posibles limitaciones de supervisión manual o respuesta tardía se considerarán explicaciones por examinar, no hechos establecidos del recinto.
+
+La evaluación debe resolver tres incertidumbres vinculadas al desempeño del sistema: la calidad de los registros utilizados para observar el proceso, la diferencia de regulación entre condiciones de operación y la concordancia de las detecciones con etiquetas de referencia. La ausencia de una evaluación comparable impediría distinguir una mejora real de diferencias en el entorno, en la forma de registrar los datos o en la composición de las imágenes de prueba.
+
+El problema principal consiste, por tanto, en establecer el desempeño verificable de la integración bajo condiciones delimitadas y su diferencia frente a una referencia de regulación reproducible. La construcción del prototipo será el medio para realizar esa evaluación; su funcionamiento por sí solo no constituirá evidencia suficiente de mejora.
+
+1.2.2 Pregunta general y preguntas específicas
+
+Pregunta general: ¿Qué desempeño presenta el sistema integrado IoT–PID–IA en la regulación térmica y la vigilancia visual fitosanitaria del cultivo de papa en un prototipo de invernadero, y qué diferencias presenta su regulación respecto a una condición de referencia reproducible?
+
+1. ¿Qué completitud, latencia y concordancia presentan los registros ambientales del prototipo frente a referencias independientes?
+2. ¿Cómo difieren el error térmico y el tiempo fuera de banda entre la condición automatizada y la referencia bajo ensayos comparables?
+3. ¿Qué capacidad de detección y oportunidad de alerta alcanza el módulo visual frente a etiquetas independientes de las clases seleccionadas?
+
+1.3 Objetivos de la investigación
+
+1.3.1 Objetivo general
+
+Evaluar el desempeño del sistema integrado IoT–PID–IA en la regulación térmica y la vigilancia visual fitosanitaria del cultivo de papa en un prototipo de invernadero, mediante ensayos comparativos de regulación y pruebas visuales con referencia independiente.
+
+1.3.2 Objetivos específicos
+
+1. Caracterizar la calidad del monitoreo ambiental mediante completitud, latencia y concordancia de medición frente a instrumentos de referencia.
+2. Comparar el desempeño de la regulación térmica automatizada y la condición de referencia mediante indicadores de seguimiento y respuesta a perturbaciones.
+3. Evaluar el desempeño de la detección visual y la oportunidad de sus alertas mediante imágenes de prueba independientes y etiquetas validadas.
+
+1.4 Justificación, delimitación y alcance
+
+1.4.1 Relevancia y aportes esperados
+
+Justificación técnica. La evaluación permitirá determinar si las mediciones, las acciones de regulación y los avisos visuales conservan trazabilidad y ofrecen un desempeño reproducible. Su utilidad técnica residirá en identificar errores, límites y condiciones de operación, además de verificar la comunicación entre componentes.
+
+Justificación científica. El aporte esperado será evidencia sobre el comportamiento del prototipo y sus diferencias frente a una condición de referencia, con procedimientos y datos que permitan examinar las conclusiones. La integración de herramientas existentes no se presentará como novedad suficiente; deberán explicitarse la pregunta contrastada y los límites de lo aprendido.
+
+Justificación social. El beneficiario directo previsto será el operador del prototipo, que dispondrá de registros y alertas para su supervisión. La utilidad para productores o instituciones externas será una posibilidad de transferencia futura, condicionada a evaluación en otras escalas y contextos. No se atribuirán efectos sobre seguridad alimentaria ni trabajo agrícola sin estudiarlos.
+
+Justificación económica. El registro de componentes y condiciones operativas permitirá describir los recursos necesarios para reproducir el prototipo. No se afirmará rentabilidad o ahorro hídrico sin mediciones y comparaciones suficientes. El consumo de agua será complementario y dependerá de [DATO FALTANTE: procedimiento e instrumento de medición].
+
+1.4.2 Delimitación y alcance del trabajo
+
+Delimitación espacial: [DATO FALTANTE: lugar efectivo de ensayos, características y dimensiones del módulo]. La vinculación institucional no demuestra que el experimento se realice en el campus.
+
+Delimitación temporal: [DATO FALTANTE: inicio, fin, duración de ensayos y periodo de adquisición de imágenes].
+
+Delimitación de población y unidades: papa de variedad [DATO FALTANTE], con [DATO FALTANTE] plantas y [DATO FALTANTE] módulos. Se distinguirá la unidad que recibe el tratamiento ambiental de las plantas, imágenes y lecturas observadas; no se contarán automáticamente como réplicas independientes.
+
+Delimitación de contenido: adquisición de variables ambientales, regulación térmica y evaluación visual de [DATO FALTANTE: clases confirmadas]. La humedad relativa y del sustrato se registrarán; su actuación supervisada deberá describirse conforme a la implementación efectiva, sin presentarla como un segundo PID no comprobado.
+
+El estudio se limitará al prototipo y a las condiciones ensayadas. No comprenderá tratamiento automático de enfermedades, validación de rendimiento agrícola ni demostración de prevención de infecciones. La afirmación de detección temprana quedará condicionada a un protocolo de casos incipientes y referencia temporal independiente. Los umbrales numéricos de aceptación se fijarán antes de la evaluación con fundamento y recursos confirmados.
+
+1.5 Idea preliminar de solución o intervención sistémica
+
+1.5.1 Concepto, beneficiarios y relación con el problema
+
+Se propone una integración de adquisición ambiental, regulación térmica y análisis visual para estudiar el desempeño del prototipo. La información permitirá al operador revisar condiciones, acciones y avisos. El sistema apoyará la supervisión y no sustituirá la confirmación fitosanitaria especializada.
+
+1.5.2 Sistema, componentes e interacciones principales
+
+El nodo ESP32 adquirirá las variables previstas mediante SHT31, DS18B20, BH1750 y sensor capacitivo de sustrato. El PID local en rango partido regulará la temperatura mediante calefacción y extracción. La plataforma prevista utilizará MQTT, almacenamiento temporal y relacional y servicios de consulta para relacionar mediciones, consignas y actuaciones.
+
+La rama visual utilizará YOLO26n con SAHI para las clases que se confirmen y conservará imagen, predicción, configuración y marca temporal. La fusión de riesgo con XGBoost y sus atribuciones SHAP se mantendrá como componente previsto, diferenciando evaluación funcional de validación predictiva. Si solo se dispone de etiquetas sintéticas, su alcance se limitará explícitamente a simulación.
+
+1.5.3 Resultado esperado, restricciones y supuestos
+
+El resultado esperado será un prototipo documentado, registros trazables y una evaluación reproducible que permita aceptar, rechazar o limitar las afirmaciones de desempeño. Se entregarán resultados por función y por condición de prueba, incluyendo fallas y limitaciones.
+
+Las restricciones incluyen el acceso al recinto, la cantidad de módulos y plantas, los instrumentos de referencia, las imágenes etiquetadas y la disponibilidad de validación experta. Permanecen sin confirmar y deberán resolverse antes de fijar tamaño de muestra, cronograma y criterios definitivos.
+
+[SUPUESTO] Se priorizará la evaluación térmica comparativa; la visión tendrá evaluación independiente y el riesgo conservará alcance exploratorio si faltan desenlaces reales. Este supuesto es una propuesta de organización, no una decisión aprobada por el usuario.
+
+4. REGISTRO DE CAMBIOS PROPUESTOS
+
+- Capítulo I: nuevo nombre y jerarquía según planilla del relator.
+- Contexto: se incorpora 1.1, separando antecedente publicado de evidencia local pendiente.
+- Problema: se retira el inventario técnico y se elimina reiteración bajo la pregunta.
+- Objetivos: se transforman tareas de implementación en resultados verificables y se numeran.
+- Consistencia: se incorpora una matriz provisional y una hipótesis térmica contrastable; no se exige causalidad a la evaluación visual sin diseño apropiado.
+- Método: se distingue desarrollo de ingeniería de comparación investigativa; unidades y réplicas quedan pendientes explícitos.
+- Justificaciones: se preservan las cuatro dimensiones y se condicionan beneficios no medidos.
+- Delimitación: se separan espacio, tiempo, población y contenido sin inventar sus valores.
+- Idea de solución: conserva decisiones técnicas y agrega resultados, restricciones y supuestos.
+- Detección temprana: se separa de latencia técnica y de predicción presintomática.
+- Agua: se mantiene complementaria, sin prometer ahorro.
+- Formato: requisitos registrados; todavía no aplicados en un DOCX final.
+- Pretextuales, índices y errores del capítulo II: su resolución material queda para sus etapas correspondientes.
+
+5. PENDIENTES PARA CERRAR ESTE BORRADOR
+
+1. Sitio y calendario real.
+2. Variedad, número de plantas, módulos y unidades experimentales.
+3. Referencia factible y número de ensayos separados.
+4. Clases visuales, imágenes disponibles y validador experto.
+5. Instrumentos, calibraciones y medición de agua.
+6. Exigencias ya acordadas con el guía.
+7. Confirmación o cambio del supuesto de priorización térmica.
+
+REFERENCIA UTILIZADA EN ESTE BORRADOR
+Valle-Medina, F. D., Castillo-Herdia, L. J., Correa-Peralta, M. A., y Guzmán-Seraquive, J. E. (2025). Clasificación de enfermedades en hojas de papa utilizando Transformadores de Visión. Novasinergia, 8(1), 142–156. https://doi.org/10.37135/ns.01.15.06
+Registro editorial consultado: https://novasinergia.unach.edu.ec/index.php/novasinergia/article/view/562
+Nota de verificación: el portal editorial escribe Castillo-Herdia; la tesis adjunta utiliza Castillo-Heredia. La forma final del apellido debe cotejarse con el artículo completo o identificador del autor en la Etapa 3.
+
+SIGUIENTE ETAPA
+Resolver datos pendientes y revisar este borrador antes de cerrar la Etapa 2. La reescritura del capítulo II y la auditoría exhaustiva de referencias corresponden a la Etapa 3.

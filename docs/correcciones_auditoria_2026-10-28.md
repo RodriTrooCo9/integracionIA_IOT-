@@ -1,5 +1,7 @@
 # Correcciones aplicadas a la auditoría
 
+> Registro histórico de correcciones y pruebas de software de octubre de 2026. La compilación, las pruebas y los conteos de la base local documentan aquella verificación técnica. Los datos de campo y la evaluación experimental de la configuración Waycha siguen pendientes de acreditación. Para el ensayo observacional, el worker que emite consignas debe quedar detenido. [Estado vigente](estado_investigacion_y_evidencia.md) y [contrato MQTT](especificacion_iot_protocolos.md).
+
 Fecha: 28 de octubre de 2026.
 
 ## Estado

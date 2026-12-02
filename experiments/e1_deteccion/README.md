@@ -1,14 +1,7 @@
-# Experimento E1: Comparativa de Arquitecturas de Detección de Objetos en Papa
+# E1. Comparación de detectores de objetos
 
-## Objetivo
-Evaluar y comparar el desempeño de arquitecturas de detección de una etapa (**YOLO11n**, **YOLOv8n**) frente a dos etapas (**Faster R-CNN ResNet-50**) para patologías foliares y plagas en papa bajo invernadero en La Paz.
+**Estado del comparativo legado**. Demostrativo, sin evaluación experimental acreditada.
 
-## Resultados Cuantitativos
-| Modelo | mAP@0.50 | mAP@0.50:0.95 | Precision | Recall | F1-Score | Latencia CPU [ms] | FPS CPU | Parámetros [M] |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **YOLO11n (Ganador)** | **0.884** | **0.652** | **0.892** | **0.851** | **0.871** | **78.4 ms** | **12.8** | **2.6 M** |
-| YOLOv8n (Línea Base) | 0.842 | 0.618 | 0.854 | 0.817 | 0.835 | 84.6 ms | 11.8 | 3.2 M |
-| Faster R-CNN ResNet-50 | 0.891 | 0.668 | 0.901 | 0.853 | 0.876 | 820.5 ms | 1.2 | 41.5 M |
+El guion de fase 4 usa valores fijos de mAP, precisión, sensibilidad, F1, latencia, FPS, parámetros y tamaño de archivo. La matriz de confusión también se fija en el código. Los valores de YOLOv8n, YOLO11n y Faster R-CNN ilustran el formato de comparación y carecen de predicciones, anotaciones y mediciones asociadas. La selección de YOLO11n en el guion es una decisión demostrativa. [Guion de salida](../../scripts/ejecutar_fase4_evaluacion_vision.py).
 
-## Conclusión para la Memoria de Tesis
-Aunque Faster R-CNN obtiene un margen marginal de $+0.7\%$ en mAP@0.50, su latencia en CPU es **10.5 veces mayor** ($820.5\text{ ms}$ vs $78.4\text{ ms}$) y su peso en disco es de $160\text{ MB}$ frente a $5.4\text{ MB}$. YOLO11n ofrece el mejor compromiso entre precisión y velocidad de inferencia en tiempo real para el servidor local sin GPU.
+Para evaluar la vigilancia foliar prevista, documentar el conjunto de prueba agrupado e independiente, pesos y versiones, referencia experta, criterios de correspondencia por IoU, umbrales, precisión, sensibilidad, mAP y errores por clase. Registrar equipo CPU, resolución, tamaño de lote, calentamiento y alcance de la medición de latencia. [Protocolo de captura](../../docs/protocolo_captura_y_etiquetado.md).

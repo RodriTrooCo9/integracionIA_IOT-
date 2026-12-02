@@ -1,0 +1,34 @@
+TRASPASO — TESIS USB IOT PID IA
+Contexto: tesis de Ingeniería de Sistemas, USB La Paz; prototipo en desarrollo sin resultados acreditados.
+Sitio indicado: campus Achachicala, Av.Chacaltaya1258; recinto concreto pendiente.
+Diseño acordado: seis meses de trabajo completo, Waycha, dos módulos equivalentes con seis plantas cada uno.
+Diseño propuesto: manejo manual frente a integrado, seis bloques simultáneos de24h contrabalanceados; exploratorio, sin n=12 réplicas.
+Tecnologías previstas: ESP32/SHT31/BH1750/DS18B20/capacitivo, PID split-range, YOLO26n+SAHI, XGBoost+SHAP.
+
+AGENTES: coordinador, auditor, arquitecto de consistencia, redactor, verificador de fuentes, especialista en formato y revisor crítico.
+ENTREGABLES: Tesis_capitulos_I_II_corregidos.docx y PDF correspondiente; Informe_auditoria_y_fuentes.docx; este traspaso.
+
+DECISIONES: mantener naturaleza prospectiva; separar datos reales, demostrativos y sintéticos; no afirmar ahorro, rendimiento ni prevención. Severidad experta distinta de cajas; precocidad comparada con experto independiente distinta de latencia.
+PENDIENTES: completar la lista del informe sin inventar datos; confirmar lugar preciso, fechas, dispositivos disponibles, experto, clases y protocolo manual.
+AL RECIBIR: leer entregables y marcadores. No repetir auditoría desde cero. Aplicar nuevos datos confirmados, actualizar campos y referencias, renderizar y comprobar páginas antes de entregar una revisión.
+
+DATOS PENDIENTES
+Precisar recinto, dimensiones, orientación, separación, exposición y superficie efectiva de los módulos del campus confirmado.
+Definir inicio y cierre del calendario de seis meses y la distribución real de actividades.
+Acreditar módulos, doce plantas Waycha, sensores, actuadores, cámara y equipo de inferencia disponibles.
+Formalizar seis bloques de 24 horas, asignación inicial, contrabalanceo, estabilización y tratamiento de arrastre.
+Completar diagnóstico del sitio y rutina manual: horarios, frecuencia, reglas, operador y bitácora.
+Fijar referencias agronómicas, trayectoria común, banda, cobertura mínima, ventanas válidas, exclusiones y criterios de aceptación antes del ensayo.
+Identificar instrumentos de referencia y documentar calibraciones; no convertir un índice capacitivo en VWC sin calibración específica.
+Confirmar clases visuales, unidad de anotación, procedencia, cantidad y separación por planta/sesión/origen del conjunto de prueba.
+Identificar fitopatólogo y protocolo: escala de severidad, inspección independiente, frecuencias de cámara, primera alerta correcta y casos no detectados.
+Documentar instrumento y volúmenes dosificados, separación riego/humidificación y normalización por periodo y superficie.
+Definir desenlace e intervalo de predicción de riesgo; sin ellos, mantener XGBoost y SHAP en alcance funcional o exploratorio.
+Comprobar permisos del recinto y disposiciones técnicas y sanitarias realmente aplicables al montaje; no declarar conformidad no acreditada.
+Personalizar dedicatoria y agradecimientos y confirmar los apoyos realmente recibidos.
+Archivar versiones de documentación, software, pesos y datos usados en los ensayos; confirmar decisiones de formato señaladas.
+SUPUESTOS
+Seis bloques simultáneos de 24 h con alternancia contrabalanceada constituyen propuesta exploratoria, no ensayos ya realizados.
+Tizón tardío y tizón temprano son clases propuestas; imágenes sanas funcionarán como negativos, sujeto a confirmación y validación experta.
+La comparación térmica se efectuará con referencia experimental común y registro independiente equivalente en ambas condiciones.
+La existencia de casos positivos, observaciones de severidad o desenlaces predictivos no se presume; su ausencia limitará las conclusiones.
