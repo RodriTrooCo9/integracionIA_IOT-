@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 crear_notebook_fase2.py
-Construye el notebook notebooks/control/01_identificacion_pid_fopdt.ipynb
+Construye el notebook notebooks/01_identificacion_pid_fopdt.ipynb
 con formato estándar nbformat v4 para Google Colab y VSCode.
 """
 
@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-NOTEBOOK_PATH = BASE_DIR / "notebooks" / "control" / "01_identificacion_pid_fopdt.ipynb"
+NOTEBOOK_PATH = BASE_DIR / "notebooks" / "01_identificacion_pid_fopdt.ipynb"
 
 cells = [
     {
@@ -61,7 +61,7 @@ cells = [
             "plt.rcParams['axes.grid'] = True\n",
             "plt.rcParams['grid.linestyle'] = ':'\n",
             "plt.rcParams['grid.alpha'] = 0.6\n",
-            "print(\"[OK] Entorno inicializado y librerías importadas con éxito.\")"
+            "print(\"[✔] Entorno inicializado y librerías importadas con éxito.\")"
         ]
     },
     {
@@ -85,7 +85,7 @@ cells = [
             "    from google.colab import drive\n",
             "    drive.mount('/content/drive')\n",
             "    RUTA_BASE = '/content/drive/MyDrive/Tesis_IOT_Papa'\n",
-            "    print(\"[OK] Google Drive montado en /content/drive\")\n",
+            "    print(\"[✔] Google Drive montado en /content/drive\")\n",
             "except Exception:\n",
             "    RUTA_BASE = '.'\n",
             "    print(\"[i] Ejecutando en entorno local o sin Google Drive montado.\")"
@@ -132,7 +132,7 @@ cells = [
             "u_exp = df['control_u_pct'].values\n",
             "y_exp = df['temperatura_medida_c'].values\n",
             "\n",
-            "print(f\"[OK] Datos cargados: {len(df)} muestras | Duración: {t_exp[-1]/60:.1f} minutos\")\n",
+            "print(f\"[✔] Datos cargados: {len(df)} muestras | Duración: {t_exp[-1]/60:.1f} minutos\")\n",
             "print(df.head())"
         ]
     },
@@ -216,7 +216,7 @@ cells = [
             "plt.figure(figsize=(9, 4.8), dpi=300)\n",
             "plt.plot(t_exp / 60.0, y_exp, color='#4A5568', alpha=0.6, label='Sensor SHT31 (Datos Experimentales)', linewidth=1.2)\n",
             "plt.plot(t_exp / 60.0, y_pred, color='#E53E3E', linewidth=2.0, label=f'Modelo FOPDT ($R^2 = {r2:.4f}$)')\n",
-            "plt.axvline(t_step / 60.0, color='#3182CE', linestyle='--', alpha=0.8, label=rf'Escalón de Potencia ($u = {delta_u}\\%$)')\n",
+            "plt.axvline(t_step / 60.0, color='#3182CE', linestyle='--', alpha=0.8, label=fr'Escalón de Potencia ($u = {delta_u}\\%$)')\n",
             "plt.title('Identificación Paramétrica FOPDT - Curva de Reacción Térmica (Invernadero La Paz)', fontweight='bold')\n",
             "plt.xlabel('Tiempo [minutos]')\n",
             "plt.ylabel('Temperatura del Aire [°C]')\n",
@@ -252,6 +252,12 @@ cells = [
             "# ==============================================================================\n",
             "# Celda 6: Cálculo de Ganancias PID Clásicas\n",
             "# ==============================================================================\n",
+            "if 'theta_opt' not in globals() or 'K_opt' not in globals() or 'tau_opt' not in globals():\n",
+            "    print(\"[!] Parámetros FOPDT no detectados en memoria. Cargando valores nominales identificados en Celda 4...\")\n",
+            "    K_opt, tau_opt, theta_opt = 0.1639, 242.96, 33.33\n",
+            "if 'pd' not in globals():\n",
+            "    import pandas as pd\n",
+            "\n",
             "R = theta_opt / tau_opt\n",
             "\n",
             "# 1. Ziegler-Nichols\n",
@@ -376,6 +382,57 @@ cells = [
             "# ==============================================================================\n",
             "# Celda 8: Optimización Bayesiana de Ganancias PID\n",
             "# ==============================================================================\n",
+            "import optuna\n",
+            "import numpy as np\n",
+            "\n",
+            "# Validación defensiva de dependencias en memoria\n",
+            "if 'K_opt' not in globals() or 'tau_opt' not in globals() or 'theta_opt' not in globals():\n",
+            "    print(\"[!] Parámetros FOPDT no detectados en memoria. Usando nominales de la tesis...\")\n",
+            "    K_opt, tau_opt, theta_opt = 0.1639, 242.96, 33.33\n",
+            "\n",
+            "if 'simular_pid' not in globals() or 'calcular_metricas' not in globals():\n",
+            "    print(\"[!] Funciones de simulación no detectadas. Definiendo funciones auxiliares...\")\n",
+            "    def simular_pid(Kp, Ki, Kd, K, tau, theta, SP=20.0, T0=8.5, t_sim=2400.0, dt=1.0):\n",
+            "        n = int(t_sim / dt)\n",
+            "        t = np.arange(n) * dt\n",
+            "        pasos_retardo = int(round(theta / dt))\n",
+            "        buffer_u = [0.0] * max(1, pasos_retardo)\n",
+            "        y, u, e_arr = np.zeros(n), np.zeros(n), np.zeros(n)\n",
+            "        y[0] = T0\n",
+            "        error_acumulado, pv_prev = 0.0, T0\n",
+            "        for i in range(1, n):\n",
+            "            e = SP - y[i-1]\n",
+            "            e_arr[i] = e\n",
+            "            p_term = Kp * e\n",
+            "            d_term = -Kd * (y[i-1] - pv_prev) / dt\n",
+            "            pv_prev = y[i-1]\n",
+            "            u_tentativa = p_term + error_acumulado + d_term\n",
+            "            if 0.0 <= u_tentativa <= 100.0:\n",
+            "                error_acumulado += Ki * e * dt\n",
+            "            u_val = np.clip(p_term + error_acumulado + d_term, 0.0, 100.0)\n",
+            "            u[i] = u_val\n",
+            "            buffer_u.append(u_val)\n",
+            "            u_efectiva = buffer_u.pop(0)\n",
+            "            pert = -2.5 if t[i] >= 1400.0 else 0.0\n",
+            "            dy = ( - (y[i-1] - (T0 + pert)) + (K * u_efectiva) ) / tau * dt\n",
+            "            y[i] = y[i-1] + dy\n",
+            "        return t, y, u, e_arr\n",
+            "\n",
+            "    def calcular_metricas(t, y, u, e_arr, SP=20.0, T0=8.5):\n",
+            "        dt = t[1] - t[0]\n",
+            "        delta = SP - T0\n",
+            "        Mp = max(0.0, ((np.max(y) - SP) / delta) * 100.0)\n",
+            "        idx_10 = np.where(y >= (T0 + 0.10 * delta))[0]\n",
+            "        idx_90 = np.where(y >= (T0 + 0.90 * delta))[0]\n",
+            "        tr = (t[idx_90[0]] - t[idx_10[0]]) if len(idx_10) > 0 and len(idx_90) > 0 else np.nan\n",
+            "        idx_pre = np.where(t < 1400.0)[0]\n",
+            "        fuera = np.where((y[idx_pre] < (SP - 0.02 * delta)) | (y[idx_pre] > (SP + 0.02 * delta)))[0]\n",
+            "        ts = t[fuera[-1]] if len(fuera) > 0 else 0.0\n",
+            "        ess = abs(SP - y[int(1350/dt)])\n",
+            "        iae = np.sum(np.abs(e_arr[idx_pre])) * dt\n",
+            "        itae = np.sum(t[idx_pre] * np.abs(e_arr[idx_pre])) * dt\n",
+            "        return {'tr_s': tr, 'ts_s': ts, 'Mp_pct': Mp, 'ess_c': ess, 'IAE': iae, 'ITAE': itae}\n",
+            "\n",
             "def objetivo_optuna(trial):\n",
             "    kp_c = trial.suggest_float('Kp', 1.0, 16.0)\n",
             "    ki_c = trial.suggest_float('Ki', 0.005, 0.15, log=True)\n",
@@ -387,11 +444,12 @@ cells = [
             "    costo = m['IAE'] + 50.0 * (max(0.0, m['Mp_pct'] - 5.0)**2)\n",
             "    return costo\n",
             "\n",
+            "optuna.logging.set_verbosity(optuna.logging.WARNING)\n",
             "estudio = optuna.create_study(direction='minimize', sampler=optuna.samplers.TPESampler(seed=42))\n",
             "estudio.optimize(objetivo_optuna, n_trials=80)\n",
             "\n",
             "best_p = estudio.best_params\n",
-            "print(\"[OK] Optimización completada con éxito.\")\n",
+            "print(\"[✔] Optimización completada con éxito.\")\n",
             "print(f\"Mejores Ganancias -> Kp: {best_p['Kp']:.3f}, Ki: {best_p['Ki']:.5f}, Kd: {best_p['Kd']:.3f}\")"
         ]
     },
@@ -519,14 +577,9 @@ notebook = {
     "nbformat_minor": 2
 }
 
-import sys
-sys.path.insert(0, str(BASE_DIR))
-from scripts.organizar_ramas_colab import organize_branch
-notebook = organize_branch(notebook, "control")
-
 NOTEBOOK_PATH.parent.mkdir(parents=True, exist_ok=True)
 with open(NOTEBOOK_PATH, "w", encoding="utf-8") as f:
     json.dump(notebook, f, indent=2)
 
-print(f"[OK] Cuaderno Jupyter generado exitosamente en: {NOTEBOOK_PATH}")
+print(f"[✔] Cuaderno Jupyter generado exitosamente en: {NOTEBOOK_PATH}")
 print(f"    Total celdas: {len(cells)}")

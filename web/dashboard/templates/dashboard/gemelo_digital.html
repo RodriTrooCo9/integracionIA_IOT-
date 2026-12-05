@@ -1,296 +1,337 @@
 {% extends "dashboard/base.html" %}
 
+{% block page_head %}
+<style>
+    .gemelo-escenarios {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+        gap: var(--ui-space-1);
+    }
+
+    .gemelo-escenarios .btn-modo {
+        align-content: start;
+        min-height: 2.75rem;
+        padding: 0.75rem;
+        border: 1px solid var(--ui-field-border);
+        border-radius: var(--ui-radius-control);
+        background: var(--ui-bg);
+    }
+
+    .gemelo-escenarios .btn-modo[aria-pressed="true"],
+    .gemelo-escenarios .btn-modo[aria-disabled="false"]:hover {
+        border-color: var(--ui-accent);
+        background: var(--ui-surface);
+    }
+
+    .gemelo-escenarios .btn-modo[aria-pressed="true"] .gemelo-escenario-nombre {
+        color: var(--ui-accent);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .gemelo-escenarios .btn-modo[aria-disabled="true"] {
+        cursor: wait;
+    }
+
+    .gemelo-linea {
+        border-top: 1px solid var(--ui-border);
+        padding-top: var(--ui-space-2);
+    }
+
+    .gemelo-magnitudes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+        gap: var(--ui-space-1) var(--ui-space-2);
+    }
+
+    .gemelo-feedback:not(:empty) {
+        margin-top: var(--ui-space-1);
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="space-y-6">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-            <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-                <i data-lucide="box" class="w-7 h-7 text-emerald-400"></i>
-                Gemelo Digital del Invernadero y Simulación de Perturbaciones
-            </h1>
-            <p class="text-slate-400 text-sm mt-1">
-                Representación física virtual acoplada al modelo FOPDT térmico y ecuaciones psicrométricas a 3600 msnm.
-            </p>
-        </div>
-        <div class="flex items-center gap-2">
-            <span id="badge-modo-activo" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                Modo: <span id="texto-modo-activo" class="font-mono">{{ estado.modo_perturbacion }}</span>
-            </span>
-        </div>
-    </div>
+    <header>
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Gemelo Digital del Invernadero</h1>
+        <p class="text-slate-400 mt-2 max-w-prose">
+            Simulación de perturbaciones con el modelo térmico FOPDT y ecuaciones psicrométricas a 3600 m s. n. m.
+        </p>
+    </header>
 
-    <!-- Inyector de Perturbaciones Altiplánicas -->
-    <div class="glass-panel p-6 rounded-2xl shadow-xl border border-slate-800">
-        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-            <div>
-                <h2 class="text-lg font-semibold text-white flex items-center gap-2">
-                    <i data-lucide="zap" class="w-5 h-5 text-amber-400"></i>
-                    Inyector de Perturbaciones y Estrés Agroclimático
-                </h2>
-                <p class="text-xs text-slate-400 mt-0.5">Seleccione un escenario para someter a prueba la respuesta dinámica del lazo PID y el árbol de decisión de riesgo.</p>
-            </div>
-        </div>
+    <section class="ui-panel" aria-labelledby="escenarios-gemelo">
+        <h2 class="text-lg font-semibold" id="escenarios-gemelo">Inyector de Perturbaciones</h2>
+        <p class="mt-1 text-slate-400 max-w-prose">Selecciona un escenario para explorar la respuesta del PID y del modelo de riesgo.</p>
+        <p class="mt-3" id="badge-modo-activo">
+            Escenario seleccionado
+            <strong class="text-white" id="texto-modo-activo">{% if estado.modo_perturbacion == 'HELADA' %}Helada nocturna{% elif estado.modo_perturbacion == 'TEMPORAL_NIEBLA' %}Temporal de niebla{% elif estado.modo_perturbacion == 'OLA_CALOR' %}Ola de calor{% elif estado.modo_perturbacion == 'PLAGA_PULGON' %}Brote de pulgón{% else %}Normal{% endif %}</strong>
+        </p>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-4">
-            <button onclick="cambiarModo('NORMAL')" class="btn-modo p-3.5 rounded-xl border border-slate-800 bg-slate-900/80 hover:border-emerald-500 transition-all text-left flex flex-col justify-between" id="btn-NORMAL">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-white">Normal</span>
-                    <i data-lucide="sun" class="w-4 h-4 text-emerald-400"></i>
-                </div>
-                <p class="text-[10px] text-slate-400 mt-2">Día templado altiplánico (18°C / 75% HR).</p>
+        <div class="gemelo-escenarios mt-3">
+            <button type="button" class="btn-modo grid gap-1 text-left" id="btn-NORMAL" data-modo="NORMAL" aria-labelledby="nombre-normal" aria-describedby="desc-normal" aria-pressed="{% if estado.modo_perturbacion == 'NORMAL' %}true{% else %}false{% endif %}" aria-disabled="false">
+                <span class="gemelo-escenario-nombre font-semibold" id="nombre-normal">Normal</span>
+                <span class="text-sm text-slate-400" id="desc-normal">Variación diaria de temperatura y radiación.</span>
             </button>
 
-            <button onclick="cambiarModo('HELADA')" class="btn-modo p-3.5 rounded-xl border border-slate-800 bg-slate-900/80 hover:border-cyan-500 transition-all text-left flex flex-col justify-between" id="btn-HELADA">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-white">Helada Nocturna</span>
-                    <i data-lucide="snowflake" class="w-4 h-4 text-cyan-400"></i>
-                </div>
-                <p class="text-[10px] text-slate-400 mt-2">Exterior a -3.0°C. Máxima potencia SSR.</p>
+            <button type="button" class="btn-modo grid gap-1 text-left" id="btn-HELADA" data-modo="HELADA" aria-labelledby="nombre-helada" aria-describedby="desc-helada" aria-pressed="{% if estado.modo_perturbacion == 'HELADA' %}true{% else %}false{% endif %}" aria-disabled="false">
+                <span class="gemelo-escenario-nombre font-semibold" id="nombre-helada">Helada nocturna</span>
+                <span class="text-sm text-slate-400" id="desc-helada">Exterior bajo cero y sin radiación solar.</span>
             </button>
 
-            <button onclick="cambiarModo('TEMPORAL_NIEBLA')" class="btn-modo p-3.5 rounded-xl border border-slate-800 bg-slate-900/80 hover:border-indigo-500 transition-all text-left flex flex-col justify-between" id="btn-TEMPORAL_NIEBLA">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-white">Temporal Niebla</span>
-                    <i data-lucide="cloud-fog" class="w-4 h-4 text-indigo-400"></i>
-                </div>
-                <p class="text-[10px] text-slate-400 mt-2">Exterior 98% HR. Riesgo crítico Tizón.</p>
+            <button type="button" class="btn-modo grid gap-1 text-left" id="btn-TEMPORAL_NIEBLA" data-modo="TEMPORAL_NIEBLA" aria-labelledby="nombre-niebla" aria-describedby="desc-niebla" aria-pressed="{% if estado.modo_perturbacion == 'TEMPORAL_NIEBLA' %}true{% else %}false{% endif %}" aria-disabled="false">
+                <span class="gemelo-escenario-nombre font-semibold" id="nombre-niebla">Temporal de niebla</span>
+                <span class="text-sm text-slate-400" id="desc-niebla">Menos radiación y mayor humedad interior.</span>
             </button>
 
-            <button onclick="cambiarModo('OLA_CALOR')" class="btn-modo p-3.5 rounded-xl border border-slate-800 bg-slate-900/80 hover:border-rose-500 transition-all text-left flex flex-col justify-between" id="btn-OLA_CALOR">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-white">Ola de Calor</span>
-                    <i data-lucide="flame" class="w-4 h-4 text-rose-400"></i>
-                </div>
-                <p class="text-[10px] text-slate-400 mt-2">Interior 28°C. Extractor al 100%.</p>
+            <button type="button" class="btn-modo grid gap-1 text-left" id="btn-OLA_CALOR" data-modo="OLA_CALOR" aria-labelledby="nombre-calor" aria-describedby="desc-calor" aria-pressed="{% if estado.modo_perturbacion == 'OLA_CALOR' %}true{% else %}false{% endif %}" aria-disabled="false">
+                <span class="gemelo-escenario-nombre font-semibold" id="nombre-calor">Ola de calor</span>
+                <span class="text-sm text-slate-400" id="desc-calor">Mayor temperatura exterior y radiación solar.</span>
             </button>
 
-            <button onclick="cambiarModo('PLAGA_PULGON')" class="btn-modo p-3.5 rounded-xl border border-slate-800 bg-slate-900/80 hover:border-amber-500 transition-all text-left flex flex-col justify-between" id="btn-PLAGA_PULGON">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-white">Brote Pulgón</span>
-                    <i data-lucide="bug" class="w-4 h-4 text-amber-400"></i>
-                </div>
-                <p class="text-[10px] text-slate-400 mt-2">Trampa amarilla >15 ind. Alerta fitosanitaria.</p>
+            <button type="button" class="btn-modo grid gap-1 text-left" id="btn-PLAGA_PULGON" data-modo="PLAGA_PULGON" aria-labelledby="nombre-pulgon" aria-describedby="desc-pulgon" aria-pressed="{% if estado.modo_perturbacion == 'PLAGA_PULGON' %}true{% else %}false{% endif %}" aria-disabled="false">
+                <span class="gemelo-escenario-nombre font-semibold" id="nombre-pulgon">Brote de pulgón</span>
+                <span class="text-sm text-slate-400" id="desc-pulgon">Aumenta el riesgo fitosanitario simulado.</span>
             </button>
         </div>
-    </div>
+        <p class="ui-feedback gemelo-feedback text-sm" id="estado-escenario" role="status"></p>
+        <p class="ui-feedback gemelo-feedback text-sm" id="error-escenario" role="alert"></p>
+    </section>
 
-    <!-- Esquema Gráfico 2D del Invernadero en Tiempo Real -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Render 2D del Invernadero -->
-        <div class="lg:col-span-8 glass-panel p-6 rounded-2xl shadow-xl flex flex-col justify-between relative overflow-hidden">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-                <h2 class="text-base font-semibold text-white flex items-center gap-2">
-                    <i data-lucide="layout" class="w-4 h-4 text-emerald-400"></i>
-                    Corte Esquemático Transversal del Invernadero (La Paz, 3600 msnm)
-                </h2>
-                <span class="text-xs font-mono text-slate-400" id="esquema-sp">SP: 18.0°C</span>
-            </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section class="ui-panel min-w-0 lg:col-span-8" aria-labelledby="corte-gemelo">
+            <h2 class="text-lg font-semibold" id="corte-gemelo">Corte esquemático del invernadero</h2>
+            <p class="mt-1 text-sm text-slate-400">La Paz · 3600 m s. n. m. · Valores simulados</p>
+            <p class="ui-feedback gemelo-feedback text-sm" id="error-telemetria-gemelo" role="alert"></p>
 
-            <!-- Contenedor del Esquema Gráfico 2D -->
-            <div class="my-6 relative bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 rounded-2xl border border-slate-800 p-6 min-h-[340px] flex flex-col justify-between">
-                <!-- Techo dos aguas e intemperie -->
-                <div class="flex items-center justify-between text-xs text-slate-400 border-b border-dashed border-slate-800 pb-2">
-                    <div class="flex items-center gap-1.5">
-                        <i data-lucide="cloud-sun" class="w-4 h-4 text-amber-400"></i>
-                        <span>Ambiente Exterior:</span>
-                        <span class="font-mono text-white" id="sch-temp-ext">-- °C</span> | 
-                        <span class="font-mono text-cyan-400" id="sch-hum-ext">-- %</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-[11px] text-slate-500">Cubierta de Polietileno UV (200 µm)</span>
-                    </div>
-                </div>
-
-                <!-- Zona Interior: Actuadores y Dosel de Cultivo -->
-                <div class="grid grid-cols-3 gap-4 my-6 items-center">
-                    <!-- Calefactor SSR -->
-                    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col items-center text-center shadow-lg transition-all" id="card-ssr">
-                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-2" id="icon-ssr-bg">
-                            <i data-lucide="flame" class="w-6 h-6 text-amber-400" id="icon-ssr"></i>
+            <div class="mt-4 space-y-4">
+                <section class="gemelo-linea" aria-labelledby="ambiente-gemelo">
+                    <h3 class="font-semibold" id="ambiente-gemelo">Ambiente exterior</h3>
+                    <p class="text-sm text-slate-400">Cubierta de polietileno UV (200 µm)</p>
+                    <dl class="gemelo-magnitudes mt-2">
+                        <div>
+                            <dt class="text-sm text-slate-400">Temperatura exterior</dt>
+                            <dd class="ui-data font-medium" id="sch-temp-ext">{{ estado.temp_exterior|floatformat:1 }} °C</dd>
                         </div>
-                        <span class="text-xs font-bold text-white">Calefactor Eléctrico</span>
-                        <span class="text-[10px] text-slate-400 font-mono mt-0.5">SSR PWM 220V</span>
-                        <span class="text-sm font-bold text-amber-400 font-mono mt-2" id="sch-act-ssr">-- %</span>
-                    </div>
-
-                    <!-- Dosel de Papa + Sensor ESP32 Central -->
-                    <div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/30 flex flex-col items-center text-center shadow-lg relative">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mb-2">
-                            <i data-lucide="sprout" class="w-7 h-7 text-emerald-400"></i>
+                        <div>
+                            <dt class="text-sm text-slate-400">Humedad exterior</dt>
+                            <dd id="sch-hum-ext">Dato no disponible</dd>
                         </div>
-                        <span class="text-xs font-bold text-white">Dosel Foliar de Papa</span>
-                        <span class="text-[10px] text-slate-400">Variedad Huaycha (Floración)</span>
-                        <div class="mt-2.5 pt-2 border-t border-emerald-500/20 w-full flex justify-around text-xs">
-                            <div>
-                                <span class="text-[9px] text-slate-400 block">$T_{int}$</span>
-                                <span class="font-bold font-mono text-emerald-400" id="sch-temp-int">--°C</span>
-                            </div>
-                            <div>
-                                <span class="text-[9px] text-slate-400 block">$HR_{int}$</span>
-                                <span class="font-bold font-mono text-cyan-400" id="sch-hum-int">--%</span>
-                            </div>
-                            <div>
-                                <span class="text-[9px] text-slate-400 block">VPD</span>
-                                <span class="font-bold font-mono text-indigo-400" id="sch-vpd">-- kPa</span>
-                            </div>
+                    </dl>
+                </section>
+
+                <section class="gemelo-linea" aria-labelledby="dosel-gemelo">
+                    <h3 class="font-semibold" id="dosel-gemelo">Dosel foliar de papa</h3>
+                    <p class="text-sm text-slate-400">Variedad Huaycha (floración)</p>
+                    <dl class="gemelo-magnitudes mt-2">
+                        <div>
+                            <dt class="text-sm text-slate-400">Temperatura interior</dt>
+                            <dd class="ui-data font-medium" id="sch-temp-int">{{ estado.temp_interior|floatformat:1 }} °C</dd>
                         </div>
-                    </div>
-
-                    <!-- Extractor de Ventilación -->
-                    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col items-center text-center shadow-lg transition-all" id="card-extractor">
-                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-2" id="icon-ext-bg">
-                            <i data-lucide="wind" class="w-6 h-6 text-cyan-400" id="icon-ext"></i>
+                        <div>
+                            <dt class="text-sm text-slate-400">Humedad interior</dt>
+                            <dd class="ui-data font-medium" id="sch-hum-int">{{ estado.hum_interior|floatformat:0 }} %</dd>
                         </div>
-                        <span class="text-xs font-bold text-white">Ventilador Extractor</span>
-                        <span class="text-[10px] text-slate-400 font-mono mt-0.5">Control de Humedad / VPD</span>
-                        <span class="text-sm font-bold text-cyan-400 font-mono mt-2" id="sch-act-extractor">-- %</span>
-                    </div>
-                </div>
+                        <div>
+                            <dt class="text-sm text-slate-400">VPD</dt>
+                            <dd class="ui-data font-medium" id="sch-vpd">{{ estado.vpd_kpa|floatformat:2 }} kPa</dd>
+                        </div>
+                        <div>
+                            <dt class="text-sm text-slate-400">Consigna térmica</dt>
+                            <dd class="ui-data font-medium" id="esquema-sp">{{ estado.sp_temperatura|floatformat:1 }} °C</dd>
+                        </div>
+                    </dl>
+                </section>
 
-                <!-- Suelo e Inyección de Nebulización / Riego -->
-                <div class="flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
-                    <div class="flex items-center gap-2">
-                        <i data-lucide="droplet" class="w-4 h-4 text-blue-400"></i>
-                        <span>Bomba Nebulizadora / Riego:</span>
-                        <span class="font-mono font-bold text-white" id="sch-act-bomba">-- %</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <i data-lucide="eye" class="w-4 h-4 text-teal-400"></i>
-                        <span>Cámara ESP32-CAM:</span>
-                        <span class="text-emerald-400 font-mono">Activa (1 foto/15 min)</span>
-                    </div>
-                </div>
-            </div>
+                <section class="gemelo-linea" aria-labelledby="actuadores-gemelo">
+                    <h3 class="font-semibold" id="actuadores-gemelo">Actuadores simulados</h3>
+                    <dl class="gemelo-magnitudes mt-2">
+                        <div id="card-ssr">
+                            <dt class="text-sm text-slate-400">Calefactor eléctrico</dt>
+                            <dd class="ui-data font-medium" id="sch-act-ssr">{{ estado.calefactor_pct|floatformat:0 }} %</dd>
+                            <dd class="text-sm text-slate-400">SSR PWM 220 V</dd>
+                        </div>
+                        <div id="card-extractor">
+                            <dt class="text-sm text-slate-400">Ventilador extractor</dt>
+                            <dd class="ui-data font-medium" id="sch-act-extractor">{{ estado.extractor_pct|floatformat:0 }} %</dd>
+                            <dd class="text-sm text-slate-400">Control de humedad y VPD</dd>
+                        </div>
+                        <div>
+                            <dt class="text-sm text-slate-400">Bomba nebulizadora y de riego</dt>
+                            <dd class="font-medium" id="sch-act-bomba">{{ estado.bomba_riego|yesno:"Activa,Inactiva,Dato no disponible" }}</dd>
+                        </div>
+                    </dl>
+                </section>
 
-            <div class="text-[11px] text-slate-500 flex items-center justify-between">
-                <span>Tiempo de muestreo simulación: $T_s = 2.0\text{ s}$</span>
-                <span>Resolución térmica: $\pm 0.1\text{ °C}$</span>
-            </div>
-        </div>
-
-        <!-- Panel Lateral: Ecuaciones de Transferencia y Diagnóstico -->
-        <div class="lg:col-span-4 space-y-6">
-            <div class="glass-panel p-6 rounded-2xl shadow-xl">
-                <h3 class="text-base font-semibold text-white flex items-center gap-2 pb-3 border-b border-slate-800">
-                    <i data-lucide="binary" class="w-4 h-4 text-indigo-400"></i>
-                    Balance Térmico del Gemelo
-                </h3>
-                <div class="mt-4 space-y-3 text-xs text-slate-300">
-                    <p>
-                        El gemelo calcula la respuesta temporal discretizando la ecuación diferencial de primer orden:
-                    </p>
-                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-[11px] text-indigo-300">
-                        \tau \frac{dT(t)}{dt} + T(t) = K \cdot u(t - \theta) + T_{ext}(t)
-                    </div>
-                    <ul class="list-disc list-inside space-y-1 text-slate-400 text-[11px]">
-                        <li>$K = 0.1639\text{ °C/\%}$ (Ganancia estática)</li>
-                        <li>$\tau = 242.96\text{ s}$ (Constante de inercia térmica)</li>
-                        <li>$\theta = 33.33\text{ s}$ (Tiempo muerto por retardo de transporte)</li>
-                    </ul>
+                <div class="gemelo-linea space-y-1 text-sm text-slate-400">
+                    <p>Cámara ESP32-CAM. Intervalo de referencia de 15 min entre fotos. Estado no disponible.</p>
+                    <p>Sondeo cada 2.0 s · Resolución térmica ±0.1 °C</p>
                 </div>
             </div>
+        </section>
 
-            <div class="glass-panel p-6 rounded-2xl shadow-xl">
-                <h3 class="text-base font-semibold text-white flex items-center gap-2 pb-3 border-b border-slate-800">
-                    <i data-lucide="gauge" class="w-4 h-4 text-emerald-400"></i>
-                    Punto de Rocío y Psicrometría
-                </h3>
-                <div class="mt-4 space-y-3 text-xs">
-                    <div class="flex justify-between items-center py-1.5 border-b border-slate-800/60">
-                        <span class="text-slate-400">Punto de Rocío ($T_{dew}$)</span>
-                        <span class="font-mono font-bold text-cyan-300" id="lat-dew">-- °C</span>
+        <div class="min-w-0 lg:col-span-4 space-y-6">
+            <section class="ui-panel" aria-labelledby="balance-gemelo">
+                <h2 class="text-lg font-semibold" id="balance-gemelo">Balance térmico de referencia</h2>
+                <p class="mt-2 text-slate-400">Ecuación diferencial de primer orden del modelo térmico.</p>
+                <p class="mt-3 font-mono text-sm break-words">τ · dT(t)/dt + T(t) = K · u(t − θ) + T<sub>ext</sub>(t)</p>
+                <ul class="mt-3 space-y-1 text-sm text-slate-400 ui-data">
+                    <li><strong class="text-white">K = 0.1639 °C/%</strong> · Ganancia estática</li>
+                    <li><strong class="text-white">τ = 242.96 s</strong> · Constante de inercia térmica</li>
+                    <li><strong class="text-white">θ = 33.33 s</strong> · Tiempo muerto de transporte</li>
+                </ul>
+            </section>
+
+            <section class="ui-panel" aria-labelledby="psicrometria-gemelo">
+                <h2 class="text-lg font-semibold" id="psicrometria-gemelo">Punto de rocío y psicrometría</h2>
+                <dl class="gemelo-magnitudes mt-3">
+                    <div>
+                        <dt class="text-sm text-slate-400">Punto de rocío</dt>
+                        <dd class="ui-data font-medium" id="lat-dew">{{ estado.punto_rocio|floatformat:1 }} °C</dd>
                     </div>
-                    <div class="flex justify-between items-center py-1.5 border-b border-slate-800/60">
-                        <span class="text-slate-400">Margen de Condensación</span>
-                        <span class="font-mono font-bold text-emerald-400" id="lat-margen">-- °C</span>
+                    <div>
+                        <dt class="text-sm text-slate-400">Margen de condensación</dt>
+                        <dd class="ui-data font-medium" id="lat-margen">—</dd>
                     </div>
-                    <div class="flex justify-between items-center py-1.5">
-                        <span class="text-slate-400">Presión Atmosférica</span>
-                        <span class="font-mono text-slate-300">67.5 kPa (La Paz 3600m)</span>
+                    <div>
+                        <dt class="text-sm text-slate-400">Presión atmosférica de referencia</dt>
+                        <dd class="ui-data font-medium">67.5 kPa</dd>
                     </div>
-                </div>
-            </div>
+                </dl>
+            </section>
         </div>
     </div>
 </div>
 {% endblock %}
 
-{% block scripts %}
+{% block page_scripts %}
 <script>
-    async function cambiarModo(modo) {
-        try {
-            const resp = await fetch("{% url 'dashboard:api_modo_gemelo' %}", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ modo: modo })
+    (() => {
+        const botones = Array.from(document.querySelectorAll('.btn-modo'));
+        const textoModo = document.getElementById('texto-modo-activo');
+        const estadoEscenario = document.getElementById('estado-escenario');
+        const errorEscenario = document.getElementById('error-escenario');
+        const errorTelemetria = document.getElementById('error-telemetria-gemelo');
+        const plazoPeticionMs = 8000;
+        const numero = (valor, cifras, unidad) =>
+            Number.isFinite(valor) ? `${valor.toFixed(cifras)} ${unidad}` : "Dato no disponible";
+        let peticionTelemetria = null;
+        let cambiandoModo = false;
+        let intervalo;
+
+        function mostrarModo(modo) {
+            const seleccionado = botones.find(boton => boton.dataset.modo === modo);
+            if (!seleccionado) return;
+            const nombre = seleccionado.querySelector('.gemelo-escenario-nombre').textContent;
+            if (textoModo.textContent !== nombre) textoModo.textContent = nombre;
+            botones.forEach(boton => {
+                const pulsado = String(boton === seleccionado);
+                if (boton.getAttribute('aria-pressed') !== pulsado) boton.setAttribute('aria-pressed', pulsado);
             });
-            const data = await resp.json();
-            if (data.status === "success") {
-                document.getElementById('texto-modo-activo').innerText = data.modo;
-                actualizarEstiloBotones(data.modo);
+        }
+
+        function actualizacionesSuspendidas() {
+            return document.hidden || document.documentElement.dataset.updatesPaused === 'true';
+        }
+
+        async function actualizarTelemetriaGemelo() {
+            if (actualizacionesSuspendidas() || peticionTelemetria || cambiandoModo) return;
+            const peticion = new AbortController();
+            peticionTelemetria = peticion;
+            const plazo = setTimeout(() => {
+                peticion.abort(new DOMException('Tiempo de espera agotado', 'TimeoutError'));
+            }, plazoPeticionMs);
+            try {
+                const resp = await fetch("{% url 'dashboard:api_telemetria' %}", { signal: peticion.signal });
+                if (!resp.ok) throw new Error();
+                const { estado } = await resp.json();
+                if (peticion.signal.aborted || actualizacionesSuspendidas()) return;
+
+                const valores = {
+                    'sch-temp-ext': numero(estado.temp_exterior, 1, '°C'),
+                    'sch-temp-int': numero(estado.temp_interior, 1, '°C'),
+                    'sch-hum-int': numero(estado.hum_interior, 0, '%'),
+                    'sch-vpd': numero(estado.vpd_kpa, 2, 'kPa'),
+                    'sch-act-ssr': numero(estado.calefactor_pct, 0, '%'),
+                    'sch-act-extractor': numero(estado.extractor_pct, 0, '%'),
+                    'sch-act-bomba': typeof estado.bomba_riego === 'boolean'
+                        ? (estado.bomba_riego ? 'Activa' : 'Inactiva')
+                        : 'Dato no disponible',
+                    'esquema-sp': numero(estado.sp_temperatura, 1, '°C'),
+                    'lat-dew': numero(estado.punto_rocio, 1, '°C'),
+                    'lat-margen': numero(estado.temp_interior - estado.punto_rocio, 1, '°C'),
+                };
+                Object.entries(valores).forEach(([id, texto]) => {
+                    const celda = document.getElementById(id);
+                    if (celda.textContent !== texto) celda.textContent = texto;
+                });
+                mostrarModo(estado.modo_perturbacion);
+                if (errorTelemetria.textContent) errorTelemetria.textContent = '';
+            } catch {
+                const fallo = !peticion.signal.aborted || peticion.signal.reason?.name === 'TimeoutError';
+                if (fallo && !actualizacionesSuspendidas() && !errorTelemetria.textContent) {
+                    errorTelemetria.textContent = 'No se pudieron actualizar los valores simulados. Se conserva la última lectura.';
+                }
+            } finally {
+                clearTimeout(plazo);
+                peticionTelemetria = null;
+            }
+        }
+
+        async function cambiarModo(modo) {
+            if (cambiandoModo) return;
+            cambiandoModo = true;
+            peticionTelemetria?.abort();
+            botones.forEach(boton => boton.setAttribute('aria-disabled', 'true'));
+            errorEscenario.textContent = '';
+            estadoEscenario.textContent = 'Cambiando el escenario…';
+            const peticion = new AbortController();
+            const plazo = setTimeout(() => peticion.abort(), plazoPeticionMs);
+            try {
+                const resp = await fetch("{% url 'dashboard:api_modo_gemelo' %}", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ modo }),
+                    signal: peticion.signal,
+                });
+                if (resp.status === 401) {
+                    errorEscenario.textContent = 'Inicia sesión como operador para cambiar el escenario.';
+                } else if (resp.status === 403) {
+                    errorEscenario.textContent = 'No se autorizó el cambio. Verifica tus permisos de operador o vuelve a cargar la página.';
+                } else if (!resp.ok) {
+                    errorEscenario.textContent = 'El simulador rechazó el cambio. Inténtalo de nuevo.';
+                } else {
+                    const data = await resp.json();
+                    if (data.status !== 'success' || data.modo !== modo) throw new Error();
+                    mostrarModo(data.modo);
+                    estadoEscenario.textContent = 'Escenario actualizado.';
+                }
+            } catch {
+                errorEscenario.textContent = 'No se pudo confirmar el cambio de escenario. Revisa la conexión e inténtalo de nuevo.';
+            } finally {
+                clearTimeout(plazo);
+                if (errorEscenario.textContent) estadoEscenario.textContent = '';
+                botones.forEach(boton => boton.setAttribute('aria-disabled', 'false'));
+                cambiandoModo = false;
                 actualizarTelemetriaGemelo();
             }
-        } catch (err) {
-            alert("Error al cambiar modo: " + err);
         }
-    }
 
-    function actualizarEstiloBotones(modoActivo) {
-        document.querySelectorAll('.btn-modo').forEach(btn => {
-            btn.classList.remove('ring-2', 'ring-emerald-500', 'bg-slate-800');
+        function sincronizarTelemetria() {
+            clearInterval(intervalo);
+            if (actualizacionesSuspendidas()) {
+                peticionTelemetria?.abort();
+                return;
+            }
+            actualizarTelemetriaGemelo();
+            intervalo = setInterval(actualizarTelemetriaGemelo, 2000);
+        }
+
+        botones.forEach(boton => {
+            boton.addEventListener('click', () => cambiarModo(boton.dataset.modo));
         });
-        const btnActivo = document.getElementById('btn-' + modoActivo);
-        if (btnActivo) {
-            btnActivo.classList.add('ring-2', 'ring-emerald-500', 'bg-slate-800');
-        }
-    }
-
-    async function actualizarTelemetriaGemelo() {
-        try {
-            const resp = await fetch("{% url 'dashboard:api_telemetria' %}");
-            const data = await resp.json();
-            const est = data.estado;
-
-            document.getElementById('sch-temp-ext').innerText = est.temp_exterior.toFixed(1) + " °C";
-            document.getElementById('sch-hum-ext').innerText = est.hum_exterior.toFixed(0) + " %";
-            document.getElementById('sch-temp-int').innerText = est.temp_interior.toFixed(1) + "°C";
-            document.getElementById('sch-hum-int').innerText = est.hum_interior.toFixed(0) + "%";
-            document.getElementById('sch-vpd').innerText = est.vpd_kpa.toFixed(2) + " kPa";
-            document.getElementById('sch-act-ssr').innerText = est.actuador_calefactor_ssr.toFixed(0) + " %";
-            document.getElementById('sch-act-extractor').innerText = est.actuador_extractor.toFixed(0) + " %";
-            document.getElementById('sch-act-bomba').innerText = est.actuador_bomba_humedad.toFixed(0) + " %";
-            document.getElementById('esquema-sp').innerText = "SP: " + est.sp_temperatura.toFixed(1) + "°C";
-
-            document.getElementById('lat-dew').innerText = est.punto_rocio.toFixed(1) + " °C";
-            const margen = est.temp_interior - est.punto_rocio;
-            document.getElementById('lat-margen').innerText = margen.toFixed(1) + " °C";
-
-            // Animaciones dinámicas de actuadores
-            const ssrVal = est.actuador_calefactor_ssr;
-            const iconSSR = document.getElementById('icon-ssr');
-            if (ssrVal > 20) {
-                iconSSR.classList.add('animate-pulse');
-            } else {
-                iconSSR.classList.remove('animate-pulse');
-            }
-
-            const extVal = est.actuador_extractor;
-            const iconExt = document.getElementById('icon-ext');
-            if (extVal > 20) {
-                iconExt.classList.add('animate-spin');
-            } else {
-                iconExt.classList.remove('animate-spin');
-            }
-
-        } catch (err) {
-            console.error("Error al actualizar telemetría del gemelo:", err);
-        }
-    }
-
-    setInterval(actualizarTelemetriaGemelo, 2000);
-    actualizarTelemetriaGemelo();
-    actualizarEstiloBotones("{{ estado.modo_perturbacion }}");
+        window.addEventListener('agricontrol:updates', sincronizarTelemetria);
+        document.addEventListener('visibilitychange', sincronizarTelemetria);
+        sincronizarTelemetria();
+    })();
 </script>
 {% endblock %}

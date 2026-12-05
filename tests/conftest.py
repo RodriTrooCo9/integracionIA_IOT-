@@ -1,41 +1,43 @@
-"""Use a disposable database/media directory and never contact greenhouse services."""
+"""Isolate the entire test session before importing application singletons."""
 import os
-from pathlib import Path
-import sqlite3
 import sys
 import tempfile
+from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
+_workspace = Path(__file__).resolve().parent.parent
 _test_directory = tempfile.TemporaryDirectory(prefix='iot-pytest-')
-_test_root = Path(_test_directory.name)
 os.environ.update(
-    SQLITE_DB_PATH=str(_test_root / 'test.db'), UPLOAD_DIR=str(_test_root / 'uploads'),
-    MODEL_WEIGHTS_PATH=str(_test_root / 'untrained-yolo26.pt'), VISION_DEMO_MODE='false',
-    TELEGRAM_BOT_TOKEN='', TELEGRAM_CHAT_ID='', MQTT_BROKER_HOST='127.0.0.1',
+    SQLITE_DB_PATH=str(Path(_test_directory.name) / 'test.db'),
+    UPLOAD_DIR=str(Path(_test_directory.name) / 'uploads'),
+    API_KEY='test-operator-key', DJANGO_SECRET_KEY='test-key-only-not-used-outside-tests',
+    DJANGO_ALLOWED_HOSTS='testserver,localhost,127.0.0.1',
+    TELEGRAM_BOT_TOKEN='', TELEGRAM_CHAT_ID='', VISION_DEMO_MODE='true',
+    MQTT_BROKER_HOST='127.0.0.1',
 )
-with sqlite3.connect(os.environ['SQLITE_DB_PATH']) as connection:
-    connection.executescript((ROOT / 'server/app/models/schemas.sql').read_text())
-
-sys.path.insert(0, str(ROOT / 'web'))
+sys.path.insert(0, str(_workspace / 'web'))
 os.environ['DJANGO_SETTINGS_MODULE'] = 'invernadero_web.settings'
-from django.conf import settings as django_settings
-
-django_settings.DATABASES['default']['NAME'] = os.environ['SQLITE_DB_PATH']
-django_settings.MEDIA_ROOT = os.environ['UPLOAD_DIR']
+from server.app.services.bootstrap import inicializar_db
+inicializar_db()
 import django
 django.setup()
-from scripts import seed_experiments
-seed_experiments.DB_PATH = Path(os.environ['SQLITE_DB_PATH'])
-seed_experiments.poblar_ensayos()
+from django.core.management import call_command
+call_command('migrate', run_syncdb=True, verbosity=0)
+from scripts.seed_experiments import poblar_ensayos
+poblar_ensayos()
 
 
 @pytest.fixture(autouse=True)
-def no_external_services(monkeypatch):
+def isolate_external_services(monkeypatch):
     from server.app.services.mqtt_client import mqtt_service
+    from server.app.services.vision_service import vision_service
+    from server.app.services.telegram_bot import telegram_service
     monkeypatch.setattr(mqtt_service, 'iniciar', lambda: None)
-    monkeypatch.setattr(mqtt_service, 'publicar', lambda *args, **kwargs: False)
+    monkeypatch.setattr(mqtt_service, 'publicar', lambda *args, **kwargs: True)
+    monkeypatch.setattr(vision_service, 'modelo', None)
+    monkeypatch.setattr(vision_service, 'sahi_model', None)
+    monkeypatch.setattr(telegram_service, 'token', '')
 
 
 def pytest_sessionfinish(session, exitstatus):

@@ -8,8 +8,9 @@ PYTHON := .venv/bin/python3
 PYTEST := .venv/bin/pytest
 CLOUDFLARED := $(shell which cloudflared 2>/dev/null || echo ".venv/bin/cloudflared")
 PORT := 8000
+CLUSTER_DIR ?= $(HOME)/Documents/gitlabinf/GuiaImplementacion/infra-scripts
 
-.PHONY: all help init-db test check server tunnel run simulator docker-up clean colab-status colab-package colab-notebooks
+.PHONY: all help init-db test check server tunnel tunnels run simulator docker-up clean
 
 # Objetivo por defecto: muestra ayuda
 help:
@@ -23,11 +24,9 @@ help:
 	@echo "  make check      : Verifica el estado del sistema Django"
 	@echo "  make server     : Inicia únicamente el servidor web Django en el puerto $(PORT)"
 	@echo "  make tunnel     : Inicia únicamente el túnel seguro de Cloudflare"
+	@echo "  make tunnels    : Abre los túneles SSH del clúster (Grafana: localhost:3001)"
 	@echo "  make simulator  : Inicia el simulador de telemetría MQTT del ESP32"
 	@echo "  make docker-up  : Levanta los servicios de infraestructura Docker"
-	@echo "  make colab-status   : Muestra datasets, checkpoints y qué cuaderno falta"
-	@echo "  make colab-package  : Prepara ZIP local para subir a Drive"
-	@echo "  make colab-notebooks: Regenera el flujo 00–04 (descarta sus salidas guardadas)"
 	@echo "  make clean      : Limpia archivos temporales y caché de Python"
 	@echo "========================================================================"
 
@@ -35,6 +34,7 @@ init-db:
 	@echo "==> [1/4] Inicializando esquema y datos en SQLite..."
 	@$(PYTHON) scripts/init_db.py
 	@$(PYTHON) scripts/seed_experiments.py
+	@$(PYTHON) web/manage.py migrate --run-syncdb --noinput
 
 test:
 	@echo "==> [2/4] Ejecutando suite de pruebas unitarias y de integración..."
@@ -51,6 +51,10 @@ server:
 tunnel:
 	@echo "==> Iniciando Cloudflare Tunnel hacia http://localhost:$(PORT)..."
 	@$(CLOUDFLARED) tunnel --url http://localhost:$(PORT)
+
+tunnels:
+	@test -f "$(CLUSTER_DIR)/scripts/client/tunnels.sh" || { echo "No se encontró el clúster en $(CLUSTER_DIR). Usa make tunnels CLUSTER_DIR=/ruta/infra-scripts"; exit 1; }
+	@$(MAKE) --no-print-directory -C "$(CLUSTER_DIR)" tunnels
 
 run: init-db test check
 	@echo "==> [4/4] Levantando servidor web Django y enlazando Cloudflare Tunnel..."
@@ -95,13 +99,3 @@ branches:
 	@echo "Ramas locales activas:"
 	@git branch -v
 
-
-# Colab: these commands do not start GPU training or contact the ESP32.
-colab-status:
-	@$(PYTHON) scripts/flujo_colab.py --verify-datasets
-
-colab-package:
-	@$(PYTHON) scripts/empaquetar_colab.py
-
-colab-notebooks:
-	@$(PYTHON) scripts/crear_notebooks_vision.py

@@ -1,128 +1,134 @@
 {% extends "dashboard/base.html" %}
 
+{% block page_head %}
+<style>
+    .ensayos-resumen {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+        gap: var(--ui-space-2);
+    }
+
+    .ensayos-registros {
+        overflow-x: auto;
+    }
+
+    .ui-shell .ensayos-registros:focus-visible {
+        outline-offset: -2px;
+    }
+
+    .ensayos-registros table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .ensayos-registros[tabindex] table {
+        min-width: 62rem;
+    }
+
+    .ensayos-registros th,
+    .ensayos-registros td {
+        padding: 0.75rem var(--ui-space-1);
+        border-top: 1px solid var(--ui-border);
+        vertical-align: top;
+        overflow-wrap: anywhere;
+    }
+
+    .ensayos-registros code {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="space-y-6">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <header class="flex flex-wrap items-start justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-                <i data-lucide="flask-conical" class="w-7 h-7 text-emerald-400"></i>
-                Protocolo y Registro de Ensayos Experimentales (E1 a E8)
-            </h1>
-            <p class="text-slate-400 text-sm mt-1">
-                Validación experimental formal para el manuscrito de tesis y sustentación de grado académico.
-            </p>
+            <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Protocolo y registro de ensayos E1–E8</h1>
+            <p class="mt-2 text-slate-400 max-w-prose">Validación experimental para el manuscrito de tesis y la sustentación de grado.</p>
         </div>
-        <div class="flex items-center gap-3">
-            <a href="{% url 'dashboard:exportar_csv' %}" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs transition-all shadow-lg shadow-emerald-600/30 flex items-center gap-2">
-                <i data-lucide="download" class="w-4 h-4"></i> Exportar Ensayos (CSV)
-            </a>
-        </div>
-    </div>
+        <a href="{% url 'dashboard:exportar_csv' %}" class="ui-action shrink-0">
+            <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i> Exportar ensayos (CSV)
+        </a>
+    </header>
 
-    <!-- Tarjetas de Resumen Global -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="glass-panel p-4 rounded-xl border border-slate-800 flex items-center justify-between">
+    <section class="ui-panel" aria-labelledby="resumen-ensayos">
+        <h2 class="text-lg font-semibold" id="resumen-ensayos">Resumen de referencia de la tesis</h2>
+        <p class="mt-1 text-sm text-slate-400">Cifras fijas del resumen académico. Los registros de la tabla pueden variar.</p>
+        <dl class="ensayos-resumen ui-data mt-4">
             <div>
-                <span class="text-xs text-slate-400 block">Total Ensayos Formales</span>
-                <span class="text-xl font-bold text-white mt-1">8 Protocolos</span>
+                <dt class="text-sm text-slate-400">Total de ensayos formales</dt>
+                <dd class="text-xl font-semibold">8 protocolos</dd>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-                <i data-lucide="check-circle" class="w-5 h-5"></i>
-            </div>
-        </div>
-
-        <div class="glass-panel p-4 rounded-xl border border-slate-800 flex items-center justify-between">
             <div>
-                <span class="text-xs text-slate-400 block">Horas Acumuladas</span>
-                <span class="text-xl font-bold text-cyan-400 mt-1">472.0 h</span>
+                <dt class="text-sm text-slate-400">Horas acumuladas</dt>
+                <dd class="text-xl font-semibold">472.0 h</dd>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
-                <i data-lucide="clock" class="w-5 h-5"></i>
-            </div>
-        </div>
-
-        <div class="glass-panel p-4 rounded-xl border border-slate-800 flex items-center justify-between">
             <div>
-                <span class="text-xs text-slate-400 block">Disponibilidad del Sistema</span>
-                <span class="text-xl font-bold text-indigo-400 mt-1">99.8 %</span>
+                <dt class="text-sm text-slate-400">Disponibilidad del sistema</dt>
+                <dd class="text-xl font-semibold">99.8 %</dd>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
-            </div>
-        </div>
-
-        <div class="glass-panel p-4 rounded-xl border border-slate-800 flex items-center justify-between">
             <div>
-                <span class="text-xs text-slate-400 block">Mitigación de Heladas</span>
-                <span class="text-xl font-bold text-amber-400 mt-1">100 % Éxito</span>
+                <dt class="text-sm text-slate-400">Mitigación de heladas</dt>
+                <dd class="text-xl font-semibold">100 % éxito</dd>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
-                <i data-lucide="snowflake" class="w-5 h-5"></i>
-            </div>
-        </div>
-    </div>
+        </dl>
+    </section>
 
-    <!-- Tabla Detallada de Ensayos E1 a E8 -->
-    <div class="glass-panel p-6 rounded-2xl shadow-xl">
-        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-            <h2 class="text-lg font-semibold text-white flex items-center gap-2">
-                <i data-lucide="table" class="w-5 h-5 text-emerald-400"></i>
-                Matriz de Resultados Cuantitativos por Ensayo
-            </h2>
-            <span class="text-xs text-slate-400 font-mono">SQLite: experimentos_ensayos</span>
-        </div>
+    <section class="ui-panel min-w-0">
+        <h2 class="text-lg font-semibold" id="titulo-registros">Registros de ensayos</h2>
+        <p class="mt-1 text-sm text-slate-400">Resultados almacenados en la base de datos.</p>
+        {% if ensayos %}
+        <p class="mt-2 text-sm text-slate-400 xl:hidden" id="ayuda-registros">Para ver más columnas, desliza o enfoca la tabla y usa las flechas.</p>
+        {% endif %}
 
-        <div class="overflow-x-auto mt-4">
-            <table class="w-full text-left text-xs text-slate-300">
-                <thead class="bg-slate-900 text-slate-400 uppercase font-mono text-[10px] border-b border-slate-800">
+        <div class="ensayos-registros mt-4" role="region" aria-labelledby="titulo-registros"{% if ensayos %} aria-describedby="ayuda-registros" tabindex="0"{% endif %}>
+            <table class="w-full text-left text-sm ui-data">
+                <caption class="sr-only">Resultados cuantitativos por ensayo</caption>
+                {% if ensayos %}
+                <colgroup>
+                    <col class="w-[7%]">
+                    <col class="w-[25%]">
+                    <col class="w-[17%]">
+                    <col class="w-[8%]">
+                    <col class="w-[13%]">
+                    <col class="w-[30%]">
+                </colgroup>
+                {% endif %}
+                <thead{% if not ensayos %} class="sr-only"{% endif %}>
                     <tr>
-                        <th class="py-3.5 px-4">Código</th>
-                        <th class="py-3.5 px-4">Nombre del Ensayo</th>
-                        <th class="py-3.5 px-4">Tratamiento / Configuración</th>
-                        <th class="py-3.5 px-4">Duración</th>
-                        <th class="py-3.5 px-4">Fechas</th>
-                        <th class="py-3.5 px-4">Métricas Clave del Ensayo</th>
+                        <th scope="col">Código</th>
+                        <th scope="col">Nombre del ensayo</th>
+                        <th scope="col">Tratamiento y configuración</th>
+                        <th scope="col">Duración</th>
+                        <th scope="col">Fechas</th>
+                        <th scope="col">Métricas clave del ensayo</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-800/60 font-sans">
+                <tbody>
                     {% for e in ensayos %}
-                    <tr class="hover:bg-slate-800/40 transition-colors">
-                        <td class="py-4 px-4 font-mono font-bold text-emerald-400">
-                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
-                                {{ e.codigo_experimento }}
-                            </span>
+                    <tr>
+                        <th scope="row">{{ e.codigo_experimento }}</th>
+                        <td>
+                            <strong class="font-semibold">{{ e.nombre_ensayo }}</strong>
+                            {% if e.observaciones %}<p class="mt-1 text-slate-400">{{ e.observaciones }}</p>{% endif %}
                         </td>
-                        <td class="py-4 px-4 font-semibold text-white">
-                            {{ e.nombre_ensayo }}
-                            <span class="block text-[11px] text-slate-400 font-normal mt-0.5">{{ e.observaciones }}</span>
+                        <td>{{ e.tratamiento }}</td>
+                        <td>{% if e.duracion_horas is not None %}{{ e.duracion_horas|floatformat:1 }} h{% else %}Sin dato{% endif %}</td>
+                        <td class="text-slate-400">
+                            <time datetime="{{ e.fecha_inicio|date:'c' }}">{{ e.fecha_inicio|date:'Y-m-d H:i' }}</time><br>
+                            {% if e.fecha_fin %}hasta <time datetime="{{ e.fecha_fin|date:'c' }}">{{ e.fecha_fin|date:'Y-m-d H:i' }}</time>{% else %}Sin fecha de fin{% endif %}
                         </td>
-                        <td class="py-4 px-4 text-slate-300">
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px]">
-                                {{ e.tratamiento }}
-                            </span>
-                        </td>
-                        <td class="py-4 px-4 font-mono text-cyan-400">
-                            {{ e.duracion_horas|floatformat:1 }} h
-                        </td>
-                        <td class="py-4 px-4 font-mono text-slate-400 text-[11px] whitespace-nowrap">
-                            {{ e.fecha_inicio|slice:":10" }} <br>
-                            <span class="text-slate-500">hasta {{ e.fecha_fin|slice:":10" }}</span>
-                        </td>
-                        <td class="py-4 px-4 font-mono text-xs max-w-sm">
-                            <div class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 text-[10px] text-amber-300 overflow-x-auto whitespace-pre-wrap">
-                                {{ e.metricas_resumen_json }}
-                            </div>
-                        </td>
+                        <td>{% if e.metricas_resumen_json %}<code class="font-mono">{{ e.metricas_resumen_json }}</code>{% else %}Sin métricas{% endif %}</td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="6" class="py-8 text-center text-slate-500">No hay ensayos registrados.</td>
+                        <td colspan="6" class="text-slate-400">No hay ensayos registrados.</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
-    </div>
+    </section>
 </div>
 {% endblock %}
