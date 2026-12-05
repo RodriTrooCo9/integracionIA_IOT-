@@ -1,0 +1,42 @@
+[
+  {
+    "authors": "Joint Committee for Guides in Metrology",
+    "year": 2012,
+    "title": "International vocabulary of metrology – Basic and general concepts and associated terms (VIM)",
+    "reference": "Joint Committee for Guides in Metrology. (2012). International vocabulary of metrology – Basic and general concepts and associated terms (VIM) (3rd ed., JCGM 200:2012). Bureau International des Poids et Mesures. https://doi.org/10.59161/JCGM200-2012",
+    "url": "https://www.bipm.org/en/doi/10.59161/jcgm200-2012",
+    "evidence": "Ficha BIPM y VIM 2.3 cotejados. Magnitud, mensurando, resultado, exactitud y referencia se usan como fundamento metrológico. Completitud y continuidad son definiciones operacionales del estudio, no definiciones atribuidas al VIM. Reapertura primaria realizada para el bloque metodológico el 4 de diciembre de 2026."
+  },
+  {
+    "authors": "Padilla, R.; Passos, W. L.; Dias, T. L. B.; Netto, S. L.; da Silva, E. A. B.",
+    "year": 2021,
+    "title": "A Comparative Analysis of Object Detection Metrics with a Companion Open-Source Toolkit",
+    "reference": "Padilla, R., Passos, W. L., Dias, T. L. B., Netto, S. L., & da Silva, E. A. B. (2021). A comparative analysis of object detection metrics with a companion open-source toolkit. Electronics, 10(3), 279. https://doi.org/10.3390/electronics10030279",
+    "url": "https://www.mdpi.com/2079-9292/10/3/279",
+    "evidence": "Página primaria cotejada: título, autores, fecha25/01/2021, métrica detección, anotación, precisión/recall e IoU. Fuente metodológica, no antecedente reciente. Reapertura primaria realizada para el bloque metodológico el 4 de diciembre de 2026."
+  },
+  {
+    "authors": "Skogestad, S.",
+    "year": 2003,
+    "title": "Simple analytic rules for model reduction and PID controller tuning",
+    "reference": "Skogestad, S. (2003). Simple analytic rules for model reduction and PID controller tuning. Journal of Process Control, 13, 291–309. https://doi.org/10.1016/S0959-1524(02)00062-8",
+    "url": "https://www.nt.ntnu.no/users/skoge/publications/2003/tuningPID/finalpaper.pdf",
+    "evidence": "Artículo primario del autor en NTNU y ficha editorial cotejados. Modelos con retardo y sintonización de control. IAE/D se presenta como definición operacional derivada del error, no cita textual. Reapertura primaria realizada para el bloque metodológico el 4 de diciembre de 2026."
+  },
+  {
+    "authors": "National Institute of Standards and Technology",
+    "year": "s. f.",
+    "title": "1.3.3.1. Autocorrelation plot",
+    "reference": "National Institute of Standards and Technology. (s. f.). 1.3.3.1. Autocorrelation plot. En NIST/SEMATECH e-Handbook of Statistical Methods. https://www.itl.nist.gov/div898/handbook/eda/section3/autocopl.htm",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/autocopl.htm",
+    "evidence": "Página oficial abierta el 4 de diciembre de 2026; propósito diagnóstico de autocorrelación y límites: ausencia de autocorrelación no demuestra aleatoriedad completa. Sin importar sus bandas a un análisis inferencial local no justificado."
+  },
+  {
+    "authors": "Runeson, P., & Höst, M.",
+    "year": 2009,
+    "title": "Guidelines for conducting and reporting case study research in software engineering",
+    "reference": "Runeson, P., & Höst, M. (2009). Guidelines for conducting and reporting case study research in software engineering. Empirical Software Engineering, 14, 131–164. https://doi.org/10.1007/s10664-008-9102-8",
+    "url": "https://link.springer.com/article/10.1007/s10664-008-9102-8",
+    "evidence": "Fuente primaria editorial abierta el 4 de diciembre de 2026: volumen14, páginas131–164, año2009; publicación electrónica19/12/2008. Fundamento de rigor y cadena de evidencia en estudio de caso de ingeniería de software; sin atribuir experimentación al proyecto."
+  }
+]

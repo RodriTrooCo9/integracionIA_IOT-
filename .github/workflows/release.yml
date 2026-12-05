@@ -1,54 +1,49 @@
-name: Release Pipeline - Versionado Semántico y Publicación
+name: Publicar versión
 
 on:
   push:
-    tags:
-      - 'v*.*.*'
+    tags: ['v*.*.*']
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  create-release:
-    name: 🏷️ Generar Release y Publicar Entregables
+  validate-tag:
+    name: Validar tag y preparar paquete
     runs-on: ubuntu-latest
     steps:
-      - name: 📥 Clonar Repositorio
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: 📝 Extraer Versión y Registro de Cambios
-        id: release_info
+          persist-credentials: false
+      - name: Validar versión y origen
+        env:
+          TAG: ${{ github.ref_name }}
         run: |
-          VERSION="${GITHUB_REF#refs/tags/}"
-          echo "VERSION=${VERSION}" >> $GITHUB_OUTPUT
-          echo "Publicando versión: ${VERSION}"
-
-      - name: 📦 Crear Archivo de Despliegue Limpio
-        run: |
-          tar -czvf "iot-invernadero-${{ steps.release_info.outputs.VERSION }}.tar.gz" \
-            --exclude='.git' \
-            --exclude='.venv' \
-            --exclude='data/*.db' \
-            --exclude='data/raw/*' \
-            --exclude='fases' \
-            --exclude='backups' \
-            --exclude='__pycache__' \
-            config scripts server web Makefile docker-compose.yml requirements.txt README.md CHANGELOG.md VERSION
-
-      - name: 🚀 Crear GitHub Release
-        uses: softprops/action-gh-release@v2
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          [[ "$TAG" == "v$(cat VERSION)" ]]
+          git merge-base --is-ancestor HEAD origin/main
+      - name: Empaquetar los archivos versionados
+        run: git archive --format=tar.gz --prefix=iot-invernadero/ --output="iot-invernadero-${GITHUB_REF_NAME}.tar.gz" HEAD
+      - uses: actions/upload-artifact@v4
         with:
-          tag_name: ${{ github.ref_name }}
-          name: "Versión ${{ steps.release_info.outputs.VERSION }} - Prototipo IoT–PID–IA Invernadero Papa"
-          body: |
-            ### 🥔 Prototipo IoT–PID–IA para Cultivo de Papa en Invernadero (La Paz, 3600 msnm)
-            
-            Versión oficial generada automáticamente mediante pipeline de integración continua.
-            
-            Consulte [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) para detalles completos de características y métricas de validación.
-          files: |
-            iot-invernadero-${{ steps.release_info.outputs.VERSION }}.tar.gz
-          draft: false
-          prerelease: false
+          name: paquete-version
+          path: iot-invernadero-*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    name: Crear GitHub Release
+    needs: validate-tag
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquete-version
+      - name: Publicar versión y notas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" "iot-invernadero-${TAG}.tar.gz" --verify-tag --generate-notes --title "Versión ${TAG}"

@@ -105,3 +105,7 @@ backups/
 *.tar.gz
 
 thesis/capitulos/*.
+# Archivos temporales de SQLite y LibreOffice
+*.db-shm
+*.db-wal
+.~lock.*#

@@ -1,0 +1,74 @@
+[
+  {
+    "authors": "Joint Committee for Guides in Metrology",
+    "year": 2012,
+    "title": "International vocabulary of metrology – Basic and general concepts and associated terms (VIM)",
+    "reference": "Joint Committee for Guides in Metrology. (2012). International vocabulary of metrology – Basic and general concepts and associated terms (VIM) (3rd ed., JCGM 200:2012). Bureau International des Poids et Mesures. https://doi.org/10.59161/JCGM200-2012",
+    "url": "https://www.bipm.org/en/doi/10.59161/jcgm200-2012",
+    "evidence": "Ficha BIPM y VIM 2.3 cotejados. Magnitud, mensurando, resultado, exactitud y referencia se usan como fundamento metrológico. Completitud y continuidad son definiciones operacionales del estudio, no definiciones atribuidas al VIM."
+  },
+  {
+    "authors": "Padilla, R.; Passos, W. L.; Dias, T. L. B.; Netto, S. L.; da Silva, E. A. B.",
+    "year": 2021,
+    "title": "A Comparative Analysis of Object Detection Metrics with a Companion Open-Source Toolkit",
+    "reference": "Padilla, R., Passos, W. L., Dias, T. L. B., Netto, S. L., & da Silva, E. A. B. (2021). A comparative analysis of object detection metrics with a companion open-source toolkit. Electronics, 10(3), 279. https://doi.org/10.3390/electronics10030279",
+    "url": "https://www.mdpi.com/2079-9292/10/3/279",
+    "evidence": "Página primaria cotejada: título, autores, fecha25/01/2021, métrica detección, anotación, precisión/recall e IoU. Fuente metodológica, no antecedente reciente."
+  },
+  {
+    "authors": "Skogestad, S.",
+    "year": 2003,
+    "title": "Simple analytic rules for model reduction and PID controller tuning",
+    "reference": "Skogestad, S. (2003). Simple analytic rules for model reduction and PID controller tuning. Journal of Process Control, 13, 291–309. https://doi.org/10.1016/S0959-1524(02)00062-8",
+    "url": "https://www.nt.ntnu.no/users/skoge/publications/2003/tuningPID/finalpaper.pdf",
+    "evidence": "Artículo primario del autor en NTNU y ficha editorial cotejados. Modelos con retardo y sintonización de control. IAE/D se presenta como definición operacional derivada del error, no cita textual."
+  },
+  {
+    "authors": "Estado Plurinacional de Bolivia",
+    "year": 2009,
+    "title": "Constitución Política del Estado",
+    "reference": "Estado Plurinacional de Bolivia. (2009). Constitución Política del Estado. Gaceta Oficial de Bolivia. https://www.gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/154183",
+    "url": "https://www.gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/154183",
+    "evidence": "Texto de Gaceta de2009 cotejado; art103 investigación y tecnología. Evitar otras constituciones históricas que devuelve la búsqueda."
+  },
+  {
+    "authors": "Estado Plurinacional de Bolivia",
+    "year": 2016,
+    "title": "Ley N.º 830, de Sanidad Agropecuaria e Inocuidad Alimentaria",
+    "reference": "Estado Plurinacional de Bolivia. (2016, 6 de septiembre). Ley N.º 830, de Sanidad Agropecuaria e Inocuidad Alimentaria. Gaceta Oficial de Bolivia. https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/153936",
+    "url": "https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/153936",
+    "evidence": "Texto oficial cotejado: fecha06/09/2016, arts1,3,6,8. Plaga definición amplia incluye agente patógeno; SENASAG autoridad. No revisión exhaustiva de modificaciones ni cumplimiento."
+  },
+  {
+    "authors": "Estado Plurinacional de Bolivia",
+    "year": 2011,
+    "title": "Ley N.º 164, General de Telecomunicaciones, Tecnologías de Información y Comunicación",
+    "reference": "Estado Plurinacional de Bolivia. (2011, 8 de agosto). Ley N.º 164, General de Telecomunicaciones, Tecnologías de Información y Comunicación. https://www.justicia.gob.bo/cms/files/LEY%20N%C2%BA%20164%20Gaceta%20Oficial_gs7rr7i4.pdf",
+    "url": "https://www.justicia.gob.bo/cms/files/LEY%20N%C2%BA%20164%20Gaceta%20Oficial_gs7rr7i4.pdf",
+    "evidence": "Extracto primario del buscador coteja portada y art1. Apertura directa falló. Solo se usa alcance general; requisitos radioeléctricos específicos quedan pendientes."
+  },
+  {
+    "authors": "ISO/IEC",
+    "year": 2016,
+    "title": "Information technology — Message Queuing Telemetry Transport (MQTT) v3.1.1",
+    "reference": "ISO/IEC. (2016). Information technology — Message Queuing Telemetry Transport (MQTT) v3.1.1 (ISO/IEC 20922:2016). https://www.iso.org/standard/69466.html",
+    "url": "https://www.iso.org/standard/69466.html",
+    "evidence": "Ficha oficial: publicada, confirmada2025; ciclo de revisión2026. No conformidad de implementación acreditada."
+  },
+  {
+    "authors": "ISO/IEC",
+    "year": 2024,
+    "title": "Internet of Things (IoT) — Reference architecture",
+    "reference": "ISO/IEC. (2024). Internet of Things (IoT) — Reference architecture (ISO/IEC 30141:2024, 2nd ed.). https://committee.iso.org/standard/88800.html?browse=ics",
+    "url": "https://committee.iso.org/standard/88800.html?browse=ics",
+    "evidence": "Ficha oficial: edición2 publicada2024-08 sustituye2018; revisión. Texto completo no revisado, solo alcance y estado."
+  },
+  {
+    "authors": "Instituto Boliviano de Normalización y Calidad",
+    "year": 2024,
+    "title": "Serie NB 777:2024: Diseño y construcción de instalaciones eléctricas en baja tensión",
+    "reference": "Instituto Boliviano de Normalización y Calidad. (2024). Serie NB 777:2024: Diseño y construcción de instalaciones eléctricas en baja tensión [Catálogo, partes1–4]. https://www.ibnorca.org/normalizacion/ics/ics",
+    "url": "https://www.ibnorca.org/normalizacion/ics/ics",
+    "evidence": "Catálogo oficial en extracto de búsqueda identifica NB777-1:2024(14/05), -2,-3,-4(23/10). No texto completo ni cláusulas ni conformidad. Apertura directa falló; información corroborada por noticia oficial programa2025."
+  }
+]

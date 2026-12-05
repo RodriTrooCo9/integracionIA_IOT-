@@ -2,13 +2,16 @@ name: Docker Build Pipeline - Construcción de Contenedor Server
 
 on:
   push:
-    paths:
-      - 'server/**'
-      - 'docker-compose.yml'
+    branches: [main, develop, 'feature/**', 'release/**', 'hotfix/**']
   pull_request:
-    paths:
-      - 'server/**'
-      - 'docker-compose.yml'
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   docker-build-test:

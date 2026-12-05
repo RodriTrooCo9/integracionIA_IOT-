@@ -1,7 +1,10 @@
 *
+!VERSION
 !server/
 !server/**
 !scripts/
 !scripts/init_db.py
+!docker/
+!docker/**
 **/__pycache__/
 **/*.pyc

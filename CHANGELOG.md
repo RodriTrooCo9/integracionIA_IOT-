@@ -13,6 +13,23 @@ Todas las versiones notables de este proyecto se documentan en este archivo sigu
 
 ---
 
+## [0.8.0] - 2026-12-05
+
+### Añadido
+
+- Accesibilidad y resiliencia en el panel Django, con interacción por teclado y alternativas para consultar las gráficas.
+- Utilidades de instalación, respaldo, ejecución de cuadernos y comprobaciones de integración.
+- Documentación académica y trazabilidad de los capítulos I a III.
+- GitFlow con PR hacia `develop` y `main`, validación de Python, Docker y ESP32, y publicación desde tags SemVer.
+
+### Cambiado
+
+- La versión de FastAPI toma su valor de `VERSION`.
+- Docker Compose usa por defecto la API oficial de Telegram. Los entornos de prueba pueden configurar un proxy.
+- Los resultados del gemelo digital y del entrenamiento con datos sintéticos se conservan como evidencia de simulación.
+
+---
+
 ## [0.7.0] - 2026-10-21 (Fase 7: Aplicación Web Hiperinteractiva)
 ### Añadido
 - **Aplicación Web Completa en Django 6 (`web/`):**

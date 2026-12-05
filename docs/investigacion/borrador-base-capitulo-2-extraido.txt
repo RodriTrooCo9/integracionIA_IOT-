@@ -1,0 +1,1094 @@
+                                                                                             30
+
+
+
+
+              CAPÍTULO II. FUNDAMENTACIÓN TEÓRICA Y LEGAL
+
+       El presente capítulo desarrolla el sustento científico, tecnológico, conceptual y
+
+normativo de la solución planteada en el Capítulo I para el monitoreo ambiental, la
+
+regulación térmica y la detección temprana de plagas en cultivos de papa (Solanum
+
+tuberosum L.) bajo invernadero. En coherencia con los objetivos específicos y la hipótesis del
+
+estudio, se abordan: (1) los antecedentes y vacíos del estado del arte; (2) las bases teóricas y
+
+tecnológicas de fisiología vegetal, control PID en rango partido, visión artificial con fusión
+
+multimodal y arquitectura IoT; y (3) los conceptos centrales y el marco institucional y legal
+
+boliviano hacia el diseño metodológico del Capítulo III.
+
+2.1 Antecedentes y estado del arte
+
+2.1.1 Estudios previos pertinentes
+
+       La convergencia entre el Internet de las Cosas (IoT), el control automático de
+
+procesos y la visión por computadora ha impulsado la gestión de cultivos protegidos dentro
+
+de la Agricultura 4.0 (Liu et al., 2021). Para contextualizar el prototipo propuesto, se
+
+analizaron investigaciones recientes en cuatro ejes temáticos.
+
+a) Control climático IoT y regulación PID en invernaderos
+
+       Las redes de sensores basadas en microcontroladores de bajo consumo y protocolos
+
+ligeros han reemplazado progresivamente a los sistemas cableados de alto costo. En una
+
+revisión sistemática, Ayaz et al. (2019) analizaron la integración de sensores de temperatura,
+
+humedad relativa y humedad del sustrato con plataformas inalámbricas, evidenciando
+
+mejoras en la estabilidad térmica bajo cubierta, aunque advirtieron deficiencias en la
+
+calibración de sensores económicos y en la resiliencia ante cortes de red. De modo
+
+complementario, Farooq et al. (2020) compararon arquitecturas IoT agrícolas y señalaron que
+                                                                                            31
+
+
+
+
+los esquemas publicación/suscripción optimizan el ancho de banda frente a HTTP, pero
+
+destacaron que la mayoría de los prototipos se limitan al monitoreo pasivo sin cerrar el lazo
+
+de control.
+
+       En control automático, Pérez Rojas y Cortés (2018) modelaron un invernadero
+
+mediante ecuaciones diferenciales concentradas y aplicaron sintonización PID por curva de
+
+reacción, atenuando perturbaciones externas, aunque en un plano exclusivamente simulado y
+
+sin telemetría IoT. Avanzando hacia la integración telemétrica, Wardihani et al. (2024)
+
+implementaron monitoreo y actuación remota mediante MQTT y nodos embebidos; sin
+
+embargo, su regulación operó por umbrales discretos (On/Off) sin optimización dinámica.
+
+Para superar las oscilaciones del control discreto y los retardos térmicos, Huang et al. (2024)
+
+propusieron un algoritmo PID de neurona única (Single Neuron PID) sobre microcontrolador
+
+con RT-Thread, reduciendo el error estacionario y el tiempo de establecimiento frente al PID
+
+clásico, aunque sin incorporar detección visual de plagas ni riesgo fitopatológico.
+
+b) Visión artificial para la detección de plagas y enfermedades en papa
+
+       El diagnóstico visual automatizado mediante aprendizaje profundo ofrece una
+
+alternativa objetiva frente a la inspección manual tardía. Mohanty et al. (2016) entrenaron
+
+redes neuronales convolucionales (CNN) sobre PlantVillage —incluyendo hojas de papa
+
+sanas y con tizón temprano y tardío—, logrando 99,35 % de exactitud en laboratorio, pero
+
+documentaron una fuerte caída de desempeño en imágenes de campo con fondos complejos.
+
+Para cerrar esta brecha, Singh et al. (2020) presentaron PlantDoc, un conjunto de datos en
+
+condiciones reales anotado mediante cajas delimitadoras a nivel de hoja completa.
+
+       Con detectores de una etapa, Li, Wu et al. (2024) adaptaron YOLOv5 con
+
+ShuffleNetV2, atención por coordenadas y BiFPN para detectar Phytophthora infestans en
+
+campo, logrando +3,22 % en mAP respecto al modelo base. Asimismo, Li, Chen et al. (2024)
+                                                                                            32
+
+
+
+
+combinaron YOLOv5s con convoluciones deformables, módulos CBAM, pérdida WIoU y
+
+SRN-DeblurNet, alcanzando 90,3 % de precisión ante oclusiones; no obstante, ambos
+
+trabajos operan sobre bancos de imágenes desconectados de sensores y actuadores. En el
+
+ámbito hispanoamericano, Pineda Medina et al. (2023) desarrollaron una plataforma web en
+
+Python para diagnosticar Alternaria solani y Phytophthora infestans en Solanum tuberosum
+
+L., aunque mediante carga manual diferida y sin particionado de alta resolución para lesiones
+
+incipientes.
+
+c) Sistemas integrados IoT, control automático e inteligencia artificial
+
+       La articulación simultánea de sensórica IoT, actuación cerrada e inteligencia artificial
+
+sigue siendo limitada por restricciones de latencia y heterogeneidad de protocolos (Liu et al.,
+
+2021). Arias Barragán et al. (2025) diseñaron un invernadero inteligente que combina
+
+telemetría IoT, control ambiental e IA de supervisión, demostrando viabilidad conceptual
+
+pero sin abordar la epidemiología de Phytophthora infestans ni objetos diminutos. Por su
+
+parte, Zhang et al. (2023) integraron trampas cromáticas LED con cámara fija y YOLOv5
+
+mejorado (copy-paste) para detectar insectos pequeños en tiempo real (mosca blanca, trips,
+
+áfidos y minadores), aunque sin regulación PID ni riesgo fúngico. Igualmente, Mac et al.
+
+(2024) propusieron un robot móvil con control difuso y CNN+DCGAN para tomate en
+
+invernadero, cuya complejidad mecánica eleva el costo frente a nodos fijos de bajo costo.
+
+d) Estudios en Bolivia, la región andina y Latinoamérica
+
+       En los Andes, Andrade-Piedra et al. (2005), junto con el CIP, parametrizaron el
+
+modelo LATEBLIGHT para Phytophthora infestans, demostrando su alta sensibilidad a la
+
+temperatura nocturna y la duración de humedad elevada. En Colombia y Ecuador, Wilches
+
+Ortiz et al. (2022) confirmaron la correlación directa entre temperatura, humedad relativa y
+
+severidad del tizón tardío en papa. En ingeniería aplicada, Chanchí-Golondrino et al. (2022)
+                                                                                              33
+
+
+
+
+implementaron en Colombia monitoreo IoT de bajo costo sin control PID ni visión; en
+
+Ecuador, Aguilar Polit (2025) reportó un ahorro hídrico de 32,7 % en Solanum phureja
+
+hidropónica asistida por IoT sin PID ni visión, y Valle-Medina et al. (2025) lograron 99,18 %
+
+de exactitud y F1 de 98,7 % con Vision Transformers sobre PlantVillage en laboratorio.
+
+       En Bolivia, Donaire Eguívar y Garcia (2006) evaluaron alternativas agroecológicas
+
+contra P. infestans en Colomi (Cochabamba) junto a PROINPA y la UCB, confirmando la
+
+severidad endémica del tizón tardío. En automatización (UMSS), Mamani Rivas (2021)
+
+diseñó un invernadero de tomate con PID continuo en PLC SIMATIC S7, y Cruz Huanca
+
+(2022) propuso gestión IoT en cultivos aeropónicos verticales. Sin embargo, la literatura
+
+boliviana evidencia que los sistemas PID emplean PLC costosos sin visión artificial, mientras
+
+las soluciones IoT económicas carecen de sintonización PID optimizada, modelos explicables
+
+de riesgo y validación en Solanum tuberosum a ~3.600 m s. n. m.
+
+       En síntesis, aunque existen avances maduros por separado en IoT, PID y visión
+
+profunda, persiste una escasez de prototipos integrados de bajo costo para papa en
+
+condiciones altoandinas, lo que sustenta directamente la pertinencia del presente proyecto.
+
+2.1.2 Aportes y vacíos relacionados con el proyecto
+
+       El contraste de los antecedentes confirma aportes consolidados en telemetría MQTT
+
+(Ayaz et al., 2019; Farooq et al., 2020; Wardihani et al., 2024), reducción del error
+
+estacionario mediante PID (Pérez Rojas & Cortés, 2018; Huang et al., 2024) y capacidad
+
+discriminativa de detectores YOLO y ViT (Li, Wu et al., 2024; Valle-Medina et al., 2025). No
+
+obstante, persisten tres vacíos transversales: (1) la predominancia del control On/Off o PLC
+
+costosos desconectados del riesgo fitosanitario; (2) la pérdida de sensibilidad visual ante
+
+lesiones incipientes e insectos diminutos por submuestreo y cambio de dominio
+
+laboratorio-campo; y (3) la ausencia de fusión explicable entre microclima y visión. La Tabla
+                                                                                                         34
+
+
+
+
+2 resume los estudios más representativos y la Tabla 3 sintetiza los vacíos frente al aporte del
+
+proyecto.
+
+Tabla 2
+
+Síntesis comparativa de estudios previos relevantes sobre control climático IoT/PID, visión
+
+artificial y sistemas integrados
+
+                                              Tecnología
+                                                                           Métrica         Limitación
+ Autor / Año     País          Cultivo        IoT /         Método IA
+                                                                           reportada       o vacío
+                                              Control
+                                                                           Exactitud       Caída en
+                                                            CNN
+ Mohanty et      Suiza / EE.   Múltiples      No aplica                    99,35 %         campo real;
+                                                            (AlexNet /
+ al. (2016)      UU.           (incl. papa)   (offline)                    (PlantVillag    sin IoT ni
+                                                            GoogLeNet)
+                                                                           e)              control
+                                                                                           Hoja
+                                              No aplica     Faster
+ Singh et al.                  Múltiples                                   mAP base        completa;
+                 India                        (dataset      R-CNN /
+ (2020)                        (incl. papa)                                en PlantDoc     sin
+                                              campo)        SSD
+                                                                                           telemetría
+                                                                                           Alto costo
+                                              PLC                          Estabilidad
+ Mamani          Bolivia                                                                   industrial;
+                               Tomate         SIMATIC       No incluye     de lazo
+ Rivas (2021)    (UMSS)                                                                    sin IoT
+                                              S7 / PID                     continuo
+                                                                                           abierto ni IA
+ Chanchí-Gol                                  Nodos                                        Monitoreo
+                               Agricultura                                 Persistencia
+ ondrino et      Colombia                     embebidos     No incluye                     pasivo; sin
+                               urbana                                      telemática
+ al. (2022)                                   IoT                                          PID ni IA
+                                              IoT                                          Sin sintonía
+ Cruz Huanca     Bolivia                                                   Automatizac
+                               Aeropónicos    humedad,      No incluye                     PID óptima
+ (2022)          (UMSS)                                                    ión de ciclos
+                                              ventilación                                  ni visión IA
+                                                                                           Sin
+ Arias                                        Sensórica
+                               Bajo                         Supervisión    Operación       validación
+ Barragán et     Colombia                     IoT +
+                               cubierta                     con IA         integrada       en papa ni
+ al. (2025)                                   control
+                                                                                           XAI
+                                                                                           Carga
+                                                            Clasificació
+ Pineda                                                                    Diagnóstico     manual
+                               Papa (S.       App web       n IA (A.
+ Medina et al.   Cuba                                                      funcional       diferida; sin
+                               tuberosum)     Python        solani, P.
+ (2023)                                                                    web             IoT ni
+                                                            infestans)
+                                                                                           control
+                                                                                           Sin control
+                                              Trampa
+ Zhang et al.                                               YOLOv5 +       Detección en    PID ni
+                 China         Invernadero    LED +
+ (2023)                                                     copy-paste     tiempo real     riesgo
+                                              cámara
+                                                                                           fúngico
+                                                                                                                    35
+
+
+
+
+                                                  Tecnología
+                                                                                    Métrica         Limitación
+ Autor / Año     País             Cultivo         IoT /            Método IA
+                                                                                    reportada       o vacío
+                                                  Control
+                                                  MCU +            Neurona          Menor error     Sin visión
+ Huang et al.
+                 China            Hortalizas      RT-Thread /      única            vs. PID         artificial ni
+ (2024)
+                                                  SNPID            (control)        clásico         alerta MIP
+                                                                                                    Desconectad
+                                                                   YOLOv5 +         +3,22 %
+ Li, Wu et al.                    Papa (S.        No aplica                                         o de
+                 China                                             ShuffleNetV      mAP sobre
+ (2024)                           tuberosum)      (visual)                                          sensores y
+                                                                   2 + BiFPN        base
+                                                                                                    actuadores
+                                                                                    Control         Umbrales
+ Wardihani et                                     Nodos IoT +
+                 Indonesia        Invernadero                      No incluye       remoto en       discretos; sin
+ al. (2024)                                       MQTT
+                                                                                    tiempo real     PID ni IA
+                                                                                                    Sin PID en
+                                                  Sensórica                         Ahorro
+ Aguilar Polit                    Papa (S.                                                          rango
+                 Ecuador                          IoT              No incluye       hídrico 32,7
+ (2025)                           phureja)                                                          partido ni
+                                                  hidroponía                        %
+                                                                                                    visión IA
+                                                                                                    Solo
+ Valle-Medin                                      No aplica        Vision           Exactitud       laboratorio;
+                                  Papa (S.
+ a et al.        Ecuador                          (PlantVillag     Transformer      99,18 %; F1     sin
+                                  tuberosum)
+ (2025)                                           e)               (ViT)            98,7 %          despliegue
+                                                                                                    IoT
+Nota. Elaboración propia a partir de las fuentes verificadas en la subsección 2.1.1.
+
+Tabla 3
+
+Matriz de vacíos identificados en el estado del arte frente a la propuesta del proyecto
+
+                                       Vacío identificado en la                Respuesta planteada por el
+ Dimensión
+                                       literatura                              proyecto
+                                                                               Arquitectura ciberfísica unificada
+                                       Desconexión entre telemetría IoT,
+                                                                               (ESP32 + MQTT +
+ Integración arquitectónica            control climático e inferencia
+                                                                               FastAPI/InfluxDB + visión y
+                                       visual.
+                                                                               riesgo).
+                                       Predominio de control On/Off en         PID discreto en rango partido
+ Regulación microclimática             nodos económicos o PLC                  (split-range) en ESP32 con
+                                       costosos sin optimización.              filtrado y sintonía SIMC / Optuna.
+                                       Pérdida de sensibilidad en              Detección YOLO26n/YOLO11n
+ Objetos pequeños                      lesiones incipientes y vectores por     asistida por inferencia
+                                       submuestreo.                            particionada SAHI (320×320 px).
+                                       Ausencia de correlación entre           Modelo multimodal (XGBoost
+ Fusión clima-visión y XAI             historial microclimático y alertas      calibrado + valores SHAP)
+                                       comprensibles.                          combinando clima y visión.
+                                                                                                              36
+
+
+
+
+                                       Vacío identificado en la               Respuesta planteada por el
+ Dimensión
+                                       literatura                             proyecto
+                                       Escasez de prototipos integrados       Prototipo reproducible adaptado a
+ Contexto andino                       de bajo costo para S. tuberosum        rangos de papa a ~3.600 m s. n.
+                                       en altura.                             m.
+Nota. Elaboración propia a partir del contraste entre los antecedentes y el alcance del proyecto.
+
+         En consecuencia, la contribución central del proyecto consiste en integrar en una
+
+plataforma accesible la regulación térmica PID en borde, la detección visual particionada y la
+
+estimación explicable de riesgo fitosanitario para papa bajo invernadero andino.
+
+2.2 Bases teóricas y tecnológicas
+
+2.2.1 Modelos y fundamentos que sustentan el estudio
+
+         Establecidos los vacíos del estado del arte, se desarrollan los modelos físicos,
+
+matemáticos y computacionales que sustentan la fisiología del cultivo, la dinámica térmica de
+
+control y la analítica de inteligencia artificial.
+
+2.2.1.1 Fisiología de Solanum tuberosum L., física de invernadero y fitosanidad
+
+         El cultivo de papa (Solanum tuberosum L.) sustenta la seguridad alimentaria andina
+
+mediante subespecies de fotoperiodo corto (S. tuberosum subsp. andigena, p. ej. Waycha) y
+
+cultivares semiprecoces (S. tuberosum subsp. tuberosum, p. ej. Desirée) (Organización de las
+
+Naciones Unidas para la Alimentación y la Agricultura [FAO], 2009; Instituto Nacional de
+
+Innovación Agropecuaria y Forestal [INIAF], 2023). En La Paz (~3.600 m s. n. m.), la
+
+ecuación hipsométrica de Allen et al. (1998) indica una presión barométrica cercana a 65 kPa
+
+(P = 101{,}3 [(293 - 0{,}0065z)/293]^5{,26}), lo que reduce la densidad del aire y la
+
+constante psicrométrica (γ = 0{,}665 × 10^-3 P ≈ 0{,}043 kPa °C⁻¹). El invernadero actúa
+
+como volumen de control termodinámico que amortigua heladas nocturnas y estabiliza el
+
+intercambio de energía y vapor de agua (van Straten et al., 2011; FAO, 2013).
+                                                                                            37
+
+
+
+
+         Fisiológicamente, el crecimiento foliar óptimo requiere 20–25 °C diurnos y la
+
+tuberización exige noches frescas (10–15 °C) y temperaturas edáficas de 15–18 °C;
+
+temperaturas nocturnas > 20–25 °C inhiben la señal tuberígena StSP6A (Struik, 2007;
+
+Haverkort, 2018). El intercambio gaseoso depende de la humedad relativa (HR) y del déficit
+
+de presión de vapor (DPV), calculado mediante la ecuación de Tetens-Magnus (Allen et al.,
+
+1998):
+
+   e_s(T) = 0{,}6108 exp(\frac{17{,}27 T}{T + 237{,}3}), DPV = e_s(T)(1 - (HR)/(100))
+
+         Rangos de HR de 60–80 % y DPV de 0{,}4–1{,}2 kPa sostienen la transpiración,
+
+mientras DPV < 0{,}4 kPa favorece patógenos y DPV > 1{,}5 kPa induce cierre estomático;
+
+asimismo, se requieren PAR de 300–600 μmol m⁻²s⁻¹ y humedad de sustrato de 25–35 %
+
+VWC (FAO, 2013; Haverkort, 2018). Cuando el enfriamiento radiativo nocturno reduce la
+
+temperatura foliar por debajo del punto de rocío (T_dp), obtenido por inversión a partir de la
+
+presión de vapor real e_a:
+
+            T_dp = \frac{237{,}3 ln(e_a / 0{,}6108)}{17{,}27 - ln(e_a / 0{,}6108)}
+
+         se condensa agua libre sobre el follaje, detonando procesos infecciosos (Allen et al.,
+
+1998; van Straten et al., 2011).
+
+         La incidencia fitosanitaria responde al triángulo epidemiológico entre hospedante,
+
+patógeno y microclima favorable, cuya interrupción mediante control IoT–PID y alerta
+
+temprana se representa en la Figura 2.
+                                                                                                          38
+
+
+
+
+Figura 2
+
+Triángulo fitopatológico y regulación microclimática en el cultivo de papa (Solanum
+
+tuberosum L.) bajo invernadero
+
+
+
+
+Nota. Elaboración propia con base en Agrios (2005), Allen et al. (1998), Andrade-Piedra et al. (2005) y
+Kroschel et al. (2020).
+
+         Entre las enfermedades foliares, Phytophthora infestans (tizón tardío) esporula entre
+
+12 y 18 °C y expande lesiones entre 18 y 22 °C con HR ≥ 90 % y horas de hoja mojada
+
+(LWH), cuantificándose su riesgo mediante los criterios de Hutton (dos días con T_min ≥ 10
+
+°C y ≥ 6 h de HR ≥ 90 %) y el modelo LATEBLIGHT (Agrios, 2005; Andrade-Piedra et al.,
+
+2005). El tizón temprano (Alternaria solani) prospera entre 20 y 28 °C con humedad
+
+alternante (Agrios, 2005). En plagas entomológicas destacan las moscas blancas
+
+(Trialeurodes vaporariorum, 24–28 °C; Bemisia tabaci, 26–32 °C), la mosca minadora
+
+(Liriomyza huidobrensis), el pulgón verde (Myzus persicae, vector de PVY y PLRV) y la
+
+polilla de la papa (Phthorimaea operculella) (Kroschel et al., 2020; Servicio Nacional de
+
+Sanidad Agropecuaria e Inocuidad Alimentaria [SENASAG], 2022). Bajo el Manejo
+                                                                                                                39
+
+
+
+
+Integrado de Plagas (MIP) (Stern et al., 1959), el sistema busca detectar severidad foliar ≤ 5
+
+% (Umbral de Daño Económico, UDE) antes de alcanzar el Nivel de Daño Económico
+
+(NDE) (Tabla 4).
+
+Tabla 4
+
+Rangos microclimáticos óptimos y umbrales fitosanitarios críticos para Solanum tuberosum
+
+L. bajo invernadero
+
+                                                          Umbral crítico o de
+ Variable / Agente           Rango óptimo o seguro                                    Fuente verificada
+                                                          riesgo
+ Temperatura del aire                                     < 2 °C (helada) o > 25      Struik (2007); Haverkort
+                             20–25 °C / 10–15 °C
+ (día / noche)                                            °C noche                    (2018)
+ Temperatura del sustrato
+                             15–18 °C                     < 8 °C o > 24 °C            Struik (2007)
+ / suelo
+                                                          HR ≥ 90 % (DPV <
+ Humedad relativa (HR)       60–80 % / 0{,}4–1{,}2                                    Allen et al. (1998); FAO
+                                                          0{,}4) o DPV > 1{,}5
+ y DPV                       kPa                                                      (2013)
+                                                          kPa
+ Radiación (PAR) y suelo     300–600 μmol m⁻²s⁻¹ /        < 150 μmol m⁻²s⁻¹ / < 20
+                                                                                      Haverkort (2018)
+ (VWC)                       25–35 %                      % VWC
+ Tizón tardío                HR < 85 %, sin agua          12–22 °C, HR ≥ 90 %         Andrade-Piedra et al.
+ (Phytophthora infestans)    libre                        (LWH ≥ 6 h); sev. > 5 %     (2005); Agrios (2005)
+ Tizón temprano              HR < 80 %, ventilación       20–28 °C con HR > 90
+                                                                                      Agrios (2005)
+ (Alternaria solani)         activa                       % alterna; sev. > 5 %
+ Moscas blancas (T. vap.                                  24–32 °C; ≥ 10 ninfas /
+                             < 22 °C, malla antiáfidos                                Kroschel et al. (2020)
+ / B. tabaci)                                             100 hojas
+ Mosca minadora (L.                                       Daño foliar temprano ≤
+                             Parasitoides naturales                                   Kroschel et al. (2020)
+ huidobrensis)                                            5 % / minas activas
+                             Exclusión y trampas          3–10 áfidos / 100 hojas
+ Pulgón (Myzus persicae)                                                              Kroschel et al. (2020)
+                             amarillas                    (semilla)
+                                                          15–20
+ Polilla (Phthorimaea        Aporque alto y                                           Kroschel et al. (2020);
+                                                          machos/trampa/sem. o
+ operculella)                feromonas                                                SENASAG (2022)
+                                                          1–2 galerías/planta
+Nota. Valores consolidados para cultivo protegido de papa y referencia altiplánica (~3.600 m s. n. m.).
+
+         Estos rangos y umbrales UDE fundamentan directamente las consignas térmicas y las
+
+alertas bioclimáticas del prototipo IoT–PID–IA.
+                                                                                            40
+
+
+
+
+2.2.1.2 Dinámica térmica y control PID
+
+       En lazo cerrado, el controlador opera sobre el error e(t) = r(t) - y(t) entre consigna y
+
+variable medida para generar una acción u(t) que rechace perturbaciones externas d(t) (Ogata,
+
+2010). A diferencia del control On/Off con histéresis Δ h, que induce oscilaciones límite y
+
+desgaste mecánico por inercia y retardo (Åström & Hägglund, 1995), la dinámica térmica del
+
+invernadero se modela como un sistema de primer orden con tiempo muerto (FOPDT):
+
+                    G(s) = (Y(s))/(U(s)) = \frac{K e^-θ s}{τ s + 1}      (1)
+
+       donde K es la ganancia estática (Δ y_ss / Δ u), τ la constante de tiempo térmica y θ el
+
+tiempo muerto de transporte; la razón θ / τ cuantifica la dificultad de control (Åström &
+
+Hägglund, 1995; Skogestad, 2003). El controlador PID continuo (formas ISA y paralela) se
+
+expresa como (Ogata, 2010):
+
+u(t) = K_p [ e(t) + (1)/(T_i) ∈t_0^t e(ξ) dξ + T_d (de(t))/(dt) ] = K_p e(t) + K_i ∈t_0^t e(ξ)
+                                  dξ + K_d (de(t))/(dt)    (2)
+
+       donde P aporta respuesta inmediata, I anula el error estacionario (e_ss → 0) y D
+
+amortigua la tendencia del error. Para sintonizar (K_p, T_i, T_d) destacan: (1) Ziegler y
+
+Nichols (1942), agresivo ante retardos; (2) Cohen-Coon (1953), que incorpora θ / τ; (3) IMC
+
+/ SIMC de Skogestad (2003), parametrizado por la constante deseada τ_c:
+
+                 K_p = (1)/(K) (τ)/(τ_c + θ), T_i = min(τ, 4(τ_c + θ))     (3)
+
+       y (4) optimización bayesiana con Optuna / TPE, que minimiza un costo
+
+multiobjetivo J(φ) mediante densidades condicionales p(φ | J < J^) y p(φ | J ≥ J^) (Bergstra et
+
+al., 2011; Akiba et al., 2019).
+
+       En microcontroladores con periodo T_s, para evitar el derivative kick ante saltos de
+
+r[k], la acción derivativa se calcula sobre la variable de proceso filtrada y_f[k] (Åström &
+
+Hägglund, 1995):
+                                                                                                          41
+
+
+
+
+u_P[k] = K_p e[k], u_I[k] = u_I[k-1] + K_i T_s e[k], u_D[k] = -K_d (y_f[k] - y_f[k-1])/(T_s)
+                                                   (4)
+
+          Para impedir el integral windup ante saturación [u_min, u_\max], se aplica
+
+*anti-windup por clamping condicional. La salida normalizada u[k] ∈ [-100, +100]
+
+gobierna una estrategia en rango partido (split-range): u > 0 modula calefacción mediante
+
+SSR y u < 0 comanda extracción por PWM, con banda muerta central. El lazo interno rápido
+
+se subordina a un lazo externo supervisor en cascada (Ogata, 2010), según muestra la
+
+Figura 3*.
+
+Figura 3
+
+Lazo de control PID discreto en rango partido y lazo externo supervisor en cascada
+
+
+
+
+Nota. Elaboración propia con base en Åström y Hägglund (1995), Ogata (2010), Pearson (2002) y Skogestad
+(2003).
+
+          La señal medida se protege mediante un filtro de Hampel (|y[k] - m_k| > γ ·
+
+1{,}4826 MAD_k; Pearson, 2002) seguido de un promedio móvil exponencial (EMA):
+
+                  y_f[k] = α y_Hampel[k] + (1 - α) y_f[k-1], α ∈ (0, 1]              (5)
+                                                                                            42
+
+
+
+
+          Finalmente, el lazo cerrado se evalúa con métricas temporales (t_r, t_s, M_p, e_ss),
+
+criterios integrales de error y variación total de control (TV_u) (Ogata, 2010; Skogestad,
+
+2003):
+
+         IAE = ∈t_0^T |e(t)| dt, ISE = ∈t_0^T e(t)² dt, ITAE = ∈t_0^T t |e(t)| dt    (6)
+
+                         TV_u = ∑_k=1^N \big|u[k] - u[k-1]\big|      (7)
+
+          Estas ecuaciones fundamentan el modelado térmico del invernadero, la sintonización
+
+híbrida SIMC/Optuna y la implementación discreta en el nodo embebido.
+
+2.2.1.3 Modelos de inteligencia artificial, visión por computadora y fusión multimodal de
+
+riesgo
+
+          Las redes neuronales convolucionales (CNN) extraen jerarquías espaciales desde
+
+bordes cromáticos hasta morfologías de lesiones (LeCun et al., 2015). Mediante aprendizaje
+
+por transferencia (Pan & Yang, 2010), se reutilizan pesos preentrenados para reducir el
+
+sobreajuste en conjuntos agrícolas limitados, distinguiendo entre clasificación foliar global y
+
+detección de objetos con cajas delimitadoras (semántica de hoja completa frente a lesión o
+
+vector). Frente a detectores de dos etapas como Faster R-CNN (Ren et al., 2017), la familia
+
+YOLO de una etapa (Redmon et al., 2016) ofrece baja latencia en CPU.
+
+          El sistema adopta YOLO11n y YOLO26n (Ultralytics, 2026); este último incorpora
+
+inferencia NMS-free, supresión de pérdida DFL, balanceo ProgLoss, asignación STAL para
+
+objetos pequeños y optimizador MuSGD. Para evitar pérdida de resolución en insectos
+
+diminutos y lesiones tempranas, se integra SAHI (Slicing Aided Hyper Inference), ejecutando
+
+el detector sobre parches superpuestos de 320 × 320 píxeles antes de fusionar cajas (Akyon et
+
+al., 2022). Durante el entrenamiento se aplica aumento de datos y filtrado de duplicados para
+
+prevenir fuga de datos, evaluando con Precision, Recall, F1-Score, IoU y mAP@0.50 /
+                                                                                                           43
+
+
+
+
+mAP@0.50:0.95 (Padilla et al., 2020), mitigando el cambio de dominio entre PlantVillage
+
+(Mohanty et al., 2016) y PlantDoc (Singh et al., 2020) con despliegue en ONNX Runtime.
+
+        Para anticipar brotes antes de síntomas visibles, el riesgo bioclimático se modela con
+
+XGBoost (Chen & Guestrin, 2016), ajustado mediante calibración isotónica (Zadrozny &
+
+Elkan, 2002) y evaluado con Brier Score (Brier, 1950), ROC-AUC (Fawcett, 2006) y
+
+PR-AUC (Saito & Rehmsmeier, 2015). Su interpretabilidad local se obtiene con valores
+
+SHAP (Lundberg & Lee, 2017), integrándose en una fusión multimodal ponderada con la
+
+evidencia visual de YOLO+SAHI (Figura 4).
+
+Figura 4
+
+Flujo conceptual de detección visual con YOLO y SAHI y fusión multimodal mediante
+
+XGBoost y valores SHAP
+
+
+
+
+Nota. Elaboración propia con base en Akyon et al. (2022), Chen y Guestrin (2016), Lundberg y Lee (2017),
+Ultralytics (2026) y Zadrozny y Elkan (2002).
+
+        Esta sinergia permite detectar anomalías en CPU con baja latencia y emitir alertas
+
+explicables que retroalimentan al lazo supervisor.
+                                                                                                       44
+
+
+
+
+2.2.2 Fundamentos tecnológicos
+
+        La arquitectura del prototipo sigue las recomendaciones ITU-T Y.4000 (ITU, 2012;
+
+Atzori et al., 2010) y ISO/IEC 30141 (ISO/IEC, 2018, 2024), articulándose en cuatro capas
+
+—percepción en borde, red y transporte, procesamiento/middleware y aplicación— bajo el
+
+Modelo en V de VDI/VDE 2206 (2021) (Figura 5).
+
+Figura 5
+
+Arquitectura IoT por capas basada en ISO/IEC 30141 e ITU-T Y.4000 alineada al prototipo
+
+
+
+
+Nota. Elaboración propia con base en ISO/IEC (2018, 2024), ITU (2012), NIST (2019) y VDI/VDE (2021).
+
+        El nodo de campo emplea un microcontrolador ESP32 (Xtensa® LX6 doble núcleo,
+
+240 MHz, 520 KB SRAM, Wi-Fi 802.11 b/g/n) con SAR ADC de 12 bits, LEDC PWM por
+
+hardware, buses I²C/OneWire y Watchdog Timer de 10 s (Espressif Systems, 2023). La
+
+Tabla 5 detalla los transductores integrados.
+                                                                                                       45
+
+
+
+
+Tabla 5
+
+Especificaciones técnicas de los sensores implementados en el nodo de campo
+
+                                                                                   Rango y exactitud
+ Sensor               Variable medida     Principio físico     Interfaz / Pin
+                                                                                   nominal
+                                          CMOSens®                                 -40 a +125 °C (±
+ Sensirion SHT31      T° y HR del aire    capacitivo +         I²C (0x44)          0{,}2 °C); 0–100
+                                          bandgap                                  % HR (± 2 %)
+                                                                                   1–65.535 lx (ext.
+ Rohm                                     Fotodiodo V(λ) +
+                      Iluminancia                              I²C (0x23)          100.000 lx); ± 20
+ BH1750FVI                                ADC 16 bits
+                                                                                   %
+                                                                                   -55 a +125 °C (±
+                                          Unión
+ DS18B20              T° del suelo                             OneWire             0{,}5 °C); 9–12
+                                          semiconductora
+                                                                                   bits
+                                                                                   Salida ~1,0–3,0 V;
+                                          Permitividad (ε_r)
+ Capacitivo v1.2      Humedad suelo                            ADC (GPIO 34)       sin corrosión
+                                          + NE555
+                                                                                   electrolítica
+ Flotador                                 Reed switch +                            Binario (protección
+                      Nivel de agua                            Digital (GPIO 35)
+ magnético                                imán                                     marcha en seco)
+Nota. Datos nominales de Analog Devices (2019), ROHM Semiconductor (2011) y Sensirion (2022).
+
+          El SHT31 supera en estabilidad al DHT22 (Sensirion, 2022), el capacitivo v1.2 evita
+
+la electrólisis de sondas resistivas YL-69, y, como extensión hidráulica, la caudalimetría de
+
+efecto Hall posibilita cuantificar el consumo hídrico (L/m²/semana). La etapa de potencia
+
+integra un calefactor PTC 220 V AC con SSR zero-cross (ventana 2.000 ms, GPIO 23), un
+
+extractor DC 12 V gobernado por MOSFET IRLZ44N (55 V, 47 A, R_DS(on) ≤ 22
+
+m\Omega; Infineon Technologies, 2014) con PWM a 25 kHz (GPIO 19), y relés
+
+optoacoplados para humidificador ultrasónico (GPIO 18) y bomba de diafragma (GPIO
+
+26).
+
+          Las comunicaciones emplean MQTT (ISO/IEC 20922, 2016) sobre Wi-Fi (QoS 0
+
+para telemetría 1 Hz; QoS 1 para consignas) frente a CoAP (Shelby et al., 2014) y
+
+HTTP/REST (Tabla 6).
+                                                                                                       46
+
+
+
+
+Tabla 6
+
+Comparación técnica de protocolos de comunicación IoT
+
+                            MQTT (ISO/IEC
+ Criterio                                               CoAP (RFC 7252)        HTTP/REST
+                            20922)
+ Transporte /                                           UDP /                  TCP /
+                            TCP / Pub-Sub (broker)
+ Paradigma                                              Petición-Respuesta     Petición-Respuesta
+                            QoS 0, 1, 2 / Muy baja      CON / NON / Muy baja   TCP / Alta (cabeceras
+ Fiabilidad / Sobrecarga
+                            (≥2 B)                      (4 B)                  texto)
+                            Telemetría 1 Hz y                                  APIs de gestión e
+ Uso en el proyecto                                     Descartado (6LoWPAN)
+                            comandos                                           inferencia
+Nota. Elaboración propia basada en ISO/IEC (2016) y Shelby et al. (2014).
+
+        El broker Mosquitto 2.0.18 alimenta a Telegraf 1.30.0 → InfluxDB 2.7.5 →
+
+Grafana 10.4.1, junto con FastAPI, Django, alertas en Telegram y persistencia relacional
+
+en SQLite WAL (SQLite Consortium, 2024). Bajo computación en el borde (Shi et al.,
+
+2016), el ESP32 ejecuta el filtrado y el PID a 10 Hz localmente para sostener la estabilidad
+
+ante caídas de red, aplicando controles de ciberseguridad IoT (NIST, 2019) con autenticación
+
+PBKDF2-SHA512 en Mosquitto, tokens de API y validación física de rangos.
+
+        De este modo, la plataforma tecnológica descrita integra adquisición determinista en
+
+el nodo ESP32, mensajería ligera MQTT y persistencia dual para soportar el control climático
+
+en tiempo real y la analítica fitosanitaria del prototipo.
+
+2.3 Marco conceptual y contextual
+
+2.3.1 Conceptos centrales
+
+        Con el fin de unificar el vocabulario técnico del estudio, se definen dieciséis
+
+conceptos centrales alineados con la arquitectura del proyecto:
+
+    1. Sistema ciberfísico (CPS). Integración de cómputo, comunicación y control con
+
+        procesos físicos mediante retroalimentación en tiempo real (Lee, 2008; Baheti & Gill,
+
+        2011).
+                                                                                      47
+
+
+
+
+2. IoT agrícola. Interconexión de sensores, microcontroladores y actuadores mediante
+
+   protocolos ligeros para adquirir y procesar variables agroclimáticas en tiempo real
+
+   (Ayaz et al., 2019; Farooq et al., 2020).
+
+3. Microclima de invernadero. Condiciones físicas inmediatas que rodean al dosel
+
+   vegetal en un volumen semicerrado según su balance energético e hídrico (van Straten
+
+   et al., 2011).
+
+4. Déficit de presión de vapor (DPV / VPD). Gradiente entre presión de vapor de
+
+   saturación (e_s) y real (e_a) en kPa que impulsa la transpiración y regula los estomas
+
+   (Allen et al., 1998).
+
+5. Punto de rocío (T_dp). Temperatura a la cual el aire alcanza saturación (100 % HR),
+
+   generando agua libre sobre las hojas propicia para Phytophthora infestans (Allen et
+
+   al., 1998; Andrade-Piedra et al., 2005).
+
+6. Controlador PID. Algoritmo en lazo cerrado que combina acciones proporcional
+
+   (K_p), integral (K_i) y derivativa (K_d) sobre el error para estabilizar el proceso
+
+   (Åström & Hägglund, 1995).
+
+7. Sistema FOPDT. Modelo lineal de primer orden con tiempo muerto caracterizado por
+
+   ganancia (K), constante de tiempo (τ) y retardo (θ) (Skogestad, 2003).
+
+8. *Control en rango partido (split-range).* Partición de una única señal continua de
+
+   control para comandar dos actuadores opuestos —calefactor y extractor— de forma
+
+   excluyente (Seborg et al., 2016).
+
+9. Control en cascada. Arquitectura jerárquica donde un lazo externo supervisor ajusta
+
+   dinámicamente la consigna de un lazo interno rápido (Åström & Hägglund, 1995;
+
+   Seborg et al., 2016).
+                                                                                         48
+
+
+
+
+   10. Aprendizaje profundo y visión por computadora. Redes neuronales multicapa que
+
+       aprenden representaciones visuales jerárquicas directamente desde píxeles (LeCun et
+
+       al., 2015).
+
+   11. Detección de objetos frente a clasificación. Localización de múltiples instancias
+
+       mediante cajas delimitadoras evaluadas con IoU y mAP, frente a una etiqueta global
+
+       única (Amjoud & Amrouch, 2023; Padilla et al., 2020).
+
+   12. Detección temprana de plagas. Identificación incipiente de síntomas (severidad ≤ 5
+
+       %) o vectores antes de umbrales epidémicos, apoyada en criterios bioclimáticos
+
+       (AHDB, 2020; Wilches Ortiz et al., 2022).
+
+   13. Manejo Integrado de Plagas (MIP). Estrategia sistémica que combina monitoreo,
+
+       umbrales de acción y control ambiental para mantener plagas bajo el nivel de daño
+
+       económico (Cruz-Trujillo et al., 2021; Stern et al., 1959).
+
+   14. Telemetría y serie temporal. Adquisición, transmisión y almacenamiento
+
+       cronológico indexado por timestamp para auditar redes y entrenar modelos
+
+       (Chanchí-Golondrino et al., 2022; OASIS, 2014).
+
+   15. *Computación en el borde (Edge) frente a la nube.* Ejecución local de tareas críticas
+
+       de baja latencia (PID a 10 Hz) en el nodo físico, reservando al servidor la analítica
+
+       pesada (Shi et al., 2016; Liu et al., 2021).
+
+   16. Fusión multimodal e IA explicable (XAI). Combinación de datos climáticos y
+
+       visuales con atribuciones cuantitativas (SHAP) para auditar cada alerta (Chen &
+
+       Guestrin, 2016; Lundberg & Lee, 2017).
+
+       Estos dieciséis conceptos delimitan con precisión el dominio terminológico que
+
+articula la fundamentación teórica con el diseño metodológico.
+                                                                                          49
+
+
+
+
+2.3.2 Contexto institucional y marco legal
+
+Contexto institucional y productivo
+
+       El proyecto se enmarca en la Universidad Salesiana de Bolivia (USB), Campus La
+
+Paz —Zona Achachicala (Av. Chacaltaya N.º 1258, 16°31'20.1"S, 68°07'25.6"W,
+
+~3.600–3.650 m s. n. m.)—, dentro de la Carrera de Ingeniería de Sistemas (USB, 2026a,
+
+2026b). Dicha altitud impone baja presión barométrica, elevada amplitud térmica diaria y
+
+riesgo de heladas nocturnas que condicionan el cultivo protegido.
+
+       En Bolivia, la papa (Solanum tuberosum L.) es estratégica para la seguridad
+
+alimentaria (Devaux et al., 2020): en 2022 registró ~195.569 ha y 1.205.441–1.243.913 t, y
+
+en 2023 ~211.857 ha y 1.167.305–1.200.146 t (INE, 2023; MDRyT, 2023). El departamento
+
+de La Paz aporta 27–30 % de la producción nacional (~53.900 ha y 300.000–335.520 t),
+
+pero presenta rendimientos bajos (3,1–5,8 t/ha) por heladas, déficit hídrico y plagas (CIPCA,
+
+2022; INE, 2023; Ministerio de Desarrollo Productivo y Economía Plural, 2022), justificando
+
+la automatización de invernaderos desde la academia paceña.
+
+Marco legal boliviano y normativo técnico aplicable
+
+       El prototipo se inscribe en disposiciones constitucionales, leyes sectoriales y normas
+
+técnicas vigentes verificadas al 16 de noviembre de 2026, con carácter estrictamente
+
+técnico-académico. La Constitución Política del Estado (CPE, 2009) establece el derecho a
+
+la alimentación (Art. 16), el mandato universitario en investigación y TIC (Art. 103), la
+
+conservación ambiental (Art. 342) y la soberanía alimentaria (Arts. 405 y 407) (Estado
+
+Plurinacional de Bolivia, 2009). En el ámbito agrario y ambiental aplican la Ley N.º 144
+
+(Revolución Productiva Comunitaria Agropecuaria, 2011), la Ley N.º 300 (Madre Tierra y
+
+Vivir Bien, 2012) y la Ley N.º 1333 (Medio Ambiente, 1992) (Estado Plurinacional de
+
+Bolivia, 2011a, 2012; República de Bolivia, 1992). En sanidad vegetal e innovación rigen la
+                                                                                                   50
+
+
+
+
+Ley N.º 830 (2016) —que consolidó al SENASAG derogando los arts. 2–4 de la Ley N.º
+
+2061 (2000)— y el Decreto Supremo N.º 29611 (2008) que creó el INIAF (Estado
+
+Plurinacional de Bolivia, 2008, 2016; República de Bolivia, 2000). En telecomunicaciones y
+
+estándares técnicos aplican la Ley N.º 164 (2011), la norma eléctrica boliviana NB 777:2024
+
+(IBNORCA, 2024), ISO/IEC 20922:2016 (MQTT) e ISO/IEC 30141:2024 (arquitectura
+
+IoT) (Estado Plurinacional de Bolivia, 2011b; ISO/IEC, 2016, 2024) (Tabla 7).
+
+Tabla 7
+
+Síntesis del marco legal boliviano y normativo técnico aplicable al proyecto
+
+                                                          Relación directa       Vigencia
+ Norma / Estándar    Año              Ente emisor
+                                                          con el proyecto        verificada
+                                                          Derecho
+ CPE (Arts. 16,                       Estado              alimentario, rol
+                                                                                 Vigente
+ 103, 342, 405,      2009             Plurinacional de    universitario en
+                                                                                 (16/11/2026)
+ 407)                                 Bolivia             TIC y soberanía
+                                                          alimentaria.
+                                                          Innovación y
+                                      Asamblea            productividad
+                                                                                 Vigente
+ Ley N.º 144         2011             Legislativa         sostenible en
+                                                                                 (16/11/2026)
+                                      Plurinacional       cultivos
+                                                          estratégicos (papa).
+                                                          Manejo
+                                      Asamblea            agroecológico y
+                                                                                 Vigente
+ Ley N.º 300         2012             Legislativa         reducción de
+                                                                                 (16/11/2026)
+                                      Plurinacional       agroquímicos
+                                                          mediante MIP.
+                                                          Conservación
+                                                          hídrica y
+                                      Congreso Nacional                          Vigente
+ Ley N.º 1333        1992                                 prevención de
+                                      de Bolivia                                 (16/11/2026)
+                                                          contaminación
+                                                          ambiental.
+                                                          Régimen
+                                                          fitosanitario
+ Ley N.º 830 y Ley                    Asamblea /
+                     2016 / 2000                          (SENASAG); Ley         Ley 830 vigente
+ N.º 2061                             Congreso Nacional
+                                                          830 derogó arts.
+                                                          2–4 de Ley 2061.
+                                                                                                             51
+
+
+
+
+                                                                   Relación directa      Vigencia
+ Norma / Estándar      Año                   Ente emisor
+                                                                   con el proyecto       verificada
+                                                                   Investigación
+ Decreto Supremo                             Órgano Ejecutivo      agropecuaria y        Vigente
+                       2008
+ N.º 29611                                   de Bolivia            certificación de      (16/11/2026)
+                                                                   semilla (INIAF).
+                                                                   Regulación del
+                                             Asamblea              espectro
+                                                                                         Vigente
+ Ley N.º 164           2011                  Legislativa           radioeléctrico y
+                                                                                         (16/11/2026)
+                                             Plurinacional         enlaces TIC (Wi-Fi
+                                                                   IoT).
+                                                                   Seguridad eléctrica
+ Norma Boliviana                                                   en baja tensión
+                       2024                  IBNORCA                                     Vigente, 3.ª rev.
+ NB 777                                                            (etapa 220 V AC
+                                                                   del calefactor).
+                                                                   Estandarización de
+ ISO/IEC 20922                                                     mensajería            Vigente
+                       2016                  ISO / IEC / OASIS
+ (MQTT v3.1.1)                                                     publicación/suscrip   (16/11/2026)
+                                                                   ción IoT.
+                                                                   Arquitectura de
+ ISO/IEC 30141                                                     referencia,
+                       2024                  ISO / IEC                                   Vigente, 2.ª ed.
+ (IoT)                                                             interoperabilidad y
+                                                                   resiliencia IoT.
+Nota. Elaboración propia con base en textos oficiales consultados el 16 de noviembre de 2026 en la Gaceta
+Oficial de Bolivia, LexiVox, IBNORCA e ISO/IEC.
+

@@ -1,0 +1,15 @@
+REGISTRO DE TRAZABILIDAD DE LA REVISIÓN
+Los nombres descriptivos de las referencias internas no son nuevos títulos publicados ni implican autoría o fecha verificadas. Permiten describir los insumos de investigación sin exponer rutas en el capítulo.
+
+Especificación de hardware del prototipo: config_invernadero.h
+Especificación de comunicación y adquisición de datos: docs/especificacion_iot_protocolos.md
+Diseño de hardware del prototipo: docs/hardware_prototipo_iot_pid_ia_papa.md
+Ensayos preliminares de identificación térmica: notebooks/01_identificacion_pid_fopdt.ipynb
+Ensayos preliminares de análisis de riesgo: notebooks/04_modelo_riesgo_fusion_decision.ipynb
+Descripción funcional del prototipo: PRODUCT.md
+Documentación técnica del prototipo: README.md
+Demostración del análisis visual: scripts/ejecutar_fase4_evaluacion_vision.py
+Preparación de ensayos demostrativos: scripts/seed_experiments.py
+Registro de ensayos demostrativos: data/invernadero_relacional.db
+
+Se mantienen las fichas de antecedentes sin reformular sus campos. Se revisó la prosa del contexto, problema y propuesta para expresar el estado de la investigación y los límites de evidencia. La ubicación, el periodo, las plantas y los beneficiarios siguen pendientes.

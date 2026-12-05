@@ -1,0 +1,1 @@
+Revisión independiente: no se detectaron errores graves. Se cotejaron14fuentes principales. Corregidos: completitud frente a cobertura temporal; mención de Kitchenham sin referencia retirada; Kd compuesto con subíndice; número SEQ en negrita. Permanecen dependencias académicas y normativas descritas. No constituye aprobación del docente.

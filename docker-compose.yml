@@ -110,7 +110,10 @@ services:
       context: .
       dockerfile: server/Dockerfile
     container_name: iot_fastapi_server
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       mosquitto:
         condition: service_healthy
@@ -128,6 +131,7 @@ services:
       - SQLITE_DB_PATH=/workspace/data/invernadero_relacional.db
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - TELEGRAM_API_BASE_URL=${TELEGRAM_DOCKER_API_BASE_URL:-https://api.telegram.org}
     volumes:
       - ./data:/workspace/data
       - ./server:/workspace/server
@@ -147,7 +151,10 @@ services:
       context: .
       dockerfile: server/Dockerfile
     container_name: iot_inference_worker
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     command: ["python", "-m", "server.app.worker"]
     depends_on:
       mosquitto:
@@ -164,6 +171,7 @@ services:
       - SQLITE_DB_PATH=/workspace/data/invernadero_relacional.db
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - TELEGRAM_API_BASE_URL=${TELEGRAM_DOCKER_API_BASE_URL:-https://api.telegram.org}
     volumes:
       - ./data:/workspace/data
       - ./server:/workspace/server

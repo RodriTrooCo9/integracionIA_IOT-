@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(extra="ignore", env_file=str(BASE_DIR / ".env"), case_sensitive=False)
 
     PROJECT_NAME: str = "Invernadero IoT-PID-IA Papa"
-    VERSION: str = "1.0.0"
+    VERSION: str = (BASE_DIR / "VERSION").read_text(encoding="utf-8").strip()
     API_V1_STR: str = "/api/v1"
     
     API_KEY: str = ""
@@ -47,6 +47,7 @@ class Settings(BaseSettings):
     # Telegram Bot
     TELEGRAM_BOT_TOKEN: str = os.getenv("TELEGRAM_BOT_TOKEN", "")
     TELEGRAM_CHAT_ID: str = os.getenv("TELEGRAM_CHAT_ID", "")
+    TELEGRAM_API_BASE_URL: str = os.getenv("TELEGRAM_API_BASE_URL", "https://api.telegram.org")
     
     # Visión Artificial
     MODEL_WEIGHTS_PATH: str = str(BASE_DIR / "data" / "models" / "yolo11n_papa.pt")

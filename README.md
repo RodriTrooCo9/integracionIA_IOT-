@@ -170,3 +170,40 @@ Principales canales:
 
 Este proyecto se distribuye bajo la licencia **MIT** para fines académicos y de investigación.  
 Para citar este trabajo o hacer referencia a los algoritmos y metodología, remitirse a la memoria formal de tesis disponible en el directorio [`thesis/`](file:///home/rodrigo/Desktop/IOTtesis/thesis/).
+
+## Habilidad para el Marco Teórico
+
+Las reglas del Capítulo II están en [AGENTS.md](AGENTS.md). La habilidad
+[marco-teorico-sistemas](.agents/skills/marco-teorico-sistemas/SKILL.md) incluye
+guías de estructura deductiva, revisión de literatura, diseño de artefactos,
+operacionalización y auditoría académica.
+
+En Codex, invoca `$marco-teorico-sistemas` al abrir el repositorio. En Antigravity,
+abre el mismo repositorio y solicita usar la habilidad del proyecto. Para copiar
+el paquete a otro proyecto existente, ejecuta `bash install.sh --project /ruta/al/proyecto`
+o `.\install.ps1 -Project C:\ruta\al\proyecto` en PowerShell. Ambos conservan los
+archivos de reglas y habilidades que ya estén en el destino.
+
+```bash
+python3 .agents/skills/marco-teorico-sistemas/scripts/validar_marco_teorico.py docs/capitulo-2/
+```
+
+El script estima las páginas de un borrador Markdown. Para acreditar el rango
+de 26–32 páginas, cuenta las del capítulo en el documento renderizado.
+
+
+## Habilidad para el Diseño metodológico
+
+[tesis-capitulo-3-metodologia](.agents/skills/tesis-capitulo-3-metodologia/SKILL.md)
+incluye cinco guías de consulta, una plantilla del Capítulo III y un checklist
+de auditoría. La meta del Capítulo III es de 25–30 páginas, incluidas sus
+tablas y figuras. En Codex se invoca con `$tesis-capitulo-3-metodologia`. En
+Antigravity, abre el repositorio e invoca `/tesis-capitulo-3-metodologia`.
+Ambos usan la copia del proyecto en `.agents/skills/`.
+
+Los instaladores del repositorio copian las habilidades de los capítulos II y
+III a otro proyecto y conservan el `AGENTS.md` y las habilidades ya presentes.
+Si el destino ya tiene reglas propias, incorpora allí el apartado «Capítulo III.
+Diseño metodológico» de [AGENTS.md](AGENTS.md).
+
+Consulta el [flujo de contribución y publicación](docs/gitflow.md) para trabajar con ramas, pull requests y versiones.
