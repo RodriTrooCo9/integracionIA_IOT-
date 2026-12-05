@@ -2,9 +2,9 @@ name: Docker Build Pipeline - Construcción de Contenedor Server
 
 on:
   push:
-    branches: [main, develop, 'feature/**', 'release/**', 'hotfix/**']
+    branches: [main, 'feature/**', 'release/**', 'hotfix/**']
   pull_request:
-    branches: [main, develop]
+    branches: [main]
 
 permissions:
   contents: read

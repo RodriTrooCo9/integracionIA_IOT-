@@ -109,3 +109,7 @@ thesis/capitulos/*.
 *.db-shm
 *.db-wal
 .~lock.*#
+
+# Habilidades académicas de uso local
+/.agents/skills/marco-teorico-sistemas/
+/.agents/skills/tesis-capitulo-3-metodologia/

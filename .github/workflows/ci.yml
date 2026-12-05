@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - develop
       - 'feature/**'
       - 'fix/**'
       - 'hotfix/**'
@@ -12,7 +11,6 @@ on:
   pull_request:
     branches:
       - main
-      - develop
 
 permissions:
   contents: read
@@ -44,8 +42,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Validar scripts de instalación y respaldo
-        run: bash -n install.sh scripts/backup_sistema_iot.sh scripts/run_notebooks_ml.sh
+      - name: Validar scripts de respaldo y ML
+        run: bash -n scripts/backup_sistema_iot.sh scripts/run_notebooks_ml.sh
 
       - name: 🧹 Verificación de Sintaxis y Linting
         run: |
