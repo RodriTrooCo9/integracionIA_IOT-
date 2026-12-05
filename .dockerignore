@@ -1,4 +1,5 @@
 *
+!VERSION
 !server/
 !server/**
 !scripts/
