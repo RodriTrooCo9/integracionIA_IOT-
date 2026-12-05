@@ -11,6 +11,15 @@ Repositorio oficial del proyecto de grado / tesis:
 
 ---
 
+## Índice
+
+- [Arranque rápido y comandos](#3-corridas-del-proyecto)
+- [Servicios](#servicios)
+- [Ver infraestructura](#ver-infraestructura)
+- [Notebooks y métricas por dataset](notebooks/README.md#métricas-por-dataset)
+- [Arquitectura](#1-arquitectura-general-del-sistema)
+- [Tópicos MQTT](#4-tópicos-mqtt-y-esquemas-de-datos)
+
 ## Correcciones de seguridad y funcionamiento
 
 Consulta [los cambios de la auditoría](docs/correcciones_auditoria_2026-10-28.md) antes de operar el equipo. El panel exige inicio de sesión para enviar órdenes y FastAPI exige `X-API-Key`. Las gráficas Django son una simulación identificada; la inferencia demostrativa nunca acciona el supervisor. Sin pesos propios, la inferencia real queda deshabilitada.
@@ -140,15 +149,31 @@ curl -fsS http://localhost:8000/api/v1/health
 make server
 ```
 
-| Servicio | Acceso local |
-| --- | --- |
-| Django | `http://localhost:8080` |
-| FastAPI | `http://localhost:8000/docs` |
-| Grafana | `http://localhost:3001` o el valor de `GRAFANA_PORT` |
-| InfluxDB | `http://localhost:8086` |
-| Mosquitto | `localhost:1883` |
+### Servicios
 
-El panel Django muestra telemetría del gemelo digital. La telemetría del equipo físico se consulta en InfluxDB o Grafana cuando el ESP32 publica en el broker. La confirmación del broker acredita la publicación de una consigna. La aplicación en el nodo se verifica por separado.
+| Servicio | Función | Acceso local |
+| --- | --- | --- |
+| Mosquitto | Recibe telemetría MQTT y distribuye consignas | `localhost:1883`, WebSockets en `9001` |
+| Telegraf | Lee MQTT y escribe series de tiempo en InfluxDB | Servicio interno de Compose |
+| InfluxDB | Almacena telemetría y métricas del supervisor | `http://localhost:8086` |
+| Grafana | Visualiza las series de InfluxDB | `http://localhost:3001` por defecto. Configurable con `GRAFANA_PORT` |
+| FastAPI | API de salud, visión, control y alertas | `http://localhost:8000/docs` |
+| Worker de inferencia | Evalúa el riesgo y publica consignas por MQTT | Servicio interno de Compose |
+| SQLite | Guarda detecciones, alertas, auditoría y ensayos | `data/invernadero_relacional.db` |
+| Django | Panel de operación, experimentos y gemelo digital | `http://localhost:8080` mediante `make server` |
+| Telegram | Envía alertas si se configuran el token y el chat | API externa |
+
+![Salida de docker ps con el worker, FastAPI, Grafana, Telegraf, Mosquitto, InfluxDB, Redis y PostgreSQL](docs/imagenes/servicios-docker.png)
+
+La captura corresponde al entorno de la corrida, donde Grafana usaba el puerto `3000`. Redis y PostgreSQL pertenecen al entorno auxiliar de la captura. El Compose de este proyecto define los seis contenedores IoT de la tabla y utiliza SQLite para los registros relacionales.
+
+El panel Django muestra telemetría del gemelo digital. InfluxDB y Grafana reciben datos cuando un nodo publica por MQTT. Para confirmar la actuación física, verifica la respuesta del ESP32 y del equipo conectado.
+
+### Ver infraestructura
+
+[Repositorio ESP32-SIMULACION](https://github.com/RodriTrooCo9/ESP32-SIMULACION) con el firmware del simulador, sus diagramas Wokwi y los comandos para compilar y ejecutar el nodo virtual.
+
+![Circuito simulado en Wokwi con ESP32, LCD, sensores y relés para el invernadero](docs/imagenes/circuito-esp32-wokwi.png)
 
 ### Visión con pesos propios y firmware ESP32
 
@@ -184,7 +209,7 @@ make ml-build
 make ml-notebooks
 ```
 
-El segundo comando prepara datos y ejecuta, en orden, los cuadernos de identificación FOPDT, curaduría de visión, entrenamiento YOLO y fusión de riesgo. Puede descargar datos y pesos y guarda las salidas en los cuadernos y en `data/`. La corrida incorpora muestras sintéticas. Sus métricas corresponden al entorno experimental. Consulta [el índice de cuadernos](notebooks/README.md) para el flujo alternativo de Colab.
+El segundo comando prepara datos y ejecuta, en orden, los cuadernos de identificación FOPDT, curaduría de visión, entrenamiento YOLO y fusión de riesgo. Puede descargar datos y pesos y guarda las salidas en los cuadernos y en `data/`. La corrida incorpora muestras sintéticas. Sus métricas corresponden al entorno experimental. Consulta el [README de notebooks](notebooks/README.md) para el flujo de Colab, las curvas de entrenamiento y las métricas por dataset.
 
 Para la simulación MQTT, usa un broker aislado del equipo físico. `make simulator` publica telemetría simulada y `make init-db` carga los ensayos de demostración E1–E8.
 
