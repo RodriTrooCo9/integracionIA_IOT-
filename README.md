@@ -9,16 +9,76 @@ Repositorio oficial del proyecto de grado / tesis:
 **"Prototipo de Sistema Integrado IoT–PID–Inteligencia Artificial para la Regulación Microclimática y Detección Temprana de Plagas en el Cultivo de Papa bajo Invernadero"**  
 *Contexto agronómico y geográfico:* Departamento de La Paz, Bolivia (altitud ~3600 msnm, clima frío nocturno, alta amplitud térmica y radiación solar diurna).
 
+**Autor:** [RodriTrooCo9](https://github.com/RodriTrooCo9) · **Repositorio:** [integracionIA_IOT-](https://github.com/RodriTrooCo9/integracionIA_IOT-)
+
 ---
 
 ## Índice
 
+- [Contenido de la demostración](#contenido-de-la-demostración)
+- [Ejecutar la demostración](#ejecutar-la-demostración)
+- [Evaluación futura y limitaciones](#evaluación-futura-y-limitaciones)
 - [Arranque rápido y comandos](#3-corridas-del-proyecto)
 - [Servicios](#servicios)
 - [Ver infraestructura](#ver-infraestructura)
 - [Notebooks y métricas por dataset](notebooks/README.md#métricas-por-dataset)
 - [Arquitectura](#1-arquitectura-general-del-sistema)
 - [Tópicos MQTT](#4-tópicos-mqtt-y-esquemas-de-datos)
+
+## Contenido de la demostración
+
+**Problema.** En los invernaderos de papa del altiplano de La Paz, las heladas y la humedad elevada dificultan mantener un microclima estable. Cuando las lecturas, la regulación y la inspección de plagas se realizan por separado, al operador le cuesta relacionar una perturbación con la respuesta del sistema.
+
+**Objetivo general.** Desarrollar un prototipo integrado de Internet de las cosas (IoT), control proporcional–integral–derivativo (PID) e inteligencia artificial (IA) para regular el microclima y apoyar la detección temprana de plagas en el cultivo de papa bajo invernadero.
+
+**Beneficiarios previstos.** Productores de papa bajo invernadero y técnicos responsables del monitoreo, el control ambiental y la inspección fitosanitaria.
+
+**Idea de solución.** El operador consulta el microclima en un panel, observa la respuesta del controlador y revisa las detecciones de visión para orientar una inspección. El gemelo digital permite ensayar este recorrido con perturbaciones simuladas antes de conectarlo al equipo físico.
+
+### Pantallas y componentes
+
+| Componente | Entrada e interacción | Salida prevista |
+| --- | --- | --- |
+| Inicio y gemelo digital (`/`, `/gemelo-digital/`) | El operador selecciona una perturbación y consulta las lecturas. | Temperatura, humedad y respuesta simulada de los actuadores. |
+| Control PID (`/control-pid/`) | El operador consulta consignas y ganancias del controlador. | Variables de control e historial de ajustes. |
+| Visión (`/vision/`) | El operador carga una imagen de follaje o de una trampa. | Con un modelo habilitado, el sistema muestra las detecciones y las incorpora al historial. |
+| Nodo ESP32, API y servicios | El ESP32 adquiere lecturas. MQTT conecta el nodo y el servidor. FastAPI atiende visión y control. | Telemetría para seguimiento, decisiones del supervisor y consignas dirigidas al nodo. |
+
+**Tecnologías.** Python, Django y SQLite para la demostración local. El prototipo integrado también utiliza ESP32 con C++ y PlatformIO, FastAPI, MQTT con Mosquitto, InfluxDB y Grafana, y modelos de visión YOLO con SAHI.
+
+### Ejecutar la demostración
+
+Usa Python 3.11 o 3.12 y ejecuta en una terminal Bash. Para el recorrido de helada basta el panel local con SQLite.
+
+```bash
+git clone https://github.com/RodriTrooCo9/integracionIA_IOT-.git
+cd integracionIA_IOT-
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/init_db.py
+python web/manage.py migrate --run-syncdb --noinput
+python web/manage.py createsuperuser
+MQTT_BROKER_HOST=127.0.0.1 MQTT_BROKER_PORT=1 python web/manage.py runserver 127.0.0.1:8080 --noreload
+```
+
+### Escenario de uso: helada nocturna
+
+1. Abre [Gemelo digital](http://127.0.0.1:8080/gemelo-digital/) e inicia sesión con el usuario recién creado. Observa el estado **Normal**.
+2. Selecciona **Helada nocturna**. Esa es la entrada del escenario. Espera al siguiente refresco de la pantalla.
+3. Comprueba que el modo activo cambie a **Helada nocturna** y la temperatura exterior simulada marque **−2,5 °C**. Observa la evolución de la temperatura interior y el porcentaje del calefactor. El control simulado solicita calefacción cuando la evolución térmica lo requiere.
+4. Selecciona **Normal** para cerrar el recorrido.
+
+### Evaluación futura y limitaciones
+
+| Aspecto | Criterio de evaluación futura |
+| --- | --- |
+| Regulación microclimática | Comparar PID y control por encendido/apagado con perturbaciones equivalentes. Registrar error térmico acumulado, sobreimpulso y tiempo de estabilización. |
+| Detección | Contrastar las predicciones con imágenes locales anotadas. Medir precisión, sensibilidad y latencia por clase. |
+| Telemetría y actuación | Medir entrega y latencia de los mensajes y verificar la aplicación de consignas con registros del ESP32 y observación del actuador. |
+| Operación del panel | Observar si los usuarios completan el escenario, interpretan la respuesta y reconocen qué lecturas proceden de simulación. |
+
+La helada y la respuesta térmica del recorrido son simuladas. La visión con inferencia requiere pesos compatibles. La estabilidad del control, la calidad de detección en campo y la actuación del hardware requieren ensayos locales. Las métricas guardadas de entrenamiento están disponibles en el [README de notebooks](notebooks/README.md#métricas-por-dataset).
 
 ## Correcciones de seguridad y funcionamiento
 
