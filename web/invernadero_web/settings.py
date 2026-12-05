@@ -39,7 +39,7 @@ if not SECRET_KEY:
             output.write(secrets.token_urlsafe(64))
     SECRET_KEY = key_file.read_text().strip()
 DEBUG = os.getenv('DJANGO_DEBUG', 'false').lower() == 'true'
-ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,[::1]').split(',')
+ALLOWED_HOSTS = [h.strip() for h in os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,[::1]').split(',') if h.strip()]
 LOGIN_URL = '/accounts/login/'
 LOGIN_REDIRECT_URL = '/control-pid/'
 SESSION_COOKIE_HTTPONLY = True
@@ -128,6 +128,7 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8000",
     "http://127.0.0.1:8000",
     "http://localhost:8080",
+    "http://127.0.0.1:8080",
     "https://*.trycloudflare.com",
     "https://*.ngrok-free.app",
 ]

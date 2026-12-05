@@ -31,6 +31,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 # Copiar código del servidor y scripts
 COPY server /workspace/server
+COPY VERSION /workspace/VERSION
 COPY scripts/init_db.py /workspace/scripts/init_db.py
 
 # Crear directorios para subida y procesamiento de imágenes
