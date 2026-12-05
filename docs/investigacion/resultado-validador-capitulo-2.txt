@@ -1,0 +1,26 @@
+========================================================================
+AUDITORÍA AUTOMÁTICA — CAPÍTULO II: MARCO TEÓRICO (META: 26–32 HOJAS)
+========================================================================
+- 00-introduccion.md               |    305 pal. | 0 tab. | 0 fig. | ~ 1.2 hojas
+- 01-antecedentes.md               |   2523 pal. | 2 tab. | 0 fig. | ~11.1 hojas
+- 02-bases-teoricas.md             |   5247 pal. | 3 tab. | 4 fig. | ~24.4 hojas
+- 03-conceptual-contextual.md      |   2469 pal. | 2 tab. | 0 fig. | ~10.9 hojas
+------------------------------------------------------------------------
+TOTAL PALABRAS      : 10544
+TOTAL TABLAS        : 7
+TOTAL FIGURAS       : 4
+HOJAS ESTIMADAS APA7: 47.6 hojas (rango objetivo: 26–32)
+ESTADO EXTENSIÓN    : [SOBRE EL MÁXIMO] Sobran aprox. 15.6 hojas.
+------------------------------------------------------------------------
+ENCABEZADOS DEL ESQUEMA PROPUESTO:
+  [OK   ] 2.1 Antecedentes / Estado del Arte
+  [OK   ] 2.2 Bases Teóricas
+  [OK   ] 2.3 Operacionalización de Variables
+  [OK   ] 2.4 Marco Conceptual / Términos
+  [FALTA] 2.5 Síntesis / Posicionamiento Teórico
+------------------------------------------------------------------------
+MENCIONES DE AÑO (≥2021)     : 48.2% (83 menciones de año)
+Verificar el porcentaje de fuentes recientes e indizadas en la matriz bibliográfica.
+FUENTES PENDIENTES        : 0
+BLOQUES DE CÓDIGO         : 0 (OK)
+========================================================================

@@ -1,0 +1,162 @@
+[
+  {
+    "authors": "Hevner, A. R.",
+    "year": 2007,
+    "title": "A three cycle view of design science research",
+    "reference": "Hevner, A. R. (2007). A three cycle view of design science research. Scandinavian Journal of Information Systems, 19(2), 87–92.",
+    "url": "https://aisel.aisnet.org/sjis/vol19/iss2/4/",
+    "evidence": "Fuente primaria consultada en copia universitaria https://www.uio.no/studier/emner/jus/afin/FINF4002/v13/hefner-design.pdf ; ciclos de relevancia, rigor y diseño."
+  },
+  {
+    "authors": "VDI",
+    "year": 2021,
+    "title": "VDI/VDE 2206: Entwicklung mechatronischer und cyber-physischer Systeme",
+    "reference": "VDI. (2021). VDI/VDE 2206: Entwicklung mechatronischer und cyber-physischer Systeme.",
+    "url": "https://www.vdi.de/mitgliedschaft/vdi-richtlinien/programme-zu-vdi-richtlinien/vdi-2206",
+    "evidence": "Página oficial del emisor; noviembre2021; modeloV para desarrollo mecatrónico/ciberfísico. No lectura de texto completo bajo licencia."
+  },
+  {
+    "authors": "Allen, R. G., Pereira, L. S., Raes, D., & Smith, M.",
+    "year": 1998,
+    "title": "Crop evapotranspiration: Guidelines for computing crop water requirements",
+    "reference": "Allen, R. G., Pereira, L. S., Raes, D., & Smith, M. (1998). Crop evapotranspiration: Guidelines for computing crop water requirements (FAO Irrigation and Drainage Paper No. 56). FAO.",
+    "url": "https://www.fao.org/4/x0490e/x0490e07.htm",
+    "evidence": "Capítulo3 oficial FAO: presiones de vapor, humedad relativa y déficit en kPa; no umbral de enfermedad local."
+  },
+  {
+    "authors": "Wilches Ortiz, W. A., Vargas Diaz, R. E., & Espitia Malagón, E. M.",
+    "year": 2022,
+    "title": "Efectos del clima y su relación con el tizón tardío (Phytophthora infestans (Mont.) de Bary) en cultivo de papa (Solanum tuberosum L.)",
+    "reference": "Wilches Ortiz, W. A., Vargas Diaz, R. E., & Espitia Malagón, E. M. (2022). Efectos del clima y su relación con el tizón tardío (Phytophthora infestans (Mont.) de Bary) en cultivo de papa (Solanum tuberosum L.). Siembra, 9(2), e4008. https://doi.org/10.29166/siembra.v9i2.4008",
+    "url": "https://revistadigital.uce.edu.ec/index.php/SIEMBRA/article/download/4008/4977",
+    "evidence": "Fuente primaria cotejada por raíz. Relación clima/severidad en Mosquera; sin umbral universal ni causalidad local."
+  },
+  {
+    "authors": "ROHM Semiconductor",
+    "year": 2011,
+    "title": "BH1750FVI: Digital 16bit serial output type ambient light sensor IC",
+    "reference": "ROHM Semiconductor. (2011). BH1750FVI: Digital 16bit serial output type ambient light sensor IC (No. 11046EDT01) [Ficha técnica].",
+    "url": "https://www.sunrom.com/download/725.pdf",
+    "evidence": "Ficha original ROHM consultada en copia de distribuidor; lux, respuesta fotópica e I2C. URL oficial intentada no accesible; no estudio del estado del arte."
+  },
+  {
+    "authors": "Åström, K. J., & Murray, R. M.",
+    "year": 2008,
+    "title": "Feedback systems: An introduction for scientists and engineers",
+    "reference": "Åström, K. J., & Murray, R. M. (2008). Feedback systems: An introduction for scientists and engineers. Princeton University Press.",
+    "url": "https://www.cds.caltech.edu/~murray/amwiki/Main_Page.html",
+    "evidence": "Primera edición electrónica autorizada, capítulo10 https://www.cds.caltech.edu/~murray/books/AM05/pdf/am08-pid_19Jul11.pdf ; PID, saturación y retardo."
+  },
+  {
+    "authors": "Skogestad, S.",
+    "year": 2003,
+    "title": "Simple analytic rules for model reduction and PID controller tuning",
+    "reference": "Skogestad, S. (2003). Simple analytic rules for model reduction and PID controller tuning. Journal of Process Control, 13(4), 291–309. https://doi.org/10.1016/S0959-1524(02)00062-8",
+    "url": "https://www.nt.ntnu.no/users/skoge/publications/2003/tuningPID/finalpaper.pdf",
+    "evidence": "Copia primaria autor: modelos primer/segundo orden con retardo. Erratum2004 cotejado; no se transcriben reglas corregidas."
+  },
+  {
+    "authors": "Akyon, F. C., Altinuc, S. O., & Temizel, A.",
+    "year": 2022,
+    "title": "Slicing aided hyper inference and fine-tuning for small object detection",
+    "reference": "Akyon, F. C., Altinuc, S. O., & Temizel, A. (2022). Slicing aided hyper inference and fine-tuning for small object detection. 2022 IEEE International Conference on Image Processing (ICIP). https://doi.org/10.1109/ICIP46576.2022.9897990",
+    "url": "https://arxiv.org/abs/2202.06934",
+    "evidence": "Original preprint vinculadoICIP. Autor tercero Temizel, no Uzun. VisDrone/xView no validan plagas locales."
+  },
+  {
+    "authors": "Padilla, R., Netto, S. L., & da Silva, E. A. B.",
+    "year": 2020,
+    "title": "A survey on performance metrics for object-detection algorithms",
+    "reference": "Padilla, R., Netto, S. L., & da Silva, E. A. B. (2020). A survey on performance metrics for object-detection algorithms. 2020 International Conference on Systems, Signals and Image Processing (IWSSIP), 237–242. https://doi.org/10.1109/IWSSIP48289.2020.9145130",
+    "url": "https://www02.smt.ufrj.br/~sergioln/papers/IC70.pdf",
+    "evidence": "Original alojado por coautor: variantes AP e interpolación."
+  },
+  {
+    "authors": "COCO",
+    "year": "s. f.",
+    "title": "Detection evaluation",
+    "reference": "COCO. (s. f.). Detection evaluation.",
+    "url": "https://cocodataset.org/#detection-eval",
+    "evidence": "Página/fuente oficial evaluación y código https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py ; AP IoU .50:.05:.95, distinto AP50."
+  },
+  {
+    "authors": "Chen, T., & Guestrin, C.",
+    "year": 2016,
+    "title": "XGBoost: A scalable tree boosting system",
+    "reference": "Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785–794. https://doi.org/10.1145/2939672.2939785",
+    "url": "https://arxiv.org/abs/1603.02754",
+    "evidence": "Original árboles potenciados; no validación enfermedad local."
+  },
+  {
+    "authors": "Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q.",
+    "year": 2017,
+    "title": "On calibration of modern neural networks",
+    "reference": "Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On calibration of modern neural networks. Proceedings of Machine Learning Research, 70, 1321–1330.",
+    "url": "https://proceedings.mlr.press/v70/guo17a.html",
+    "evidence": "ActasICML primarias: confianza/frecuencia acierto; precisión y calibración diferentes."
+  },
+  {
+    "authors": "Lundberg, S. M., & Lee, S.-I.",
+    "year": 2017,
+    "title": "A unified approach to interpreting model predictions",
+    "reference": "Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. Advances in Neural Information Processing Systems, 30.",
+    "url": "https://arxiv.org/abs/1705.07874",
+    "evidence": "Preprint original SHAP; páginaNeurIPS no accesible. Atribución predictiva no causalidad."
+  },
+  {
+    "authors": "ISO/IEC",
+    "year": 2024,
+    "title": "Internet of Things (IoT) — Reference architecture",
+    "reference": "ISO/IEC. (2024). Internet of Things (IoT) — Reference architecture (ISO/IEC 30141:2024).",
+    "url": "https://www.iso.org/standard/88800.html",
+    "evidence": "Catálogo/resumen oficiales edición2 agosto2024 reemplaza2018; no acceso al texto íntegro ni afirmación de conformidad."
+  },
+  {
+    "authors": "JCGM",
+    "year": 2012,
+    "title": "International vocabulary of metrology: Basic and general concepts and associated terms",
+    "reference": "JCGM. (2012). International vocabulary of metrology: Basic and general concepts and associated terms (VIM) (3rd ed.; JCGM 200:2012). BIPM.",
+    "url": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+    "evidence": "Oficial definición2.39 calibración, diferencia de ajuste y condiciones/incertidumbres."
+  },
+  {
+    "authors": "Sensirion",
+    "year": 2022,
+    "title": "Datasheet SHT3x-DIS",
+    "reference": "Sensirion. (2022). Datasheet SHT3x-DIS [Ficha técnica].",
+    "url": "https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf",
+    "evidence": "Oficial familia digital, no copiar exactitudSHT35 aSHT31 ni variante analógica a digital; revisión2022 del documento."
+  },
+  {
+    "authors": "Analog Devices",
+    "year": 2019,
+    "title": "DS18B20: Programmable resolution 1-Wire digital thermometer",
+    "reference": "Analog Devices. (2019). DS18B20: Programmable resolution 1-Wire digital thermometer (Rev. 6) [Ficha técnica].",
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf",
+    "evidence": "Oficial Rev6 julio2019: temperatura digital1Wire; no precisión instalada."
+  },
+  {
+    "authors": "OASIS",
+    "year": 2014,
+    "title": "MQTT Version 3.1.1",
+    "reference": "OASIS. (2014). MQTT Version 3.1.1 [OASIS Standard].",
+    "url": "https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html",
+    "evidence": "Texto oficial QoS0/1 y garantías entrega, no actuación física."
+  },
+  {
+    "authors": "Shelby, Z., Hartke, K., & Bormann, C.",
+    "year": 2014,
+    "title": "The constrained application protocol (CoAP)",
+    "reference": "Shelby, Z., Hartke, K., & Bormann, C. (2014). The constrained application protocol (CoAP) (RFC 7252). IETF. https://doi.org/10.17487/RFC7252",
+    "url": "https://www.rfc-editor.org/rfc/rfc7252",
+    "evidence": "RFC oficial: recursos, datagramas, confirmables; sin superioridad local."
+  },
+  {
+    "authors": "Boeckl, K., Fagan, M., Fisher, W., Lefkovitz, N., Megas, K. N., Nadeau, E., O’Rourke, D. G., Piccarreta, B., & Scarfone, K.",
+    "year": 2019,
+    "title": "Considerations for managing Internet of Things (IoT) cybersecurity and privacy risks",
+    "reference": "Boeckl, K., Fagan, M., Fisher, W., Lefkovitz, N., Megas, K. N., Nadeau, E., O’Rourke, D. G., Piccarreta, B., & Scarfone, K. (2019). Considerations for managing Internet of Things (IoT) cybersecurity and privacy risks (NISTIR 8228). NIST. https://doi.org/10.6028/NIST.IR.8228",
+    "url": "https://csrc.nist.gov/pubs/ir/8228/final",
+    "evidence": "Oficial: riesgos dispositivo, datos y privacidad; no certificación."
+  }
+]

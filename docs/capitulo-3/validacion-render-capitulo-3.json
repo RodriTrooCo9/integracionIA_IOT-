@@ -1,0 +1,221 @@
+{
+  "physical_pages": 28,
+  "chapter_pages": 27,
+  "reference_pages": 1,
+  "references_begin_page": 28,
+  "headings": [
+    [
+      "CAPÍTULO III. DISEÑO METODOLÓGICO",
+      1
+    ],
+    [
+      "3.1 Delimitación temporal y espacial",
+      1
+    ],
+    [
+      "3.2 Materiales",
+      2
+    ],
+    [
+      "3.2.1 Equipos e instrumentación del módulo",
+      3
+    ],
+    [
+      "3.2.2 Software y entorno de ejecución",
+      4
+    ],
+    [
+      "3.2.3 Datos e instrumentos de registro",
+      5
+    ],
+    [
+      "3.3 Metodología",
+      6
+    ],
+    [
+      "3.4 Planteamiento del estudio",
+      10
+    ],
+    [
+      "3.4.1 Tipo de estudio (Investigación o diseño)",
+      10
+    ],
+    [
+      "3.4.2 Criterios de inclusión",
+      11
+    ],
+    [
+      "3.4.3 Criterios de exclusión",
+      12
+    ],
+    [
+      "3.4.4 Población y muestra",
+      13
+    ],
+    [
+      "3.4.5 Técnicas de recolección de datos",
+      15
+    ],
+    [
+      "3.5 Parámetros de evaluación (según objetivos)",
+      16
+    ],
+    [
+      "3.5.1 Continuidad y calidad del registro",
+      17
+    ],
+    [
+      "3.5.2 Desempeño de la regulación térmica",
+      18
+    ],
+    [
+      "3.5.3 Identificación visual y oportunidad de alertas",
+      20
+    ],
+    [
+      "3.6 Procesamiento y análisis de datos",
+      22
+    ],
+    [
+      "3.6.1 Integración, identificación y conservación",
+      23
+    ],
+    [
+      "3.6.2 Depuración y reglas de transformación",
+      23
+    ],
+    [
+      "3.6.3 Cálculo y preparación de salidas",
+      24
+    ],
+    [
+      "3.7 Análisis estadístico (Diseño experimental)",
+      26
+    ],
+    [
+      "Referencias",
+      28
+    ],
+    [
+      "Trabajos académicos y fundamentos científicos",
+      28
+    ],
+    [
+      "Instrumentos jurídicos y referencias técnicas",
+      28
+    ]
+  ],
+  "exhibits": [
+    [
+      "Tabla 9",
+      "Equipos e instrumentos declarados para el módulo de invernadero",
+      3
+    ],
+    [
+      "Tabla 10",
+      "Software declarado, función y estado de verificación",
+      4
+    ],
+    [
+      "Tabla 11",
+      "Fases propuestas para producir evidencia de evaluación del prototipo",
+      7
+    ],
+    [
+      "Figura 6",
+      "Flujo propuesto de preparación y evaluación del prototipo",
+      10
+    ],
+    [
+      "Tabla 12",
+      "Unidades propuestas de observación, análisis y asignación por objetivo",
+      14
+    ],
+    [
+      "Tabla 13",
+      "Técnicas, instrumentos y evidencia prevista para la recolección",
+      15
+    ],
+    [
+      "Tabla 14",
+      "Operacionalización de la continuidad y calidad del registro: OE1",
+      17
+    ],
+    [
+      "Tabla 15",
+      "Operacionalización del contraste de regulación térmica: OE2",
+      19
+    ],
+    [
+      "Figura 7",
+      "Esquema propuesto del contraste térmico por periodos",
+      20
+    ],
+    [
+      "Tabla 16",
+      "Operacionalización de la identificación visual y oportunidad: OE3",
+      21
+    ],
+    [
+      "Tabla 17",
+      "Matriz de consistencia entre objetivos, parámetros y salidas previstas",
+      22
+    ],
+    [
+      "Tabla 18",
+      "Cadena prevista de procesamiento y salidas para el Capítulo IV",
+      25
+    ],
+    [
+      "Figura 8",
+      "Cadena propuesta de conservación, validación y procesamiento",
+      26
+    ]
+  ],
+  "tables": 10,
+  "figures": 3,
+  "native_equations": 2,
+  "sources": 6,
+  "citation_reference_checks": {
+    "Hevner (2007)": true,
+    "Runeson y Höst (2009)": true,
+    "JCGM (2012)": true,
+    "Padilla et al. (2021)": true,
+    "Skogestad (2003)": true,
+    "NIST (s. f.)": true
+  },
+  "all_originals_unchanged": true,
+  "originals": {
+    "thesis/capitulos/Capitulo_I_Planteamiento_del_Problema.docx": true,
+    "thesis/capitulos/Capitulo_I_Planteamiento_del_Problema.pdf": true,
+    "thesis/capitulos/Capitulo_I_Planteamiento_del_Problema_redaccion_academica.docx": true,
+    "thesis/capitulos/Capitulo_I_Planteamiento_del_Problema_redaccion_academica.pdf": true,
+    "thesis/capitulos/Capitulo_II_Fundamentacion_Teorica_y_Legal.docx": true,
+    "thesis/capitulos/Capitulo_II_con_indices_para_integrar.docx": true,
+    "thesis/capitulos/Capitulo_II_Fundamentacion_Teorica_y_Legal.pdf": true
+  },
+  "no_empty_content_pages": true,
+  "no_equation_or_diagram_placeholders_in_pdf": true,
+  "margins_cm": [
+    2.54,
+    2.54,
+    2.54,
+    2.54
+  ],
+  "gutter_cm": 1.000125,
+  "body_font": "Arial",
+  "body_font_pt": 11.0,
+  "body_line_spacing": 1.5,
+  "table_widths_cm": [
+    14.92,
+    14.92,
+    14.92,
+    14.92,
+    14.92,
+    14.92,
+    14.92,
+    14.92,
+    14.92,
+    14.92
+  ]
+}
