@@ -211,7 +211,7 @@ def generar_dataset_invernadero(dias: int = 90, seed: int = 42) -> pd.DataFrame:
     return df
 
 def main():
-    output_dir = Path("/home/rodrigo/Desktop/IOTtesis/data/synthetic")
+    output_dir = Path(__file__).resolve().parent.parent / "data" / "synthetic"
     output_dir.mkdir(parents=True, exist_ok=True)
     csv_path = output_dir / "dataset_agroclimatico_invernadero.csv"
     

@@ -15,12 +15,18 @@ Ejecuta el pipeline completo de:
 8. Generación de figuras a 300 DPI en thesis/figuras/ y tabla de métricas en CSV.
 """
 
+import json
 import time
 import math
+import joblib
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Scikit-learn
 from sklearn.ensemble import RandomForestClassifier
@@ -56,13 +62,13 @@ class BlightManagerBaseline:
     predicción de Tizón Tardío (Phytophthora infestans).
     Calcula Severity Values (SV) basados en horas de hoja húmeda y temperatura media.
     """
-    def __init__(self, umbral_acumulado: float = 18.0):
+    def __init__(self, umbral_acumulado: float = 14.0):
         self.umbral_acumulado = umbral_acumulado
 
     def predecir_probabilidad(self, blight_units_7d: np.ndarray) -> np.ndarray:
-        # Sigmoide centrada en el umbral epidemiológico de 18 Blight Units
+        # Sigmoide centrada en el umbral epidemiológico de 14 Blight Units
         # con dispersión típica observada en literatura agronómica
-        z = (blight_units_7d - self.umbral_acumulado) / 3.5
+        z = (blight_units_7d - self.umbral_acumulado) / 3.0
         prob = 1.0 / (1.0 + np.exp(-z))
         return np.clip(prob, 0.0, 1.0)
 
@@ -209,7 +215,7 @@ def main():
     print("=" * 80)
 
     # 1. Cargar Dataset Sintético Generado
-    data_path = Path("/home/rodrigo/Desktop/IOTtesis/data/synthetic/dataset_agroclimatico_invernadero.csv")
+    data_path = BASE_DIR / "data" / "synthetic" / "dataset_agroclimatico_invernadero.csv"
     if not data_path.exists():
         raise FileNotFoundError(f"No se encontró el dataset en {data_path}. Ejecuta scripts/generar_dataset_agroclimatico.py primero.")
 
@@ -263,7 +269,7 @@ def main():
 
     # 4. Modelo 0: Línea Base BlightManager (Wallin 1962)
     print("\n[Paso 3] Evaluando Línea Base BlightManager...")
-    blight_model = BlightManagerBaseline(umbral_acumulado=18.0)
+    blight_model = BlightManagerBaseline(umbral_acumulado=14.0)
     
     t0 = time.time()
     prob_bm_test = blight_model.predecir_probabilidad(df_test['blight_units_7d'].values)
@@ -325,13 +331,17 @@ def main():
     brier_xgb = brier_score_loss(y_test, prob_xgb_test)
     f1_xgb = f1_score(y_test, pred_xgb_test)
 
-    # 7. Modelo 3: Support Vector Machine (SVM RBF)
+    # 7. Modelo 3: Support Vector Machine (SVM RBF + Platt Scaling)
     print("\n[Paso 6] Entrenando Support Vector Classifier (RBF Kernel)...")
-    svm_model = SVC(kernel='rbf', C=1.5, gamma='scale', probability=True, random_state=SEED, class_weight='balanced')
+    svm_model = SVC(kernel='rbf', C=1.5, gamma='scale', random_state=SEED, class_weight='balanced')
     svm_model.fit(X_train, y_train)
+    val_svm_dist = svm_model.decision_function(X_val)
+    platt_svm = LogisticRegression(random_state=SEED)
+    platt_svm.fit(val_svm_dist.reshape(-1, 1), y_val)
 
     t0 = time.time()
-    prob_svm_test = svm_model.predict_proba(X_test)[:, 1]
+    test_svm_dist = svm_model.decision_function(X_test)
+    prob_svm_test = platt_svm.predict_proba(test_svm_dist.reshape(-1, 1))[:, 1]
     pred_svm_test = (prob_svm_test >= 0.50).astype(int)
     lat_svm = (time.time() - t0) / len(df_test) * 1000.0
 
@@ -390,7 +400,7 @@ def main():
         {"Modelo": "Bioclimatic LSTM (PyTorch)", "ROC-AUC": round(auc_lstm, 4), "PR-AUC": round(pr_auc_lstm, 4), "Brier Score": round(brier_lstm, 4), "F1-Score": round(f1_lstm, 4), "Latencia CPU (ms)": round(lat_lstm, 3), "Seleccionado": "No (Complejidad)"}
     ]
     df_metrics = pd.DataFrame(metricas)
-    metrics_path = Path("/home/rodrigo/Desktop/IOTtesis/data/synthetic/metricas_experimentos_fase5_riesgo.csv")
+    metrics_path = BASE_DIR / "data" / "synthetic" / "metricas_experimentos_fase5_riesgo.csv"
     df_metrics.to_csv(metrics_path, index=False)
     print(f"\n✔ Tabla comparativa guardada en {metrics_path}:")
     print(df_metrics.to_string(index=False))
@@ -399,6 +409,10 @@ def main():
     print("\n[Paso 8] Calculando explicabilidad bioclimática con SHAP TreeExplainer...")
     explainer = shap.TreeExplainer(xgb_base)
     shap_values = explainer.shap_values(X_test)
+    if isinstance(shap_values, list):
+        shap_values = shap_values[1]
+    if np.ndim(shap_values) == 3:
+        shap_values = shap_values[:, :, 1]
     
     # Ranking de importancia media absoluta
     mean_shap = np.mean(np.abs(shap_values), axis=0)
@@ -443,7 +457,7 @@ def main():
     df_test['sp_hum_ajustado'] = test_sp_hums
 
     # 12. Generación de Figuras de Tesis a 300 DPI
-    fig_dir = Path("/home/rodrigo/Desktop/IOTtesis/thesis/figuras")
+    fig_dir = BASE_DIR / "thesis" / "figuras"
     fig_dir.mkdir(parents=True, exist_ok=True)
     plt.style.use('seaborn-v0_8-whitegrid' if 'seaborn-v0_8-whitegrid' in plt.style.available else 'default')
 
@@ -572,6 +586,32 @@ def main():
     plt.savefig(fig4_path, dpi=300)
     plt.close()
     print(f"✔ Figura guardada: {fig4_path}")
+
+    models_dir = BASE_DIR / "data" / "models"
+    models_dir.mkdir(parents=True, exist_ok=True)
+    bundle_path = models_dir / "riesgo_xgboost.joblib"
+    joblib.dump({
+        "model": xgb_base,
+        "calibrator": iso_xgb,
+        "scaler": scaler,
+        "feature_cols": list(feature_cols),
+        "threshold": 0.50,
+        "version": "phase5_v1",
+    }, bundle_path)
+    acc_xgb = accuracy_score(y_test, pred_xgb_test)
+    xgb_metrics_path = models_dir / "riesgo_xgboost_metrics.json"
+    with open(xgb_metrics_path, "w", encoding="utf-8") as f:
+        json.dump({
+            "roc_auc": round(float(auc_xgb), 6),
+            "pr_auc": round(float(pr_auc_xgb), 6),
+            "brier_score": round(float(brier_xgb), 6),
+            "f1_score": round(float(f1_xgb), 6),
+            "accuracy": round(float(acc_xgb), 6),
+            "n_train": int(len(df_train)),
+            "n_test": int(len(df_test)),
+        }, f, indent=2)
+    print(f"✔ Modelo XGBoost calibrado guardado en: {bundle_path}")
+    print(f"✔ Métricas XGBoost guardadas en: {xgb_metrics_path}")
 
     print("\n" + "=" * 80)
     print("✔ FASE 5 EJECUTADA CON ÉXITO")
