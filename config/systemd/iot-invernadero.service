@@ -10,7 +10,8 @@
 
 [Unit]
 Description=Servicios Docker Compose IoT-PID-IA Invernadero Papa (La Paz)
-Documentation=https://github.com/tu-usuario/IOTtesis
+# Note: Update WorkingDirectory below if deploying this unit to another host path.
+Documentation=file:///home/RodriTrocco015/Escritorio/TesisIOT-IA/IOT-v1/integracionIA_IOT-/README.md
 Requires=docker.service
 After=docker.service network-online.target
 Wants=network-online.target
@@ -18,7 +19,7 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-WorkingDirectory=/home/rodrigo/Desktop/IOTtesis
+WorkingDirectory=/home/RodriTrocco015/Escritorio/TesisIOT-IA/IOT-v1/integracionIA_IOT-
 ExecStart=/usr/bin/docker compose up -d
 ExecStop=/usr/bin/docker compose down
 TimeoutStartSec=0

@@ -7,10 +7,10 @@ SHELL := /bin/bash
 PYTHON := .venv/bin/python3
 PYTEST := .venv/bin/pytest
 CLOUDFLARED := $(shell which cloudflared 2>/dev/null || echo ".venv/bin/cloudflared")
-PORT := 8000
+PORT ?= 8080
 CLUSTER_DIR ?= $(HOME)/Documents/gitlabinf/GuiaImplementacion/infra-scripts
 
-.PHONY: all help init-db test check server tunnel tunnels run simulator docker-up clean
+.PHONY: all help init-db test check ci server tunnel tunnels run simulator docker-up clean ml-build ml-notebooks
 
 # Objetivo por defecto: muestra ayuda
 help:
@@ -46,7 +46,7 @@ check:
 
 server:
 	@echo "==> Iniciando servidor Django en http://localhost:$(PORT)..."
-	@$(PYTHON) web/manage.py runserver 0.0.0.0:$(PORT)
+	@$(PYTHON) web/manage.py runserver --insecure --noreload 0.0.0.0:$(PORT)
 
 tunnel:
 	@echo "==> Iniciando Cloudflare Tunnel hacia http://localhost:$(PORT)..."
@@ -60,7 +60,7 @@ run: init-db test check
 	@echo "==> [4/4] Levantando servidor web Django y enlazando Cloudflare Tunnel..."
 	@bash -c '\
 		trap "echo -e \"\n[!] Deteniendo servidor y túnel...\"; kill 0" EXIT SIGINT SIGTERM; \
-		$(PYTHON) web/manage.py runserver 0.0.0.0:$(PORT) & \
+		$(PYTHON) web/manage.py runserver --insecure --noreload 0.0.0.0:$(PORT) & \
 		DJANGO_PID=$$!; \
 		echo "Esperando que Django responda en http://localhost:$(PORT)..."; \
 		while ! curl -s http://localhost:$(PORT)/ > /dev/null; do sleep 0.5; done; \
@@ -98,4 +98,12 @@ version:
 branches:
 	@echo "Ramas locales activas:"
 	@git branch -v
+
+ml-build:
+	@echo "==> Construyendo entorno Docker ML/Jupyter (iot-ml-runner:latest)..."
+	@docker build -t iot-ml-runner:latest -f docker/Dockerfile.ml .
+
+ml-notebooks:
+	@echo "==> Ejecutando datasets y notebooks 01..04 en Docker ML..."
+	@bash scripts/run_notebooks_ml.sh
 

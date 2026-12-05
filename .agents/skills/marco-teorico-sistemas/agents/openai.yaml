@@ -1,0 +1,6 @@
+interface:
+  display_name: "Marco teórico de Ingeniería de Sistemas"
+  short_description: "Planifica y audita el marco teórico de 26–32 páginas"
+  default_prompt: "Usa $marco-teorico-sistemas para revisar el Capítulo II de mi tesis."
+policy:
+  allow_implicit_invocation: true

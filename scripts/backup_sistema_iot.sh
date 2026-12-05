@@ -7,7 +7,7 @@
 
 set -euo pipefail
 
-BASE_DIR="/home/rodrigo/Desktop/IOTtesis"
+BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BACKUP_DIR="${BASE_DIR}/backups"
 TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
 BACKUP_NAME="backup_invernadero_${TIMESTAMP}"

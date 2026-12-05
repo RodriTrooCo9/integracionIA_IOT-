@@ -1,4 +1,4 @@
-path: /home/rodrigo/Desktop/IOTtesis/data/dataset_yolo
+path: dataset_yolo
 train: images/train
 val: images/val
 test: images/test

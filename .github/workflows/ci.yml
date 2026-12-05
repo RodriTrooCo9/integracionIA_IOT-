@@ -7,10 +7,19 @@ on:
       - develop
       - 'feature/**'
       - 'fix/**'
+      - 'hotfix/**'
+      - 'release/**'
   pull_request:
     branches:
       - main
       - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   lint-and-validate:
@@ -34,6 +43,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      - name: Validar scripts de instalación y respaldo
+        run: bash -n install.sh scripts/backup_sistema_iot.sh scripts/run_notebooks_ml.sh
 
       - name: 🧹 Verificación de Sintaxis y Linting
         run: |
@@ -75,11 +87,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: 🗄️ Inicializar Esquema SQLite y Datos Experimentales
+      - name: 🗄️ Inicializar Esquema SQLite
         run: |
           mkdir -p data
           python scripts/init_db.py
-          python scripts/seed_experiments.py
 
       - name: 🚀 Ejecutar Pytest (API, Django, MQTT, Fusión y Regresiones)
         run: |

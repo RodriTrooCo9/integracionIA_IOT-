@@ -1,0 +1,300 @@
+[
+  {
+    "authors": "Joint Committee for Guides in Metrology",
+    "year": 2012,
+    "title": "International vocabulary of metrology – Basic and general concepts and associated terms (VIM)",
+    "reference": "Joint Committee for Guides in Metrology. (2012). International vocabulary of metrology – Basic and general concepts and associated terms (VIM) (3rd ed., JCGM 200:2012). Bureau International des Poids et Mesures. https://doi.org/10.59161/JCGM200-2012",
+    "url": "https://www.bipm.org/en/doi/10.59161/jcgm200-2012",
+    "evidence": "Ficha BIPM y VIM 2.3 cotejados. Magnitud, mensurando, resultado, exactitud y referencia se usan como fundamento metrológico. Completitud y continuidad son definiciones operacionales del estudio, no definiciones atribuidas al VIM."
+  },
+  {
+    "authors": "Padilla, R.; Passos, W. L.; Dias, T. L. B.; Netto, S. L.; da Silva, E. A. B.",
+    "year": 2021,
+    "title": "A Comparative Analysis of Object Detection Metrics with a Companion Open-Source Toolkit",
+    "reference": "Padilla, R., Passos, W. L., Dias, T. L. B., Netto, S. L., & da Silva, E. A. B. (2021). A comparative analysis of object detection metrics with a companion open-source toolkit. Electronics, 10(3), 279. https://doi.org/10.3390/electronics10030279",
+    "url": "https://www.mdpi.com/2079-9292/10/3/279",
+    "evidence": "Página primaria cotejada: título, autores, fecha25/01/2021, métrica detección, anotación, precisión/recall e IoU. Fuente metodológica, no antecedente reciente."
+  },
+  {
+    "authors": "Skogestad, S.",
+    "year": 2003,
+    "title": "Simple analytic rules for model reduction and PID controller tuning",
+    "reference": "Skogestad, S. (2003). Simple analytic rules for model reduction and PID controller tuning. Journal of Process Control, 13, 291–309. https://doi.org/10.1016/S0959-1524(02)00062-8",
+    "url": "https://www.nt.ntnu.no/users/skoge/publications/2003/tuningPID/finalpaper.pdf",
+    "evidence": "Artículo primario del autor en NTNU y ficha editorial cotejados. Modelos con retardo y sintonización de control. IAE/D se presenta como definición operacional derivada del error, no cita textual."
+  },
+  {
+    "authors": "Estado Plurinacional de Bolivia",
+    "year": 2009,
+    "title": "Constitución Política del Estado",
+    "reference": "Estado Plurinacional de Bolivia. (2009). Constitución Política del Estado. Gaceta Oficial de Bolivia. https://www.gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/154183",
+    "url": "https://www.gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/154183",
+    "evidence": "Texto de Gaceta de2009 cotejado; art103 investigación y tecnología. Evitar otras constituciones históricas que devuelve la búsqueda."
+  },
+  {
+    "authors": "Estado Plurinacional de Bolivia",
+    "year": 2016,
+    "title": "Ley N.º 830, de Sanidad Agropecuaria e Inocuidad Alimentaria",
+    "reference": "Estado Plurinacional de Bolivia. (2016, 6 de septiembre). Ley N.º 830, de Sanidad Agropecuaria e Inocuidad Alimentaria. Gaceta Oficial de Bolivia. https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/153936",
+    "url": "https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/153936",
+    "evidence": "Texto oficial cotejado: fecha06/09/2016, arts1,3,6,8. Plaga definición amplia incluye agente patógeno; SENASAG autoridad. No revisión exhaustiva de modificaciones ni cumplimiento."
+  },
+  {
+    "authors": "Estado Plurinacional de Bolivia",
+    "year": 2011,
+    "title": "Ley N.º 164, General de Telecomunicaciones, Tecnologías de Información y Comunicación",
+    "reference": "Estado Plurinacional de Bolivia. (2011, 8 de agosto). Ley N.º 164, General de Telecomunicaciones, Tecnologías de Información y Comunicación. https://www.justicia.gob.bo/cms/files/LEY%20N%C2%BA%20164%20Gaceta%20Oficial_gs7rr7i4.pdf",
+    "url": "https://www.justicia.gob.bo/cms/files/LEY%20N%C2%BA%20164%20Gaceta%20Oficial_gs7rr7i4.pdf",
+    "evidence": "Extracto primario del buscador coteja portada y art1. Apertura directa falló. Solo se usa alcance general; requisitos radioeléctricos específicos quedan pendientes."
+  },
+  {
+    "authors": "ISO/IEC",
+    "year": 2016,
+    "title": "Information technology — Message Queuing Telemetry Transport (MQTT) v3.1.1",
+    "reference": "ISO/IEC. (2016). Information technology — Message Queuing Telemetry Transport (MQTT) v3.1.1 (ISO/IEC 20922:2016). https://www.iso.org/standard/69466.html",
+    "url": "https://www.iso.org/standard/69466.html",
+    "evidence": "Ficha oficial: publicada, confirmada2025; ciclo de revisión2026. No conformidad de implementación acreditada."
+  },
+  {
+    "authors": "ISO/IEC",
+    "year": 2024,
+    "title": "Internet of Things (IoT) — Reference architecture",
+    "reference": "ISO/IEC. (2024). Internet of Things (IoT) — Reference architecture (ISO/IEC 30141:2024, 2nd ed.). https://committee.iso.org/standard/88800.html?browse=ics",
+    "url": "https://committee.iso.org/standard/88800.html?browse=ics",
+    "evidence": "Ficha oficial: edición2 publicada2024-08 sustituye2018; revisión. Texto completo no revisado, solo alcance y estado."
+  },
+  {
+    "authors": "Instituto Boliviano de Normalización y Calidad",
+    "year": 2024,
+    "title": "Serie NB 777:2024: Diseño y construcción de instalaciones eléctricas en baja tensión",
+    "reference": "Instituto Boliviano de Normalización y Calidad. (2024). Serie NB 777:2024: Diseño y construcción de instalaciones eléctricas en baja tensión [Catálogo, partes1–4]. https://www.ibnorca.org/normalizacion/ics/ics",
+    "url": "https://www.ibnorca.org/normalizacion/ics/ics",
+    "evidence": "Catálogo oficial en extracto de búsqueda identifica NB777-1:2024(14/05), -2,-3,-4(23/10). No texto completo ni cláusulas ni conformidad. Apertura directa falló; información corroborada por noticia oficial programa2025."
+  },
+  {
+    "id": "mohanty2016",
+    "authors": "Mohanty, S. P., Hughes, D. P., & Salathé, M.",
+    "year": 2016,
+    "title": "Using deep learning for image-based plant disease detection",
+    "reference": "Mohanty, S. P., Hughes, D. P., & Salathé, M. (2016). Using deep learning for image-based plant disease detection. Frontiers in Plant Science, 7, Article 1419. https://doi.org/10.3389/fpls.2016.01419",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5032846/",
+    "evidence": "54.306 imágenes; 99,35 % prueba reservada, 31,4 % imágenes externas; clasificación cultivo/enfermedad, no detección temporal.",
+    "index_evidence": "Artículo primario en Frontiers; antigüedad excluye numerador con independencia de índice.",
+    "recent": false,
+    "include_in_ratio": true,
+    "qualifies_numerator": false,
+    "access_date": "2026-12-04"
+  },
+  {
+    "id": "wardihani2024",
+    "authors": "Wardihani, E. D., Sari, E. U., Helmy, Nugroho, A. S., Badruzzaman, Y., Nursyahid, A., Setyawan, T. A., & Nugraha, M. F. I.",
+    "year": 2024,
+    "title": "Pemantauan dan Pengendalian Parameter Greenhouse Berbasis IoT Dengan Protokol MQTT",
+    "reference": "Wardihani, E. D., Sari, E. U., Helmy, Nugroho, A. S., Badruzzaman, Y., Nursyahid, A., Setyawan, T. A., & Nugraha, M. F. I. (2024). Pemantauan dan pengendalian parameter greenhouse berbasis IoT dengan protokol MQTT. Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 13(1), 38–43. https://doi.org/10.22146/jnteti.v13i1.8564",
+    "url": "https://journal.ugm.ac.id/v3/JNTETI/article/download/8564/3941/",
+    "evidence": "Texto completo primario descargado: dos invernaderos14nodos; pérdida gateway-servidor10,6%; retardo1,9s/7,1s; control por umbrales. No se atribuye país exacto del sitio solo por afiliación.",
+    "index_evidence": "Medio UGM, ISSN2301-4156/2460-5719. No confundir con Jurnal Nasional Teknik Elektro de Andalas ISSN2302-2949. No comprobado índice admitido; numerador conservador no.",
+    "recent": true,
+    "include_in_ratio": true,
+    "qualifies_numerator": false,
+    "access_date": "2026-12-04"
+  },
+  {
+    "id": "liwu2024",
+    "authors": "Li, J., Wu, J., Liu, R., Shu, G., Liu, X., Zhu, K., Wang, C., & Zhu, T.",
+    "year": 2024,
+    "title": "Potato late blight leaf detection in complex environments",
+    "reference": "Li, J., Wu, J., Liu, R., Shu, G., Liu, X., Zhu, K., Wang, C., & Zhu, T. (2024). Potato late blight leaf detection in complex environments. Scientific Reports, 14, Article 31046. https://doi.org/10.1038/s41598-024-82272-3",
+    "url": "https://www.nature.com/articles/s41598-024-82272-3",
+    "evidence": "HTML primario y tabla4 recuperados. 2592imágenes27540instancias; AP@.5(%)74.43YOLOv5S→77.65propuestaS,3.22pp; no mAP. Tabla3ablación72.87→77.65=4.78pp.",
+    "index_evidence": "Publicación Nature/Springer Nature, vía Springer admitida por AGENTS. Registro PubMed39730754 confirma autores, año y artículo31046. DOI y tablas editoriales primarias.",
+    "recent": true,
+    "include_in_ratio": true,
+    "qualifies_numerator": true,
+    "access_date": "2026-12-04"
+  },
+  {
+    "id": "lichen2024",
+    "authors": "Li, J., Chen, H., Li, G., Liu, Y., Yang, Y., Liu, X., & Wang, C. Y.",
+    "year": 2024,
+    "title": "Detection method of potato leaf disease based on YOLOv5s",
+    "reference": "Li, J., Chen, H., Li, G., Liu, Y., Yang, Y., Liu, X., & Wang, C. Y. (2024). Detection method of potato leaf disease based on YOLOv5s. Journal of Agricultural Engineering, 55(3), Article 1587. https://doi.org/10.4081/jae.2024.1587",
+    "url": "https://www.agroengineering.org/jae/article/download/1587/1202/10610",
+    "evidence": "PDF primario10p. Tabla5Precision.817→.903;Recall.791→.880;F1.804→.891;FPS51→42;tabla3mAP.835→.875. Dataset1200originales750PlantVillage450Yunnan,3600aumentadas,8:1:1. Umbral IoU evaluación no se reconstruye de las fórmulas de pérdida.",
+    "index_evidence": "Registro ISSN2239-6268 Journal of Agricultural Engineering(Pavia) indica SCOPUS: https://publishers.issn.org/resource/ISSN/2239-6268 . No confundir revista India.",
+    "recent": true,
+    "include_in_ratio": true,
+    "qualifies_numerator": true,
+    "access_date": "2026-12-04"
+  },
+  {
+    "id": "wilches2022",
+    "authors": "Wilches Ortiz, W. A., Vargas Diaz, R. E., & Espitia Malagón, E. M.",
+    "year": 2022,
+    "title": "Efectos del clima y su relación con el tizón tardío (Phytophthora infestans (Mont.) de Bary) en cultivo de papa (Solanum tuberosum L.)",
+    "reference": "Wilches Ortiz, W. A., Vargas Diaz, R. E., & Espitia Malagón, E. M. (2022). Efectos del clima y su relación con el tizón tardío (Phytophthora infestans (Mont.) de Bary) en cultivo de papa (Solanum tuberosum L.). Siembra, 9(2), e4008. https://doi.org/10.29166/siembra.v9i2.4008",
+    "url": "https://revistadigital.uce.edu.ec/index.php/SIEMBRA/article/download/4008/4977",
+    "evidence": "Artículo primario14p: Mosquera Cundinamarca Colombia, dic2015–may2016; variedadesDiacolCapiro,ICA-Unica,PastusaSuprema; observación de severidad y clima. Ecuador país editor no ensayo.",
+    "index_evidence": "Artículo disponible SciELO Ecuador: https://scielo.senescyt.gob.ec/scielo.php?pid=S2477-88502022000200009&script=sci_arttext",
+    "recent": true,
+    "include_in_ratio": true,
+    "qualifies_numerator": true,
+    "access_date": "2026-12-04"
+  },
+  {
+    "id": "arredondo2023",
+    "authors": "Arredondo Huarac, D. D.",
+    "year": 2023,
+    "title": "Implementación de un sistema de control y monitoreo para invernadero por medio de una red de sensores inalámbricos (WSN) con protocolo de comunicación ZigBee",
+    "reference": "Arredondo Huarac, D. D. (2023). Implementación de un sistema de control y monitoreo para invernadero por medio de una red de sensores inalámbricos (WSN) con protocolo de comunicación ZigBee [Tesis de título profesional, Universidad Nacional de San Antonio Abad del Cusco]. Repositorio Institucional UNSAAC. https://repositorio.unsaac.edu.pe/handle/20.500.12918/8215",
+    "url": "https://repositorio.unsaac.edu.pe/handle/20.500.12918/8215",
+    "evidence": "Registro primario institucional: ZigBee, temperatura,humedad de suelo,iluminación,LabVIEW; no resultado numérico trasladado ni cultivo inferido.",
+    "index_evidence": "Repositorio universitario UNSAAC expresamente admitido por AGENTS; no se afirma arbitraje de revista ni indizaciónScopus.",
+    "recent": true,
+    "include_in_ratio": true,
+    "qualifies_numerator": true,
+    "access_date": "2026-12-04"
+  },
+  {
+    "id": "hallasi2024",
+    "authors": "Hallasi Ambrocio, J. C.",
+    "year": 2024,
+    "title": "Automatización de la identificación de tizón tardío en cultivos de papa en la comunidad de Huancollusco usando redes neuronales",
+    "reference": "Hallasi Ambrocio, J. C. (2024). Automatización de la identificación de tizón tardío en cultivos de papa en la comunidad de Huancollusco usando redes neuronales [Tesis de pregrado, Universidad Nacional del Altiplano]. Repositorio Institucional UNAP. https://repositorio.unap.edu.pe/handle/20.500.14082/22701",
+    "url": "https://repositorio.unap.edu.pe/items/8acb2bd6-dd04-4c81-94ea-5c89baed100b/full",
+    "evidence": "Registro primario: issued2024-08-28, HuancolluscoTaracoHuancanéPuno,2000imágenes,98%precisión prueba; no reconstruir denominadores desde resumen; documento completo no leído.",
+    "index_evidence": "Repositorio universitario UNAP expresamente admitido por AGENTS; no se afirma arbitraje de revista ni indizaciónScopus.",
+    "recent": true,
+    "include_in_ratio": true,
+    "qualifies_numerator": true,
+    "access_date": "2026-12-04"
+  },
+  {
+    "authors": "Hevner, A. R.",
+    "year": 2007,
+    "title": "A three cycle view of design science research",
+    "reference": "Hevner, A. R. (2007). A three cycle view of design science research. Scandinavian Journal of Information Systems, 19(2), 87–92.",
+    "url": "https://aisel.aisnet.org/sjis/vol19/iss2/4/",
+    "evidence": "Fuente primaria consultada en copia universitaria https://www.uio.no/studier/emner/jus/afin/FINF4002/v13/hefner-design.pdf ; ciclos de relevancia, rigor y diseño."
+  },
+  {
+    "authors": "VDI",
+    "year": 2021,
+    "title": "VDI/VDE 2206: Entwicklung mechatronischer und cyber-physischer Systeme",
+    "reference": "VDI. (2021). VDI/VDE 2206: Entwicklung mechatronischer und cyber-physischer Systeme.",
+    "url": "https://www.vdi.de/mitgliedschaft/vdi-richtlinien/programme-zu-vdi-richtlinien/vdi-2206",
+    "evidence": "Página oficial del emisor; noviembre2021; modeloV para desarrollo mecatrónico/ciberfísico. No lectura de texto completo bajo licencia."
+  },
+  {
+    "authors": "Allen, R. G., Pereira, L. S., Raes, D., & Smith, M.",
+    "year": 1998,
+    "title": "Crop evapotranspiration: Guidelines for computing crop water requirements",
+    "reference": "Allen, R. G., Pereira, L. S., Raes, D., & Smith, M. (1998). Crop evapotranspiration: Guidelines for computing crop water requirements (FAO Irrigation and Drainage Paper No. 56). FAO.",
+    "url": "https://www.fao.org/4/x0490e/x0490e07.htm",
+    "evidence": "Capítulo3 oficial FAO: presiones de vapor, humedad relativa y déficit en kPa; no umbral de enfermedad local."
+  },
+  {
+    "authors": "ROHM Semiconductor",
+    "year": 2011,
+    "title": "BH1750FVI: Digital 16bit serial output type ambient light sensor IC",
+    "reference": "ROHM Semiconductor. (2011). BH1750FVI: Digital 16bit serial output type ambient light sensor IC (No. 11046EDT01) [Ficha técnica].",
+    "url": "https://www.sunrom.com/download/725.pdf",
+    "evidence": "Ficha original ROHM consultada en copia de distribuidor; lux, respuesta fotópica e I2C. URL oficial intentada no accesible; no estudio del estado del arte."
+  },
+  {
+    "authors": "Åström, K. J., & Murray, R. M.",
+    "year": 2008,
+    "title": "Feedback systems: An introduction for scientists and engineers",
+    "reference": "Åström, K. J., & Murray, R. M. (2008). Feedback systems: An introduction for scientists and engineers. Princeton University Press.",
+    "url": "https://www.cds.caltech.edu/~murray/amwiki/Main_Page.html",
+    "evidence": "Primera edición electrónica autorizada, capítulo10 https://www.cds.caltech.edu/~murray/books/AM05/pdf/am08-pid_19Jul11.pdf ; PID, saturación y retardo."
+  },
+  {
+    "authors": "Akyon, F. C., Altinuc, S. O., & Temizel, A.",
+    "year": 2022,
+    "title": "Slicing aided hyper inference and fine-tuning for small object detection",
+    "reference": "Akyon, F. C., Altinuc, S. O., & Temizel, A. (2022). Slicing aided hyper inference and fine-tuning for small object detection. 2022 IEEE International Conference on Image Processing (ICIP). https://doi.org/10.1109/ICIP46576.2022.9897990",
+    "url": "https://arxiv.org/abs/2202.06934",
+    "evidence": "Original preprint vinculadoICIP. Autor tercero Temizel, no Uzun. VisDrone/xView no validan plagas locales."
+  },
+  {
+    "authors": "Padilla, R., Netto, S. L., & da Silva, E. A. B.",
+    "year": 2020,
+    "title": "A survey on performance metrics for object-detection algorithms",
+    "reference": "Padilla, R., Netto, S. L., & da Silva, E. A. B. (2020). A survey on performance metrics for object-detection algorithms. 2020 International Conference on Systems, Signals and Image Processing (IWSSIP), 237–242. https://doi.org/10.1109/IWSSIP48289.2020.9145130",
+    "url": "https://www02.smt.ufrj.br/~sergioln/papers/IC70.pdf",
+    "evidence": "Original alojado por coautor: variantes AP e interpolación."
+  },
+  {
+    "authors": "COCO",
+    "year": "s. f.",
+    "title": "Detection evaluation",
+    "reference": "COCO. (s. f.). Detection evaluation.",
+    "url": "https://cocodataset.org/#detection-eval",
+    "evidence": "Página/fuente oficial evaluación y código https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py ; AP IoU .50:.05:.95, distinto AP50."
+  },
+  {
+    "authors": "Chen, T., & Guestrin, C.",
+    "year": 2016,
+    "title": "XGBoost: A scalable tree boosting system",
+    "reference": "Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785–794. https://doi.org/10.1145/2939672.2939785",
+    "url": "https://arxiv.org/abs/1603.02754",
+    "evidence": "Original árboles potenciados; no validación enfermedad local."
+  },
+  {
+    "authors": "Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q.",
+    "year": 2017,
+    "title": "On calibration of modern neural networks",
+    "reference": "Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On calibration of modern neural networks. Proceedings of Machine Learning Research, 70, 1321–1330.",
+    "url": "https://proceedings.mlr.press/v70/guo17a.html",
+    "evidence": "ActasICML primarias: confianza/frecuencia acierto; precisión y calibración diferentes."
+  },
+  {
+    "authors": "Lundberg, S. M., & Lee, S.-I.",
+    "year": 2017,
+    "title": "A unified approach to interpreting model predictions",
+    "reference": "Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. Advances in Neural Information Processing Systems, 30.",
+    "url": "https://arxiv.org/abs/1705.07874",
+    "evidence": "Preprint original SHAP; páginaNeurIPS no accesible. Atribución predictiva no causalidad."
+  },
+  {
+    "authors": "Sensirion",
+    "year": 2022,
+    "title": "Datasheet SHT3x-DIS",
+    "reference": "Sensirion. (2022). Datasheet SHT3x-DIS [Ficha técnica].",
+    "url": "https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf",
+    "evidence": "Oficial familia digital, no copiar exactitudSHT35 aSHT31 ni variante analógica a digital; revisión2022 del documento."
+  },
+  {
+    "authors": "Analog Devices",
+    "year": 2019,
+    "title": "DS18B20: Programmable resolution 1-Wire digital thermometer",
+    "reference": "Analog Devices. (2019). DS18B20: Programmable resolution 1-Wire digital thermometer (Rev. 6) [Ficha técnica].",
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf",
+    "evidence": "Oficial Rev6 julio2019: temperatura digital1Wire; no precisión instalada."
+  },
+  {
+    "authors": "OASIS",
+    "year": 2014,
+    "title": "MQTT Version 3.1.1",
+    "reference": "OASIS. (2014). MQTT Version 3.1.1 [OASIS Standard].",
+    "url": "https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html",
+    "evidence": "Texto oficial QoS0/1 y garantías entrega, no actuación física."
+  },
+  {
+    "authors": "Shelby, Z., Hartke, K., & Bormann, C.",
+    "year": 2014,
+    "title": "The constrained application protocol (CoAP)",
+    "reference": "Shelby, Z., Hartke, K., & Bormann, C. (2014). The constrained application protocol (CoAP) (RFC 7252). IETF. https://doi.org/10.17487/RFC7252",
+    "url": "https://www.rfc-editor.org/rfc/rfc7252",
+    "evidence": "RFC oficial: recursos, datagramas, confirmables; sin superioridad local."
+  },
+  {
+    "authors": "Boeckl, K., Fagan, M., Fisher, W., Lefkovitz, N., Megas, K. N., Nadeau, E., O’Rourke, D. G., Piccarreta, B., & Scarfone, K.",
+    "year": 2019,
+    "title": "Considerations for managing Internet of Things (IoT) cybersecurity and privacy risks",
+    "reference": "Boeckl, K., Fagan, M., Fisher, W., Lefkovitz, N., Megas, K. N., Nadeau, E., O’Rourke, D. G., Piccarreta, B., & Scarfone, K. (2019). Considerations for managing Internet of Things (IoT) cybersecurity and privacy risks (NISTIR 8228). NIST. https://doi.org/10.6028/NIST.IR.8228",
+    "url": "https://csrc.nist.gov/pubs/ir/8228/final",
+    "evidence": "Oficial: riesgos dispositivo, datos y privacidad; no certificación."
+  }
+]

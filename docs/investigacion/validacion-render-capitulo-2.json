@@ -1,0 +1,129 @@
+{
+  "physical_pages": 34,
+  "chapter_pages": 30,
+  "reference_pages": 4,
+  "references_begin_page": 31,
+  "headings": [
+    [
+      "2.1 Antecedentes y estado del arte",
+      1
+    ],
+    [
+      "2.1.1 Estudios previos pertinentes",
+      1
+    ],
+    [
+      "2.1.2 Aportes y vacíos relacionados con el proyecto",
+      6
+    ],
+    [
+      "2.2 Bases teóricas y tecnológicas",
+      8
+    ],
+    [
+      "2.2.1 Modelos y fundamentos que sustentan el estudio",
+      8
+    ],
+    [
+      "2.2.1.1 Fundamentos agronómicos vinculados con las variables observadas",
+      9
+    ],
+    [
+      "2.2.1.2 Dinámica térmica, retroalimentación y comparación del control",
+      12
+    ],
+    [
+      "2.2.1.3 Visión artificial, riesgo y evaluación de alertas",
+      15
+    ],
+    [
+      "2.2.2 Fundamentos tecnológicos",
+      19
+    ],
+    [
+      "2.3 Marco conceptual y contextual",
+      23
+    ],
+    [
+      "2.3.1 Conceptos centrales",
+      24
+    ],
+    [
+      "2.3.2 Contexto institucional y marco legal, cuando aplique",
+      26
+    ]
+  ],
+  "exhibits": [
+    [
+      "Tabla 2",
+      "Estudios pertinentes, métricas y límites de transferencia",
+      5
+    ],
+    [
+      "Tabla 3",
+      "Relación entre hallazgos, vacíos acotados y evidencia requerida",
+      7
+    ],
+    [
+      "Tabla 4",
+      "Magnitudes ambientales y criterios para su interpretación en el estudio",
+      11
+    ],
+    [
+      "Figura 2",
+      "Magnitudes observadas y su relación con el entorno",
+      12
+    ],
+    [
+      "Figura 3",
+      "Lazo térmico y realimentación de la temperatura",
+      15
+    ],
+    [
+      "Figura 4",
+      "Flujo de identificación visual y referencia de evaluación",
+      19
+    ],
+    [
+      "Tabla 5",
+      "Instrumentos propuestos y evidencia necesaria para utilizarlos en la evaluación",
+      20
+    ],
+    [
+      "Tabla 6",
+      "Alternativas de comunicación y criterio de selección para el prototipo",
+      21
+    ],
+    [
+      "Figura 5",
+      "Capas funcionales para el registro y la verificación del sistema",
+      23
+    ],
+    [
+      "Tabla 7",
+      "Instrumentos jurídicos y técnicos pertinentes y alcance de la revisión",
+      28
+    ],
+    [
+      "Tabla 8",
+      "Fundamento y trazabilidad provisional de los indicadores del estudio",
+      29
+    ]
+  ],
+  "bibliographic_ratio": {
+    "numerator": 5,
+    "denominator": 7,
+    "percent": 71.4285714286,
+    "window": [
+      "2021-12-04",
+      "2026-12-04"
+    ]
+  },
+  "pending_markers": [
+    "[DATO PENDIENTE: comparador\ntérmico, consignas y ventanas]",
+    "[DATO PENDIENTE: aprobación del planteamiento, los\nobjetivos y el protocolo]",
+    "[DATO PENDIENTE:\ncriterio agronómico y temporal para considerar temprana una alerta]",
+    "[DATO PENDIENTE: revisión de permisos y requisitos del ensayo]"
+  ],
+  "no_empty_content_pages": true
+}
