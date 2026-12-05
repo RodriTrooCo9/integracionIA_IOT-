@@ -1,7 +1,7 @@
 # Prototipo Integrado IoT–PID–IA para Papa bajo Invernadero (La Paz, Bolivia)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.11/3.12](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.11/3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](https://www.python.org/downloads/)
 [![Docker Compose](https://img.shields.io/badge/docker--compose-v2+-blue)](https://docs.docker.com/compose/)
 [![PlatformIO](https://img.shields.io/badge/PlatformIO-ESP32-orange)](https://platformio.org/)
 
@@ -15,13 +15,12 @@ Repositorio oficial del proyecto de grado / tesis:
 
 Consulta [los cambios de la auditoría](docs/correcciones_auditoria_2026-10-28.md) antes de operar el equipo. El panel exige inicio de sesión para enviar órdenes y FastAPI exige `X-API-Key`. Las gráficas Django son una simulación identificada; la inferencia demostrativa nunca acciona el supervisor. Sin pesos propios, la inferencia real queda deshabilitada.
 
-Para instalar desde cero usa Python 3.11/3.12, `pip install -r requirements.txt`, configura `.env`, ejecuta `make init-db` y crea el operador con `python web/manage.py createsuperuser`. Las credenciales MQTT de la plantilla corresponden al broker de demostración incluido; deben rotarse conjuntamente con su archivo de contraseñas para un despliegue propio.
 
 ## 1. Arquitectura General del Sistema
 
 El sistema implementa una arquitectura en cascada desacoplada:
 1. **Lazo Rápido Local (ESP32):** Ejecuta control PID continuo a 10 Hz para temperatura y humedad con modulación por ancho de pulso proporcional a tiempo (SSR) y PWM (extractores). Si se interrumpe la red o el servidor central, el nodo sigue operando en modo autónomo.
-2. **Lazo de Supervisión (Servidor IoT / Docker):** Ingesta datos mediante Mosquitto y Telegraf hacia InfluxDB v2, permitiendo visualización en Grafana. Un servicio FastAPI orquesta la inferencia de visión (YOLO + SAHI) y el modelo de riesgo fitopatológico (BlightManager + ML), ajustando los setpoints del lazo rápido por MQTT.
+2. **Lazo de Supervisión (Servidor IoT / Docker):** Ingesta datos mediante Mosquitto y Telegraf hacia InfluxDB v2, permitiendo visualización en Grafana. FastAPI atiende las solicitudes de visión y control. El supervisor calcula el riesgo por reglas y publica consignas por MQTT cuando corresponde. Los modelos predictivos de los cuadernos pertenecen al flujo experimental.
 
 ```mermaid
 graph TD
@@ -116,46 +115,84 @@ IOTtesis/
 
 ---
 
-## 3. Puesta en Marcha Rápida (Entorno de Desarrollo)
+## 3. Corridas del proyecto
 
-### Prerrequisitos
-- Docker Engine 24+ y Docker Compose v2+
-- Python 3.11/3.12
-- Acceso a internet para descarga de imágenes de Docker
+### Infraestructura y panel local
 
-### Paso 1: Configurar Variables de Entorno
+Requisitos: Python 3.11 o 3.12, Docker Engine con Compose v2 y Make. Ejecuta desde la raíz del repositorio.
+
 ```bash
-cp .env.example .env
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp -n .env.example .env
 ```
 
-### Paso 2: Levantar la Infraestructura IoT con Docker Compose
+Configura en `.env` una `API_KEY` para las operaciones de FastAPI y ajusta las credenciales MQTT en conjunto con el archivo del broker. Para Telegram, indica `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` si usarás notificaciones.
+
 ```bash
-docker compose up -d
-```
-Verifica que los cuatro contenedores estén saludables:
-```bash
+python scripts/init_db.py
+python web/manage.py migrate --run-syncdb --noinput
+python web/manage.py createsuperuser
+HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose up -d --build
 docker compose ps
-```
-- **Broker MQTT Mosquitto:** `localhost:1883` (WebSockets en `9001`)
-- **InfluxDB v2:** `http://localhost:8086`
-- **Grafana:** `http://localhost:3000` (Usuario: `admin`, Clave: `admin_tesis_grafana`)
-
-### Paso 3: Inicializar la Base de Datos Relacional SQLite
-```bash
-python3 scripts/init_db.py
+curl -fsS http://localhost:8000/api/v1/health
+make server
 ```
 
-### Paso 4: Iniciar el Simulador de Pruebas FOPDT
-Para verificar el flujo completo de telemetría y control sin necesidad de conectar el ESP32 físico:
+| Servicio | Acceso local |
+| --- | --- |
+| Django | `http://localhost:8080` |
+| FastAPI | `http://localhost:8000/docs` |
+| Grafana | `http://localhost:3001` o el valor de `GRAFANA_PORT` |
+| InfluxDB | `http://localhost:8086` |
+| Mosquitto | `localhost:1883` |
+
+El panel Django muestra telemetría del gemelo digital. La telemetría del equipo físico se consulta en InfluxDB o Grafana cuando el ESP32 publica en el broker. La confirmación del broker acredita la publicación de una consigna. La aplicación en el nodo se verifica por separado.
+
+### Visión con pesos propios y firmware ESP32
+
+Para habilitar YOLO y SAHI, coloca un modelo compatible en `data/models/yolo11n_papa.pt`, instala las dependencias opcionales y conserva `VISION_DEMO_MODE=false`. El archivo de pesos se gestiona fuera de Git.
+
 ```bash
-python3 scripts/simulador_esp32_mqtt.py
+python -m pip install -r server/requirements-vision.txt
+docker compose build --build-arg INSTALL_VISION=true fastapi_server
+HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose up -d --no-build fastapi_server
 ```
+
+Para compilar el firmware de forma local:
+
+```bash
+python -m pip install platformio==6.1.18
+pio run -d firmware/esp32_control
+```
+
+La carga al ESP32 requiere la placa conectada y la configuración de red y sensores del montaje. Consulta la [documentación de hardware](docs/hardware_prototipo_iot_pid_ia_papa.md).
+
+### Pruebas de software
+
+```bash
+make ci
+```
+
+El objetivo verifica Django, ejecuta las pruebas de `tests/`, valida Compose y revisa la sintaxis Python. Los pull requests a `main` también construyen la imagen y compilan el firmware. El flujo de publicación valida el tag `vX.Y.Z` contra `VERSION` y genera el paquete de GitHub.
+
+### Corrida experimental de cuadernos
+
+```bash
+make ml-build
+make ml-notebooks
+```
+
+El segundo comando prepara datos y ejecuta, en orden, los cuadernos de identificación FOPDT, curaduría de visión, entrenamiento YOLO y fusión de riesgo. Puede descargar datos y pesos y guarda las salidas en los cuadernos y en `data/`. La corrida incorpora muestras sintéticas. Sus métricas corresponden al entorno experimental. Consulta [el índice de cuadernos](notebooks/README.md) para el flujo alternativo de Colab.
+
+Para la simulación MQTT, usa un broker aislado del equipo físico. `make simulator` publica telemetría simulada y `make init-db` carga los ensayos de demostración E1–E8.
 
 ---
 
 ## 4. Tópicos MQTT y Esquemas de Datos
 
-Consulta la especificación técnica completa en [`docs/especificacion_iot_protocolos.md`](file:///home/rodrigo/Desktop/IOTtesis/docs/especificacion_iot_protocolos.md).
+Consulta la especificación técnica completa en [`docs/especificacion_iot_protocolos.md`](docs/especificacion_iot_protocolos.md).
 
 Principales canales:
 - `invernadero/telemetria/microclima`: Temperatura, Humedad, Suelo, Luz, CO2, VPD, Punto de Rocío.
@@ -169,41 +206,4 @@ Principales canales:
 ## 5. Licencia y Cita Académica
 
 Este proyecto se distribuye bajo la licencia **MIT** para fines académicos y de investigación.  
-Para citar este trabajo o hacer referencia a los algoritmos y metodología, remitirse a la memoria formal de tesis disponible en el directorio [`thesis/`](file:///home/rodrigo/Desktop/IOTtesis/thesis/).
-
-## Habilidad para el Marco Teórico
-
-Las reglas del Capítulo II están en [AGENTS.md](AGENTS.md). La habilidad
-[marco-teorico-sistemas](.agents/skills/marco-teorico-sistemas/SKILL.md) incluye
-guías de estructura deductiva, revisión de literatura, diseño de artefactos,
-operacionalización y auditoría académica.
-
-En Codex, invoca `$marco-teorico-sistemas` al abrir el repositorio. En Antigravity,
-abre el mismo repositorio y solicita usar la habilidad del proyecto. Para copiar
-el paquete a otro proyecto existente, ejecuta `bash install.sh --project /ruta/al/proyecto`
-o `.\install.ps1 -Project C:\ruta\al\proyecto` en PowerShell. Ambos conservan los
-archivos de reglas y habilidades que ya estén en el destino.
-
-```bash
-python3 .agents/skills/marco-teorico-sistemas/scripts/validar_marco_teorico.py docs/capitulo-2/
-```
-
-El script estima las páginas de un borrador Markdown. Para acreditar el rango
-de 26–32 páginas, cuenta las del capítulo en el documento renderizado.
-
-
-## Habilidad para el Diseño metodológico
-
-[tesis-capitulo-3-metodologia](.agents/skills/tesis-capitulo-3-metodologia/SKILL.md)
-incluye cinco guías de consulta, una plantilla del Capítulo III y un checklist
-de auditoría. La meta del Capítulo III es de 25–30 páginas, incluidas sus
-tablas y figuras. En Codex se invoca con `$tesis-capitulo-3-metodologia`. En
-Antigravity, abre el repositorio e invoca `/tesis-capitulo-3-metodologia`.
-Ambos usan la copia del proyecto en `.agents/skills/`.
-
-Los instaladores del repositorio copian las habilidades de los capítulos II y
-III a otro proyecto y conservan el `AGENTS.md` y las habilidades ya presentes.
-Si el destino ya tiene reglas propias, incorpora allí el apartado «Capítulo III.
-Diseño metodológico» de [AGENTS.md](AGENTS.md).
-
-Consulta el [flujo de contribución y publicación](docs/gitflow.md) para trabajar con ramas, pull requests y versiones.
+Para citar este trabajo o hacer referencia a los algoritmos y metodología, remitirse a la memoria formal de tesis disponible en el directorio [`thesis/`](thesis/).

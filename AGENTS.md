@@ -28,7 +28,6 @@ Este repositorio reúne el prototipo IoT con IA y la documentación de la tesis 
 ## Convenciones de Trabajo y Archivos
 - **Archivos de borrador:** Guardar avances por sección en `docs/capitulo-2/` (ej. `01-antecedentes.md`, `02-bases-teoricas.md`, `03-operacionalizacion.md`, `04-marco-conceptual.md`, `05-sintesis-teorica.md`) y mantener un archivo maestro de control `docs/capitulo-2/indice-vertebrado.md`.
 - **Fichas y matrices:** Conservar las fichas de lectura crítica y tablas comparativas en `docs/investigacion/` antes de pasar a la prosa final.
-- **Invocación de la skill:** Para planificar, estructurar, investigar, redactar, recalibrar páginas o auditar el Capítulo II, activar y seguir estrictamente la skill `marco-teorico-sistemas` ubicada en `.agents/skills/marco-teorico-sistemas/SKILL.md`. Aplicar en conjunto las pautas de coherencia y formato institucional indicadas arriba.
 
 ## Verificación Antes de Entregar Cualquier Sección
 Antes de dar por concluida una entrega del Marco Teórico, el agente debe comprobar:
@@ -41,8 +40,8 @@ Antes de dar por concluida una entrega del Marco Teórico, el agente debe compro
 
 ## Capítulo III. Diseño metodológico
 
-- Para planificar, redactar o auditar el Capítulo III, consultar [tesis-capitulo-3-metodologia](.agents/skills/tesis-capitulo-3-metodologia/SKILL.md). Ampliar el perfil de tesis con métodos reproducibles y cotejar los objetivos e hipótesis con el Capítulo I, y los conceptos e indicadores con el Capítulo II.
+- Ampliar el perfil de tesis con métodos reproducibles y cotejar los objetivos e hipótesis con el Capítulo I, y los conceptos e indicadores con el Capítulo II.
 - Usar la nomenclatura de la guía USB. Incluir 3.1 Delimitación temporal y espacial, 3.2 Materiales, 3.3 Metodología, 3.4 Planteamiento del estudio y 3.5 Parámetros de evaluación (según objetivos). En 3.4 detallar tipo de estudio, inclusión, exclusión, población y muestra cuando aplique, y técnicas de recolección de datos. Justificar la pertinencia de 3.6 Procesamiento y análisis de datos y 3.7 Análisis estadístico (Diseño experimental). Aplicar la meta de **25–30 páginas** para el capítulo completo, incluidas las tablas y figuras insertadas. Verificar el conteo en el documento renderizado.
 - Vincular cada objetivo con variable o categoría, indicador, unidad, instrumento, procedimiento, criterio justificado y evidencia. Distinguir método de investigación de proceso de desarrollo, unidad de observación de unidad experimental, y pruebas planificadas de pruebas ejecutadas.
 - Para el invernadero, documentar la estructura temporal y el nivel de replicación antes de elegir el análisis. Separar resultados de simulación, datos públicos y evidencia local. Usar pasado para acciones comprobadas, redactar las previstas como protocolo y marcar faltantes con `[DATO PENDIENTE DE VERIFICACIÓN: descripción — fuente esperada]`. Reservar los resultados y su discusión para el Capítulo IV.
-- Aplicar el manual de formato USB y el checklist de la habilidad. Informar brechas de evidencia y toda decisión metodológica que requiera confirmación.
+- Aplicar el manual de formato USB. Informar brechas de evidencia y toda decisión metodológica que requiera confirmación.
